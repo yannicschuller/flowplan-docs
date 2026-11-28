@@ -35,6 +35,7 @@ Line numbers, highlighted lines, the view and collapsing follow the language in 
 - **Apply** (++⌘ Enter++) saves a version first and replaces the content in one step; **Undo** takes the change back.
 - Blocks without a Markdown form – embeds, whiteboards, linked databases, synced blocks, columns, tables with merged cells or widths, sized images, function graphs, metrics and bibliographies – appear as a marker `<!-- flowplan:block … -->`. You can move or delete them but not change them; they come back unchanged. If one is deleted, Flowplan asks before applying.
 - Formatting without a Markdown form (colours, superscript, spoilers, mentions, citations) is kept as HTML in the text.
+- **Tasks in table cells** {since=0.12.3} appear as `- [x] Text<br>- [ ] Text` in the cell and stay tasks when applying. If a cell has text beside its tasks or subtasks, the whole table appears as a marker.
 - **Alignment, indent, text direction and reactions** are lost when applying; the view says beforehand what is affected.
 - If someone changes the page while you write in Markdown, a notice appears; **Apply anyway** then overwrites their changes.
 - People who may only read – also on locked pages and in reading mode – see **View as Markdown** without Apply.
