@@ -78,3 +78,11 @@ Two switches handle **comments**: issue comments appear as record comments (with
 **Status**: the dialog shows the last pull and push, conflicts, skipped records and errors; **Sync now** starts a run right away. When the provider reports a rate limit, Flowplan waits for the time it gives. A repository can only be connected to one database. **Disconnect** ends the sync; records and issues stay.
 
 Pull requests are not synced. Administrators allow own servers (GitHub Enterprise, self-hosted GitLab, your own Forgejo or Gitea) with [`ISSUE_SYNC_ALLOWED_HOSTS`](/configuration-integrations#integrations).
+
+## Issue link previews {since=0.12.3}
+
+A link to an issue, pull request or merge request in a document or a record's document shows its status: a small icon right at the link – green for open, purple for closed or merged, red for a closed pull request, grey for a draft. Hover over the link for a card with the status, title, repository and number, author and date, the start of the description (as plain text) and the labels in their colours.
+
+- **Providers**: github.com (issues and pull requests), gitlab.com (issues and merge requests) and codeberg.org (Forgejo). Own servers – GitHub Enterprise, GitLab, Forgejo or Gitea – only when the administrators allowed them with [`ISSUE_SYNC_ALLOWED_HOSTS`](/configuration-integrations#integrations), the same list as for the issue sync.
+- **Public repositories** are read without a token. **Private repositories** only through an [issue sync connection](#sync-github-gitlab-and-forgejo-issues) in one of your workspaces (as a member, not as a guest) that uses exactly that repository – as the connection's repository or in a database's mapping. Other private repositories the token could read are not previewed. The token stays on the server and only goes to the server it was entered for. Without such a connection the card says “Private repository – not available”.
+- Flowplan only asks about links that are in view and keeps the status for five minutes. The provider only gets the issue's address, nothing about you. Shared and published pages show no previews.

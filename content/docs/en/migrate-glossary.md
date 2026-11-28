@@ -73,7 +73,7 @@ How to move: [Obsidian](/migrate-notes#from-obsidian-and-other-markdown-folders)
 | Backlinks | Linked from | the same |  |
 | Graph view | Graph | the same |  |
 | Daily notes | Journal | the same |  |
-| Canvas | Whiteboard | similar | Canvas files are not imported; a whiteboard is a page of its own. |
+| Canvas | Whiteboard | similar | Canvas files become whiteboards on import; texts, notes as cards, images, links, groups and connections stay. |
 | Callouts (`> [!note]`) | Callout | the same |  |
 | Properties (frontmatter) | Properties | the same |  |
 | `#tags` | Tags | the same |  |

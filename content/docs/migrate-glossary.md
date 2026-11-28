@@ -73,7 +73,7 @@ So ziehst du um: [Obsidian](/migrate-notes#von-obsidian-und-anderen-markdown-ord
 | Backlinks | Verlinkt von | gleich |  |
 | Graph view | Graph | gleich |  |
 | Daily notes | Journal | gleich |  |
-| Canvas | Whiteboard | ähnlich | Canvas-Dateien werden nicht übernommen; ein Whiteboard ist eine eigene Seite. |
+| Canvas | Whiteboard | ähnlich | Canvas-Dateien werden beim Import Whiteboards; Texte, Notizen als Karten, Bilder, Links, Gruppen und Verbindungen bleiben. |
 | Callouts (`> [!note]`) | Callout | gleich |  |
 | Properties (frontmatter) | Eigenschaften | gleich |  |
 | `#tags` | Tags | gleich |  |
