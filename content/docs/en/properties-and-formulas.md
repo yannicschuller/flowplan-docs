@@ -30,6 +30,18 @@ Records store a select or multi-select value as the option's name. When you rena
 
 Renaming needs edit access to the property. For the [workspace tags](/database-properties#multi-select-with-the-workspace-tags), renaming happens under **Settings → Tags & properties**.
 
+## Sections in records {since=0.12.3}
+
+If a database has many properties, group them into named sections in the open record – say “Contact”, “Contract” and “Internal”. It takes the same rights as the [order of properties](/databases#records) and applies to all records of the database, in the side panel, the dialog, as a full page and on phones:
+
+- **Add:** open **Adjust layout** at the top of the record; below the properties, **+ Section** adds one. While these settings are open, the buttons next to its heading rename it, move it up or down or delete it.
+- **Put properties in:** drag one by its handle (`⋮⋮`) onto the heading or into the section, tap or click the handle and pick **Move to section**, or use ++⌥ ↑/↓++ on the handle, which also crosses the edge of a section.
+- Properties in no section stay at the top without a heading – until someone adds a section, everything looks as before.
+- **Fold and unfold** a section for yourself by its heading; your device remembers it per database.
+- **Deleting** loses nothing: the section's properties move back to the top.
+- Hidden properties stay hidden; a section without a visible property shows only for those who may change the layout.
+- Forms, tables and the other views, as well as the records' data in the API, stay as they are. Duplicates, templates, versions and the database's export carry the sections.
+
 ## Aliases
 
 The property type **Aliases (other names)** holds further names of a record, such as "PAC" and "Pompe à chaleur" for the record "Chauffage". A database has at most one such property. In the record you enter the names separated by commas; up to 10 aliases of up to 100 characters each count, surrounding spaces and duplicate names (ignoring case) are dropped.
