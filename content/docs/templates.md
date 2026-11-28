@@ -92,6 +92,10 @@ Werte erscheinen wie in der Tabelle: Datumsangaben in deiner Sprache und im Datu
 
 Eigenschaften umbenennen ist kein Problem: Vorlagen merken sich die Eigenschaft, nicht nur ihren Namen. Im Entwurf einer Vorlage bleiben die Platzhalter stehen.
 
+### Eine Datenbank je Eintrag {since=0.12.3}
+
+Eine Vorlage kann keine eigene Datenbank enthalten, wohl aber eine [verknüpfte Datenbank](/views#nur-die-eintraege-dieses-eintrags) mit dem Filter *Relation ist Dieser Eintrag*. So zeigt jeder Eintrag, den du aus der Vorlage anlegst, nur seine eigenen Einträge der gemeinsamen Datenbank – etwa jedes Projekt seine Aufgaben –, und **Neu** dort verknüpft neue Einträge gleich mit ihm.
+
 ### Vorlage auf einen bestehenden Eintrag anwenden
 
 Im Menü **…** eines geöffneten Eintrags oder per Rechtsklick auf eine Zeile wählst du **Vorlage anwenden …**, dann die Vorlage und was mit dem vorhandenen Inhalt geschieht:

@@ -153,3 +153,12 @@ Collects records through a form, also from people without an account. See [Forms
 In a document, `/db` shows a view of an existing database. The embed has its own views, filters and sorting; records and their changes still belong to the source. The source name in the header opens the full database.
 
 Reading it requires access to both the document and the source. The embed grants no additional permissions; **Remove** only deletes the block.
+
+### Only the records of this record {since=0.12.3}
+
+When the linked database sits in a record's content, its filter can point to the record itself: on a relation to the record's database, choose the value **This record**. In a project's content, a view of the tasks with *Project is This record* then shows only that project's tasks. All tasks stay in one shared database.
+
+- **New** in this view relates the new task to the project right away, even when the relation is hidden in the view.
+- In a **record template**, *This record* stays a reference to each record: every project you create from the template shows its own tasks.
+- When you insert the view with `/db`, **Only show records related to this record** sets up the filter in one step, using the first relation of the chosen database to this record.
+- You only see records you may see in the source. On a normal page, *This record* stands for no record; a note in the embed says so.
