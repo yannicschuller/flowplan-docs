@@ -30,6 +30,18 @@ Einträge speichern bei Auswahl und Mehrfachauswahl den Namen der Option. Benenn
 
 Umbenennen darf, wer die Eigenschaft bearbeiten darf. Für die [Tags des Arbeitsbereichs](/database-properties#mehrfachauswahl-mit-den-tags-des-arbeitsbereichs) gilt das Umbenennen unter **Einstellungen → Tags & Eigenschaften**.
 
+## Abschnitte im Eintrag {since=0.12.3}
+
+Hat eine Datenbank viele Eigenschaften, gliederst du sie im geöffneten Eintrag in benannte Abschnitte – etwa „Kontakt“, „Vertrag“ und „Intern“. Das geht mit denselben Rechten wie die [Reihenfolge der Eigenschaften](/databases#eintraege) und gilt für alle Einträge der Datenbank, in der Seitenleiste, im Dialog, als ganze Seite und auf dem Handy:
+
+- **Anlegen:** Öffne oben im Eintrag **Layout anpassen**; unter den Eigenschaften legt **+ Abschnitt** einen neuen an. Solange die Einstellungen offen sind, kannst du ihn neben seiner Überschrift umbenennen, nach oben oder unten verschieben oder löschen.
+- **Eigenschaften einordnen:** am Griff (`⋮⋮`) auf die Überschrift oder in den Abschnitt ziehen, den Griff antippen bzw. anklicken und **In Abschnitt verschieben** wählen, oder mit ++⌥ ↑/↓++ auf dem Griff über den Rand eines Abschnitts hinweg verschieben.
+- Eigenschaften in keinem Abschnitt stehen wie bisher oben, ohne Überschrift – solange niemand einen Abschnitt anlegt, sieht alles aus wie vorher.
+- **Auf- und zuklappen** kann jeder einen Abschnitt für sich, über seine Überschrift; dein Gerät merkt es sich pro Datenbank.
+- **Löschen** verliert nichts: die Eigenschaften des Abschnitts kommen wieder nach oben.
+- Ausgeblendete Eigenschaften bleiben ausgeblendet; ein Abschnitt ohne sichtbare Eigenschaft ist nur für die zu sehen, die das Layout ändern dürfen.
+- Formulare, Tabellen und die anderen Ansichten sowie die Daten der Einträge in der API bleiben, wie sie sind. Duplikate, Vorlagen, Versionen und der Export der Datenbank nehmen die Abschnitte mit.
+
 ## Aliasse
 
 Der Eigenschaftstyp **Aliasse (andere Namen)** hält weitere Namen eines Eintrags, etwa „PAC“ und „Pompe à chaleur“ für den Eintrag „Chauffage“. Eine Datenbank hat höchstens eine solche Eigenschaft. Im Eintrag trägst du die Namen durch Kommas getrennt ein; es zählen bis zu 10 Aliasse mit je bis zu 100 Zeichen, Leerzeichen am Rand und doppelte Namen (Groß- und Kleinschreibung egal) fallen weg.
