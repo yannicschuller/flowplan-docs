@@ -9,6 +9,8 @@ Watch the instance live: figures, statistics, alerts via webhook, maintenance no
 
 At the top of **Instance at a glance** on the settings start page, the wide chart **Active people and server load** shows the last 24 hours: active people on the left (only with statistics on), CPU and memory in percent of the limit on the right – so you see whether the load follows the people. {since=0.11.6}
 
+The memory figure above it covers the whole container once (with its file cache), or else all processes together ([`FLOWPLAN_PROCESSES`](/en/sizing#several-processes-on-one-host)); in a cluster, all instances. {since=0.12.3}
+
 ## Settings → Instance → Monitoring
 
 **Settings → Instance → Monitoring** shows the instance live – refreshed every 15 seconds, paused while the tab is in the background:

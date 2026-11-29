@@ -9,6 +9,8 @@ Die Instanz live beobachten: Kennzahlen, Statistik, Warnungen per Webhook, Wartu
 
 Auf der Startseite der Einstellungen zeigt ganz oben in **Instanz auf einen Blick** das breite Diagramm **Aktive Personen und Serverlast** die letzten 24 Stunden: links die aktiven Personen (nur mit eingeschalteter Statistik), rechts CPU und Arbeitsspeicher in Prozent des Limits – so siehst du, ob die Last den Personen folgt. {since=0.11.6}
 
+Darüber steht, wie viel Arbeitsspeicher Flowplan belegt und was die Zahl umfasst: in einem Container (Docker, Kubernetes) den ganzen Container einmal, mit seinem Datei-Cache, sonst den Speicher der Prozesse zusammen – mit mehreren Prozessen ([`FLOWPLAN_PROCESSES`](/sizing#mehrere-prozesse-auf-einem-server)) immer alle zusammen, im Cluster alle Instanzen. {since=0.12.3}
+
 ## Einstellungen → Instanz → Überwachung
 
 **Einstellungen → Instanz → Überwachung** zeigt die Instanz live – alle 15 Sekunden aktualisiert, pausiert, solange der Tab im Hintergrund liegt:

@@ -62,6 +62,7 @@ Ein Prozess nutzt für Anfragen im Wesentlichen einen Kern. Mit `FLOWPLAN_PROCES
 - **Im Cluster** zählt jeder Prozess als eigene Instanz, mit eigenem PostgreSQL-Pool und eigener Redis-Verbindung.
 - **Instanz umziehen** auf einen anderen Server: dafür auf einen Prozess zurückstellen.
 - **Überwachung** zeigt eine Tabelle mit Speicher, CPU und Neustarts je Prozess. Ein abgestürzter Prozess startet nach 1 s neu, bei wiederholtem Fehler mit bis zu 30 s Wartezeit.
+- **Arbeitsspeicher je Prozess:** **Einstellungen → Instanz → Überwachung → Server** zeigt jeden Prozess mit seinem RSS, dem belegten und reservierten JavaScript-Heap, dem nativen Speicher außerhalb des Heaps (Node.js und Bibliotheken, Thread-Stacks, freigegebener, aber noch nicht zurückgegebener Speicher – ungefähr), Laufzeit und Live-Verbindungen. Der Container zählt einmal für alle Prozesse, mit dem Datei-Cache getrennt. Der RSS der Prozesse zusammen ist etwas höher als ihr Anteil am Container, weil gemeinsam genutzter Speicher bei jedem mitzählt. {since=0.12.3}
 
 ## Selbst messen
 
