@@ -63,6 +63,8 @@ The arrow before a frame's title – or **Collapse frame** in the style bar and 
 - **Collapse/expand frame** (arrow) folds the frame on the board; its preview still shows the content. {since=0.11.4}
 - Also: **Copy link to this element**, **Export frame** and **Present from here**.
 
+Frames, the shape library, racks and estimation sit at the right edge, only one at a time: opening one closes the others. A running estimation only steps aside and comes back once nothing else is open. {since=0.12.3}
+
 ## Present
 
 As soon as there are frames, **Present** appears in the bar at the bottom left; the arrows next to it also go to the previous or next frame without presenting. The frames are shown one after another in the order of the frames panel, filling the screen; hidden frames are left out, and everything outside the current frame fades away. Arrow keys or the buttons page through, **End presentation** or <kbd>Esc</kbd> closes. Collapsed frames expand only for you while you present and fold again afterwards; the others keep seeing them collapsed. {since=0.11.4}

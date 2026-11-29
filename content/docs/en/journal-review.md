@@ -13,6 +13,7 @@ Streak, heatmap and tracker history on the journal page, and the review of a wee
 - **On this day**: entries from a week, a month, half a year and whole years ago.
 - **Last 30 days**: the course of every tracker.
 - **List or calendar**: the list shows an excerpt, place, mood and the first photo of each day; the calendar shows a month with photos as backgrounds.
+- **Fill in a day from the calendar:** if you may write in the journal, clicking a past day without an entry creates it (**Create entry**) – as in a [day page's month calendar](/journal#from-day-to-day). Days after today stay locked. {since=0.12.3}
 
 ## Review
 

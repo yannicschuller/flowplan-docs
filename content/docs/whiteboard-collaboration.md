@@ -63,6 +63,8 @@ Der Pfeil vor dem Rahmentitel – oder **Rahmen einklappen** in der Leiste und i
 - **Rahmen einklappen/aufklappen** (Pfeil) klappt den Rahmen auf dem Board zusammen; die Vorschau zeigt weiter seinen Inhalt. {since=0.11.4}
 - Außerdem: **Link zu diesem Element kopieren**, **Rahmen exportieren** und **Ab hier präsentieren**.
 
+Rahmenübersicht, Formenbibliothek, Racks und Schätzen stehen am rechten Rand, immer nur eines davon: Öffnest du eines, schließen die anderen. Ein laufendes Schätzen tritt dabei nur zur Seite und erscheint wieder, sobald nichts anderes mehr offen ist. {since=0.12.3}
+
 ## Präsentieren
 
 Sobald es Rahmen gibt, erscheint **Präsentieren** in der Leiste unten links; die Pfeile daneben fahren auch ohne Präsentation zum vorigen bzw. nächsten Rahmen. Die Rahmen werden in der Reihenfolge der Rahmen-Übersicht nacheinander bildschirmfüllend gezeigt, ausgeblendete Rahmen fehlen; alles außerhalb des aktuellen Rahmens tritt zurück. Pfeiltasten oder die Knöpfe blättern, **Präsentation beenden** oder <kbd>Esc</kbd> schließt. Eingeklappte Rahmen klappen beim Präsentieren nur für dich auf und danach wieder zu; die anderen sehen sie weiter eingeklappt. {since=0.11.4}
