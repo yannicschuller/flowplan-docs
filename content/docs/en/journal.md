@@ -18,7 +18,9 @@ A journal is a page with one sub-page per day. In the morning today's page is re
 - **Open tasks** from the last day move over – including nested sub-tasks. Tasks **in progress** `[/]`, **deferred** `[>]` or with another Obsidian symbol such as `[?]` count as open; done, **cancelled** `[-]` and empty tasks stay on their day, as does the rest of the text. A small ↻ at the corner of the checkbox shows that a task was carried over from an earlier day.
 - **Empty days disappear**: if a day got nothing of its own besides carried-over tasks, it is removed again on the next day. This way the journal only contains days on which something happened.
 
-{since=0.10.0} A day listing something under [Completed this day](#completed-this-day) (as the person opening the journal sees it: **Only mine** or **All**, their time zone) stays. A workflow writing into a day (**Append to journal day**) never removes the day before.
+{since=0.10.0} A workflow writing into a day (**Append to journal day**) never removes the day before.
+
+{since=0.12.3} A day where only [Completed this day](#completed-this-day) lists something counts as empty – unless **Keep days with completed tasks** (off by default) keeps it as a log.
 
 {since=0.10.0} An empty day goes to the [trash](/pages-and-spaces#trash), restorable, without the tasks that moved on. Opening its date again, or a workflow writing into it, brings that day back; a day you deleted yourself stays in the trash.
 
@@ -39,7 +41,7 @@ Every day remembers which version of the template it was created from. A day tha
 
 ### Remove empty days
 
-**Set up journal → Days → Find empty days** lists old days on which nothing was written: only the template, no open tasks of its own, no tracker values or places, no files, comments, sub-pages, favourites, shares or links from other pages, title and icon unchanged (upper/lower case or spaces do not count as a change). Today always stays. Untick what should stay and move the rest with **Move … days to the trash** (restorable). Flowplan never removes old days on its own.
+**Set up journal → Days → Find empty days** lists old days on which nothing was written: only the template, no open tasks of its own, no tracker values or places, no files, comments, sub-pages, favourites, shares or links from other pages, title and icon unchanged (case or spacing do not count). Today stays. Untick what should stay, move the rest with **Move … days to the trash** (restorable). Flowplan itself only removes last week's empty days.
 
 ## Daily template
 

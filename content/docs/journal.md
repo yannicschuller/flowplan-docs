@@ -19,7 +19,9 @@ Ein Journal ist eine Seite mit einer Unterseite pro Tag. Morgens liegt die heuti
 - Erledigte Aufgaben und der übrige Text bleiben auf ihrem Tag.
 - **Leere Tage verschwinden**: Hat ein Tag außer übernommenen Aufgaben nichts Eigenes bekommen, wird er beim nächsten Tag wieder entfernt. Das Journal enthält so nur Tage, an denen etwas passiert ist.
 
-{since=0.10.0} Ein Tag, unter dem [An diesem Tag erledigt](#an-diesem-tag-erledigt) etwas zeigt – so, wie die Person, die das Journal öffnet, die Liste sieht (**Nur meine** oder **Alle**, in ihrer Zeitzone) –, ist nicht leer und bleibt. Schreibt ein Workflow in einen Tag (**An Journaltag anhängen**), entfernt er den Tag davor nie.
+{since=0.10.0} Schreibt ein Workflow in einen Tag (**An Journaltag anhängen**), entfernt er den Tag davor nie.
+
+{since=0.12.3} Ein Tag, unter dem nur [An diesem Tag erledigt](#an-diesem-tag-erledigt) etwas zeigt, gilt als leer – außer **Tage mit erledigten Aufgaben behalten** (Journal einrichten → Tage, voreingestellt aus) behält ihn als Protokoll.
 
 {since=0.10.0} Ein leerer Tag kommt in den [Papierkorb](/pages-and-spaces#papierkorb), ohne die weitergezogenen Aufgaben, und lässt sich dort wiederherstellen. Öffnest du sein Datum wieder oder schreibt ein Workflow hinein, kommt genau dieser Tag zurück; einen Tag, den du selbst gelöscht hast, lässt Flowplan im Papierkorb.
 
@@ -40,7 +42,7 @@ Jeder Tag merkt sich, aus welcher Fassung der Vorlage er entstanden ist. Ein Tag
 
 ### Leere Tage entfernen
 
-**Journal einrichten → Tage → Leere Tage suchen** listet alte Tage, an denen nichts geschrieben wurde: nur die Vorlage, keine eigenen offenen Aufgaben, keine Tracker-Werte oder Orte, keine Dateien, Kommentare, Unterseiten, Favoriten, Freigaben oder Links von anderen Seiten, Titel und Symbol unverändert (Groß- und Kleinschreibung oder Leerzeichen zählen nicht als Änderung). Heute bleibt immer. Du wählst ab, was bleiben soll, und verschiebst den Rest mit **… Tage in den Papierkorb** – von dort lassen sich Tage wiederherstellen. Flowplan entfernt oder fasst alte Tage nie von sich aus zusammen.
+**Journal einrichten → Tage → Leere Tage suchen** listet alte Tage, an denen nichts geschrieben wurde: nur die Vorlage, keine eigenen offenen Aufgaben, keine Tracker-Werte oder Orte, keine Dateien, Kommentare, Unterseiten, Favoriten, Freigaben oder Links von anderen Seiten, Titel und Symbol unverändert (Groß- und Kleinschreibung oder Leerzeichen zählen nicht als Änderung). Heute bleibt immer. Du wählst ab, was bleiben soll, und verschiebst den Rest mit **… Tage in den Papierkorb** – von dort lassen sich Tage wiederherstellen. Von selbst entfernt Flowplan nur leere Tage der Vorwoche.
 
 ## Tagesvorlage
 
@@ -143,7 +145,6 @@ Journale hinter einer PIN, die du nicht eingegeben hast, tauchen in keinem davon
 - Mit `/todo` oder `[]` + Leerzeichen entstehen Aufgaben, die mitwandern.
 - Tagesseiten sind normale Dokumente: Überschriften, Tabellen, Bilder, Erwähnungen – alles geht.
 - Journale lassen sich wie jede Seite teilen. Wer nur lesen darf, sieht die Tage, legt aber keine an.
-- Die Schnellsuche findet Einträge über alle Tage hinweg; **Ohne Journaltage** blendet sie aus.
 
 ## Workflows
 
