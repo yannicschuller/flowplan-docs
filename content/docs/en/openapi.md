@@ -81,3 +81,11 @@ If you build Flowplan yourself, `npm run sdk` regenerates the clients; the test 
   - `collection.reorder` `{ workspaceId, order: [ids] }`
   The query is stored in its canonical form and returned as `query`. `search.save` and `search.delete` still work and create or delete collections.
 - MCP: `list_collections`, `run_collection` (read), `save_collection`, `delete_collection` (write).
+
+## Spaces and the sidebar via the API
+
+> [!NOTE]
+> Through the API the command `space.reorder` (`{ workspaceId, order: [spaceIds] }`) sets the order of the spaces you see in the sidebar; only workspace owners may do this. The answer lists the visible spaces in their new order.
+
+> [!NOTE]
+> Through the API, the command `sidebar.state` (`{ workspaceId, changes: { "<key>": true|false } }`) saves changes; the keys are `p:<page>` (expanded), `s:<space>` (collapsed), `g:favorites`, `g:collections` and `jo:`/`jc:` for journal folders. The bootstrap returns the state as `sidebar`.

@@ -31,7 +31,7 @@ The `…` menu at the top right of every page is grouped in sections – **Appea
 
 | Action | Effect |
 | --- | --- |
-| Change icon, change cover | Emoji, symbol, image or **Remove icon** {since=0.12.4}; upload, choose or **Draw** a cover (pens, colours, eraser; **Edit drawing** reopens a drawn one {since=0.11.3}) and set its position. |
+| Change icon, change cover | The tabs **Emoji**, **Icons** (the icon library in ten colours) and **Image**, or **Remove icon** {since=0.12.4}; upload, choose or **Draw** a cover (pens, colours, eraser; **Edit drawing** reopens a drawn one {since=0.11.3}) and set its position. |
 | Full width | The content uses the whole window width – for everyone who opens the page. If you turned on [Show pages at full width](/offline-and-apps#light-and-dark) under **Settings → Appearance & language → Editor**, you see every page this way; the entry then says "Your setting". {since=0.9.6} |
 | Change font | Default, serif or mono for this page. |
 | Lock page | Protects against accidental changes until someone unlocks it. |
@@ -45,7 +45,7 @@ The `…` menu at the top right of every page is grouped in sections – **Appea
 | Version history | Compare and restore earlier states. |
 | Move to trash | Removes the page with its sub-pages; restorable. |
 
-Clicking a page's icon also opens the picker for an emoji, a symbol or your own picture; **Add cover** appears when the pointer is over the title (always on a phone). If you prefer the icon small next to the title rather than large above it, choose **Next to the title** under **Settings → Appearance & language → Page icon** – **Add cover** then sits in a narrow row above the title. The icon size you choose (small, medium, large) applies to the view above the title; next to the title the icon is as high as a line of the title.
+Clicking a page's icon also opens the picker for an emoji, an icon or your own picture; **Add cover** appears when the pointer is over the title (always on a phone). If you prefer the icon small next to the title rather than large above it, choose **Next to the title** under **Settings → Appearance & language → Page icon** – **Add cover** then sits in a narrow row above the title. The icon size you choose (small, medium, large) applies to the view above the title; next to the title the icon is as high as a line of the title.
 
 **Removing old cover images**: a cover you replaced or removed stays as an image of the page and can still be chosen under **Change cover → Existing image**. Images that nothing in the workspace uses any more – no page, record, whiteboard or comment – carry the **Not used** badge there and a **Remove** button. After a confirmation the image goes to the [trash](#trash) under **Deleted files**, from where you can restore it – just like deleting in [Media](/media-and-files#deleting-media), with the same rights: whoever may edit the page, not readers and guests. The current cover and images still in use cannot be removed there. [Encrypted spaces](/encrypted-spaces) have neither covers nor this badge. {since=0.11.0}
 
@@ -61,7 +61,7 @@ The **Filter pages** field above the page tree hides what does not match; parent
 
 ## Arrange and move
 
-- Reorder pages in the sidebar by drag and drop, or drag them onto another page to nest them. Dropped onto a record with sub-pages (below its database) or onto the sub-pages of an open record, the page becomes its [sub-page](/databases#sub-pages-of-a-record). On touch screens a handle only picks something up after a short hold (about 0.3 seconds, with a short vibration); swiping before that scrolls the page, and a quick tap works as usual. The same goes for blocks in a document, home page widgets and records, cards and columns in databases. With a mouse or pen it starts right away. On a phone pages move by the handle ⠿; <kbd>Esc</kbd> cancels. {since=0.12.1}
+- Reorder pages in the sidebar by drag and drop, or drag them onto another page to nest them. Dropped onto a record with sub-pages (below its database) or onto the sub-pages of an open record, the page becomes its [sub-page](/databases#sub-pages-of-a-record). On touch screens a handle only picks something up after a short hold (about 0.3 seconds, with a short vibration); swiping before that scrolls the page, and a quick tap works as usual. The same goes for blocks in a document, home page widgets and records, cards and columns in databases. With a mouse or pen it starts right away. On a phone pages move by the handle ⠿; <kbd>Esc</kbd> cancels. {since=0.12.1} In the app the phone ticks at each new drop target and once more on the drop, and on the home page a widget held at the top or bottom edge keeps it scrolling. {since=0.12.4}
 - **Select pages** (the tick icon on a space) or <kbd>⇧</kbd>-click marks several pages (<kbd>Ctrl</kbd>/<kbd>⌘</kbd>-click then adds more). The selection bar offers **Move**, **Duplicate** and **Trash**; under `⋯` – or by right-clicking (long-pressing) a selected page – you also find **Lock pages** and **Unlock pages**, **Add to favourites** or **Remove from favourites**, and **Copy links** (one link per line). If only part of the selection is locked or starred, both actions show with their count, e.g. "Lock 2 pages". Pages you may not edit are skipped when locking, and the message tells you how many. Only the selected pages are locked, not their sub-pages. {since=0.9.6}
 - Actions on a selection take up to **1000 pages at a time**, all or nothing; above that they are disabled. **Copy links** works for any number. {since=0.12.3}
 - **Moving** to another workspace takes sub-pages, database records and files along. Shares with groups or people who are not members there are dropped. Databases with relations to databases staying behind have to be detached first.
@@ -83,7 +83,7 @@ The star in the header (on a phone **Favourite** in the `⋯` menu) puts a page 
 
 Via `…` next to a space → **Edit space …** or **Settings → Spaces**:
 
-- rename it, give it an emoji or symbol and one of nine colours, or an image of your own: **Upload image** next to **Choose icon** crops a PNG, JPEG, WebP or GIF to a small square (as for the workspace image); only people who can see the space receive it, and **Remove** goes back to the default folder icon,
+- rename it, give it an emoji or an icon from the icon library {since=0.12.4} and one of nine colours, or an image of your own: **Upload image** next to **Choose icon** crops a PNG, JPEG, WebP or GIF to a small square (as for the workspace image); only people who can see the space receive it, and **Remove** goes back to the default folder icon,
 - switch the visibility between open (all members) and private,
 - **Duplicate space**: an independent copy of all active pages, records and attachments; comments, versions and shares are not copied,
 - **Git export** (only for the owner of the space, when the administration has switched it on): push the space into a Git repository daily or weekly, see [Git export of a space](/markdown-git-export#git-export-of-a-space),
@@ -104,9 +104,6 @@ Other members see the new order within a few seconds, without reloading. Whereve
 - A **restore archive** keeps the order of its spaces; on import they go to the end. Older archives without an order keep their previous one.
 - Spaces you cannot see – private spaces of others, encrypted spaces without the key – keep their place. Their names appear nowhere; reordering changes nothing about visibility.
 
-> [!NOTE]
-> Through the API the command `space.reorder` (`{ workspaceId, order: [spaceIds] }`) sets the order of the spaces you see in the sidebar; only workspace owners may do this. The answer lists the visible spaces in their new order.
-
 ### Collapse and expand the sidebar
 
 A click on a space's name collapses its pages or expands them again, and the same works for **Favourites** and **Collections**; the arrow in front of a page shows or hides its sub-pages. Pages with sub-pages start collapsed. On a phone **Favourites** and **Collections** start collapsed too. {since=0.12.1} The small arrow to the right of the navigation at the top (Search, Home, Inbox, My tasks …) folds it into one row of icons; their names show as tooltips. {since=0.11.4}
@@ -117,9 +114,6 @@ Flowplan remembers what you expanded and collapsed – in your account, per work
 - **Expand all / Collapse all:** in a space's **…** menu, for all pages of the space.
 - While filtering the page tree, everything with matches is open.
 - Deleted pages and spaces drop out of what is remembered.
-
-> [!NOTE]
-> Through the API, the command `sidebar.state` (`{ workspaceId, changes: { "<key>": true|false } }`) saves changes; the keys are `p:<page>` (expanded), `s:<space>` (collapsed), `g:favorites`, `g:collections` and `jo:`/`jc:` for journal folders. The bootstrap returns the state as `sidebar`.
 
 ### Focus a branch in the sidebar {since=0.9.8}
 

@@ -31,7 +31,7 @@ Das Menü `…` oben rechts auf jeder Seite ist in Abschnitte gegliedert – **D
 
 | Aktion | Wirkung |
 | --- | --- |
-| Icon ändern, Cover ändern | Emoji, Symbol, eigenes Bild oder **Symbol entfernen** {since=0.12.4}; Titelbild hochladen, ein vorhandenes Bild wählen oder mit **Zeichnen** selbst eines zeichnen (Stifte, Farben, Radierer; ein gezeichnetes Cover öffnet **Zeichnung bearbeiten** wieder {since=0.11.3}) und die Position einstellen. |
+| Icon ändern, Cover ändern | **Emoji**, **Symbole** (Symbolbibliothek in zehn Farben), **Bild** oder **Symbol entfernen** {since=0.12.4}; Titelbild hochladen, ein vorhandenes Bild wählen oder mit **Zeichnen** selbst eines zeichnen (Stifte, Farben, Radierer; ein gezeichnetes Cover öffnet **Zeichnung bearbeiten** wieder {since=0.11.3}) und die Position einstellen. |
 | Volle Breite | Inhalt nutzt die ganze Fensterbreite – für alle, die die Seite öffnen. Wer unter **Einstellungen → Darstellung & Sprache → Editor** [Seiten in voller Breite anzeigen](/offline-and-apps#hell-und-dunkel) eingeschaltet hat, sieht jede Seite so; dann steht hier „Deine Einstellung“. {since=0.9.6} |
 | Schrift wechseln | Standard, Serif oder Mono für diese Seite. |
 | Seite sperren | Schützt vor versehentlichen Änderungen, bis jemand entsperrt. |
@@ -61,7 +61,7 @@ Das Feld **Seiten filtern** über dem Seitenbaum blendet alles aus, was nicht pa
 
 ## Ordnen und verschieben
 
-- In der Seitenleiste Seiten per Drag and Drop umsortieren oder auf eine andere Seite ziehen, um sie unterzuordnen. Auf einen Eintrag mit Unterseiten (unter seiner Datenbank) oder auf die Unterseiten eines geöffneten Eintrags gezogen, wird die Seite zu seiner [Unterseite](/databases#unterseiten-eines-eintrags). Auf Touchscreens hebt ein Griff erst nach kurzem Halten (etwa 0,3 Sekunden, mit kurzer Vibration) etwas an; wischst du vorher, scrollt die Seite, ein kurzes Tippen öffnet wie gewohnt. Das gilt auch für Blöcke im Dokument, Widgets der Startseite und Einträge, Karten und Spalten in Datenbanken. Mit Maus und Stift geht es sofort. Auf dem Telefon verschiebst du Seiten am Griff ⠿; <kbd>Esc</kbd> bricht ab. {since=0.12.1}
+- In der Seitenleiste Seiten per Drag and Drop umsortieren oder auf eine andere Seite ziehen, um sie unterzuordnen. Auf einen Eintrag mit Unterseiten (unter seiner Datenbank) oder auf die Unterseiten eines geöffneten Eintrags gezogen, wird die Seite zu seiner [Unterseite](/databases#unterseiten-eines-eintrags). Auf Touchscreens hebt ein Griff erst nach kurzem Halten (etwa 0,3 Sekunden, mit kurzer Vibration) etwas an; wischst du vorher, scrollt die Seite, ein kurzes Tippen öffnet wie gewohnt. Das gilt auch für Blöcke im Dokument, Widgets der Startseite und Einträge, Karten und Spalten in Datenbanken. Mit Maus und Stift geht es sofort. Auf dem Telefon verschiebst du Seiten am Griff ⠿; <kbd>Esc</kbd> bricht ab. {since=0.12.1} In der App tickt das Handy bei jedem neuen Ziel und beim Ablegen; am oberen oder unteren Rand der Startseite scrollt ein gehaltenes Widget weiter. {since=0.12.4}
 - **Seiten auswählen** (Häkchen-Symbol am Bereich) oder <kbd>⇧</kbd>-Klick markiert mehrere Seiten (danach fügt <kbd>Strg</kbd>/<kbd>⌘</kbd>-Klick weitere hinzu). Die Leiste der Auswahl bietet **Verschieben**, **Duplizieren** und **Papierkorb**; unter `⋯` – oder per Rechtsklick (langes Drücken) auf eine ausgewählte Seite – findest du außerdem **Seiten sperren** und **Seiten entsperren**, **Zu Favoriten** bzw. **Aus Favoriten entfernen** und **Links kopieren** (ein Link pro Zeile). Ist nur ein Teil der Auswahl gesperrt oder favorisiert, siehst du beide Aktionen mit der Anzahl, z. B. „2 Seiten sperren“. Seiten, die du nicht bearbeiten darfst, werden beim Sperren übersprungen – die Meldung sagt dir, wie viele. Gesperrt werden nur die ausgewählten Seiten, nicht ihre Unterseiten. {since=0.9.6}
 - Eine Aktion für die Auswahl gilt für bis zu **1000 Seiten auf einmal** – ganz oder gar nicht. Ausgewählte Unterseiten einer ebenfalls ausgewählten Seite zählen mit, wandern aber ohnehin mit ihr. Sind mehr Seiten ausgewählt, sind die Aktionen gesperrt und die Leiste zeigt „Höchstens 1000 Seiten auf einmal.“ – wähle dann weniger aus und wiederhole die Aktion für den Rest. **Links kopieren** geht für beliebig viele. {since=0.12.3}
 - **Verschieben** in einen anderen Arbeitsbereich nimmt Unterseiten, Datenbankeinträge und Dateien mit. Freigaben für Gruppen oder Personen, die dort nicht Mitglied sind, entfallen. Datenbanken mit Relationen zu zurückbleibenden Datenbanken müssen vorher gelöst werden.
@@ -85,7 +85,7 @@ Der Stern in der Kopfzeile (auf dem Telefon **Favorit** im Menü `⋯`) legt ein
 
 Über `…` neben einem Bereich → **Bereich bearbeiten …** oder **Einstellungen → Bereiche**:
 
-- umbenennen, Emoji oder Symbol und eine von neun Farben vergeben oder ein eigenes Bild: **Bild hochladen** neben **Symbol auswählen** schneidet ein PNG, JPEG, WebP oder GIF quadratisch zu (wie beim Bild des Arbeitsbereichs); nur wer den Bereich sehen darf, bekommt es, und **Entfernen** führt zurück zum Standard-Ordnersymbol,
+- umbenennen, ein Emoji oder ein Symbol aus der Symbolbibliothek {since=0.12.4} und eine von neun Farben vergeben oder ein eigenes Bild: **Bild hochladen** neben **Symbol auswählen** schneidet ein PNG, JPEG, WebP oder GIF quadratisch zu (wie beim Bild des Arbeitsbereichs); nur wer den Bereich sehen darf, bekommt es, und **Entfernen** führt zurück zum Standard-Ordnersymbol,
 - Sichtbarkeit zwischen öffentlich (alle Mitglieder) und privat wechseln,
 - **Bereich duplizieren**: unabhängige Kopie aller aktiven Seiten, Einträge und Anhänge; Kommentare, Versionen und Freigaben werden nicht übernommen,
 - **Git-Export** (nur für die Eigentümerin oder den Eigentümer des Bereichs, wenn die Administration ihn eingeschaltet hat): den Bereich täglich oder wöchentlich in ein Git-Repository übertragen, siehe [Git-Export eines Bereichs](/markdown-git-export#git-export-eines-bereichs),
@@ -106,9 +106,6 @@ Andere Mitglieder sehen die neue Reihenfolge nach wenigen Sekunden, ohne neu zu 
 - Ein **Restore-Archiv** nimmt die Reihenfolge seiner Bereiche mit; sie kommen beim Import ans Ende. Ältere Archive ohne Reihenfolge behalten ihre bisherige.
 - Bereiche, die du nicht siehst – private Bereiche anderer, verschlüsselte Bereiche ohne Schlüssel –, behalten ihren Platz. Ihre Namen erscheinen nirgends; die Sichtbarkeit ändert sich durchs Umsortieren nicht.
 
-> [!NOTE]
-> Über die API setzt der Befehl `space.reorder` (`{ workspaceId, order: [spaceIds] }`) die Reihenfolge der Bereiche, die du in der Seitenleiste siehst; nur Eigentümerinnen und Eigentümer des Arbeitsbereichs dürfen das. Die Antwort nennt die sichtbaren Bereiche in neuer Reihenfolge.
-
 ### Seitenleiste ein- und ausklappen
 
 Ein Klick auf den Namen eines Bereichs klappt seine Seiten zu oder wieder auf, ebenso bei **Favoriten** und **Sammlungen**; der Pfeil vor einer Seite zeigt oder verbirgt ihre Unterseiten. Seiten mit Unterseiten sind anfangs zugeklappt. Auf dem Telefon sind auch **Favoriten** und **Sammlungen** zugeklappt, bis du sie aufklappst. {since=0.12.1} Die Navigation oben (Suchen, Startseite, Posteingang, Meine Aufgaben …) klappt der kleine Pfeil rechts daneben zu einer Zeile aus Symbolen zusammen; die Namen stehen dann im Tooltip. {since=0.11.4}
@@ -119,9 +116,6 @@ Flowplan merkt sich, was du auf- und zugeklappt hast – in deinem Konto, je Arb
 - **Alle aufklappen / Alle zuklappen:** im Menü **…** eines Bereichs, für alle Seiten des Bereichs.
 - Beim Filtern des Seitenbaums ist alles mit Treffern offen.
 - Gelöschte Seiten und Bereiche fallen aus der gemerkten Auswahl heraus.
-
-> [!NOTE]
-> Über die API speichert der Befehl `sidebar.state` (`{ workspaceId, changes: { "<Schlüssel>": true|false } }`) Änderungen dieser Auswahl; die Schlüssel sind `p:<Seite>` (aufgeklappt), `s:<Bereich>` (zugeklappt), `g:favorites`, `g:collections` sowie `jo:`/`jc:` für Journalordner. Der Bootstrap liefert die Auswahl als `sidebar`.
 
 ### Einen Zweig in der Seitenleiste fokussieren {since=0.9.8}
 
