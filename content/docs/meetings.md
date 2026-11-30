@@ -50,6 +50,8 @@ Die Apps für iPhone, iPad und Android nehmen nur das Mikrofon auf.
 
 **Zusammenfassung**: entsteht nach dem Beenden in der Sprache der Besprechung, mit dem KI-Anbieter deiner Instanz. Sie braucht mindestens eine Minute Aufnahme und liest Transkript **und Notizen** – auch Notizen, die du nach der Besprechung ergänzt: **Zusammenfassung neu erstellen** nimmt immer den aktuellen Stand. **Anweisungen**: Automatisch, Statusmeeting, 1:1-Gespräch, Workshop, Kundengespräch oder eine eigene Anweisung. **Zusammenfassung neu erstellen** nutzt andere Anweisungen, ohne erneut zu transkribieren. **Frag diese Besprechung** beantwortet Fragen nur aus Transkript und Notizen dieses Blocks, mit Quellen-Chips.
 
+**Sprachen der Zusammenfassung**: Deutsch, Englisch, Französisch, Polnisch, Portugiesisch, Chinesisch, Russisch und neu Spanisch, Italienisch, Niederländisch, Tschechisch, Türkisch und Japanisch. {since=0.12.4} Flowplan erkennt die Sprache am Transkript, und die Überschriften (Aufgaben, Entscheidungen, Offene Fragen, Zusammenfassung) stehen in derselben Sprache. Ist sie nicht eindeutig, gilt die Sprache des Blocks. Mit den **Sprachen der Besprechungen** des Arbeitsbereichs (unten) wählt Flowplan nur unter diesen.
+
 **In einer Datenbank**: Liegt der Block im Dokument eines Datensatzes (z. B. einer Datenbank „Besprechungen“), füllt Flowplan nach der Verarbeitung vorhandene Eigenschaften: Datum, Teilnehmende (Person), Dauer (Zahl, in Minuten) und Status (eine Auswahl wie „Erledigt“).
 
 **Aus dem Journal**: Die Besprechungsnotiz zu einem Termin eines Journaltags enthält am Ende einen Besprechungsblock mit Titel, Datum und Teilnehmenden des Termins.
@@ -57,6 +59,7 @@ Die Apps für iPhone, iPad und Android nehmen nur das Mikrofon auf.
 **Einstellungen → Arbeitsbereich → Besprechungen** (Eigentümer):
 
 - **Anweisungen**: Standard für neue Blöcke.
+- **Sprachen der Besprechungen** {since=0.12.4}: die Sprachen, in denen eure Besprechungen stattfinden. Keine Auswahl: Die Sprache wird unter allen erkannt (wie bisher). Eine: Die Zusammenfassung ist immer in dieser Sprache, ohne Erkennung, und auch die Spracherkennung bekommt sie vorgegeben – außer die Instanz legt `WHISPER_LANGUAGE` fest, das hat Vorrang. Mehrere: Erkannt wird nur unter diesen. Das Sprachmenü des Blocks bietet dann nur diese Sprachen an.
 - **Vokabular → Glossar**: Namen, Abkürzungen und Fachbegriffe, die die Spracherkennung richtig schreiben soll – einer pro Zeile oder durch Kommas getrennt. Flowplan gibt sie zusammen mit dem `WHISPER_PROMPT` der Instanz als Hinweis an Whisper weiter; Whisper liest davon nur rund 224 Token (etwa 550 Zeichen), der Rest wird nach dem letzten ganzen Begriff abgeschnitten.
 - **Audio aufbewahren**: *Nach dem Transkript löschen* (Standard), *Nach einigen Tagen löschen* oder *Behalten*. Aufbewahrtes Audio zählt zum Speicher.
 - **Einwilligung erforderlich** mit eigenem **Hinweistext**: Vor der Aufnahme erscheint der Hinweis mit „Alle, die transkribiert werden, haben zugestimmt“; **Einwilligungshinweis abspielen** liest ihn vor. Wer zugestimmt hat, wird gespeichert.

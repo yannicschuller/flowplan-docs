@@ -14,7 +14,7 @@ Sprachnotizen im Editor werden immer als Audio gespeichert. Mit einem Whisper-Di
 | --- | --- | --- |
 | `WHISPER_URL` | *leer* | Adresse eines OpenAI-kompatiblen Whisper-Servers (`POST /v1/audio/transcriptions`), z. B. `http://whisper:8000`. Schaltet die Transkription ein. |
 | `WHISPER_MODEL` | `Systran/faster-whisper-small` | Modellname, wie ihn der Dienst erwartet. |
-| `WHISPER_LANGUAGE` | `de` | Sprache der Aufnahmen. |
+| `WHISPER_LANGUAGE` | *leer* | Sprache der Aufnahmen. Gesetzt hat sie Vorrang; leer gilt bei Besprechungen eines Arbeitsbereichs mit genau einer Besprechungssprache diese, sonst `de`. {since=0.12.4} |
 | `WHISPER_API_KEY` | *leer* | Nur falls der Dienst einen Schlüssel verlangt. |
 | `WHISPER_MAX_MB` | `200` | Größte Aufnahme in MB. |
 | `WHISPER_RESPONSE_FORMAT` | `verbose_json` | Antwortformat der Spracherkennung; bei Fehler einmal `json`. |

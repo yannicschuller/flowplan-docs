@@ -50,6 +50,8 @@ The apps for iPhone, iPad and Android record the microphone only.
 
 **Summary**: written after you stop, in the meeting's language, by your instance's AI provider. It needs at least one minute of recording and reads the transcript **and the notes** – including notes you add after the meeting: **Re-generate summary** always uses the current state. **Instructions**: Automatic, Status meeting, 1:1, Workshop, Customer call, or your own. **Re-generate summary** uses other instructions without transcribing again. **Ask this meeting** answers only from this block's transcript and notes, with source chips.
 
+**Summary languages**: German, English, French, Polish, Portuguese, Chinese, Russian and now Spanish, Italian, Dutch, Czech, Turkish and Japanese. {since=0.12.4} Flowplan detects the language from the transcript, and the headings (Action items, Decisions, Open questions, Summary) are in the same language. When it is not clear, the block's language applies. With the workspace's **Meeting languages** (below), Flowplan only chooses among those.
+
 **In a database**: when the block is in a record's document (e.g. a "Meetings" database), Flowplan fills existing properties after processing: date, attendees (person), duration (number, minutes) and status (an option such as "Done").
 
 **From the journal**: the meeting note of a journal day's event ends with a meeting block holding the event's title, date and attendees.
@@ -57,6 +59,7 @@ The apps for iPhone, iPad and Android record the microphone only.
 **Settings → Workspace → Meetings** (owners):
 
 - **Instructions**: the default for new blocks.
+- **Meeting languages** {since=0.12.4}: the languages your meetings are held in. None selected: the language is detected among all of them (as before). One: the summary is always in that language, without detection, and the speech recognition is told it as well – unless the instance sets `WHISPER_LANGUAGE`, which comes first. Several: only those are detected. The block's language menu then offers only those languages.
 - **Vocabulary → Glossary**: names, acronyms and terms speech recognition should spell right – one per line or separated by commas. Flowplan passes them, together with the instance's `WHISPER_PROMPT`, to Whisper as a hint; Whisper reads only about 224 tokens of it (some 550 characters), the rest is cut after the last whole term.
 - **Keep audio**: *Delete after the transcript* (default), *Delete after some days* or *Keep*. Kept audio counts against the storage.
 - **Consent required** with your own **notice text**: before recording the notice appears with "Everyone being transcribed has agreed"; **Play consent notice** reads it aloud. Who confirmed is stored.
