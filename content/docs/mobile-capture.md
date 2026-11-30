@@ -28,6 +28,8 @@ Was Siri erledigt, ohne die App zu öffnen:
 - **In Flowplan suchen:** durchsucht Seiten, Einträge und Kommentare in allen deinen Arbeitsbereichen und zeigt die besten Treffer; in einem Kurzbefehl lassen sie sich weitergeben (etwa an *Seite öffnen*). Die Aktion *In der App suchen* öffnet stattdessen die Suche von Flowplan mit dem Text.
 - **Seite öffnen:** Siri fragt nach der Seite – nenne einen Teil des Titels – und öffnet sie in der App. In Kurzbefehlen wählst du die Seite aus einer Liste.
 
+In der Kurzbefehle-App gibt es außerdem die Aktion **Flowplan-Details kopieren** (ab der App 1.1.12). Sie kopiert dieselbe Zeile wie **Für Bug-Report kopieren** unter **Einstellungen → Über Flowplan** – Version und Build deines Flowplan-Servers, als Admin auch Node.js, Installationsart, Datenbank, Speicher und Betriebsart – und ergänzt das genaue Gerätemodell (etwa „iPad Pro 11-inch (M4)“), die iOS- bzw. iPadOS-Version und die Version der App. Die Zeile liegt danach in der Zwischenablage, über die universelle Zwischenablage auch auf deinem Mac, und steht im Kurzbefehl als Ergebnis für den nächsten Schritt bereit. Den Server-Teil gibt es mit einem Flowplan-Server ab 0.12.2, solange du in der App angemeldet bist; ist der Server nicht erreichbar, kopiert die Aktion nur App und Gerät und sagt das.
+
 Siri, Kurzbefehle und Steuerelemente nutzen das **aktive** Profil. Seiten aus Ende-zu-Ende-verschlüsselten Bereichen erscheinen nicht (auch nicht ihre Titel). Aufgaben hinzufügen, Fälliges, Seiten öffnen, Suchen, die neuen Steuerelemente und Fokus-Filter brauchen einen Flowplan-Server ab 0.7.0.
 
 ## Beim Öffnen gleich erfassen {since=0.9.7}

@@ -14,6 +14,8 @@ Die Apps für iPhone, iPad und Android: installieren und aktualisieren, mit der 
 
 **Die App für iPhone und iPad gibt es im App Store:** [Flowplan im App Store](https://apps.apple.com/app/id6825801344) – den Link auf dem iPhone oder iPad öffnen und die App laden oder im App Store nach „Flowplan“ suchen. Neue Versionen kommen wie bei jeder App über den App Store.
 
+Ab der App 1.1.12 schaut die App außerdem einmal am Tag im App Store nach und sagt Bescheid, wenn es eine neuere Version gibt – praktisch, wenn automatische Updates aus sind. **Aktualisieren** öffnet die Seite der App im App Store, **Später** lässt diese Version in Ruhe; erst eine noch neuere meldet sich wieder. Dafür fragt die App nur Apples öffentliche App-Suche mit der Kennung der App und deinem Land, sonst nichts. Abschalten lässt sich das in den App-Einstellungen unter **App-Updates**; Testversionen aus TestFlight fragen nie.
+
 == Android
 
 **Die Android-App gibt es direkt von uns, ohne Play Store:** [flowplan.org/download/android.apk](https://flowplan.org/download/android.apk) bzw. auf [flowplan.org/download](https://flowplan.org/download). Siehe [Android-App installieren und aktualisieren](#android-app-installieren-und-aktualisieren).

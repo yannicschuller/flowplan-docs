@@ -28,6 +28,8 @@ What Siri does without opening the app:
 - **Search Flowplan:** searches pages, records and comments in all your workspaces and shows the best hits; in a shortcut, the hits can be passed on (e.g. to *Open a page*). The action *Search in the app* opens Flowplan's own search with the text instead.
 - **Open a page:** Siri asks which page – say part of its title – and opens it in the app. In Shortcuts you pick the page from a list.
 
+The Shortcuts app also has the action **Copy Flowplan details** (app 1.1.12 or newer). It copies the same line as **Copy for bug report** under **Settings → About Flowplan** – the version and build of your Flowplan server, for admins also Node.js, install method, database, storage and mode – and adds the exact device model (such as "iPad Pro 11-inch (M4)"), the iOS or iPadOS version and the app's version. The line ends up on the clipboard, and through Universal Clipboard on your Mac too, and is the action's result for the next step of a shortcut. The server part needs a Flowplan server 0.12.2 or newer and that you are signed in in the app; if the server can't be reached, the action copies the app and device part only and says so.
+
 Siri, Shortcuts and the controls use the **active** profile. Pages of end-to-end encrypted spaces do not appear (not even their titles). Adding tasks, what's due, opening pages, searching, the new controls and focus filters need a Flowplan server 0.7.0 or newer.
 
 ## Capture right on opening {since=0.9.7}

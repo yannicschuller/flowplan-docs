@@ -14,6 +14,8 @@ The apps for iPhone, iPad and Android: install and update them, connect them to 
 
 **The iPhone and iPad app is on the App Store:** [Flowplan on the App Store](https://apps.apple.com/app/id6825801344) – open the link on the iPhone or iPad and download the app, or search the App Store for “Flowplan”. New versions arrive through the App Store as with any other app.
 
+From app 1.1.12, the app also checks the App Store once a day and tells you when a newer version is out – handy when automatic updates are off. **Update** opens the app's page in the App Store; **Later** leaves that version alone until an even newer one comes out. For this the app only asks Apple's public App Store lookup with the app's identifier and your country, nothing else. Turn it off in the app settings under **App updates**; TestFlight builds never ask.
+
 == Android
 
 **The Android app comes straight from us, without the Play Store:** [flowplan.org/download/android.apk](https://flowplan.org/download/android.apk) or on [flowplan.org/download](https://flowplan.org/download). See [Installing and updating the Android app](#installing-and-updating-the-android-app).
