@@ -1,5 +1,5 @@
 ---
-keywords: offline, ohne Verbindung, Speicherbudget, Offline behalten, dauerhaft speichern, kein Internet, Flugmodus, Journal offline, neue Seite offline, hochladen offline, nicht synchronisiert, Bild offline, Vorlage offline
+keywords: offline, ohne Verbindung, Sicherung, Backup, Offline-Kopie keine Sicherung, Serverausfall, Ausfall, Sync, verloren, Speicherbudget, Offline behalten, dauerhaft speichern, kein Internet, Flugmodus, Journal offline, neue Seite offline, hochladen offline, nicht synchronisiert, Bild offline, Vorlage offline
 ---
 
 # Was offline geht
@@ -76,3 +76,7 @@ Beim Einschalten und bei jedem Start fragt Flowplan den Browser, die Kopie dauer
 - **Verschlüsselte Bereiche** bleiben nur online: Dort ist **Offline behalten** ausgegraut, mit dem Hinweis „Verschlüsselte Bereiche bleiben nur online.“
 
 Neue Einträge und Dateien eines behaltenen Bereichs lädt die geöffnete App beim Abgleich; der Abgleich im Hintergrund ([im Hintergrund](/offline-and-apps#die-kopie-bleibt-aktuell)) aktualisiert nur, was schon auf dem Gerät liegt.
+
+## Die Kopie ist keine Sicherung
+
+Die Offline-Kopie hilft dir, solange der Server nicht erreichbar ist – eine Sicherung ersetzt sie nicht. Sie verschwindet beim Abmelden oder wenn sich eine andere Person anmeldet, ein neuer Server unter derselben Adresse zeigt seine Anmeldeseite statt ihrer, und Flowplan kann keine Instanz aus ihr wiederherstellen. Geht der Server verloren, bringt nur eine Sicherung an einem anderen Ort die Daten zurück: siehe [Offline-Kopien sind keine Sicherung](/storage-and-backups#offline-kopien-sind-keine-sicherung) und [Wiederherstellen](/restore).

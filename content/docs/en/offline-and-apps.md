@@ -22,7 +22,7 @@ Under **Settings → Offline & devices**, the device also stores the app, the wo
 
 - Online, the current state always comes from the server; the copy only serves without a connection.
 - If the sign-in has expired, Flowplan shows the sign-in page online – without a connection, the stored copy still opens.
-- The copies contain private content. They are removed when you sign out, when you turn the feature off and when another person signs in.
+- The copies contain private content and are removed when you sign out, turn the feature off or another person signs in – they are [not a backup](/storage-and-backups#offline-copies-are-not-a-backup).
 
 **Flowplan asks.** {since=0.9.7} Offline is off on every new device. The [introduction](/settings#the-introduction) offers it on its device; every further browser and device asks once with a small card: **Work offline on this device too?** with **Use offline**, **Later** and **Don't ask again**. The device remembers the answer; **Later** asks again after a week. No card where offline cannot work (such as plain http), in the phone and tablet apps (they ask themselves), for guests, in the demo or with the copy already on.
 
@@ -41,7 +41,7 @@ While Flowplan is open, it keeps the copy up to date on its own: at start, when 
 
 - **New pages** are added; **changed** pages, records and documents are loaded again.
 - **Deleted pages** and pages you may no longer read (including a journal behind a PIN) leave the copy together with their records and files.
-- When an update takes a moment, **Updating offline copy …** shows briefly in the bottom left corner.
+- During a longer update, **Updating offline copy …** shows briefly in the bottom left corner.
 - When the sign-in has expired, Flowplan does not update – the existing copy stays as it is.
 
 **Settings → Offline & devices** shows the state, for example “Offline copy updated 2 h ago · 312 pages · 85 MB”. **Update now** loads every page again. During a sync it shows the progress instead (“Creating the offline copy … 2 of 3”) and stays visible at the top; the settings that depend on the copy are greyed out until it is done. {since=0.12.3}

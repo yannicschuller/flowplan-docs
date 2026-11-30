@@ -1,5 +1,5 @@
 ---
-keywords: storage, s3, backup, sftp, restore, minio, garage
+keywords: storage, s3, backup, sftp, restore, minio, garage, server loss, server down, outage, offline copy, offline copy not a backup, tailscale, sync, lost data, disaster recovery
 ---
 
 # Storage, S3 and backups
@@ -163,6 +163,28 @@ For NFS instead:
 
 > [!WARNING]
 > Only put the `backups/` folder on the share, never the whole data folder: SQLite needs reliable file locks, which SMB and NFS do not guarantee. The share only receives the database – for the files, download the [instance backup](#backups) or use the SFTP target with **Include files**.
+
+## Offline copies are not a backup
+
+The [offline copy](/offline-and-apps#turn-on-offline-use) on a phone, tablet, laptop or desktop is a working copy of the server, not a backup of it – even if the device is synced all the time, over Tailscale or a VPN for example. If the server is lost (a broken disk, a deleted volume, a fire), only a backup kept somewhere else brings your data back.
+
+What the copy does and does not do:
+
+- **Off by default:** offline use is turned on per device under **Settings → Offline & devices**. A device where it is off has nothing stored.
+- **When it opens:** only when the instance cannot be reached, or without a connection while the sign-in has expired. There is no time limit – it keeps opening for as long as it stays on the device.
+- **When it goes:** signing out, turning offline use off and another person signing in remove it.
+- **A new server at the same address:** if a new, empty instance answers there, the device reaches it and shows the sign-in page, not the old copy. Signing in there with a new account deletes the old copy.
+- **Unsent changes** made offline belong to the old server and cannot be sent to a new one.
+- **No way back:** Flowplan cannot export or restore an instance from a device's copy. The copy holds only what that person may read and what the device has loaded, without other people's private content, accounts or settings. On iPhone and iPad it is not even part of the device's backups.
+
+What survives losing the server is a backup kept off the server – ideally in another place:
+
+- **Scheduled backups** to an [S3 bucket](#backups), a server via [SFTP](#backup-via-sftp) or an [SMB or NFS share](#smb-or-nfs-share) on another machine,
+- **Litestream** with S3, which keeps the database continuously and lets you go back to a point in time,
+- the downloaded **instance backup**, stored somewhere else,
+- the [Markdown export and Git](/markdown-git-export) as a readable copy of the content.
+
+How to bring an instance back from them: [Restore](/restore).
 
 ## Quotas
 
