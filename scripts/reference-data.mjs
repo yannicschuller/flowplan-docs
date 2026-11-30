@@ -78,7 +78,7 @@ function slashCommands() {
   let condition, current;
   const finish = () => {
     if (!current) return;
-    if (!current.name || !current.group || !current.description) fail(`slash entry "${current.id}" lacks a name, group or description`);
+    if (!current.name || !current.group || !current.description || !current.keywords) fail(`slash entry "${current.id}" lacks a name, group, keywords or description`);
     commands.push(current);
     current = undefined;
   };
@@ -110,6 +110,13 @@ function slashCommands() {
     if (name && !current.name) current.name = pair(name[1]) ?? (/^"[^"]*"$/.test(name[1]) ? [unquote(name[1]), unquote(name[1])] : undefined);
     const keywords = line.match(/^\s*keywords: \[(.*)\],\s*$/);
     if (keywords && !current.keywords) current.keywords = strings(keywords[1]);
+    // Keywords kept in a constant of lib/slash-commands.ts (`keywords: SUB_PAGE_KEYWORDS,`).
+    const named = line.match(/^\s*keywords: ([A-Z][A-Z0-9_]*),\s*$/);
+    if (named && !current.keywords) {
+      const list = read("lib/slash-commands.ts").match(new RegExp(String.raw`export const ${named[1]} = \[(.*)\];`))?.[1];
+      if (!list) fail(`slash entry "${current.id}": the keywords ${named[1]} are not in lib/slash-commands.ts`);
+      current.keywords = strings(list);
+    }
     const description = line.match(/^\s*description: (.+),\s*$/);
     if (description && !current.description) current.description = pair(description[1]);
     // A description chosen by a condition over several lines
@@ -226,6 +233,10 @@ function environment() {
     "FLOWPLAN_BUILT_AT", "FLOWPLAN_COMMIT", "FLOWPLAN_CHANNEL", "FLOWPLAN_LITESTREAM_ACTIVE", "CI", "GITHUB_ACTIONS", "TMPDIR", "USER", "HOSTNAME_OVERRIDE",
     // Set by the process supervisor for each server process (FLOWPLAN_PROCESSES).
     "FLOWPLAN_PROCESSES_TOTAL", "FLOWPLAN_PROCESS_INDEX", "FLOWPLAN_PROCESS_RESPAWN", "FLOWPLAN_PROCESS_ROLE",
+    // Set by the platform, read only to detect it (Copy for bug report).
+    "KUBERNETES_SERVICE_HOST",
+    // Knobs of the app's browser specs, not settings.
+    "FLOWPLAN_UNCONFIRMED_CHECK_MS",
   ]);
   const found = new Map();
   const add = (name, file) => {

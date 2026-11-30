@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@642bbbb3",
+  "source": "github.com/yannicschuller/flowplan@0fed5938",
   "slash": {
     "groups": {
       "recent": [
@@ -462,6 +462,29 @@
         ]
       },
       {
+        "id": "flow",
+        "group": "media",
+        "name": [
+          "Sankey-Diagramm (Flüsse)",
+          "Sankey diagram (flows)"
+        ],
+        "keywords": [
+          "sankey",
+          "fluss",
+          "flow",
+          "geldfluss",
+          "budget",
+          "cashflow",
+          "energiefluss",
+          "diagramm",
+          "diagram"
+        ],
+        "description": [
+          "Beträge, die sich aufteilen – als Sankey-Diagramm",
+          "Amounts that split up – as a Sankey diagram"
+        ]
+      },
+      {
         "id": "drawio",
         "group": "media",
         "name": [
@@ -617,6 +640,39 @@
         "description": [
           "Nummerierte Anmerkung am Seitenende",
           "Numbered note at the end of the page"
+        ]
+      },
+      {
+        "id": "subpage",
+        "group": "blocks",
+        "name": [
+          "Seite",
+          "Page"
+        ],
+        "keywords": [
+          "page",
+          "seite",
+          "newpage",
+          "neueseite",
+          "neue seite",
+          "subpage",
+          "unterseite",
+          "sub-page",
+          "new page",
+          "nouvellepage",
+          "sous-page",
+          "子页面",
+          "新页面",
+          "страница",
+          "подстраница"
+        ],
+        "description": [
+          "Neue Unterseite anlegen und hier verlinken",
+          "Create a sub-page and link it here"
+        ],
+        "note": [
+          "Wo du Seiten anlegen darfst; nicht in eingebetteten Seiten und Journal-Entwürfen",
+          "Where you may create pages; not in embedded pages and journal drafts"
         ]
       },
       {
@@ -811,17 +867,19 @@
         "id": "columns",
         "group": "blocks",
         "name": [
-          "Zwei Spalten",
-          "Two columns"
+          "Spalten",
+          "Columns"
         ],
         "keywords": [
           "spalten",
           "columns",
-          "cols"
+          "cols",
+          "nebeneinander",
+          "side by side"
         ],
         "description": [
-          "Inhalte nebeneinander",
-          "Content side by side"
+          "Inhalte nebeneinander, auf dem Handy untereinander",
+          "Content side by side, stacked on phones"
         ]
       },
       {
@@ -1994,12 +2052,16 @@
     "FLOWPLAN_ANONYMOUS_UPLOAD_MB",
     "FLOWPLAN_BACKUP_FORMAT",
     "FLOWPLAN_CACHE_MAX_MB",
+    "FLOWPLAN_CALDAV_ALLOWED_HOSTS",
+    "FLOWPLAN_CALDAV_ALLOW_PRIVATE",
+    "FLOWPLAN_CALDAV_SYNC",
     "FLOWPLAN_CLUSTER",
     "FLOWPLAN_COUNTRY_HEADER",
     "FLOWPLAN_DATA_DIR",
     "FLOWPLAN_DEAD_MAN_SWITCH",
     "FLOWPLAN_DEPLOYMENT_ID",
     "FLOWPLAN_DIST_DIR",
+    "FLOWPLAN_DRAWIO_DIR",
     "FLOWPLAN_DROP_ROOT",
     "FLOWPLAN_E2E_BUILD",
     "FLOWPLAN_E2E_DEMO",
@@ -2037,6 +2099,7 @@
     "FLOWPLAN_MOVE_ALLOW_PRIVATE",
     "FLOWPLAN_OCR",
     "FLOWPLAN_OCR_LANGS",
+    "FLOWPLAN_OFFICE_PREVIEW_MB",
     "FLOWPLAN_PGVECTOR",
     "FLOWPLAN_PG_BIN",
     "FLOWPLAN_PG_CONNECT_TIMEOUT",
@@ -2053,6 +2116,7 @@
     "FLOWPLAN_PUBLIC_API_DOCS",
     "FLOWPLAN_READY_REQUIRE",
     "FLOWPLAN_REDIS_PREFIX",
+    "FLOWPLAN_REQUEST_TIMEOUT",
     "FLOWPLAN_SECRETS_KEY",
     "FLOWPLAN_SECRETS_KEY_FILE",
     "FLOWPLAN_SECURITY_LOG",
@@ -2127,6 +2191,7 @@
     "LDAP_URL",
     "LDAP_USER_FILTER",
     "LITESTREAM_SSE_C_KEY",
+    "MALLOC_ARENA_MAX",
     "MEETING_HOSTS",
     "MEETING_LIVE_TRANSCRIPTION",
     "MOBILE_PUSH",
