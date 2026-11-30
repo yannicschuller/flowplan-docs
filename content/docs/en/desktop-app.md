@@ -20,6 +20,8 @@ A slim desktop app wraps your Flowplan instance. On first start it asks for the 
 
 The apps for macOS, Windows and Linux are at [flowplan.org/download](https://flowplan.org/download) – the page detects your system. Updates install themselves (macOS, Windows installer, Linux AppImage). The Mac app is signed and notarized; with 1.0.5 or older, download the current version once – after that it updates itself. Windows shows SmartScreen. More under [Operations and troubleshooting](/operations#desktop-apps).
 
+**NixOS and Nix:** the AppImage doesn't start on NixOS as it is. For that, the desktop app's repository is also a flake that packages the AppImage of the current release for x86_64 and ARM – with the command `flowplan`, an entry in the application menu and `flowplan://` links. To try it, run `nix run github:yannicschuller/flowplan-desktop`; install it with `nix profile add github:yannicschuller/flowplan-desktop` (older Nix versions: `nix profile install`) or as a flake input of your NixOS configuration – there's an example in the [desktop app's README](https://github.com/yannicschuller/flowplan-desktop#nix-and-nixos). The flake follows the GitHub releases. Updates come through Nix here (`nix flake update` and a rebuild, or `nix profile upgrade flowplan-desktop`); the app doesn't update itself.
+
 > [!NOTE]
 > The environment variable `FLOWPLAN_UPDATE_URL` exists twice: on the computer running the desktop app it names another source for app updates (see [Updates](/operations#updates)); on the server, the variable of the same name points the instance's release check at a mirror (see [Configuration](/configuration#operations)). They mean different things and belong in different places.
 
