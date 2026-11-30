@@ -1,5 +1,5 @@
 ---
-keywords: preview, 3d, cad, stl, step, obj, gltf, 3mf, iges, dxf, dwg, drawing, layer, measure, html, scripts, spreadsheet, csv, excel, xlsx
+keywords: preview, 3d, cad, stl, step, obj, gltf, 3mf, iges, dxf, dwg, drawing, layer, measure, html, scripts, spreadsheet, csv, excel, xlsx, numbers, apple
 ---
 
 # File previews
@@ -42,7 +42,11 @@ Open an **HTML file** with **Open preview** – in documents, **Media**, files p
 
 Open a **CSV** or **Excel file** (`.xlsx`) with **Open preview** – in documents, **Media**, files properties and published pages. The view is read-only: sheets as tabs, a filter for rows, sorting by a click on a column letter. Up to 5,000 rows and 200 columns of files up to 20 MB (`FLOWPLAN_SHEET_PREVIEW_MB`); formulas show their saved result. Old `.xls` files are downloaded.
 
-Flowplan does not edit spreadsheets – it turns them into databases: **As database** at the top of the preview makes a new database from the shown sheet next to the page the file is in and opens it. The first row names the properties (with **Header row** switched off they are numbered), the first column becomes the title, and the others get their type from their values: number, date, checkbox, URL or text. For formulas, the saved result counts. In the database you then edit the records, calculate with [formulas](/properties-and-formulas) and use [AI actions](/ai-actions). The file itself stays unchanged. The button only shows where you may create pages – not on published pages and not with read-only access. To bring an `.xlsx` file into an existing database, use [Import CSV, Excel or Markdown](/import-export-versions). {since=0.12.4}
+**Apple Numbers** files (`.numbers`) work the same way: each table of the file appears as a sheet of its own, dates as dates, and for formulas the saved result. Password-protected Numbers files and ones from Numbers before 2013 are downloaded. {since=0.12.4}
+
+Flowplan does not edit spreadsheets – it turns them into databases: **As database** at the top of the preview makes a new database from the shown sheet next to the page the file is in and opens it. The first row names the properties (with **Header row** switched off they are numbered), the first column becomes the title, and the others get their type from their values: number, date, checkbox, URL or text. For formulas, the saved result counts. In the database you then edit the records, calculate with [formulas](/properties-and-formulas) and use [AI actions](/ai-actions). The file itself stays unchanged. The button only shows where you may create pages – not on published pages and not with read-only access. To bring an `.xlsx` or `.numbers` file into an existing database, use [Import CSV, Excel, Numbers or Markdown](/import-export-versions). {since=0.12.4}
+
+In a document it also works without the preview: in the file card's block menu, **Convert to table** turns the file into an embedded table. You choose the sheet (when there are several), whether the **header row** names the columns, and what happens to the file: **Keep file** puts the table right below the card, **Replace file** in its place. The table is a database as a sub-page of the document, typed as with **As database**. Nothing is deleted – a replaced file stays in the page's **Media**, marked as not used there. **Undo** takes the embedded table out again and brings the card back; the sub-page stays. This works only where you may edit the document and create pages, and only with a connection; old `.xls` files don't get the entry. {since=0.12.4}
 
 ## Presentations and text documents {since=0.12.0}
 
