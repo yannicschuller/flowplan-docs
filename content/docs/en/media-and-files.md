@@ -22,6 +22,7 @@ When a file should not go into an existing page but into a space on its own, upl
 
 - **Drag and drop:** drag files from your computer onto a space in the sidebar – they land at its top level – or onto a page, and they become its sub-pages. A dashed outline shows where they will go. Moving pages in the page tree works as before.
 - **Upload file…** is in the **New page** window (through **+** on a space or a page) and in the **…** menu of a space. You can choose several files at once.
+- {since=0.12.4} **With the kind Database:** if you choose **Database** in **New page** first and then **Upload file…**, a `.csv` or `.xlsx` file becomes a new [database](/databases) in the same place instead of a page, and opens right away. The first row names the properties, Flowplan picks their types from the values (number, date, checkbox, URL, otherwise text), the first column becomes the title and the file name the name. If the workbook has several sheets, you pick one; the database is then called “File – Sheet”. The file itself is not stored. Other files still become pages of their own.
 - **In Media**, **Upload…** asks for the space and, if you like, the page the new pages should go below.
 - **Several files** upload one after the other. A small window at the bottom left shows every file with its progress and **×** to cancel; once a page exists, the arrow icon next to it opens it. If the server refuses a file (too large, storage full), the reason shows there and the others carry on.
 
