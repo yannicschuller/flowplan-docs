@@ -138,8 +138,8 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
     groups: [
       {
         title: ["Installieren und umziehen", "Installing and moving"],
-        intro: ["Docker, ein Klick, Reverse Proxy und der Umzug auf einen neuen Server.", "Docker, one click, reverse proxies and moving to a new server."],
-        pages: ["installation", "kubernetes", "one-click-deploy", "coolify-and-proxy", "app-network", "move-instance", "move-instance-tool"],
+        intro: ["Docker, Updates, ein Klick, Reverse Proxy und der Umzug auf einen neuen Server.", "Docker, updates, one click, reverse proxies and moving to a new server."],
+        pages: ["installation", "updates", "kubernetes", "one-click-deploy", "coolify-and-proxy", "app-network", "move-instance", "move-instance-tool"],
       },
       {
         title: ["Administration und Benutzer", "Administration and users"],
