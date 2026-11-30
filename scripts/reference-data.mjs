@@ -61,6 +61,7 @@ function slashCommands() {
     "drawioEditor()": ["Wenn die Instanz draw.io anbietet", "When the instance offers draw.io"],
     rowId: ["Nicht in Einträgen einer Datenbank", "Not in database records"],
     "editable && nativeScanAvailable()": ["In den Apps für iPhone, iPad und Android", "In the apps for iPhone, iPad and Android"],
+    "editable && canCreatePages && !embedded && !draft?.journal && subPageCreator()": ["Wo du Seiten anlegen darfst; nicht in eingebetteten Seiten und Journal-Entwürfen", "Where you may create pages; not in embedded pages and journal drafts"],
   };
   const labels = read("lib/callout-types.ts");
   const calloutNames = Object.fromEntries([...labels.matchAll(/^\s*(\w+): (t\(.*\)),$/gm)].map((m) => [m[1], pair(m[2])]));
@@ -111,6 +112,16 @@ function slashCommands() {
     if (keywords && !current.keywords) current.keywords = strings(keywords[1]);
     const description = line.match(/^\s*description: (.+),\s*$/);
     if (description && !current.description) current.description = pair(description[1]);
+    // A description chosen by a condition over several lines
+    // (`description: rowId\n ? t(…)\n : t(…),`): the general one, the last.
+    if (/^\s*description: [^,]*$/.test(line) && !current.description) current.pendingDescription = true;
+    else if (current.pendingDescription && !current.description) {
+      const alt = line.match(/^\s*:\s*(t\(.*\)),\s*$/);
+      if (alt) {
+        current.description = pair(alt[1]);
+        delete current.pendingDescription;
+      }
+    }
     // The callout kinds: the second level of "callout".
     if (current.id === "callout" && /children: CALLOUT_TYPES\.map/.test(line)) {
       const kinds = editor.slice(start).match(/(note: \[[^\]]*\],\s*tip: [\s\S]*?caution: \[[^\]]*\]),?\s*\}\[type\]/);
