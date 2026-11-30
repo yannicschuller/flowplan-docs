@@ -63,6 +63,7 @@ One process uses essentially one core for requests. With `FLOWPLAN_PROCESSES=aut
 - **Moving an instance** to another server: switch back to one process for it.
 - **Monitoring** shows a table with each process's memory, CPU and restarts. A crashed process is restarted after 1 s, waiting up to 30 s if it keeps failing.
 - **Memory per process:** **Settings → Instance → Monitoring → Server** shows every process with its RSS, the JavaScript heap used and reserved, the native memory outside the heap (Node.js and libraries, thread stacks, memory freed but not yet given back – roughly), uptime and live connections. The container counts once for all processes, with its file cache apart. The processes' RSS added up is a little higher than their share of the container, because shared memory counts with each of them. {since=0.12.3}
+- **Freed native memory:** the Docker image sets `MALLOC_ARENA_MAX=2`, so memory that large imports and uploads freed goes back to the system instead of staying fragmented in the process. You can override it in the environment; leave it unless you know why. {since=0.12.3}
 
 ## Measure it yourself
 
