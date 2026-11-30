@@ -63,6 +63,8 @@ Type `:` and at least two letters, and a row of matching emojis appears at the c
 
 With <kbd>Esc</kbd>, a space right after the colon or no match, the text stays as it is. The row only opens at the start of a line, after a space or after an opening bracket – not in code blocks, inline code, links or times like 12:30. If you last picked a skin tone in the emoji picker (for a page icon, say), the row suggests emojis in that tone. The same works in text comments and in comments on pages and records. On a phone, swipe the row sideways.
 
+The row and every emoji picker only offer emojis your device can display – on an older system, such as iOS 18, the newest emojis are left out instead of showing as empty boxes. Emojis already chosen stay as they are. {since=0.12.4}
+
 ## Toggles
 
 A **toggle** has a title and content below it that folds in and out. Insert one with `/toggle`, or type `>` and a space at the start of an empty line. The cursor lands in the empty title (grey "Toggle"); text already after the `>` becomes the title.

@@ -63,6 +63,8 @@ Tippst du `:` und mindestens zwei Buchstaben, erscheint an der Schreibmarke eine
 
 Mit <kbd>Esc</kbd>, einem Leerzeichen direkt nach dem Doppelpunkt oder ohne Treffer bleibt der Text, wie er ist. Die Zeile öffnet sich nur am Zeilenanfang, nach einem Leerzeichen oder einer öffnenden Klammer – nicht in Codeblöcken, Code im Text, Links oder Uhrzeiten wie 12:30. Hast du in der Emoji-Auswahl (etwa beim Seitensymbol) zuletzt einen Hautton gewählt, schlägt die Zeile Emojis in diesem Hautton vor. Das Gleiche gilt in Textkommentaren und Kommentaren zu Seiten und Einträgen. Auf dem Handy lässt sich die Zeile seitlich wischen.
 
+Die Zeile und jede Emoji-Auswahl bieten nur Emojis an, die dein Gerät darstellen kann – auf einem älteren System wie iOS 18 fehlen die neuesten, statt als leere Kästchen zu erscheinen. Schon gewählte Emojis bleiben, wie sie sind. {since=0.12.4}
+
 ## Aufklappbare Blöcke
 
 Ein **aufklappbarer Block** hat einen Titel und darunter Inhalt, der sich ein- und ausklappen lässt. Du legst ihn mit `/toggle` an oder tippst am Anfang einer leeren Zeile `>` und ein Leerzeichen. Der Cursor steht dann im leeren Titel (grau „Aufklappbarer Block“); Text, der schon hinter `>` steht, wird zum Titel.
