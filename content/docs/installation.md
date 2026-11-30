@@ -41,6 +41,8 @@ Flowplan ist Open Source (AGPL-3.0). Das fertige Image liegt in der GitHub Conta
 | `ghcr.io/yannicschuller/flowplan:0.7.0` | Feste Version (derzeit 0.7.0), auch als `:0.7` und `:0` |
 | `ghcr.io/yannicschuller/flowplan:beta` | Letzter manuell gestarteter Entwicklungsstand oder ein neueres Release – zum Ausprobieren, nicht für den Betrieb |
 
+Welches Tag für den Betrieb passt, steht unter [Das passende Image-Tag](/updates#das-passende-image-tag).
+
 ::: steps
 
 1. Compose-Datei und Beispielkonfiguration herunterladen:
@@ -136,27 +138,12 @@ Für den echten Betrieb einen Reverse Proxy mit Zertifikat davorsetzen (siehe [C
 
 ## Aktualisieren
 
-Gibt es ein neueres Release, zeigen die Kachel **Version** auf der Startseite der Einstellungen und **Einstellungen → Instanz → Name & Version** einen Hinweis mit der neuen Versionsnummer und einem Link zu den Änderungen (abschaltbar mit `FLOWPLAN_UPDATE_CHECK=false`, siehe [Konfiguration](/configuration)). Mit dem Image-Tag `:latest` genügt dann:
+Wie du Flowplan auf eine neue Version bringst – von Hand, mit dem passenden Image-Tag, mit einer Sicherung davor oder automatisch mit Watchtower, Diun oder Coolify –, steht auf der Seite [Flowplan aktualisieren](/updates). Kurz, im Ordner mit der `compose.yaml`:
 
 ```bash
 docker compose pull
 docker compose up -d
 ```
-
-Beim selbst gebauten Image stattdessen `git pull` und `docker compose up -d --build`.
-
-Beim Start migriert Flowplan die Datenbank selbst. Vorher eine Sicherung anlegen (siehe [Speicher, S3 und Sicherung](/storage-and-backups)); ein Zurückgehen auf eine ältere Version nach einer Migration ist nicht vorgesehen.
-
-Nach dem Update sieht jede Person beim nächsten Öffnen von Flowplan einmal **Neu in Flowplan**: die Versionshinweise aller Versionen seit der, die sie zuletzt gesehen hat – die neueste aufgeklappt, ältere zugeklappt, gegliedert in **Breaking Changes**, **Sicherheit**, **Neu**, **Verbessert** und **Fehlerbehebungen**; Breaking Changes stehen hervorgehoben oben. **Schließen** (oder Esc) und **Einstellungen** blenden den Dialog für diese Version aus. Die Hinweise sind Teil des Images: Flowplan fragt dafür nicht im Internet nach. Neue Konten beginnen bei der laufenden Version und sehen keine älteren Hinweise; Konten aus der Zeit vor 0.9.4 sehen nach dem Update auf 0.9.4 nur dessen Hinweise. Beta-Images (`:beta`) zeigen die Hinweise bis zu der Version, die sie melden – die Hinweise des kommenden Release erst mit diesem. Was jemand zu sehen bekommt, stellt er unter **Einstellungen → Darstellung & Sprache → Neuigkeiten nach Updates** ein ([Hell und dunkel](/offline-and-apps#hell-und-dunkel)), den Standard für neue Konten legen Admins unter **Einstellungen → Instanz → Name & Version** fest ([Instanz](/administration#instanz)). Die vollständige Liste aller Änderungen steht im [Changelog auf GitHub](https://github.com/yannicschuller/flowplan/blob/main/CHANGELOG.md).
-
-### Auf 0.7.0 aktualisieren
-
-Von Hand ist nichts zu tun; die neuen Tabellen (etwa für Idempotenz-Schlüssel und den Push-Relay) legt Flowplan beim Start an. Was sich für den Betrieb ändert:
-
-- **API-Beschreibung nur noch mit Anmeldung:** `/api/openapi.json` und `/api/docs` brauchen eine Anmeldung oder ein API-Token. Öffentlich wie bisher mit `FLOWPLAN_PUBLIC_API_DOCS=true` (siehe [OpenAPI und SDKs](/openapi)).
-- **Gesundheitsprüfung knapper:** `/api/health` antwortet ohne Token nur noch mit `{"service":"flowplan","status":"ok"}`; Details gibt es mit `FLOWPLAN_METRICS_TOKEN` (siehe [Healthcheck](/operations#healthcheck)).
-- **Push an die Apps über den Push-Relay:** Benachrichtigungen an die Apps laufen Ende-zu-Ende-verschlüsselt über `push.flowplan.org`. Dafür muss `APP_URL` die öffentliche HTTPS-Adresse sein und ausgehendes HTTPS zum Relay möglich – siehe [Push-Relay](/configuration-ai-push#push-relay-und-ende-zu-ende-verschluesselung).
-- **Nutzungsstatistik:** Die Überwachung zählt Anfragen, aktive Personen und Speicher – nur Zahlen. Abschalten mit `FLOWPLAN_METRICS=off` oder unter **Einstellungen → Instanz → Überwachung** (siehe [Statistik](/monitoring#statistik)).
 
 ## Kubernetes (Helm)
 

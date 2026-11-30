@@ -41,6 +41,8 @@ Flowplan is open source (AGPL-3.0). The ready-made image is in the GitHub Contai
 | `ghcr.io/yannicschuller/flowplan:0.7.0` | A fixed version (currently 0.7.0), also as `:0.7` and `:0` |
 | `ghcr.io/yannicschuller/flowplan:beta` | The latest manually built development state, or a release if that is newer – for trying out, not for production |
 
+Which tag suits production is explained under [Choosing the image tag](/updates#choosing-the-image-tag).
+
 ::: steps
 
 1. Download the Compose file and the example configuration:
@@ -136,27 +138,12 @@ For real use, put a reverse proxy with a certificate in front (see [Coolify and 
 
 ## Update
 
-When a newer release exists, the **Version** tile on the settings start page and **Settings → Instance → Name & version** show a notice with the new version number and a link to the changes (turn off with `FLOWPLAN_UPDATE_CHECK=false`, see [Configuration](/configuration)). With the image tag `:latest`, this is all it takes:
+How to bring Flowplan to a new version – by hand, with the right image tag, with a backup first, or automatically with Watchtower, Diun or Coolify – is on its own page, [Updating Flowplan](/updates). In short, in the folder with the `compose.yaml`:
 
 ```bash
 docker compose pull
 docker compose up -d
 ```
-
-With a self-built image, use `git pull` and `docker compose up -d --build` instead.
-
-On start, Flowplan migrates the database itself. Make a backup beforehand (see [Storage, S3 and backups](/storage-and-backups)); going back to an older version after a migration is not supported.
-
-After the update everyone sees **New in Flowplan** once the next time they open Flowplan: the release notes of every version since the one they last saw – the newest unfolded, older ones folded, grouped into **Breaking changes**, **Security**, **New**, **Improved** and **Bug fixes**; breaking changes are highlighted at the top. **Close** (or Esc) and **Settings** dismiss the dialog for this version. The notes are part of the image: Flowplan does not ask the internet for them. New accounts start at the running version and see no older notes; accounts from before 0.9.4 see only 0.9.4's notes after updating to it. Beta images (`:beta`) show the notes up to the version they report – the next release's notes only with that release. Everyone chooses what they get under **Settings → Appearance & language → What's new after updates** ([Light and dark](/en/offline-and-apps#light-and-dark)); administrators set the default for new accounts under **Settings → Instance → Name & version** ([Instance](/en/administration#instance)). The complete list of changes is in the [changelog on GitHub](https://github.com/yannicschuller/flowplan/blob/main/CHANGELOG.md).
-
-### Upgrading to 0.7.0
-
-Nothing to do by hand; Flowplan creates the new tables (for idempotency keys and the push relay, among others) on start. What changes for operations:
-
-- **API description only when signed in:** `/api/openapi.json` and `/api/docs` need a sign-in or an API token. Public as before with `FLOWPLAN_PUBLIC_API_DOCS=true` (see [OpenAPI and SDKs](/openapi)).
-- **A shorter health check:** without a token, `/api/health` only answers `{"service":"flowplan","status":"ok"}`; the details come with `FLOWPLAN_METRICS_TOKEN` (see [Health check](/operations#health-check)).
-- **Push to the apps through the push relay:** notifications to the apps go end-to-end encrypted through `push.flowplan.org`. `APP_URL` must be the public HTTPS address and outgoing HTTPS to the relay possible – see [Push relay](/configuration-ai-push#push-relay-and-end-to-end-encryption).
-- **Usage statistics:** monitoring counts requests, active people and storage – numbers only. Switch it off with `FLOWPLAN_METRICS=off` or under **Settings → Instance → Monitoring** (see [Statistics](/monitoring#statistics)).
 
 ## Kubernetes (Helm)
 
