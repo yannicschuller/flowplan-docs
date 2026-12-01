@@ -47,8 +47,8 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
     groups: [
       {
         title: ["Einstieg", "Getting started"],
-        intro: ["Konto, Einführung, Startseite und Einstellungen, Seitenbaum, Tabs, Mitglieder und Rechte.", "Account, introduction, home page and settings, page tree, tabs, members and permissions."],
-        pages: ["first-steps", "home-widgets", "settings", "pages-and-spaces", "library", "tabs-and-split-view", "workspaces-and-permissions", "encrypted-spaces"],
+        intro: ["Konto, gehostetes Flowplan, Einführung, Startseite und Einstellungen, Seitenbaum, Mitglieder und Rechte.", "Account, hosted Flowplan, introduction, home page and settings, page tree, members and permissions."],
+        pages: ["first-steps", "hosted", "home-widgets", "settings", "pages-and-spaces", "library", "workspaces-and-permissions", "encrypted-spaces"],
       },
       {
         title: ["Umzug, Import und Export", "Moving, import and export"],
@@ -57,8 +57,8 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
       },
       {
         title: ["Ordnen und anpassen", "Organising and customising"],
-        intro: ["Tags und Aliasse, das Aussehen des Arbeitsbereichs und die Sprache der Oberfläche.", "Tags and aliases, the workspace's look and the interface language."],
-        pages: ["page-tags", "workspace-appearance", "languages"],
+        intro: ["Tags und Aliasse, Tabs und geteilte Ansicht, das Aussehen des Arbeitsbereichs und die Sprache der Oberfläche.", "Tags and aliases, tabs and split view, the workspace's look and the interface language."],
+        pages: ["page-tags", "tabs-and-split-view", "workspace-appearance", "languages"],
       },
       {
         title: ["Dokumente", "Documents"],
