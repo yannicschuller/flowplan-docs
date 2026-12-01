@@ -86,6 +86,8 @@ Under **Share form**, switch the form on and copy the link.
 - **Members only**: answering requires signing in; the answer carries the person's name. Anyone who opens the link without being signed in gets **Sign in**: it leads to the sign-in page with every way the instance offers – password, passkey, directory (LDAP) or single sign-on – and back to the form afterwards. {since=0.11.1}
 - **Anonymous**: anyone with the link can answer, without an account and without a name. Files from anonymous answers count against a daily budget: 200 MB per form and `FLOWPLAN_ANONYMOUS_UPLOAD_MB` for the whole instance ([Configuration](/en/configuration)); each form also accepts at most 1000 answers per hour.
 
+Under public forms (not **Members only**), there is the link **Report content**, for instance for forms that ask for passwords. If the administration closes a form after a report, it is switched off and you get a statement of reasons ([Reports of public content](/content-reports)). {since=0.12.4}
+
 Person and relation questions only exist in forms for members, because they would reveal members and records.
 
 > [!NOTE]

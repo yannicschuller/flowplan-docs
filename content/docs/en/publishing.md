@@ -56,6 +56,10 @@ Published and link-shared pages look the way you see them: where the page icon s
 
 When you share the address of a publication in a messenger or social network, the preview shows the page's title, the start of its text (about 200 characters) and its cover image. A page without text, or with a cover colour instead of an image, shows only the title. If the publication is behind a password or has expired, the preview shows nothing of the page, only Flowplan's general one. The same goes for named links from the **Links** tab.
 
+## Report content {since=0.12.4}
+
+Under every published page, the footer holds the link **Report content**. Through it, visitors without an account report content they believe is illegal or breaks the instance's rules – with a reason, a description and (except for abuse material) name and e-mail address; the reported page is fixed. The report goes to the instance's admins. If they then end the publication, you get a statement of reasons by e-mail and in the inbox – with the reason, a note and where to turn to, but without the notifier's name. Admins can switch reports off; then the link is missing. More under [Reports of public content](/content-reports).
+
 ## Appearance
 
 In the **Web** tab, **Appearance** folds open below the options. There you set the look of the publication: **logo** and **favicon** (an HTTPS address or an uploaded file the publication shows), **accent colour**, **footer text** and **hide “Published with Flowplan”** – applied with **Save appearance**.

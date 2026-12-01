@@ -56,6 +56,8 @@ Im Reiter **Links** entstehen mit **+ Neuer Link** beliebig viele benannte Links
 - Über Bearbeitungslinks lassen sich keine Rechte, Mitglieder, privaten Relationen oder Dateien-Eigenschaften ändern. Vor jeder Gastbearbeitung sichert Flowplan den bisherigen Inhalt.
 - Ein [Journal mit PIN](/journal) lässt sich weder per Link teilen noch veröffentlichen; wer die PIN setzt, widerruft vorhandene Links und Veröffentlichungen. Beim Teilen einer übergeordneten Seite samt Unterseiten bleibt es draußen.
 
+Unter jeder Seite und jedem Eintrag, die über einen Link geteilt sind, steht für Besucher der Link **Inhalt melden** ([Meldungen zu öffentlichen Inhalten](/content-reports)). Deaktiviert die Administration daraufhin den Link, bekommt die Person, die ihn erstellt hat, eine Begründung. {since=0.12.4}
+
 ### Whiteboards und Notizbücher mit Gästen bearbeiten {since=0.9.6}
 
 Teilst du ein Whiteboard oder ein Notizbuch per Link mit **Lesen, kommentieren und bearbeiten**, zeigt die Seite für Gäste über dem Vorschaubild den Knopf **Whiteboard bearbeiten** bzw. **Notizbuch bearbeiten**. Dann arbeiten sie ohne Konto im selben Editor wie du – live, ihr seht die Änderungen der anderen sofort.

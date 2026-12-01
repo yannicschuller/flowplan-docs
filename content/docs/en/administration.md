@@ -12,7 +12,7 @@ Whoever administers the instance finds its settings under **Settings → Instanc
 
 There is no separate administration any more: the instance is part of [Settings](/settings#settings-overview-and-search). In its sidebar, admins see the heading **Instance – admins only** below the personal groups, with the instance's sections under it. The command palette (++⌘/Ctrl K++) offers **Settings: Instance**.
 
-The sections are grouped into **People** (Users, Sign-in & SSO, Workspaces), **Data** (Storage & backup, Limits & retention, Markdown & Git export), **Services** (E-mail, Push notifications, Chat apps, AI, Extensions & domains), **Security** (Threats & incidents, Encryption, Activity log – see [Security](/en/security-monitoring#security)) and **Operations** (Monitoring, Maintenance & notices, Instance). A dot in the sidebar marks sections with warnings. Every section starts with a **status line** – e.g. “Scheduled backup off” with a link to the switch, or “S3 off” with a link to the guide. Every setting has exactly one home. Switches and choices save at once, with “Saving …” or “Saved” next to them; single text fields show **Save** once you have changed them.
+The sections are grouped into **People** (Users, Sign-in & SSO, Workspaces), **Data** (Storage & backup, Limits & retention, Markdown & Git export), **Services** (E-mail, Push notifications, Chat apps, AI, Extensions & domains), **Security** (Threats & incidents, [Reports](/content-reports), Encryption, Activity log – see [Security](/en/security-monitoring#security)) and **Operations** (Monitoring, Maintenance & notices, Instance). A dot in the sidebar marks sections with warnings. Every section starts with a **status line** – e.g. “Scheduled backup off” with a link to the switch, or “S3 off” with a link to the guide. Every setting has exactly one home. Switches and choices save at once, with “Saving …” or “Saved” next to them; single text fields show **Save** once you have changed them.
 
 Every section has its own address, e.g. `/#settings/instance/storage` or `/#settings/instance/monitoring`, also with a place inside it such as `/#settings/instance/threats/incident/<id>` for a security incident. `/#settings/instance` opens the settings start page at **Instance at a glance**. Old `#admin` addresses still lead to the new place.
 
@@ -104,6 +104,7 @@ Optional and off by default: provider (Ollama, OpenAI-compatible, Anthropic, Gem
 **Block extensions from any HTTPS address** (off: only from `PLUGIN_ALLOWED_ORIGINS`) and **Custom domains for publications** – see [Block extensions](/plugins) and [Coolify and reverse proxies](/coolify-and-proxy#custom-domains-for-publications).
 
 **Marketplace**: switch publishing to and taking over from the [Flowplan Marketplace](/marketplace) on or off for the whole instance.
+
 
 ## Encryption
 

@@ -68,6 +68,8 @@ Unter **Einstellungen → Instanz** siehst du über die Konten und Arbeitsbereic
 - **Arbeitsbereiche**: Name, Besitzer, Zahl der Mitglieder und Seiten, Belegung und Kontingent.
 - **Aktivitätsprotokoll**: Aktion, Person, Zeitpunkt und die ID der betroffenen Ressource – keine Inhalte.
 
+Dazu kommen die [Meldungen](/content-reports) zu öffentlichen Inhalten: die gemeldete Adresse, die Seite mit ihrem Titel, wer sie öffentlich gemacht hat, Grund und Begründung der Meldung – und Name und E-Mail-Adresse der meldenden Person, bis über die Meldung entschieden ist. Den Inhalt selbst sehen Admins nur so, wie ihn jeder Besucher unter der öffentlichen Adresse sieht. {since=0.12.4}
+
 > [!IMPORTANT]
 > Wer den Server betreibt oder unter **Speicher & Sicherung** die gesamte Instanz herunterlädt, hält die Datenbank mit allen Inhalten in der Hand – lesbar bleiben dann nur verschlüsselte Bereiche nicht. Gib Admin-Rechte und Zugang zum Server deshalb nur Personen, denen alle auf der Instanz vertrauen.
 

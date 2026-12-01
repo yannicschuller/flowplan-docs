@@ -12,7 +12,7 @@ Wer die Instanz verwaltet, findet ihre Einstellungen unter **Einstellungen → I
 
 Eine eigene Administration gibt es nicht mehr: Die Instanz ist ein Teil der [Einstellungen](/settings#einstellungen-uebersicht-und-suche). Admins sehen in deren Seitenleiste unter den persönlichen Gruppen die Überschrift **Instanz – nur für Admins** und darunter die Abschnitte der Instanz. Die Befehlspalette (++⌘/Strg K++) bietet **Einstellungen: Instanz**.
 
-Die Abschnitte sind gruppiert in **Personen** (Benutzer, Anmeldung & SSO, Arbeitsbereiche), **Daten** (Speicher & Sicherung, Grenzen & Aufbewahrung, Markdown- & Git-Export), **Dienste** (E-Mail, Push-Benachrichtigungen, Chat-Apps, KI, Erweiterungen & Domains), **Sicherheit** (Angriffe & Vorfälle, Verschlüsselung, Aktivitätsprotokoll – siehe [Sicherheit](/security-monitoring#sicherheit)) und **Betrieb** (Überwachung, Wartung & Hinweise, Instanz). Ein Punkt in der Seitenleiste markiert Abschnitte mit Warnungen. Jeder Abschnitt beginnt oben mit einer **Zustandszeile** – etwa „Geplante Sicherung aus“ mit dem Link zum Schalter oder „S3 aus“ mit dem Link zur Anleitung. Jede Einstellung hat genau einen Ort. Schalter und Auswahlfelder speichern sofort, daneben steht „Speichert …“ bzw. „Gespeichert“; einzelne Textfelder zeigen **Speichern**, sobald du sie geändert hast.
+Die Abschnitte sind gruppiert in **Personen** (Benutzer, Anmeldung & SSO, Arbeitsbereiche), **Daten** (Speicher & Sicherung, Grenzen & Aufbewahrung, Markdown- & Git-Export), **Dienste** (E-Mail, Push-Benachrichtigungen, Chat-Apps, KI, Erweiterungen & Domains), **Sicherheit** (Angriffe & Vorfälle, [Meldungen](/content-reports), Verschlüsselung, Aktivitätsprotokoll – siehe [Sicherheit](/security-monitoring#sicherheit)) und **Betrieb** (Überwachung, Wartung & Hinweise, Instanz). Ein Punkt in der Seitenleiste markiert Abschnitte mit Warnungen. Jeder Abschnitt beginnt oben mit einer **Zustandszeile** – etwa „Geplante Sicherung aus“ mit dem Link zum Schalter oder „S3 aus“ mit dem Link zur Anleitung. Jede Einstellung hat genau einen Ort. Schalter und Auswahlfelder speichern sofort, daneben steht „Speichert …“ bzw. „Gespeichert“; einzelne Textfelder zeigen **Speichern**, sobald du sie geändert hast.
 
 Jeder Abschnitt hat eine eigene Adresse, z. B. `/#settings/instance/storage` oder `/#settings/instance/monitoring`, auch mit einer Stelle darin wie `/#settings/instance/threats/incident/<id>` für einen Sicherheitsvorfall. `/#settings/instance` öffnet die Startseite der Einstellungen bei **Instanz auf einen Blick**. Alte Adressen mit `#admin` führen weiter an die neue Stelle, Lesezeichen und Links in E-Mails funktionieren also weiter.
 
@@ -104,6 +104,7 @@ Optional und standardmäßig aus: Anbieter (Ollama, OpenAI-kompatibel, Anthropic
 **Block-Erweiterungen von jeder HTTPS-Adresse** (aus: nur aus `PLUGIN_ALLOWED_ORIGINS`) und **Eigene Domains für Veröffentlichungen** – siehe [Block-Erweiterungen](/plugins) und [Coolify und Reverse Proxy](/coolify-and-proxy#eigene-domains-fuer-veroeffentlichungen).
 
 **Marketplace**: Veröffentlichen im und Übernehmen aus dem [Flowplan Marketplace](/marketplace) für die ganze Instanz ein- oder ausschalten.
+
 
 ## Verschlüsselung
 

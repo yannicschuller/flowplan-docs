@@ -56,6 +56,10 @@ Veröffentlichte und per Link geteilte Seiten sehen so aus, wie du sie siehst: S
 
 Teilst du die Adresse einer Veröffentlichung in einem Messenger oder sozialen Netzwerk, zeigt die Vorschau den Titel der Seite, den Anfang ihres Textes (etwa 200 Zeichen) und ihr Cover-Bild. Eine Seite ohne Text oder mit einer Cover-Farbe statt eines Bildes zeigt nur den Titel. Steht die Veröffentlichung hinter einem Passwort oder ist sie abgelaufen, zeigt die Vorschau nichts von der Seite, nur die allgemeine von Flowplan. Das gilt auch für benannte Links aus dem Reiter **Links**.
 
+## Inhalt melden {since=0.12.4}
+
+Unter jeder veröffentlichten Seite steht in der Fußzeile der Link **Inhalt melden**. Besucher melden darüber ohne Konto Inhalte, die sie für rechtswidrig halten oder die gegen die Regeln der Instanz verstoßen – mit Grund, Beschreibung und (außer bei Missbrauchsdarstellungen) Name und E-Mail-Adresse; die gemeldete Seite steht fest. Die Meldung geht an die Admins der Instanz. Beenden sie daraufhin die Veröffentlichung, bekommst du eine Begründung per E-Mail und im Posteingang – mit Grund, Anmerkung und wohin du dich wenden kannst, aber ohne den Namen der meldenden Person. Admins können die Meldungen ausschalten; dann fehlt der Link. Mehr unter [Meldungen zu öffentlichen Inhalten](/content-reports).
+
 ## Aussehen
 
 Im Reiter **Web** klappt unter den Optionen **Aussehen** auf. Dort legst du das Aussehen der Veröffentlichung fest: **Logo** und **Favicon** (HTTPS-Adresse oder eine hochgeladene Datei, die die Veröffentlichung zeigt), **Akzentfarbe**, **Text in der Fußzeile** und **„Mit Flowplan veröffentlicht“ ausblenden** – übernommen mit **Aussehen speichern**.

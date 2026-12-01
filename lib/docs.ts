@@ -144,7 +144,7 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
       {
         title: ["Administration und Benutzer", "Administration and users"],
         intro: ["Die Administration der Instanz, der Startinhalt neuer Konten, Benutzer, neue Konten und ihre Grenzen.", "Administering the instance, the starter content of new accounts, users, new accounts and their limits."],
-        pages: ["administration", "starter-content", "user-management", "new-accounts", "account-limits"],
+        pages: ["administration", "content-reports", "starter-content", "user-management", "new-accounts", "account-limits"],
       },
       {
         title: ["Anmeldung", "Sign-in"],

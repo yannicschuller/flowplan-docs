@@ -68,6 +68,8 @@ About accounts and workspaces, **Settings → Instance** shows only management d
 - **Workspaces**: name, owner, number of members and pages, usage and quota.
 - **Activity log**: action, person, time and the ID of the resource concerned – no content.
 
+On top of that come the [reports](/content-reports) of public content: the reported address, the page with its title, who made it public, reason and explanation of the report – and the notifier's name and e-mail address until the report is decided. The content itself admins see only as any visitor sees it at the public address. {since=0.12.4}
+
 > [!IMPORTANT]
 > Whoever runs the server or downloads the whole instance under **Storage & backup** holds the database with all content – only encrypted spaces stay unreadable then. So give admin rights and access to the server only to people everyone on the instance trusts.
 

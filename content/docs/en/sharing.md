@@ -56,6 +56,8 @@ In the **Links** tab, **+ New link** creates as many named links as you like, e.
 - Edit links cannot change permissions, members, private relations or files properties. Before every guest edit, Flowplan saves the previous content.
 - A [journal with a PIN](/journal) can be neither shared by link nor published; setting the PIN revokes existing links and publications. Sharing a page above it with its sub-pages leaves it out.
 
+Under every page and record shared through a link, visitors find the link **Report content** ([Reports of public content](/content-reports)). If the administration then disables the link, the person who created it gets a statement of reasons. {since=0.12.4}
+
 ### Editing whiteboards and notebooks with guests {since=0.9.6}
 
 If you share a whiteboard or notebook via a link with **Read, comment and edit**, guests see an **Edit whiteboard** or **Edit notebook** button above the preview picture. They then work in the same editor as you, without an account and live: everyone sees the others' changes right away.
