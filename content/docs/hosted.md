@@ -1,5 +1,5 @@
 ---
-keywords: gehostet, Flowplan Cloud, Cloud, app.flowplan.org, SaaS, Hosting, Datenstandort, Deutschland, DSGVO, Sicherung, Backup, Tarife, Preise, Free, Plus, Pro, Team, Grenzen, Speicher, KI-Kontingent, Creem, Anthropic, Export, Umzug auf eigenen Server, selbst hosten, kündigen
+keywords: gehostet, Hetzner, inaktive Konten, Kontolöschung, Flowplan Cloud, Cloud, app.flowplan.org, SaaS, Hosting, Datenstandort, Deutschland, DSGVO, Sicherung, Backup, Tarife, Preise, Free, Plus, Pro, Team, Grenzen, Speicher, KI-Kontingent, Creem, Anthropic, Export, Umzug auf eigenen Server, selbst hosten, kündigen
 ---
 
 # Flowplan gehostet
@@ -14,7 +14,7 @@ Unter [app.flowplan.org](https://app.flowplan.org) betreiben wir Flowplan für d
 
 ## Wo deine Daten liegen
 
-- **Server in Deutschland:** Der gehostete Dienst läuft in einem Rechenzentrum in Deutschland.
+- **Server in Deutschland:** Der gehostete Dienst läuft bei Hetzner in einem Rechenzentrum in Deutschland; die Sicherungen liegen ebenfalls in Deutschland, getrennt vom Server im Object Storage von Hetzner.
 - **Was gespeichert wird:** dein Konto (Name, E-Mail-Adresse, das Passwort nur als sicherer Hash, Passkeys), deine Inhalte (Seiten, Datenbanken, Kommentare, Dateien) und Nutzungsdaten wie Anmeldungen, Sitzungen, das Aktivitätsprotokoll und Versionen. Das liegt auf unseren Servern und in unseren Sicherungen.
 - **Kein Tracking, keine Werbung:** keine Analyse in der App, und keine Daten werden zu Werbezwecken weitergegeben.
 - **KI nur, wenn du sie einschaltest:** Die KI-Funktionen des gehosteten Dienstes nutzen Claude von Anthropic.
@@ -23,9 +23,20 @@ Unter [app.flowplan.org](https://app.flowplan.org) betreiben wir Flowplan für d
 
 ## Sicherungen des gehosteten Dienstes
 
-Wir sichern den gehosteten Dienst regelmäßig, und die Sicherungen lassen sich wiederherstellen. Sie schützen den Dienst als Ganzes; lässt du dein Konto löschen, werden deine persönlichen Daten gelöscht, und die Sicherungen überschreiben sich innerhalb ihrer Aufbewahrungsfrist.
+- **Laufend und täglich:** Die Datenbank wird laufend gesichert, dazu kommt jeden Tag eine vollständige Kopie. Die letzten sieben Tageskopien werden aufbewahrt.
+- **Getrennt und verschlüsselt:** Die Sicherungen liegen nicht auf dem Server selbst, sondern im Object Storage von Hetzner in Deutschland. Die Kopien werden verschlüsselt, bevor sie den Server verlassen.
+- **Für den Dienst als Ganzes:** Die Sicherungen sind dafür da, den Dienst nach einem Ausfall wiederherzustellen, nicht für einzelne Seiten. Lässt du dein Konto löschen, werden deine persönlichen Daten gelöscht, und die Sicherungen überschreiben sich innerhalb ihrer Aufbewahrungsfrist.
 
 Für eigene Versehen brauchst du uns nicht: Gelöschte Seiten warten im Papierkorb, und jede Seite hat ihren [Versionsverlauf](/import-export-versions#versionsverlauf). Willst du eine eigene Kopie, exportiere deinen Arbeitsbereich ab und zu (unten) – die [Offline-Kopie](/storage-and-backups#offline-kopien-sind-keine-sicherung) auf deinen Geräten ist keine Sicherung.
+
+## Konten ohne Nutzung
+
+Damit keine verwaisten Konten liegen bleiben, räumt der gehostete Dienst unbenutzte Konten auf:
+
+- **Nach 90 Tagen ohne Anmeldung** wird ein Konto deaktiviert: Du kannst dich nicht mehr anmelden, deine Inhalte bleiben aber erhalten. Willst du es wieder nutzen, wende dich an uns (Kontakt im [Impressum](https://flowplan.org/impressum)); wir schalten es wieder frei.
+- **Nach 120 Tagen ohne Nutzung** wird es gelöscht. 14 Tage und 3 Tage vorher bekommst du je eine E-Mail mit dem Datum.
+
+Das Löschen läuft wie beim [Löschen deines Kontos](/sign-in): Deine persönlichen Daten werden gelöscht, Beiträge in geteilten Arbeitsbereichen bleiben ohne deinen Namen. Nutzt du Flowplan länger nicht, [exportiere deine Inhalte](#export-und-umzug-auf-deinen-eigenen-server) vorher, wenn du sie behalten willst.
 
 ## Tarife und Grenzen
 

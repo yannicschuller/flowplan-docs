@@ -1,5 +1,5 @@
 ---
-keywords: hosted, Flowplan Cloud, cloud, app.flowplan.org, SaaS, hosting, data location, Germany, GDPR, backup, plans, pricing, Free, Plus, Pro, Team, limits, storage, AI quota, Creem, Anthropic, export, move to self-hosting, cancel
+keywords: hosted, Hetzner, inactive accounts, account deletion, Flowplan Cloud, cloud, app.flowplan.org, SaaS, hosting, data location, Germany, GDPR, backup, plans, pricing, Free, Plus, Pro, Team, limits, storage, AI quota, Creem, Anthropic, export, move to self-hosting, cancel
 ---
 
 # Hosted Flowplan
@@ -14,7 +14,7 @@ At [app.flowplan.org](https://app.flowplan.org) we run Flowplan for you: nothing
 
 ## Where your data is
 
-- **Servers in Germany:** the hosted service runs in a data centre in Germany.
+- **Servers in Germany:** the hosted service runs at Hetzner in a data centre in Germany; the backups are in Germany too, kept apart from the server in Hetzner's Object Storage.
 - **What is stored:** your account (name, e-mail address, the password only as a secure hash, passkeys), your content (pages, databases, comments, files) and usage data such as sign-ins, sessions, the activity log and versions. It is stored on our servers and in our backups.
 - **No tracking, no advertising:** no analytics in the app, and no data is passed on for advertising.
 - **AI only when you turn it on:** the AI features of the hosted service use Claude by Anthropic.
@@ -23,9 +23,20 @@ At [app.flowplan.org](https://app.flowplan.org) we run Flowplan for you: nothing
 
 ## Backups of the hosted service
 
-We back up the hosted service regularly, and the backups can be restored. They protect the service as a whole; if you have your account deleted, your personal data is deleted, and the backups are overwritten within their retention period.
+- **Continuously and daily:** the database is backed up continuously, plus a full copy every day. The last seven daily copies are kept.
+- **Separate and encrypted:** the backups are not on the server itself but in Hetzner's Object Storage in Germany. The copies are encrypted before they leave the server.
+- **For the service as a whole:** the backups are there to restore the service after an outage, not single pages. If you have your account deleted, your personal data is deleted, and the backups are overwritten within their retention period.
 
 For your own mistakes you don't need us: deleted pages wait in the trash, and every page keeps its [version history](/import-export-versions#version-history). If you want a copy of your own, export your workspace now and then (below) – the [offline copy](/storage-and-backups#offline-copies-are-not-a-backup) on your devices is not a backup.
+
+## Unused accounts
+
+So that abandoned accounts don't pile up, the hosted service cleans up accounts nobody uses:
+
+- **After 90 days without signing in**, an account is disabled: you can no longer sign in, but your content stays. To use it again, contact us (details in the [legal notice](https://flowplan.org/impressum)) and we enable it again.
+- **After 120 days without any use**, it is deleted. You get an e-mail 14 days and 3 days before, naming the date.
+
+Deletion works like [deleting your account](/sign-in): your personal data is deleted, and contributions to shared workspaces remain without your name. If you won't use Flowplan for a while and want to keep your content, [export it](#export-and-moving-to-your-own-server) first.
 
 ## Plans and limits
 
