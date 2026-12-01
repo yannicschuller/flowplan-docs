@@ -10,7 +10,7 @@ Wer die Instanz verwaltet, findet ihre Einstellungen unter **Einstellungen → I
 
 ## Übersicht {since=0.11.6}
 
-Eine eigene Administration gibt es nicht mehr: Die Instanz ist ein Teil der [Einstellungen](/settings#einstellungen-uebersicht-und-suche). Admins sehen in deren Seitenleiste unter den persönlichen Gruppen die Überschrift **Instanz – nur für Admins** und darunter die Abschnitte der Instanz. Die alten Einstiege – das Symbol unten in der Seitenleiste, **Administration** hinter **Mehr** und der Eintrag in der Befehlspalette – sind weggefallen; die Befehlspalette (++⌘/Strg K++) bietet jetzt **Einstellungen: Instanz**.
+Eine eigene Administration gibt es nicht mehr: Die Instanz ist ein Teil der [Einstellungen](/settings#einstellungen-uebersicht-und-suche). Admins sehen in deren Seitenleiste unter den persönlichen Gruppen die Überschrift **Instanz – nur für Admins** und darunter die Abschnitte der Instanz. Die Befehlspalette (++⌘/Strg K++) bietet **Einstellungen: Instanz**.
 
 Die Abschnitte sind gruppiert in **Personen** (Benutzer, Anmeldung & SSO, Arbeitsbereiche), **Daten** (Speicher & Sicherung, Grenzen & Aufbewahrung, Markdown- & Git-Export), **Dienste** (E-Mail, Push-Benachrichtigungen, Chat-Apps, KI, Erweiterungen & Domains), **Sicherheit** (Angriffe & Vorfälle, Verschlüsselung, Aktivitätsprotokoll – siehe [Sicherheit](/security-monitoring#sicherheit)) und **Betrieb** (Überwachung, Wartung & Hinweise, Instanz). Ein Punkt in der Seitenleiste markiert Abschnitte mit Warnungen. Jeder Abschnitt beginnt oben mit einer **Zustandszeile** – etwa „Geplante Sicherung aus“ mit dem Link zum Schalter oder „S3 aus“ mit dem Link zur Anleitung. Jede Einstellung hat genau einen Ort. Schalter und Auswahlfelder speichern sofort, daneben steht „Speichert …“ bzw. „Gespeichert“; einzelne Textfelder zeigen **Speichern**, sobald du sie geändert hast.
 
@@ -25,7 +25,7 @@ Auf der Startseite der Einstellungen folgt für Admins unter **Für dich** der T
 - **Überwachung**: Fehler und Warnungen.
 - **Fehlgeschlagene Anmeldungen** der letzten 24 Stunden.
 - **Funktionen**: wie viele [Funktionen dieser Instanz](/instance-features) eingeschaltet sind („9 von 11 an“).
-- **Version**: die laufende Version, ob ein Update bereitsteht, und wie lange der Server schon läuft.
+- **Version**: die laufende Version, ob ein Update bereitsteht, und die Laufzeit. {since=0.12.4} Eine neuere Version steht zusätzlich als Karte ganz oben: mit Versionshinweisen, dem Befehl zum Kopieren, **Sicherheitsupdate** samt den Korrekturen, wenn das Release welche bringt, und **Später**, das diese Version für dich ausblendet ([Updates](/updates#hinweis-in-der-administration)).
 
 Fehler sind rot markiert, Hinweise gelb.
 
@@ -129,7 +129,8 @@ Der Abschnitt **Instanz** steht in der Gruppe **Betrieb** (`/#settings/instance/
 | --- | --- |
 | Name der Instanz | Erscheint bei der Anmeldung, in der Seitenleiste und im Browser-Tab. |
 | Öffentliche Demo | Besucher probieren Flowplan ohne Konto aus, siehe [Demo](#demo). |
-| Version | Laufende **Version**, **Commit** (verlinkt auf GitHub) und Build-Datum. Docker-Images aus unserem Workflow kennen ihren Commit; bei Coolify kommt er aus `SOURCE_COMMIT`. Bei einem eigenen Build `--build-arg GIT_COMMIT=$(git rev-parse HEAD)` mitgeben, sonst steht dort „Commit unbekannt“. Ist eine neuere Version da, steht dort ein Hinweis mit **So aktualisierst du**. |
+| Version | Laufende **Version**, **Commit** (verlinkt auf GitHub) und Build-Datum. Docker-Images aus unserem Workflow kennen ihren Commit; bei Coolify kommt er aus `SOURCE_COMMIT`. Bei einem eigenen Build `--build-arg GIT_COMMIT=$(git rev-parse HEAD)` mitgeben, sonst steht dort „Commit unbekannt“. Ist eine neuere Version da, steht dort dieselbe Karte. |
+| Nach neuen Versionen suchen | Fragt einmal am Tag GitHub, ohne Angaben zur Instanz. `FLOWPLAN_UPDATE_CHECK=off` gewinnt ([Konfiguration](/configuration#betrieb)). {since=0.12.4} |
 | Admin-Gruppe | Die SSO- oder LDAP-Gruppe aus `OIDC_ADMIN_GROUP`. |
 | Neuigkeiten nach Updates für neue Konten | Womit neue Konten bei **Neuigkeiten nach Updates** beginnen: **Alle anzeigen** (Standard), **Nur Breaking Changes** oder **Nie**. Gilt nur für Konten, die danach angelegt werden; bestehende Konten behalten ihre Einstellung, und jede Person kann sie unter **Darstellung & Sprache** ändern. Pro Person legst du sie unter [Benutzer](/user-management#benutzer) fest; Konten auf **Instanz-Standard** folgen dieser Einstellung. {since=0.9.7} |
 | Einstellungsstufe für neue Konten | Welche Einstellungen neue Konten sehen: **Einsteiger** das Wichtigste, **Normal** (Standard) die meisten, **Experte** alle ([Einstellungsstufen](/settings#einstellungsstufen)). Die Suche in den Einstellungen findet immer alle, und jede Person kann ihre Stufe oben in den Einstellungen ändern; pro Person legst du sie unter [Benutzer](/user-management#benutzer) fest. Konten, die es schon vor dieser Einstellung gab, sehen weiter alles (Experte). {since=0.9.7} |

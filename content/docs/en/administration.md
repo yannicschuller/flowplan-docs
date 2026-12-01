@@ -10,11 +10,11 @@ Whoever administers the instance finds its settings under **Settings → Instanc
 
 ## Overview {since=0.11.6}
 
-There is no separate administration any more: the instance is part of [Settings](/settings#settings-overview-and-search). In its sidebar, admins see the heading **Instance – admins only** below the personal groups, with the instance's sections under it. The old entries – the icon at the foot of the sidebar, **Administration** behind **More** and the command palette entry – are gone; the palette (++⌘/Ctrl K++) now offers **Settings: Instance**.
+There is no separate administration any more: the instance is part of [Settings](/settings#settings-overview-and-search). In its sidebar, admins see the heading **Instance – admins only** below the personal groups, with the instance's sections under it. The command palette (++⌘/Ctrl K++) offers **Settings: Instance**.
 
 The sections are grouped into **People** (Users, Sign-in & SSO, Workspaces), **Data** (Storage & backup, Limits & retention, Markdown & Git export), **Services** (E-mail, Push notifications, Chat apps, AI, Extensions & domains), **Security** (Threats & incidents, Encryption, Activity log – see [Security](/en/security-monitoring#security)) and **Operations** (Monitoring, Maintenance & notices, Instance). A dot in the sidebar marks sections with warnings. Every section starts with a **status line** – e.g. “Scheduled backup off” with a link to the switch, or “S3 off” with a link to the guide. Every setting has exactly one home. Switches and choices save at once, with “Saving …” or “Saved” next to them; single text fields show **Save** once you have changed them.
 
-Every section has its own address, e.g. `/#settings/instance/storage` or `/#settings/instance/monitoring`, also with a place inside it such as `/#settings/instance/threats/incident/<id>` for a security incident. `/#settings/instance` opens the settings start page at **Instance at a glance**. Old addresses with `#admin` lead on to the new place, so bookmarks and links in e-mails keep working.
+Every section has its own address, e.g. `/#settings/instance/storage` or `/#settings/instance/monitoring`, also with a place inside it such as `/#settings/instance/threats/incident/<id>` for a security incident. `/#settings/instance` opens the settings start page at **Instance at a glance**. Old `#admin` addresses still lead to the new place.
 
 ### Instance at a glance {since=0.11.6}
 
@@ -25,7 +25,7 @@ On the settings start page, admins get **Instance at a glance** below **For you*
 - **Monitoring**: errors and warnings.
 - **Failed sign-ins** of the last 24 hours.
 - **Features**: how many [features of this instance](/instance-features) are on ("9 of 11 on").
-- **Version**: the running version, whether an update is available, and how long the server has been up.
+- **Version**: the running version and its uptime. {since=0.12.4} A newer one gets a card on top with release notes, the update command, **Security update** for security fixes and **Later** ([Updates](/updates#the-notice-in-the-administration)).
 
 Errors are marked red, notices yellow.
 
@@ -129,7 +129,8 @@ The **Instance** section sits in the **Operations** group (`/#settings/instance/
 | --- | --- |
 | Instance name | Shown when signing in, in the sidebar and in the browser tab. |
 | Public demo | Visitors try Flowplan without an account, see [Demo](#demo). |
-| Version | Running **version**, **commit** (linked to GitHub) and build date. Docker images from our workflow know their commit; with Coolify it comes from `SOURCE_COMMIT`. For your own build pass `--build-arg GIT_COMMIT=$(git rev-parse HEAD)`, otherwise it says "commit unknown". When a newer version is out, a notice with **How to update** shows there. |
+| Version | Running **version**, **commit** (linked to GitHub) and build date. Docker images from our workflow know their commit; with Coolify it comes from `SOURCE_COMMIT`. For your own build pass `--build-arg GIT_COMMIT=$(git rev-parse HEAD)`, otherwise it says "commit unknown". |
+| Check for new versions | Asks GitHub daily, sending nothing about the instance; `FLOWPLAN_UPDATE_CHECK=off` wins. {since=0.12.4} |
 | Admin group | The SSO or LDAP group from `OIDC_ADMIN_GROUP`. |
 | What's new after updates for new accounts | What new accounts start with for **What's new after updates**: **Show all** (default), **Only breaking changes** or **Never**. Only for accounts created afterwards; existing accounts keep their setting, and everyone can change it under **Appearance & language**. You set it per person under [Users](/user-management#users); accounts on **Instance default** follow this setting. {since=0.9.7} |
 | Settings level for new accounts | Which settings new accounts see: **Beginner** the essentials, **Normal** (default) most of them, **Expert** all ([Settings levels](/settings#settings-levels)). The search in Settings always finds all of them, and everyone can change their level at the top of Settings; you set it per person under [Users](/user-management#users). Accounts that existed before this setting keep seeing everything (Expert). {since=0.9.7} |
