@@ -1,5 +1,5 @@
 ---
-keywords: Ansicht, Kanban, Board, Kalender, Timeline, Gantt, Galerie, Liste, CalDAV, Apple Kalender, Apple Calendar, Thunderbird, Nextcloud, DAVx5, iCal, iCalendar
+keywords: Gruppieren nach, Gruppierung, Swimlanes, Spalten, Ansicht, Kanban, Board, Kalender, Timeline, Gantt, Galerie, Liste, CalDAV, Apple Kalender, Apple Calendar, Thunderbird, Nextcloud, DAVx5, iCal, iCalendar
 ---
 
 # Ansichten
@@ -20,7 +20,7 @@ Ein **Rechtsklick auf einen Ansichtsreiter** öffnet sein Menü: **Umbenennen**,
 
 In Tabelle, Liste, Feed, Board und Galerie lassen sich Einträge am **Griff** (⋮⋮) an eine andere Stelle ziehen; Karten im Board und in der Galerie auch mit der Maus an der ganzen Karte.
 
-- **Maus:** Erst nach ein paar Pixeln Bewegung beginnt das Ziehen – ein einfacher Klick öffnet weiterhin den Eintrag bzw. am Griff den Dialog **Eintrag verschieben**. Während des Ziehens zeigt der Mauszeiger die geschlossene Hand, eine leicht angehobene Kopie folgt dem Zeiger, und eine blaue Linie zeigt, wo der Eintrag landet. Über einer Gruppenüberschrift landet er am Ende dieser Gruppe (und wechselt die Gruppe).
+- **Maus:** Erst nach ein paar Pixeln Bewegung beginnt das Ziehen – ein einfacher Klick öffnet weiterhin den Eintrag bzw. am Griff den Dialog **Eintrag verschieben**. Während des Ziehens folgt eine angehobene Kopie dem Zeiger, und eine blaue Linie zeigt, wo der Eintrag landet. Über einer Gruppenüberschrift landet er am Ende dieser Gruppe (und wechselt die Gruppe).
 - **Am Rand scrollen:** Nahe am Rand der Tabelle, des Boards oder des Fensters scrollt die Ansicht mit, waagrecht wie senkrecht.
 - **Abbrechen:** <kbd>Esc</kbd> während des Ziehens legt alles zurück, nichts wird geändert.
 - **Touchscreens:** Den Griff kurz halten (etwa 0,3 Sekunden), bis sich der Eintrag abhebt, dann ziehen. Ein schnelles Wischen über den Griff scrollt wie gewohnt; ein kurzes Tippen öffnet **Eintrag verschieben**. Im Board ziehen Griff und Spaltengriff sofort.
@@ -32,20 +32,20 @@ In Tabelle, Liste, Feed, Board und Galerie lassen sich Einträge am **Griff** (�
 - Zellen direkt bearbeiten, Einträge über den Titel als Seite öffnen.
 - Spalten an ihrer Überschrift auf eine andere Spalte ziehen – sie landen davor (blaue Linie) –, an den Rändern in der Breite ändern. Auf Touchscreens die Überschrift erst kurz halten.
 - Unter jeder Spalte eine Berechnung wählen.
-- Gruppierte Tabellen klappen Gruppen ein und zeigen Zusammenfassungen je Gruppe.
+- **Gruppieren:** Chip **Gruppieren** → **Gruppieren nach** (voreingestellt **Keine Gruppierung**) gruppiert die Tabelle, **Untergruppen nach** fügt eine Ebene hinzu und **Weitere Ebenen …** bis zu fünf. Gruppen lassen sich einklappen und zeigen Zusammenfassungen.
 - Beim seitlichen Scrollen bleibt die Titelspalte stehen. Auf dem Smartphone nimmt sie höchstens etwa 60 % der Tabellenbreite ein, und längere Titel werden mit „…“ gekürzt. Die Spalte mit Auswahlfeld und Ziehgriff scrollt dort mit. So lässt sich die Tabelle überall seitlich wischen, auch auf der Titelspalte.
-- Beim Scrollen nach unten bleibt die Kopfzeile mit den Spaltennamen oben stehen – auf der ganzen Seite, in einer Datenbank in einem Dokument, in einem geöffneten Eintrag und in der geteilten Ansicht. So siehst du immer, in welcher Spalte du bist. Sie scrollt seitlich mit den Zeilen mit und verschwindet erst, wenn das Ende der Tabelle vorbei ist. {since=0.9.7}
+- Beim Scrollen nach unten bleibt die Kopfzeile mit den Spaltennamen oben stehen – auf der ganzen Seite, in einer Datenbank in einem Dokument, in einem geöffneten Eintrag und in der geteilten Ansicht. Sie scrollt seitlich mit den Zeilen mit und verschwindet erst, wenn das Ende der Tabelle vorbei ist. {since=0.9.7}
 - **Zellen umbrechen** unter **Ansicht konfigurieren** zeigt den ganzen Inhalt jeder Zelle: Text bricht um, Mehrfachauswahlen, Relationen und Personen stehen auf mehreren Zeilen, und jede Zeile wird so hoch wie ihre höchste Zelle – höchstens zehn Zeilen je Zelle, danach folgt „…“. Die Einstellung gehört zur Ansicht und gilt für alle, auch in verknüpften Datenbanken und veröffentlichten Tabellen. Ausgeschaltet bleibt jede Zeile einzeilig. {since=0.12.3}
 
 ## Board
 
 Die Kanban-Ansicht gruppiert Karten in Spalten, etwa nach Status, Auswahl, Person oder Relation.
 
-- Karten per Drag and Drop zwischen und innerhalb von Spalten verschieben: Die Karte hebt sich ab, die Zielspalte öffnet eine Lücke, beim Loslassen setzt sich die Karte hinein. Das ändert die gruppierende Eigenschaft.
+- Karten per Drag and Drop zwischen und innerhalb von Spalten verschieben: Die Zielspalte öffnet der Karte eine Lücke. Das ändert die gruppierende Eigenschaft.
 - **Neu** am Fuß einer Spalte legt einen Eintrag direkt in dieser Gruppe an.
 - Spalten umsortieren, ausblenden oder einklappen; „Ohne Gruppe“ sammelt Einträge ohne Wert und erscheint nur, wenn es solche gibt – oder während du eine Karte ziehst, damit du sie dort ablegen und so die Gruppe entfernen kannst. {since=0.11.6}
 - **Gruppe hinzufügen** rechts neben den Spalten legt einen eigenen Status an, etwa „Warten auf Kunde“: Er wird als neue Option der gruppierenden Auswahl-Eigenschaft gespeichert und erscheint sofort als eigene Spalte.
-- Untergruppen teilen das Board zusätzlich in Zeilen (Swimlanes).
+- **Spalten und Swimlanes:** Der Chip **Gruppieren** in der Werkzeugleiste öffnet **Gruppieren nach**: **Automatisch** – die Voreinstellung – nimmt die erste Auswahl-Eigenschaft, oder du wählst eine beliebige Eigenschaft. Ist eine Eigenschaft gewählt, teilt **Swimlanes nach** das Board nach einer zweiten in Zeilen (**Keine Swimlanes** entfernt sie); darunter folgen **Leere Gruppen ausblenden** und **Gruppen sortieren**.
 - Karten zeigen jede unter **Ansicht → Eigenschaften und Spalten** angehakte Eigenschaft, die einen Wert hat, in dieser Reihenfolge; leere Eigenschaften fallen weg, das Datum steht unten auf der Karte. Mit mehr Eigenschaften wird die Karte höher.
 - Bei Mehrfachauswahl und Relationen kann eine Karte in mehreren Spalten erscheinen; Verschieben ersetzt nur die jeweilige Zuordnung.
 - Auf Touchgeräten Karten am Griff ziehen (die Karte selbst scrollt beim Wischen), Spalten am Griff ⋮⋮ in ihrer Überschrift; mit der Maus Spalten an der Überschrift. <kbd>Esc</kbd> bricht ab, die Karte kehrt an ihren Platz zurück.

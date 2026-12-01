@@ -1,5 +1,5 @@
 ---
-keywords: view, kanban, board, calendar, timeline, gantt, gallery, list, caldav, apple calendar, thunderbird, nextcloud, davx5, ical, icalendar
+keywords: view, kanban, board, group by, grouping, swimlanes, columns, calendar, timeline, gantt, gallery, list, caldav, apple calendar, thunderbird, nextcloud, davx5, ical, icalendar
 ---
 
 # Views
@@ -20,7 +20,7 @@ A **right-click on a view tab** opens its menu: **Rename**, **Duplicate**, **Set
 
 In tables, lists, feeds, boards and galleries, records can be dragged to another place by their **handle** (⋮⋮); cards on boards and in galleries also by the whole card with the mouse.
 
-- **Mouse:** dragging starts only after the pointer has moved a few pixels – a simple click still opens the record, or on the handle the **Move record** dialog. While dragging, the cursor is the closed hand, a slightly lifted copy follows the pointer and a blue line shows where the record lands. Over a group header it lands at the end of that group (and changes the group).
+- **Mouse:** dragging starts only after the pointer has moved a few pixels – a simple click still opens the record, or on the handle the **Move record** dialog. While dragging, a lifted copy follows the pointer and a blue line shows where the record lands. Over a group header it lands at the end of that group (and changes the group).
 - **Scrolling at the edges:** near the edge of the table, the board or the window the view scrolls along, sideways as well as up and down.
 - **Cancel:** <kbd>Esc</kbd> during the drag puts everything back; nothing is changed.
 - **Touch screens:** hold the handle briefly (about 0.3 seconds) until the record lifts, then drag. A quick swipe over the handle scrolls as usual; a short tap opens **Move record**. On boards the card handle and the column handle drag right away.
@@ -32,20 +32,20 @@ In tables, lists, feeds, boards and galleries, records can be dragged to another
 - Edit cells directly; open records as a page via their title.
 - Drag columns by their header onto another column – they land before it (blue line) – and resize them at their edges. On touch screens, hold the header briefly first.
 - Choose a calculation below every column.
-- Grouped tables fold groups and show summaries per group.
+- **Grouping:** the **Group** chip → **Group by** (**No grouping** by default) groups the table, **Sub-groups by** adds a level and **More levels …** up to five. Groups fold and show summaries.
 - The title column stays in place while the table scrolls sideways. On a phone it takes at most about 60 % of the table's width, and longer titles are cut short with "…". There the column with the checkbox and drag handle scrolls with the rest. This way the table can be swiped sideways anywhere, including on the title column.
-- When you scroll down, the header row with the column names stays at the top – on the full page, in a database inside a document, in an open record and in the split view. So you always know which column you're in. It scrolls sideways together with the rows and only leaves once the end of the table has passed. {since=0.9.7}
+- When you scroll down, the header row with the column names stays at the top – on the full page, in a database inside a document, in an open record and in the split view. It scrolls sideways together with the rows and only leaves once the end of the table has passed. {since=0.9.7}
 - **Wrap cells** under **Configure view** shows the whole content of every cell: text wraps, multi-selects, relations and people run onto several lines, and each row grows to its tallest cell – at most ten lines per cell, then "…". The setting belongs to the view and applies to everyone, also in linked databases and published tables. Switched off, every row stays on one line. {since=0.12.3}
 
 ## Board
 
 The kanban view groups cards into columns, for example by status, select, person or relation.
 
-- Move cards between and within columns by drag and drop: the card lifts, the target column opens a gap, and on release the card settles in. This changes the grouping property.
+- Move cards between and within columns by drag and drop: the target column opens a gap for the card. This changes the grouping property.
 - **New** at the foot of a column creates a record right in that group.
 - Reorder, hide or collapse columns; "No group" collects records without a value and only appears when there are such records – or while you drag a card, so you can drop it there to clear its group. {since=0.11.6}
 - **Add group** to the right of the columns creates your own status, such as "Waiting for customer": it is saved as a new option of the grouping select property and appears right away as a column of its own.
-- Sub-groups also split the board into rows (swimlanes).
+- **Columns and swimlanes:** the **Group** chip in the toolbar opens **Group by**: **Automatic** – the default – takes the first select property, or pick any property. Once a property is picked, **Swimlanes by** splits the board into rows by a second one (**No swimlanes** removes them); **Hide empty groups** and **Sort groups** follow below.
 - Cards show every property ticked under **View → Properties and columns** that has a value, in that order; empty properties are left out, and the date sits at the bottom of the card. With more properties the card grows taller.
 - With multi-select and relations, a card can appear in several columns; moving it only replaces the respective assignment.
 - On touch devices, drag cards by their handle (swiping over a card scrolls) and columns by the ⋮⋮ handle in their header; with the mouse, drag columns by their header. <kbd>Esc</kbd> cancels and the card returns to its place.
