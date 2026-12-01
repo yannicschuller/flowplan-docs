@@ -1,5 +1,5 @@
 ---
-keywords: Seitenbaum, Seitenleiste, Bereich, Papierkorb, Favoriten, verschieben, Bibliothek, Buch, Kapitel
+keywords: Struktur, Seite sperren, Seitenbaum, Seitenleiste, Bereich, Papierkorb, Favoriten, verschieben, Bibliothek, Buch, Kapitel
 ---
 
 # Seiten und Bereiche
@@ -15,6 +15,8 @@ Alles in Flowplan ist eine Seite in einem Baum. Bereiche gliedern den Baum, Arbe
 | **Arbeitsbereich** | Getrennte Welt mit eigenen Mitgliedern, Gruppen, Vorlagen und Speicherkontingent. Wechsel über den Namen oben in der Seitenleiste. |
 | **Bereich** | Abschnitt in der Seitenleiste, z. B. „Teamspace“ oder „Privat“. Öffentlich für alle Mitglieder oder privat. |
 | **Seite** | Dokument, Datenbank, Whiteboard, Journal oder Dashboard. Seiten können beliebig tief Unterseiten haben. |
+
+Welche Ebene wofür: [Arbeitsbereich, Bereich oder Unterseite?](/workspaces-and-permissions#arbeitsbereich-bereich-oder-unterseite)
 
 ## Seitentypen
 
@@ -34,7 +36,7 @@ Das Menü `…` oben rechts auf jeder Seite ist in Abschnitte gegliedert – **D
 | Icon ändern, Cover ändern | **Emoji**, **Symbole** (Symbolbibliothek in zehn Farben), **Bild** oder **Symbol entfernen** {since=0.12.4}; Titelbild hochladen, ein vorhandenes Bild wählen oder mit **Zeichnen** selbst eines zeichnen (Stifte, Farben, Radierer; ein gezeichnetes Cover öffnet **Zeichnung bearbeiten** wieder {since=0.11.3}) und die Position einstellen. |
 | Volle Breite | Inhalt nutzt die ganze Fensterbreite – für alle, die die Seite öffnen. Wer unter **Einstellungen → Darstellung & Sprache → Editor** [Seiten in voller Breite anzeigen](/offline-and-apps#hell-und-dunkel) eingeschaltet hat, sieht jede Seite so; dann steht hier „Deine Einstellung“. {since=0.9.6} |
 | Schrift wechseln | Standard, Serif oder Mono für diese Seite. |
-| Seite sperren | Schützt vor versehentlichen Änderungen, bis jemand entsperrt. |
+| Seite sperren | Schützt vor versehentlichen Änderungen, bis jemand entsperrt ([Details](/workspaces-and-permissions#seiten-sperren-und-schuetzen)). |
 | Duplizieren | Kopie samt Unterseiten, Datenbanken und Dateien; interne Links zeigen auf die Kopien. |
 | Verschieben | Unter eine andere Seite, in einen anderen Bereich oder Arbeitsbereich. |
 | Als Vorlage speichern | Siehe [Vorlagen](/templates). |

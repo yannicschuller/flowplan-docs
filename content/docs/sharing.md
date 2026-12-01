@@ -1,5 +1,5 @@
 ---
-keywords: Teilen, Link, Freigabelink, Gäste, Einladen, Passwort, Ablaufdatum, Rechte
+keywords: Teilen, Link, Freigabelink, Gäste, Einladen, Passwort, Ablaufdatum, Rechte, Besucher, extern, ohne Konto, öffentlicher Link, nur lesen
 ---
 
 # Teilen
@@ -28,6 +28,17 @@ Eine Seite oder Datenbank lässt sich mit einer Person teilen, die nicht im Arbe
 - Gäste sehen die Liste der Personen mit Zugriff nicht; E-Mail-Adressen sehen nur, wer teilen darf. Pro Person gehen höchstens einige Dutzend Einladungen pro Stunde hinaus und an jede Adresse wenige E-Mails.
 - In der Liste lassen sich Rollen ändern und Personen wieder **Entfernen**. Hat ein Gast danach keine geteilte Seite mehr, ist er auch nicht mehr im Arbeitsbereich.
 - Teilen dürfen Eigentümer des Arbeitsbereichs und Eigentümer des Bereichs, in dem die Seite liegt. Alle anderen sehen die Liste nur.
+
+Eine Freigabe unter **Personen** kann einem Mitglied auf dieser Seite auch *weniger* geben als seine Rolle im Arbeitsbereich – etwa nur Lesen: siehe [Wie Rechte zusammenwirken](/workspaces-and-permissions#wie-rechte-zusammenwirken).
+
+## Besucher ohne Konto
+
+Für Menschen ohne Konto – Besucher, Kunden, die Familie außerhalb des Arbeitsbereichs – stehen die Möglichkeiten in zwei Reitern von **Teilen**:
+
+- **Links:** **+ Neuer Link**, ein Name, die **Linkberechtigung** **Lesen**, **Lesen und kommentieren** oder **Lesen, kommentieren und bearbeiten**, auf Wunsch **Unterseiten einbeziehen**, **Passwort (optional)** und **Läuft ab am (optional)**, dann **Link erstellen**. Jeder Link hat eine eigene Berechtigung und lässt sich einzeln widerrufen ([Einzelheiten unten](#links-mit-eigenen-berechtigungen)).
+- **Web:** **Im Web veröffentlichen** macht die Seite für alle mit dem öffentlichen Link lesbar, auf Wunsch mit **Passwort** und **Läuft ab** ([Im Web veröffentlichen](/publishing)).
+
+Beides braucht Bearbeitungsrechte auf der Seite: Den Reiter **Links** sieht nur, wer mehr als lesen darf, und der Schalter unter **Web** bleibt für die anderen ausgegraut mit „Zum Veröffentlichen brauchst du Bearbeitungsrechte auf dieser Seite.“ Darfst du eine Seite nur lesen, bitte jemanden mit Bearbeitungsrechten, den Link anzulegen.
 
 ## Links mit eigenen Berechtigungen
 

@@ -1,5 +1,5 @@
 ---
-keywords: page tree, sidebar, space, trash, favorites, move, library, book, chapter
+keywords: page tree, sidebar, space, structure, lock page, trash, favorites, move, library, book, chapter
 ---
 
 # Pages and spaces
@@ -15,6 +15,8 @@ Everything in Flowplan is a page in a tree. Spaces structure the tree, workspace
 | **Workspace** | A separate world with its own members, groups, templates and storage quota. Switch with the name at the top of the sidebar. |
 | **Space** | A section in the sidebar, e.g. "Teamspace" or "Private". Open to all members or private. |
 | **Page** | Document, database, whiteboard, journal or dashboard. Pages can have sub-pages at any depth. |
+
+Which level for what: [Workspace, space or sub-page?](/workspaces-and-permissions#workspace-space-or-sub-page)
 
 ## Page types
 
@@ -34,7 +36,7 @@ The `…` menu at the top right of every page is grouped in sections – **Appea
 | Change icon, change cover | The tabs **Emoji**, **Icons** (the icon library in ten colours) and **Image**, or **Remove icon** {since=0.12.4}; upload, choose or **Draw** a cover (pens, colours, eraser; **Edit drawing** reopens a drawn one {since=0.11.3}) and set its position. |
 | Full width | The content uses the whole window width – for everyone who opens the page. If you turned on [Show pages at full width](/offline-and-apps#light-and-dark) under **Settings → Appearance & language → Editor**, you see every page this way; the entry then says "Your setting". {since=0.9.6} |
 | Change font | Default, serif or mono for this page. |
-| Lock page | Protects against accidental changes until someone unlocks it. |
+| Lock page | Protects against accidental changes until someone unlocks it ([details](/workspaces-and-permissions#locking-and-protecting-pages)). |
 | Duplicate | A copy including sub-pages, databases and files; internal links point to the copies. |
 | Move | Below another page, into another space or workspace. |
 | Save as template | See [Templates](/templates). |
