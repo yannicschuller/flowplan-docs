@@ -1,5 +1,5 @@
 ---
-keywords: tags, labels, properties, alias, review date, owner, verification, wiki
+keywords: tags, labels, properties, alias, review date, owner, verification, wiki, tags in databases, tag property, record tags
 ---
 
 # Tags, properties and aliases
@@ -95,6 +95,10 @@ New tags and properties belong **to the space** you create them in; what existed
 ### Tag view
 
 **Tags** (the tag icon at the bottom of the sidebar, or `> tags` in quick search) shows all tags with the number of their pages and records. A tag opens the list of its pages, most recently changed first, and below them the **records** of databases whose multi-select has the [workspace's tags](/database-properties#multi-select-with-the-workspace-tags) as options (with database and space; a click opens the record). Only records you may read appear – no private records of others, no properties hidden from you, nothing behind a journal PIN or in the trash. Above it you narrow the list with text or further tags (“And: + Offer”). A tag is exactly that tag: if other spaces have one of the same name, **Also the tag of the same name in another space** adds its pages and records. Owners reach the settings through **Manage tags**. The view has its own address (`#tags/<id>`) to share or bookmark. In the search, `#tag` finds the same, see [Filter by tags and properties](/search-and-notifications#filter-by-tags-and-properties).
+
+### Tags in databases
+
+Database records can carry the same tags as pages: give a multi-select property the **workspace's tags** as its options – see [Multi-select with the workspace tags](/database-properties#multi-select-with-the-workspace-tags). Record properties themselves belong to one database; there are no properties shared across databases ([Properties per database](/database-properties#properties-per-database)).
 
 ### Copies, templates and trash
 

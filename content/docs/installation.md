@@ -1,5 +1,5 @@
 ---
-keywords: Docker, Compose, installieren, Self-Hosting, Server, Update, Helm, Kubernetes, Node.js, GitHub, lokal, eigener Rechner, VPS, Möglichkeiten
+keywords: gehostet, app.flowplan.org, Docker, Compose, installieren, Self-Hosting, Server, Update, Helm, Kubernetes, Node.js, GitHub, lokal, eigener Rechner, VPS, Möglichkeiten
 ---
 
 # Installation mit Docker
@@ -14,7 +14,7 @@ Flowplan läuft als ein einziger Container mit SQLite und einem Datenverzeichnis
 
 Flowplan ist ein Server: Du installierst ihn einmal, und alle nutzen ihn im Browser oder in den Apps für Desktop, iPhone, iPad und Android.
 
-- **Gehostet:** [flowplan.org](https://flowplan.org) – nichts zu installieren.
+- **Gehostet:** [flowplan.org](https://flowplan.org) – nichts zu installieren; wo die Daten liegen, Sicherungen, Tarife und der Umzug auf einen eigenen Server: [Flowplan gehostet](/hosted).
 - **Docker Compose** (empfohlen): auf einem kleinen Server oder VPS, siehe unten.
 - **Plattformen:** Coolify, CasaOS, YunoHost und andere – siehe [Mit einem Klick einrichten](/one-click-deploy).
 - **Kubernetes** mit dem [Helm-Chart](#kubernetes-helm), für Cluster.

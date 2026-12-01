@@ -1,5 +1,5 @@
 ---
-keywords: Speicher, S3, Sicherung, Backup, SFTP, wiederherstellen, MinIO, Garage
+keywords: Speicher, S3, Sicherung, Backup, SFTP, wiederherstellen, MinIO, Garage, Serverausfall, Ausfall, Server weg, Offline-Kopie, Offline-Kopie keine Sicherung, Tailscale, Sync, verloren, Daten verloren, Notfall
 ---
 
 # Speicher, S3 und Sicherung
@@ -163,6 +163,28 @@ Für NFS stattdessen:
 
 > [!WARNING]
 > Nur den Ordner `backups/` auf die Freigabe legen, nie den ganzen Datenordner: SQLite braucht zuverlässige Dateisperren, die SMB und NFS nicht garantieren. Die Freigabe erhält nur die Datenbank – für die Dateien die [Instanzsicherung](#sicherungen) herunterladen oder das SFTP-Ziel mit **Dateien mitsichern** nutzen.
+
+## Offline-Kopien sind keine Sicherung
+
+Die [Offline-Kopie](/offline-and-apps#offline-nutzung-einschalten) auf Handy, Tablet, Laptop oder Rechner ist eine Arbeitskopie des Servers, keine Sicherung – auch wenn das Gerät ständig synchronisiert, etwa über Tailscale oder ein VPN. Geht der Server verloren (defekte Platte, gelöschtes Volume, ein Brand), bringt nur eine Sicherung an einem anderen Ort deine Daten zurück.
+
+Was die Kopie tut und was nicht:
+
+- **Standardmäßig aus:** Die Offline-Nutzung schaltest du pro Gerät unter **Einstellungen → Offline & Geräte** ein. Ein Gerät, auf dem sie aus ist, hat nichts gespeichert.
+- **Wann sie öffnet:** nur, wenn die Instanz nicht erreichbar ist, oder ohne Verbindung bei abgelaufener Anmeldung. Ein Zeitlimit gibt es nicht – sie öffnet, solange sie auf dem Gerät liegt.
+- **Wann sie verschwindet:** beim Abmelden, beim Ausschalten der Offline-Nutzung und wenn sich eine andere Person anmeldet.
+- **Ein neuer Server unter derselben Adresse:** Antwortet dort eine neue, leere Instanz, erreicht das Gerät sie und zeigt die Anmeldeseite statt der alten Kopie. Meldest du dich dort mit einem neuen Konto an, wird die alte Kopie gelöscht.
+- **Nicht gesendete Änderungen**, die du offline gemacht hast, gehören zum alten Server und lassen sich nicht an einen neuen schicken.
+- **Kein Weg zurück:** Flowplan kann eine Instanz nicht aus der Kopie eines Geräts exportieren oder wiederherstellen. Die Kopie enthält nur, was die Person lesen darf und was das Gerät geladen hat – ohne private Inhalte anderer, Konten und Einstellungen. Auf iPhone und iPad ist sie nicht einmal Teil der Gerätesicherung.
+
+Den Verlust des Servers übersteht eine Sicherung außerhalb des Servers – am besten an einem anderen Ort:
+
+- **Geplante Sicherungen** in einen [S3-Bucket](#sicherungen), per [SFTP](#sicherung-per-sftp) auf einen Server oder auf eine [SMB- oder NFS-Freigabe](#smb-oder-nfs-freigabe) auf einem anderen Gerät,
+- **Litestream** mit S3, das die Datenbank laufend sichert und zu einem Zeitpunkt zurückgehen lässt,
+- die heruntergeladene **Instanzsicherung**, an einem anderen Ort aufbewahrt,
+- der [Markdown-Export und Git](/markdown-git-export) als lesbare Kopie der Inhalte.
+
+Wie du eine Instanz daraus zurückholst: [Wiederherstellen](/restore).
 
 ## Kontingente
 

@@ -1,5 +1,5 @@
 ---
-keywords: Team einladen, Mitglieder, Rollen, Gäste, Gruppen, Rechte, Arbeitsbereich
+keywords: Team einladen, Mitglieder, Rollen, Gäste, Gruppen, Rechte, Arbeitsbereich, Bereich, Struktur, ordnen, Kunden, Arbeitsbereich oder Bereich, Unterseiten, nur lesen, Rechte einschränken, Seitenrechte, Familie, sperren, Seite sperren, entsperren, Passwort, schützen, Seite mit Passwort
 ---
 
 # Mitglieder, Rollen und Rechte
@@ -15,6 +15,21 @@ Ein Arbeitsbereich gehört einem Team: eigene Mitglieder, Gruppen, Bereiche und 
 - **Einstellungen → Allgemein**: Name und Symbol ändern (**Name & Symbol**). Verlassen und Löschen stehen am Ende in der **Gefahrenzone**; ist ein Knopf ausgegraut, steht darüber, warum.
 
 Beim **Verlassen** muss ein letzter Eigentümer vorher unter **Einstellungen → Mitglieder** jemand anderen zum Eigentümer machen; eigene Bereiche gehen an einen gewählten verbleibenden Eigentümer über. **Löschen** geht erst, wenn du einen weiteren Arbeitsbereich hast, entfernt alle Inhalte, Vorlagen, Dateien und Freigaben für alle Mitglieder und lässt sich nicht rückgängig machen. Beides bestätigst du mit dem Namen des Arbeitsbereichs.
+
+## Arbeitsbereich, Bereich oder Unterseite?
+
+Angenommen, du baust Websites für die Kunden A, B und C. Wohin kommt was?
+
+- **Ein Arbeitsbereich** pro Team oder Organisation. Ein Arbeitsbereich ist eine eigene Welt mit eigenen Mitgliedern, Gruppen, Vorlagen und Speicherkontingent – ein zweiter lohnt sich nur für einen anderen Kreis von Menschen, etwa einen Verein neben deiner Firma.
+- **Ein Bereich** pro Kunde oder Thema, wenn sich etwas zwischen ihnen unterscheidet:
+  - **wer Zugriff hat** – ein privater Bereich, geteilt mit einer [Gruppe](#gruppen) oder mit den Leuten des Kunden als [Gäste](#gaeste),
+  - **Export** – der [Git-Export](/markdown-git-export#git-export-eines-bereichs) und der [Export eines ganzen Bereichs](/export#einen-ganzen-bereich-exportieren) arbeiten pro Bereich,
+  - **Verschlüsselung** – [verschlüsselte Bereiche](/encrypted-spaces) sind als Ganzes verschlüsselt,
+  - **offline** – [Offline behalten](/what-works-offline#offline-behalten) holt einen ganzen Bereich auf ein Gerät,
+  - **Tags und Seiteneigenschaften** – sie können [nur in einem Bereich](/page-tags#geltungsbereich-arbeitsbereich-oder-bereich) gelten.
+- **Unterseiten** in einem Bereich, wenn sich nichts davon unterscheidet. Einzelne Seiten lassen sich trotzdem eigens teilen, und in der Seitenleiste kannst du [einen Zweig fokussieren](/pages-and-spaces#einen-zweig-in-der-seitenleiste-fokussieren).
+
+Für die Kunden A, B und C, an denen du allein arbeitest: ein Arbeitsbereich, ein privater Bereich „Kunden“ mit einer Seite pro Kunde und darunter Briefings, Notizen und eine Aufgaben-Datenbank. Soll Kunde B mitlesen oder sollen die Seiten von A in ein eigenes Git-Repository, bekommt dieser Kunde einen eigenen Bereich. Seiten lassen sich später in einen anderen Bereich verschieben (**Verschieben** im Seitenmenü) – einfach anzufangen kostet also nichts.
 
 ## Rollen
 
@@ -65,11 +80,30 @@ Regale und Bücher der [Bibliothek](/library#rechte-fuer-regale-und-buecher) fol
 4. **Eigenschaften** einer Datenbank lassen sich nur für Bearbeiter, Eigentümer oder ausgewählte Gruppen sichtbar oder bearbeitbar machen (siehe [Sichtbarkeit von Eigenschaften](/properties-and-formulas#sichtbarkeit-von-eigenschaften)).
 5. Verknüpfte Datenbanken, Erwähnungen und Links geben nie zusätzliche Rechte: Wer die Quelle nicht lesen darf, sieht sie auch eingebettet nicht.
 
+**Eine Freigabe kann Rechte auf einer Seite auch senken.** Wer unter **Teilen → Personen** zu einer Seite hinzugefügt wird, hat dort genau diese Rolle – auch wenn sie geringer ist als seine Rolle im Arbeitsbereich. Sie gilt für die Seite und ihre Unterseiten, außer eine Unterseite ist eigens mit der Person geteilt; bei mehreren Freigaben derselben Seite (persönlich und über eine Gruppe) zählt die höchste. Einem Mitglied gibt eine Freigabe nie mehr als seine Rolle im Arbeitsbereich. Beispiel: Im Familien-Arbeitsbereich ist deine Tochter Mitglied mit **Bearbeiten**. Teile als Eigentümer die Seite „Haushalt“ mit ihr als **Ansehen**: Sie liest sie und ihre Unterseiten, kann sie aber nicht ändern, und alles andere bleibt für sie bearbeitbar.
 Eigentümer eines Arbeitsbereichs verwalten auch Bereiche anderer Mitglieder, erhalten dadurch aber keinen Lesezugriff auf deren private Seiten. Private Bereiche anderer können sie umbenennen, umsortieren, in den Papierkorb legen und wiederherstellen, und sie pflegen die Gruppen. Fürs Team sichtbar machen, Rechte darauf vergeben oder sich selbst in eine Gruppe mit Rechten darauf aufnehmen können sie aber nur, wenn sie den Bereich selbst sehen. {since=0.11.5}
 
 Auch Admin-Rechte der Instanz geben keinen Zugriff auf Inhalte: Admins sehen nur, was ihnen Mitgliedschaft und Freigaben erlauben – was **Einstellungen → Instanz** über Konten und Arbeitsbereiche zeigt, steht unter [Was Admins sehen](/user-management#was-admins-sehen).
 
 **Verschlüsselte Bereiche** gehen einen Schritt weiter: Dort entscheidet nicht nur das Recht auf dem Server, sondern der Schlüssel. Wer keinen Bereichsschlüssel bekommen hat, liest nichts – auch nicht Eigentümer des Arbeitsbereichs oder die Administration. Siehe [Verschlüsselte Bereiche](/encrypted-spaces).
+
+## Seiten sperren und schützen
+
+**Seite sperren** im `…`-Menü einer Seite – oder in ihrem Rechtsklick-Menü in der Seitenleiste, als **Seiten sperren** für mehrere ausgewählte Seiten – schützt eine Seite vor versehentlichen Änderungen. Das ist eine Absicherung, kein Recht: Wer die Seite bearbeiten darf, hebt sie mit **Seite entsperren** wieder auf. Gesperrt ist nur die Seite selbst, nicht ihre Unterseiten.
+
+Solange eine Seite gesperrt ist:
+
+- lässt sich ihr Inhalt nicht ändern – Text, die Einträge einer Datenbank, Whiteboards, Notizbücher, das Cover; der Editor sagt „Die Seite ist gesperrt – nicht änderbar“,
+- lässt sie sich nicht verschieben, veröffentlichen oder ihre Veröffentlichung ändern; der Reiter **Web** unter **Teilen** sagt „Die Seite ist gesperrt – entsperre sie im Seitenmenü, um sie zu veröffentlichen.“,
+- endet das Bearbeiten über [Links](/sharing#links-mit-eigenen-berechtigungen); Lesen über Links und eine bestehende Veröffentlichung funktionieren weiter,
+- lassen sich PDFs darauf nicht anmerken und keine Besprechungen aufnehmen, und [MCP-Server](/mcp), Workflows, Schnellerfassung und Web-Clipper schreiben nicht hinein.
+
+**Ein Passwort für einzelne Seiten im Arbeitsbereich gibt es nicht:** Wer eine Seite dort lesen darf, öffnet sie. Um Inhalte weiter zu schützen:
+
+- **Rechte:** Lege sie in einen privaten Bereich oder teile die Seite nur mit ausgewählten Personen (siehe oben).
+- **Journal-PIN:** Ein [Journal lässt sich mit einer PIN sperren](/journal#pin-sperre).
+- **Verschlüsselte Bereiche:** nur mit dem Bereichsschlüssel lesbar – ohne ihn lesen nicht einmal Eigentümer oder Administratoren mit ([Verschlüsselte Bereiche](/encrypted-spaces)).
+- **Für Menschen außerhalb:** Freigabelinks und Veröffentlichungen können ein [Passwort und ein Ablaufdatum](/sharing#passwort-und-ablaufdatum) haben.
 
 ## Workflows: Rechte und „läuft als“
 

@@ -1,5 +1,5 @@
 ---
-keywords: property, field, column, type, select, multi-select, rich text, colour, color
+keywords: property, field, column, type, select, multi-select, rich text, colour, color, tags, tag property, tags in databases, workspace tags, global properties, shared properties, properties across databases
 new: option-colours 2026-11-13
 ---
 
@@ -117,3 +117,12 @@ Instead of its own list, a multi-select can have the **workspace's tags** as its
 - **Switching** an existing multi-select to the tags: its options are matched to tags (ignoring case), missing tags are created; the records keep their values, now with the tag's exact name. **Back to “Own list”**, the tags become its own options – the ones in use first, at most 100; the values stay. The options keep the tags' colours.
 - Guests only see the tags used in the records shared with them as options and create none. Through share links a record only offers its own tags.
 - In [encrypted spaces](/encrypted-spaces) the option does not exist (like tags on pages).
+
+### Properties per database
+
+A record's properties belong to its database – there are no global properties shared by several databases. ([Page properties](/page-tags#tags-and-properties) can apply workspace-wide, but only to pages.) Instead:
+
+- **Workspace tags** in a multi-select (above): the same tags everywhere.
+- **One database, several places:** a [linked database](/views#linked-databases) shows its records, filtered, on another page.
+- **[Relations](/properties-and-formulas#relations) and [rollups](/properties-and-formulas#rollups)** connect databases.
+- **The same properties again:** a [template](/templates#your-own-templates) or a duplicate.

@@ -1,5 +1,5 @@
 ---
-keywords: offline, no connection, storage budget, keep offline, persistent storage, no internet, airplane mode, journal offline, new page offline, upload offline, not yet synced, picture offline, template offline
+keywords: offline, no connection, backup, offline copy not a backup, server loss, server down, sync, storage budget, keep offline, persistent storage, no internet, airplane mode, journal offline, new page offline, upload offline, not yet synced, picture offline, template offline
 ---
 
 # What works offline
@@ -76,3 +76,7 @@ When you turn offline use on and at every start, Flowplan asks the browser to ke
 - **Encrypted spaces** stay online-only: there **Keep offline** is greyed out with the note “Encrypted spaces stay online-only.”
 
 New records and files of a kept space are loaded by the open app when it updates; the update in the background ([in the background](/offline-and-apps#the-copy-stays-current)) only refreshes what is already on the device.
+
+## The copy is not a backup
+
+The offline copy serves you while the server cannot be reached – it does not replace a backup. It goes when you sign out or another person signs in, a new server at the same address shows its sign-in page instead of it, and Flowplan cannot restore an instance from it. If the server is lost, only an off-site backup brings the data back: see [Offline copies are not a backup](/storage-and-backups#offline-copies-are-not-a-backup) and [Restore](/restore).

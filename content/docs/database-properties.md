@@ -1,5 +1,5 @@
 ---
-keywords: Eigenschaft, Feld, Spalte, Typ, Auswahl, Mehrfachauswahl, Rich Text, Farbe
+keywords: Eigenschaft, Feld, Spalte, Typ, Auswahl, Mehrfachauswahl, Rich Text, Farbe, Tags, Tag-Eigenschaft, Tags in Datenbanken, Tags des Arbeitsbereichs, globale Eigenschaften, gemeinsame Eigenschaften, Eigenschaften über Datenbanken hinweg
 new: farben-der-optionen 2026-11-13
 ---
 
@@ -117,3 +117,12 @@ Eine Mehrfachauswahl kann statt einer eigenen Liste die **Tags des Arbeitsbereic
 - **Umstellen** einer vorhandenen Mehrfachauswahl auf die Tags: Ihre Optionen werden den Tags zugeordnet (ohne Rücksicht auf Groß-/Kleinschreibung), fehlende Tags werden angelegt; die Werte der Einträge bleiben und tragen danach den genauen Namen des Tags. **Zurück auf „Eigene Liste“** werden die Tags zu eigenen Optionen – die verwendeten zuerst, höchstens 100; die Werte bleiben. Die Optionen behalten dabei die Farben der Tags.
 - Gäste sehen als Optionen nur die Tags, die in den für sie freigegebenen Einträgen vorkommen, und legen keine an. Über Freigabelinks bietet ein Eintrag nur seine eigenen Tags an.
 - In [verschlüsselten Bereichen](/encrypted-spaces) gibt es diese Option nicht (wie Tags auf Seiten).
+
+### Eigenschaften pro Datenbank
+
+Die Eigenschaften eines Eintrags gehören zu seiner Datenbank – globale Eigenschaften, die sich mehrere Datenbanken teilen, gibt es nicht. ([Seiteneigenschaften](/page-tags#tags-und-eigenschaften) können im ganzen Arbeitsbereich gelten, aber nur für Seiten.) Stattdessen:
+
+- **Tags des Arbeitsbereichs** in einer Mehrfachauswahl (oben): überall dieselben Tags.
+- **Eine Datenbank, mehrere Orte:** Eine [verknüpfte Datenbank](/views#verknuepfte-datenbanken) zeigt ihre Einträge gefiltert auf einer anderen Seite.
+- **[Relationen](/properties-and-formulas#relationen) und [Rollups](/properties-and-formulas#rollups)** verbinden Datenbanken.
+- **Dieselben Eigenschaften noch einmal:** eine [Vorlage](/templates#eigene-vorlagen) oder ein Duplikat.

@@ -1,5 +1,5 @@
 ---
-keywords: invite team, members, roles, guests, groups, permissions, workspace
+keywords: invite team, members, roles, guests, groups, permissions, workspace, space, structure, organise, clients, workspace or space, sub-pages, read only, lower rights, page permissions, family, lock, lock page, unlock, password, protect, password-protect page
 ---
 
 # Members, roles and permissions
@@ -15,6 +15,21 @@ A workspace belongs to a team: its own members, groups, spaces and templates. Pe
 - **Settings → General**: change the name and icon (**Name & icon**). Leaving and deleting are at the end in the **Danger zone**; when a button is greyed out, the text above it says why.
 
 When **leaving**, a last owner has to make someone else an owner first under **Settings → Members**; your own spaces are handed over to a remaining owner of your choice. **Deleting** is only possible once you have another workspace; it removes all content, templates, files and shares for all members and cannot be undone. Both are confirmed with the workspace's name.
+
+## Workspace, space or sub-page?
+
+Say you build websites for clients A, B and C. Where does each one go?
+
+- **A workspace** per team or organisation. A workspace is a separate world with its own members, groups, templates and storage quota – a second one only makes sense for a different group of people, such as a club next to your company.
+- **A space** per client or area when something differs between them:
+  - **who has access** – a private space shared with a [group](#groups) or with the client's people as [guests](#guests),
+  - **export** – the [Git export](/markdown-git-export#git-export-of-a-space) and the [export of a whole space](/export#export-a-whole-space) work per space,
+  - **encryption** – [encrypted spaces](/encrypted-spaces) are encrypted as a whole,
+  - **offline** – [Keep offline](/what-works-offline#keep-offline) can take a whole space onto a device,
+  - **tags and page properties** – they can apply to [one space only](/page-tags#scope-workspace-or-space).
+- **Sub-pages** in one space when none of this differs. Single pages can still be shared on their own, and you can [focus a branch](/pages-and-spaces#focus-a-branch-in-the-sidebar) in the sidebar.
+
+For clients A, B and C you work on alone: one workspace, one private space "Clients" with a page for each client and the briefs, notes and a tasks database below it. If client B is to read along, or A's pages should go into a Git repository of their own, give that client a space of its own. Pages can be moved into another space later (**Move** in the page menu), so starting simple costs nothing.
 
 ## Roles
 
@@ -65,11 +80,31 @@ Shelves and books of the [library](/library#permissions-for-shelves-and-books) f
 4. **Properties** of a database can be made visible or editable only for editors, owners or selected groups (see [Property visibility](/properties-and-formulas#property-visibility)).
 5. Linked databases, mentions and links never grant additional permissions: whoever may not read the source does not see it embedded either.
 
+**A share can also lower rights on a page.** Whoever is added to a page under **Share → People** gets exactly that role there – even when it is less than their role in the workspace. It applies to the page and its sub-pages, unless a sub-page is shared with them on its own; with several shares on the same page (in person and through a group) the highest counts. For a member, a share never gives more than their role in the workspace. Example: in the family workspace your daughter is a member with **Edit**. As an owner, share the page "Household" with her as **View**: she reads it and its sub-pages but cannot change them, and everything else stays editable for her.
+
 Owners of a workspace also manage other members' spaces, but do not get read access to their private pages that way. They can rename, reorder, trash and restore other members' private spaces and manage the groups. Making such a space visible to the team, giving rights on it or adding themselves to a group with rights on it only works if they can see the space themselves. {since=0.11.5}
 
 The instance's admin rights give no access to content either: admins see only what membership and permissions allow them – what **Settings → Instance** shows about accounts and workspaces is under [What administrators can see](/user-management#what-administrators-can-see).
 
 **Encrypted spaces** go one step further: there, not only the permission on the server decides but the key. Whoever has not been given the space key reads nothing – not even workspace owners or the administrators. See [Encrypted spaces](/encrypted-spaces).
+
+## Locking and protecting pages
+
+**Lock page** in a page's `…` menu – or in its right-click menu in the sidebar, as **Lock pages** for several selected pages – protects a page against accidental changes. It is a safeguard, not a permission: anyone who may edit the page can lift it with **Unlock page**. Only the page itself is locked, not its sub-pages.
+
+While a page is locked:
+
+- its content cannot be changed – text, a database's records, whiteboards, notebooks, the cover; the editor says "The page is locked – cannot be changed",
+- it cannot be moved, published or its publication changed; the **Web** tab under **Share** says "The page is locked – unlock it in the page menu to publish it.",
+- editing through [links](/sharing#links-with-their-own-permissions) stops; reading through links and an existing publication keep working,
+- PDFs on it cannot be annotated and meetings not recorded, and the [MCP server](/mcp), workflows, quick capture and the web clipper do not write into it.
+
+**There is no password for single pages inside a workspace:** whoever may read a page there opens it. To protect content further:
+
+- **Permissions:** keep it in a private space or share the page only with chosen people (see above).
+- **Journal PIN:** a [journal can be locked with a PIN](/journal#pin-lock).
+- **Encrypted spaces:** readable only with the space key – not even owners or administrators read them without it ([Encrypted spaces](/encrypted-spaces)).
+- **For people outside:** share links and publications can have a [password and an expiry date](/sharing#password-and-expiry-date).
 
 ## Workflows: permissions and “runs as”
 

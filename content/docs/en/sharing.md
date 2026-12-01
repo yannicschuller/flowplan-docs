@@ -1,5 +1,5 @@
 ---
-keywords: share, link, share link, guests, invite, password, expiry date, permissions
+keywords: share, link, share link, guests, invite, password, expiry date, permissions, visitor, visitors, external, without account, no account, public link, read only
 ---
 
 # Sharing
@@ -28,6 +28,17 @@ A page or database can be shared with someone who is not in the workspace – wi
 - Guests do not see the list of people with access; only those who may share see e-mail addresses. Each person sends at most a few dozen invitations an hour, and each address gets only a few e-mails.
 - In the list, roles can be changed and people **removed**. A guest without any shared page left is no longer in the workspace either.
 - Owners of the workspace and owners of the page's space may share. Everyone else only sees the list.
+
+A share in **People** can also give a member *less* than their workspace role on this page – read only, for example: see [How permissions work together](/workspaces-and-permissions#how-permissions-work-together).
+
+## Visitors without an account
+
+For people who have no account – visitors, customers, the family outside the workspace – the options are in two tabs of **Share**:
+
+- **Links:** **+ New link**, a name, the **Link permission** **Read**, **Read and comment** or **Read, comment and edit**, optionally **Include sub-pages**, **Password (optional)** and **Expires on (optional)**, then **Create link**. Each link has its own permission and can be revoked on its own ([details below](#links-with-their-own-permissions)).
+- **Web:** **Publish on the web** makes the page readable for everyone with the public link, optionally with **Password** and **Expires** ([Publish on the web](/publishing)).
+
+Both need edit rights on the page: the **Links** tab only shows for people who may do more than read, and the **Web** switch stays greyed out for them with "Publishing needs edit rights on this page." If you can only read a page, ask someone who may edit it to create the link.
 
 ## Links with their own permissions
 
