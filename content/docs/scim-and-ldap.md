@@ -1,5 +1,5 @@
 ---
-keywords: SCIM, LDAP, Active Directory, Okta, Entra ID, Provisionierung, Verzeichnis
+keywords: SCIM, LDAP, Active Directory, AD, memberOf, verschachtelte Gruppen, Gruppe, In Chain, 1.2.840.113556.1.4.1941, LDAP_USER_FILTER, Filter, Suchkonto, nicht erreichbar, falsch eingerichtet, Fehlersuche, Verbindung testen, strongerAuthRequired, invalidCredentials, Okta, Entra ID, Provisionierung, Verzeichnis
 ---
 
 # Benutzer aus dem Verzeichnis: SCIM und LDAP
@@ -80,6 +80,46 @@ Ist `LDAP_URL` gesetzt, prüft das Passwortfeld der Anmeldeseite Namen gegen ein
 **Keycloak** als Quelle: Keycloak ist selbst kein LDAP-Server – verbindet Flowplan mit demselben Verzeichnis, an das Keycloak per „User Federation“ angebunden ist, oder nutzt OIDC.
 
 **Authentik**: LDAP-Outpost anlegen (Provider „LDAP“, Base DN z. B. `dc=ldap,dc=goauthentik,dc=io`), ein Dienstkonto mit „Search full LDAP directory“ als `LDAP_BIND_DN` (`cn=<name>,ou=users,<base>`), `LDAP_USER_FILTER=(|(cn={user})(mail={user}))`. Gruppen stehen in `memberOf`.
+
+### Nur Mitglieder einer Gruppe (Active Directory) {since=0.12.4}
+
+Damit sich nur die Mitglieder einer Gruppe anmelden können, nimmst du die Gruppe in `LDAP_USER_FILTER` auf. Ein vollständiges Beispiel für Active Directory – Anmeldung mit Kontoname, UPN oder E-Mail-Adresse, nur für Mitglieder der Gruppe `Flowplan`:
+
+    LDAP_URL=ldaps://dc1.corp.example.com
+    LDAP_BIND_DN=CN=svc-flowplan,OU=Service,DC=corp,DC=example,DC=com
+    LDAP_BIND_PASSWORD=…
+    LDAP_BASE_DN=OU=Staff,DC=corp,DC=example,DC=com
+    LDAP_USER_FILTER=(&(objectCategory=person)(objectClass=user)(|(sAMAccountName={user})(userPrincipalName={user})(mail={user}))(memberOf=CN=Flowplan,OU=Groups,DC=corp,DC=example,DC=com))
+
+`memberOf=…` erfasst nur **direkte** Mitglieder. Sollen auch Mitglieder von Gruppen in `Flowplan` dazugehören (verschachtelte Gruppen), nimmst du für den letzten Teil die „In Chain“-Vergleichsregel `1.2.840.113556.1.4.1941` von Active Directory:
+
+    (memberOf:1.2.840.113556.1.4.1941:=CN=Flowplan,OU=Groups,DC=corp,DC=example,DC=com)
+
+- Der Wert ist der vollständige DN der Gruppe, genau wie in ihrem Attribut `distinguishedName`; die Gruppe darf außerhalb von `LDAP_BASE_DN` liegen. In einem Filter schreibst du `(`, `)`, `*` und `\` als `\28`, `\29`, `\2a` und `\5c` – aus einer Gruppe `CN=Sales\, EU` wird `CN=Sales\5c, EU`.
+- Flowplan prüft `LDAP_USER_FILTER` beim Start und schreibt einen fehlerhaften ins Server-Log; **Verbindung testen** prüft ihn ebenfalls ([Fehlersuche bei LDAP](#fehlersuche-bei-ldap)). Vor 0.12.4 verstand Flowplan die Form `:1.2.840.113556.1.4.1941:` nicht, und jede Anmeldung meldete „nicht erreichbar“.
+- Die In-Chain-Regel wertet der Domänencontroller aus; in großen Verzeichnissen mit tiefer Verschachtelung kann das dauern, es gilt `LDAP_TIMEOUT_MS`.
+- Die Gruppenzuordnungen und `OIDC_ADMIN_GROUP` sehen die Gruppen aus `memberOf`, also die direkten: Ordne die Gruppen zu, in denen die Leute direkt sind.
+- In einer Shell oder bei `docker run -e` setzt du den Filter in einfache Anführungszeichen; in einer `.env`-Datei für Compose oder unter `environment:` schreibst du ihn so, wie er ist.
+- OpenLDAP und 389 DS kennen keine In-Chain-Regel: Filtere dort auf eine Gruppe, in der die Leute direkt sind.
+
+### Fehlersuche bei LDAP {since=0.12.4}
+
+Fang mit **Verbindung testen** unter **Einstellungen → Instanz → Anmeldung & SSO → LDAP-Verzeichnis** an: Der Test verbindet sich, meldet sich mit dem Suchkonto an, liest `LDAP_BASE_DN`, prüft `LDAP_USER_FILTER` und nennt die Ursache. Scheitert eine Anmeldung nicht am Passwort, steht im Server-Log eine Zeile, die mit „LDAP“ beginnt – ohne den Namen der Person. Nach einer Änderung an den Variablen startest du den Container neu.
+
+| Was du siehst | Ursache | Lösung |
+| --- | --- | --- |
+| Anmeldung: „Der Verzeichnisdienst (LDAP) ist gerade nicht erreichbar.“ | Keine Antwort vom LDAP-Server oder die Verbindung brach ab: falscher Host oder Port, Firewall, DNS, Zertifikat, Zeitüberschreitung. Die Log-Zeile „LDAP sign-in failed“ nennt die Einzelheiten. | **Verbindung testen** und den Zeilen unten folgen. |
+| Anmeldung: „Die Anmeldung über das Verzeichnis (LDAP) ist falsch eingerichtet – wende dich an die Administration.“ | `LDAP_USER_FILTER` ist ungültig, oder das Verzeichnis lehnt das Suchkonto ab. Log: „LDAP_USER_FILTER is invalid: …“ oder „LDAP search account rejected (LDAP_BIND_DN/LDAP_BIND_PASSWORD)“. | Die im Log genannte Variable korrigieren. |
+| Anmeldung: „E-Mail-Adresse oder Passwort stimmt nicht.“ | Das Passwort der Person ist falsch – oder der Filter findet niemanden (nicht in der Gruppe, anderes Attribut, außerhalb von `LDAP_BASE_DN`) oder mehrere Einträge (Log: „matches more than one entry“). | Den Filter mit dem Namen in einem Werkzeug wie `ldapsearch` prüfen; er muss genau einen Eintrag finden. |
+| Test: „LDAP_USER_FILTER ist ungültig: …“ | Klammern passen nicht, ein unmaskiertes `(`, `)`, `*` oder `\` in einem Wert, oder `{user}` fehlt. | Den Filter korrigieren (siehe oben). |
+| Test: „Der Verzeichnisdienst lehnt das Suchkonto ab (invalidCredentials)“ | `LDAP_BIND_DN` oder `LDAP_BIND_PASSWORD` falsch, oder das Konto ist gesperrt bzw. sein Passwort abgelaufen. | Active Directory nimmt den vollständigen DN oder den UPN (`svc-flowplan@corp.example.com`). |
+| Test: „Der Verzeichnisdienst verlangt eine verschlüsselte Verbindung (strongerAuthRequired)“ | Der Server erlaubt keine Anmeldung mit Passwort über unverschlüsseltes `ldap://` (Active Directory mit erzwungener LDAP-Signierung). | `ldaps://…:636` oder `LDAP_STARTTLS=true`. |
+| Test: „Der Verzeichnisdienst erlaubt keine anonyme Suche“ | `LDAP_BIND_DN` ist leer. | Ein Suchkonto eintragen. |
+| Test: „Der Basis-DN … wurde nicht gefunden (noSuchObject)“ | Tippfehler oder falsche Domänenteile in `LDAP_BASE_DN`. | Den DN aus dem Verzeichnis kopieren. |
+| Test: „Unter Host und Port aus LDAP_URL antwortet kein LDAP-Server (Verbindung abgelehnt)“ | Falscher Port, oder der Dienst läuft nicht. | 389 für `ldap://`, 636 für `ldaps://`. |
+| Test: „Der LDAP-Server hat nicht rechtzeitig geantwortet“ | Eine Firewall verwirft die Verbindung, ein falscher Host oder ein langsamer Server. | Den Weg vom Container aus prüfen; bei Bedarf `LDAP_TIMEOUT_MS` erhöhen. |
+| Test: „Der Hostname aus LDAP_URL lässt sich nicht auflösen (DNS)“ | Der Container kennt den Namen nicht. | Vollständiger Hostname, oder `extra_hosts` in Compose. |
+| Test: „unable to verify the first certificate“, „… altnames“ | Eigene CA oder ein anderer Name im Zertifikat. | `LDAP_TLS_CA`, `LDAP_TLS_SERVERNAME`. |
 
 ### Kontakte aus LDAP
 

@@ -1,5 +1,5 @@
 ---
-keywords: SMTP, IMAP, Mailserver, GitHub, Google Kalender, Outlook, Telegram, Workflows, Variablen
+keywords: SMTP, IMAP, Mailserver, E-Mail-Versand, Test-E-Mail, Fehlersuche, Anmeldung fehlgeschlagen, Invalid login, 5.7.4, 5.7.3, 5.7.139, 535, 504, Authentifizierung, SMTP AUTH, Microsoft 365, Office 365, Exchange Online, STARTTLS, SMTP_SECURE, Relay, GitHub, Google Kalender, Outlook, Telegram, Workflows, Variablen
 ---
 
 # Konfiguration: E-Mail, Integrationen und Workflows
@@ -22,6 +22,23 @@ Die Umgebungsvariablen für Mailversand und E-Mail-Eingang, Integrationen wie Gi
 Den Versand prüfst du unter **Einstellungen → Instanz → E-Mail → Test-E-Mail senden**.
 
 **Interne Server mit eigenen Zertifikaten:** Flowplan prüft Zertifikate standardmäßig. Für einen Mail- oder Verzeichnisserver mit eigenem oder selbst signiertem Zertifikat gibst du dessen CA an: `SMTP_TLS_CA` für E-Mail, [`LDAP_TLS_CA`](/scim-and-ldap) für LDAP. Mit Docker bindest du die CA-Datei in den Container ein (etwa `./ca.pem:/certs/ca.pem:ro`) und setzt `SMTP_TLS_CA=/certs/ca.pem`. Sprichst du den Server über seine IP-Adresse oder einen Namen an, der nicht im Zertifikat steht (etwa `192.168.1.10` oder `pve.local`), nennst du den Namen aus dem Zertifikat in `SMTP_TLS_SERVERNAME` bzw. `LDAP_TLS_SERVERNAME` – so bleibt die Prüfung an. Für alle Verbindungen von Flowplan – auch Webhooks oder KI-Anbieter in deinem Netz – ergänzt Nodes `NODE_EXTRA_CA_CERTS=/certs/ca.pem` die CA überall; es wird beim Start gelesen. Scheitert die Test-E-Mail mit „unable to verify the first certificate“, fehlt die CA; bei „Hostname/IP does not match certificate's altnames“ fehlt der Name. Nur wenn beides nicht geht (etwa ein Proxmox-Relay mit automatisch erzeugtem Zertifikat), schaltest du die Prüfung mit `SMTP_TLS_REJECT_UNAUTHORIZED=false` bzw. `LDAP_TLS_REJECT_UNAUTHORIZED=false` ab. Dann kann sich jeder im Netz als Server ausgeben und das SMTP- oder LDAP-Passwort mitlesen – Flowplan warnt deshalb im Server-Log beim Start, in **Einstellungen → Instanz → E-Mail** bzw. **→ Anmeldung & SSO** und in der Sicherheitsübersicht. {since=0.9.7}
+
+### Wenn keine E-Mail ankommt {since=0.12.4}
+
+**Test-E-Mail senden** zeigt die Antwort des Mailservers und für die häufigen Ursachen, was zu tun ist.
+
+| Antwort (Auszug) | Ursache | Lösung |
+| --- | --- | --- |
+| `504 5.7.4 Unrecognized authentication type` | Der Server bietet die Anmeldeart auf dieser Verbindung nicht an: Die Verbindung ist noch nicht verschlüsselt, oder SMTP AUTH ist ausgeschaltet. | Port 587 mit STARTTLS: `SMTP_PORT=587`, `SMTP_SECURE` leer oder `false`. Bei Microsoft 365 SMTP AUTH einschalten (unten). Ein Relay, das Mails ohne Anmeldung annimmt: `SMTP_USER` leer lassen. |
+| `535 5.7.139 … SmtpClientAuthentication is disabled` | Microsoft 365: SMTP AUTH ist für die Organisation oder das Postfach aus. | Einschalten (unten). |
+| `535 5.7.3 Authentication unsuccessful`, `535 5.7.8`, `Invalid login` | Benutzername oder Passwort abgelehnt. | `SMTP_USER` ist meist die vollständige Adresse. `SMTP_PASSWORD` prüfen; mit Zwei-Faktor-Anmeldung beim Anbieter brauchst du ein App-Passwort. Microsoft 365 antwortet so auch, wenn SMTP AUTH aus ist. |
+| `Greeting never received`, `wrong version number` | Port und TLS-Art passen nicht zusammen. | Port 465: TLS ab Verbindungsbeginn (`SMTP_SECURE=true`, dort Standard). Ports 587 und 25: `SMTP_SECURE` leer oder `false` (STARTTLS). |
+| `ECONNREFUSED`, `ETIMEDOUT`, `Connection timeout` | Host oder Port falsch, oder eine Firewall bzw. der Hoster sperrt ausgehende Mails (oft Port 25). | `SMTP_HOST` und `SMTP_PORT` prüfen, besser 587 nehmen, beim Hoster die Freigabe erfragen. |
+| `unable to verify the first certificate`, `self-signed certificate` | Das Zertifikat des Servers stammt von einer eigenen CA. | `SMTP_TLS_CA` (oben). |
+| `Hostname/IP does not match certificate's altnames` | Der Server wird unter einem anderen Namen angesprochen als dem im Zertifikat. | `SMTP_TLS_SERVERNAME` (oben). |
+| `550 5.7.60 SendAsDenied`, `553 … not owned by user` | Das Konto darf nicht als `SMTP_FROM` senden. | Die eigene Adresse des Kontos in `SMTP_FROM` eintragen oder dem Konto das Senden als diese Adresse erlauben. |
+
+**Microsoft 365 (Exchange Online):** `SMTP_HOST=smtp.office365.com`, `SMTP_PORT=587`, `SMTP_SECURE` leer, `SMTP_USER` und `SMTP_FROM` die Adresse des Postfachs, `SMTP_PASSWORD` dessen Passwort. SMTP AUTH ist anfangs aus: Schalte es im Microsoft 365 Admin Center für das Postfach ein (**Benutzer → Aktive Benutzer →** das Postfach **→ E-Mail → E-Mail-Apps verwalten → Authentifiziertes SMTP**). Für die ganze Organisation darf es auch nicht abgeschaltet sein (`Set-TransportConfig -SmtpClientAuthenticationDisabled $false`), und die Sicherheitsstandards von Entra ID sperren es. Microsoft stellt die Anmeldung mit Passwort für SMTP AUTH nach und nach ein; erlaubt dein Tenant sie nicht mehr, sendest du über einen Connector: `SMTP_HOST` ist dein MX-Endpunkt (etwa `example-com.mail.protection.outlook.com`), Port 25, `SMTP_USER` leer, und der Connector nimmt die öffentliche IP-Adresse des Servers an.
 
 ## E-Mail-Eingang (IMAP)
 

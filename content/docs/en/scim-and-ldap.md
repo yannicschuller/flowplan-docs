@@ -1,5 +1,5 @@
 ---
-keywords: scim, ldap, active directory, okta, entra id, provisioning, directory
+keywords: scim, ldap, active directory, ad, memberof, nested groups, group, in chain, 1.2.840.113556.1.4.1941, ldap_user_filter, filter, search account, unreachable, cannot be reached, nicht erreichbar, set up incorrectly, troubleshooting, test connection, strongerauthrequired, invalidcredentials, okta, entra id, provisioning, directory
 ---
 
 # Users from a directory: SCIM and LDAP
@@ -80,6 +80,46 @@ With `LDAP_URL` set, the password field of the sign-in page checks names against
 **Keycloak** as the source: Keycloak itself is no LDAP server – connect Flowplan to the same directory Keycloak uses through "User Federation", or use OIDC.
 
 **Authentik**: create an LDAP outpost (provider "LDAP", base DN e.g. `dc=ldap,dc=goauthentik,dc=io`), a service account with "Search full LDAP directory" as `LDAP_BIND_DN` (`cn=<name>,ou=users,<base>`), `LDAP_USER_FILTER=(|(cn={user})(mail={user}))`. Groups are in `memberOf`.
+
+### Only members of a group (Active Directory) {since=0.12.4}
+
+To let only members of one group sign in, add the group to `LDAP_USER_FILTER`. A complete example for Active Directory – sign-in with the account name, the UPN or the e-mail address, only for members of the group `Flowplan`:
+
+    LDAP_URL=ldaps://dc1.corp.example.com
+    LDAP_BIND_DN=CN=svc-flowplan,OU=Service,DC=corp,DC=example,DC=com
+    LDAP_BIND_PASSWORD=…
+    LDAP_BASE_DN=OU=Staff,DC=corp,DC=example,DC=com
+    LDAP_USER_FILTER=(&(objectCategory=person)(objectClass=user)(|(sAMAccountName={user})(userPrincipalName={user})(mail={user}))(memberOf=CN=Flowplan,OU=Groups,DC=corp,DC=example,DC=com))
+
+`memberOf=…` counts **direct** members only. To include members of groups inside `Flowplan` (nested groups), use Active Directory's "in chain" matching rule `1.2.840.113556.1.4.1941` in place of the last part:
+
+    (memberOf:1.2.840.113556.1.4.1941:=CN=Flowplan,OU=Groups,DC=corp,DC=example,DC=com)
+
+- The value is the group's full DN, exactly as in its `distinguishedName` attribute; the group may lie outside `LDAP_BASE_DN`. Inside a filter, `(`, `)`, `*` and `\` are written `\28`, `\29`, `\2a` and `\5c` – a group `CN=Sales\, EU` becomes `CN=Sales\5c, EU`.
+- Flowplan checks `LDAP_USER_FILTER` at start and writes a broken one to the server log; **Test connection** checks it too ([LDAP troubleshooting](#ldap-troubleshooting)). Before 0.12.4 the `:1.2.840.113556.1.4.1941:` form was not understood and every sign-in showed "cannot be reached".
+- The in-chain rule is evaluated by the domain controller and can be slow in large directories with deep nesting; `LDAP_TIMEOUT_MS` applies.
+- The group mappings and `OIDC_ADMIN_GROUP` see the groups in `memberOf`, i.e. the direct ones: map the groups people are directly in.
+- In a shell or `docker run -e`, put the filter in single quotes; in a Compose `.env` file or `environment:` list, write it as it is.
+- OpenLDAP and 389 DS have no in-chain rule: there, filter on a group the people are in directly.
+
+### LDAP troubleshooting {since=0.12.4}
+
+Start with **Test connection** under **Settings → Instance → Sign-in & SSO → LDAP directory**: it connects, signs in with the search account, reads `LDAP_BASE_DN`, checks `LDAP_USER_FILTER` and names the cause. For every failed sign-in that is not a wrong password, the server log has a line starting with "LDAP", without the name of the person. After changing a variable, restart the container.
+
+| What you see | Cause | Fix |
+| --- | --- | --- |
+| Sign-in: "The directory service (LDAP) cannot be reached right now." | No answer from the LDAP server or the connection broke off: wrong host or port, firewall, DNS, certificate, timeout. The log line "LDAP sign-in failed" has the details. | Run **Test connection** and follow the rows below. |
+| Sign-in: "Sign-in through the directory (LDAP) is set up incorrectly – please contact your administrator." | `LDAP_USER_FILTER` is invalid, or the directory refuses the search account. Log: "LDAP_USER_FILTER is invalid: …" or "LDAP search account rejected (LDAP_BIND_DN/LDAP_BIND_PASSWORD)". | Fix the variable named in the log. |
+| Sign-in: "E-mail address or password is wrong." | The person's password is wrong – or the filter finds nobody (not in the group, another attribute, outside `LDAP_BASE_DN`) or several entries (log: "matches more than one entry"). | Check the filter with the name in a tool such as `ldapsearch`; make it match exactly one entry. |
+| Test: "LDAP_USER_FILTER is invalid: …" | Unbalanced parentheses, an unescaped `(`, `)`, `*` or `\` in a value, or `{user}` missing. | Correct the filter (see above). |
+| Test: "The directory refuses the search account (invalidCredentials)" | Wrong `LDAP_BIND_DN` or `LDAP_BIND_PASSWORD`, or the account is locked or its password expired. | Active Directory takes the full DN or the UPN (`svc-flowplan@corp.example.com`). |
+| Test: "The directory requires an encrypted connection (strongerAuthRequired)" | The server allows no password sign-in over unencrypted `ldap://` (Active Directory with LDAP signing required). | `ldaps://…:636` or `LDAP_STARTTLS=true`. |
+| Test: "The directory does not allow anonymous searches" | `LDAP_BIND_DN` is empty. | Set a search account. |
+| Test: "The base DN … was not found (noSuchObject)" | A typo or wrong domain parts in `LDAP_BASE_DN`. | Copy the DN from the directory. |
+| Test: "No LDAP server answers … (connection refused)" | Wrong port, or the service does not run. | 389 for `ldap://`, 636 for `ldaps://`. |
+| Test: "The LDAP server did not answer in time" | A firewall drops the connection, a wrong host, or a slow server. | Check the route from the container; raise `LDAP_TIMEOUT_MS` if needed. |
+| Test: "The host name in LDAP_URL cannot be resolved (DNS)" | The container does not know the name. | Full host name, or `extra_hosts` in Compose. |
+| Test: "unable to verify the first certificate", "… altnames" | Private CA or another name in the certificate. | `LDAP_TLS_CA`, `LDAP_TLS_SERVERNAME`. |
 
 ### Contacts from LDAP
 

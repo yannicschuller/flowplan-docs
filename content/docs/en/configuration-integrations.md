@@ -1,5 +1,5 @@
 ---
-keywords: smtp, imap, mail server, github, google calendar, outlook, telegram, workflows, variables
+keywords: smtp, imap, mail server, sending e-mail, test e-mail, troubleshooting, invalid login, 5.7.4, 5.7.3, 5.7.139, 535, 504, authentication, unrecognized authentication type, smtp auth, microsoft 365, office 365, exchange online, starttls, smtp_secure, relay, github, google calendar, outlook, telegram, workflows, variables
 ---
 
 # Configuration: e-mail, integrations and workflows
@@ -22,6 +22,23 @@ The environment variables for sending mail and inbound e-mail, integrations such
 Check delivery under **Settings → Instance → E-mail → Send test email**.
 
 **Internal servers with their own certificates:** Flowplan verifies certificates by default. For a mail or directory server with a private or self-signed certificate, give its CA: `SMTP_TLS_CA` for e-mail, [`LDAP_TLS_CA`](/scim-and-ldap) for LDAP. In Docker, mount the CA file into the container (for example `./ca.pem:/certs/ca.pem:ro`) and set `SMTP_TLS_CA=/certs/ca.pem`. If you reach the server by its IP address or by a name that is not in its certificate (such as `192.168.1.10` or `pve.local`), set the name from the certificate in `SMTP_TLS_SERVERNAME` or `LDAP_TLS_SERVERNAME` – verification stays on. For every connection Flowplan makes – also webhooks or AI providers inside your network – Node's `NODE_EXTRA_CA_CERTS=/certs/ca.pem` adds the CA to all of them; it is read at startup. If the test e-mail fails with "unable to verify the first certificate", the CA is missing; with "Hostname/IP does not match certificate's altnames", the name is. Only if neither is possible (for example a Proxmox relay with an auto-generated certificate), turn verification off with `SMTP_TLS_REJECT_UNAUTHORIZED=false` or `LDAP_TLS_REJECT_UNAUTHORIZED=false`. Then anyone on the network can pose as the server and read the SMTP or LDAP password – so Flowplan warns in the server log at startup, in **Settings → Instance → E-mail** or **→ Sign-in & SSO**, and in the security overview. {since=0.9.7}
+
+### When e-mail does not go out {since=0.12.4}
+
+**Send test email** shows the mail server's answer and, for the usual causes, what to do.
+
+| Answer (excerpt) | Cause | Fix |
+| --- | --- | --- |
+| `504 5.7.4 Unrecognized authentication type` | The server does not offer the login method on this connection: the connection is not encrypted yet, or SMTP AUTH is switched off. | Port 587 with STARTTLS: `SMTP_PORT=587`, `SMTP_SECURE` empty or `false`. With Microsoft 365 turn on SMTP AUTH (below). A relay that takes mail without login: leave `SMTP_USER` empty. |
+| `535 5.7.139 … SmtpClientAuthentication is disabled` | Microsoft 365: SMTP AUTH is off for the tenant or the mailbox. | Turn it on (below). |
+| `535 5.7.3 Authentication unsuccessful`, `535 5.7.8`, `Invalid login` | User name or password refused. | `SMTP_USER` is usually the full address. Check `SMTP_PASSWORD`; with two-factor sign-in at the provider you need an app password. Microsoft 365 answers this too when SMTP AUTH is off. |
+| `Greeting never received`, `wrong version number` | Port and TLS mode do not match. | Port 465: TLS from the start (`SMTP_SECURE=true`, the default there). Ports 587 and 25: `SMTP_SECURE` empty or `false` (STARTTLS). |
+| `ECONNREFUSED`, `ETIMEDOUT`, `Connection timeout` | Wrong host or port, or a firewall or the hosting provider blocks outgoing mail (often port 25). | Check `SMTP_HOST` and `SMTP_PORT`, prefer 587, ask the provider to open the port. |
+| `unable to verify the first certificate`, `self-signed certificate` | The server's certificate comes from a private CA. | `SMTP_TLS_CA` (above). |
+| `Hostname/IP does not match certificate's altnames` | The server is addressed by another name than the one in its certificate. | `SMTP_TLS_SERVERNAME` (above). |
+| `550 5.7.60 SendAsDenied`, `553 … not owned by user` | `SMTP_FROM` is an address the account may not send as. | Use the account's own address in `SMTP_FROM` or allow it to send as that address. |
+
+**Microsoft 365 (Exchange Online):** `SMTP_HOST=smtp.office365.com`, `SMTP_PORT=587`, `SMTP_SECURE` empty, `SMTP_USER` and `SMTP_FROM` the mailbox's address, `SMTP_PASSWORD` its password. SMTP AUTH is off by default: turn it on for the mailbox in the Microsoft 365 admin center (**Users → Active users →** the mailbox **→ Mail → Manage email apps → Authenticated SMTP**). It must not be disabled for the whole organisation either (`Set-TransportConfig -SmtpClientAuthenticationDisabled $false`), and the security defaults of Entra ID block it. Microsoft is phasing out password sign-in for SMTP AUTH; where your tenant no longer allows it, send through a connector instead: `SMTP_HOST` is your MX endpoint (for example `example-com.mail.protection.outlook.com`), port 25, `SMTP_USER` empty, and the connector accepts the server's public IP address.
 
 ## Inbound e-mail (IMAP)
 
