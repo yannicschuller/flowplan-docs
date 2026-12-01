@@ -33,8 +33,8 @@ For your own mistakes you don't need us: deleted pages wait in the trash, and ev
 
 So that abandoned accounts don't pile up, the hosted service cleans up accounts nobody uses:
 
-- **After 90 days without signing in**, an account is disabled: you can no longer sign in, but your content stays. To use it again, contact us (details in the [legal notice](https://flowplan.org/impressum)) and we enable it again.
-- **After 120 days without any use**, it is deleted. You get an e-mail 14 days and 3 days before, naming the date.
+- **After 90 days without signing in**, an account goes dormant: your content stays. Sign in and confirm the link we e-mail you, and it is active again.
+- **After 120 days without any use**, it is deleted. You get an e-mail 14 days and 3 days before, naming the date and with a link to keep your account.
 
 Deletion works like [deleting your account](/sign-in): your personal data is deleted, and contributions to shared workspaces remain without your name. If you won't use Flowplan for a while and want to keep your content, [export it](#export-and-moving-to-your-own-server) first.
 

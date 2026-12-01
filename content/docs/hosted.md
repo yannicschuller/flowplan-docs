@@ -33,8 +33,8 @@ Für eigene Versehen brauchst du uns nicht: Gelöschte Seiten warten im Papierko
 
 Damit keine verwaisten Konten liegen bleiben, räumt der gehostete Dienst unbenutzte Konten auf:
 
-- **Nach 90 Tagen ohne Anmeldung** wird ein Konto deaktiviert: Du kannst dich nicht mehr anmelden, deine Inhalte bleiben aber erhalten. Willst du es wieder nutzen, wende dich an uns (Kontakt im [Impressum](https://flowplan.org/impressum)); wir schalten es wieder frei.
-- **Nach 120 Tagen ohne Nutzung** wird es gelöscht. 14 Tage und 3 Tage vorher bekommst du je eine E-Mail mit dem Datum.
+- **Nach 90 Tagen ohne Anmeldung** ruht ein Konto: Deine Inhalte bleiben erhalten. Melde dich an und bestätige den Link, den wir dir per E-Mail schicken – dann ist es wieder aktiv.
+- **Nach 120 Tagen ohne Nutzung** wird es gelöscht. 14 Tage und 3 Tage vorher bekommst du je eine E-Mail mit dem Datum und einem Link, mit dem du dein Konto behältst.
 
 Das Löschen läuft wie beim [Löschen deines Kontos](/sign-in): Deine persönlichen Daten werden gelöscht, Beiträge in geteilten Arbeitsbereichen bleiben ohne deinen Namen. Nutzt du Flowplan länger nicht, [exportiere deine Inhalte](#export-und-umzug-auf-deinen-eigenen-server) vorher, wenn du sie behalten willst.
 
