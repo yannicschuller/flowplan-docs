@@ -77,7 +77,7 @@ Ausgeblendetes bleibt über die [Schnellsuche](/search-and-notifications) erreic
 
 ## Funktionen ein- und ausblenden {since=0.11.0}
 
-Brauchst du etwas nicht, blendest du es unter **Einstellungen → Darstellung & Sprache → Funktionen** aus (Stufe Normal). Je Funktion gibt es einen Schalter: **Lernkarten**, **Whiteboards**, **Notizbücher**, **Journal**, **Dashboards**, **Workflows**, **draw.io**, **KI**, **Weitere Ansichten** (Board, Kalender, Zeitleiste, Galerie, Diagramm, Feed und Sprints – Tabelle und Liste bleiben immer), **Formulare** und **Besprechungen**.
+Brauchst du etwas nicht, blendest du es unter **Einstellungen → Darstellung & Sprache → Funktionen** aus (Stufe Normal). Je Funktion gibt es einen Schalter: **Lernkarten**, **Whiteboards**, **Notizbücher**, **Journal**, **Dashboards**, **Workflows**, **draw.io**, **KI**, **Weitere Ansichten** (Board, Kalender, Zeitleiste, Galerie, Diagramm, Feed und Sprints – Tabelle und Liste bleiben immer), **Formulare**, **Besprechungen** und **Kommentare** – Kommentare blendet der Schalter auch aus, wo es sie schon gibt ([Kommentare ausblenden](/collaboration#kommentare-ausblenden)).
 
 Ausgeblendet heißt: Die Funktion fehlt in **Neue Seite**, im „/“-Menü und in der Formatierungsleiste, in der Schnellsuche, in der Seitenleiste (etwa **Lernen**), bei den Widgets der Startseite und bei **Ansicht hinzufügen**. Bei **KI** verschwinden alle Einstiege in die KI. **Vorhandenes bleibt:** Seiten, Einträge und Ansichten dieser Art – auch die von anderen – siehst und öffnest du weiter über Links, die Seitenleiste und die Suche, und an den Rechten ändert sich nichts. Die Wahl gilt für dein Konto auf allen Geräten.
 

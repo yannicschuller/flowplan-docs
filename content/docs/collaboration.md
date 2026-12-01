@@ -1,5 +1,5 @@
 ---
-keywords: Kommentare, gemeinsam, Live, Echtzeit, Erwähnung, Vorschläge
+keywords: Kommentare, gemeinsam, Live, Echtzeit, Erwähnung, Vorschläge, Kommentare ausblenden, Kommentare ausschalten, Kommentare deaktivieren, Kommentarleiste entfernen
 ---
 
 # Zusammenarbeit und Kommentare
@@ -109,3 +109,9 @@ In Seiten-, Eintrags- und Textkommentaren, in Antworten und in Kommentaren auf W
 ## Posteingang
 
 Der **Posteingang** in der Seitenleiste sammelt Erwähnungen, Kommentare und Antworten, die dich betreffen ([wer von Kommentaren erfährt](/notifications#wer-von-kommentaren-erfaehrt)), Datums-Erinnerungen sowie Kommentare und Einträge von Gästen. Ungelesenes ist markiert; ein Klick springt zur Stelle – bei Textkommentaren direkt in den Thread. Welche Ereignisse als Push-Nachricht kommen, stellst du unter **Einstellungen → Benachrichtigungen** ein (siehe [Suche, Posteingang und Push](/search-and-notifications)).
+
+## Kommentare ausblenden {since=0.12.4}
+
+Brauchst du keine Kommentare, blendest du sie unter **Einstellungen → Darstellung & Sprache → Funktionen** mit dem Schalter **Kommentare** für dich aus ([Funktionen ein- und ausblenden](/settings#funktionen-ein-und-ausblenden)). Anders als bei den übrigen Funktionen verschwindet dann auch Vorhandenes: keine Leiste **Textkommentare (n)**, kein Sprechblasen-Symbol, keine markierten Textstellen, kein Abschnitt **Kommentare** in Einträgen, keine Kommentare auf Whiteboards und kein **Kommentieren** in den Menüs. Benachrichtigungen über Kommentare – auch Erwähnungen in Kommentaren – bekommst du keine mehr. Für alle anderen ändert sich nichts: Sie kommentieren weiter, und ihre Kommentare siehst du, sobald du den Schalter wieder einschaltest.
+
+Haben Admins Kommentare für die ganze Instanz ausgeschaltet ([Kommentare ausschalten](/instance-features#kommentare-ausschalten)), ist der Schalter aus und gesperrt: Dann kommentiert niemand, und Links **Lesen und kommentieren** erlauben nur noch das Lesen. Gespeichert bleibt alles.

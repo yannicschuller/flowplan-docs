@@ -1,5 +1,5 @@
 ---
-keywords: comments, together, live, real time, mention, suggestions
+keywords: comments, together, live, real time, mention, suggestions, hide comments, comments off, disable comments, remove comment bar
 ---
 
 # Collaboration and comments
@@ -109,3 +109,9 @@ In page, record and text comments, in replies and in comments on whiteboards:
 ## Inbox
 
 The **Inbox** in the sidebar collects mentions, comments and replies that concern you ([who hears about comments](/notifications#who-hears-about-comments)), date reminders as well as comments and records from guests. Unread items are marked; a click jumps to the spot – for text comments straight into the thread. You choose which events arrive as push notifications under **Settings → Notifications** (see [Search, inbox and push](/search-and-notifications)).
+
+## Hide comments {since=0.12.4}
+
+If you don't need comments, hide them for yourself with the **Comments** switch under **Settings → Appearance & language → Features** ([Show and hide features](/settings#show-and-hide-features)). Unlike the other features, what exists goes as well: no **Text comments (n)** bar, no speech bubble, no highlighted passages, no **Comments** section in records, no comments on whiteboards and no **Comment** in the menus. You no longer get notifications about comments – mentions in comments included. Nothing changes for anyone else: they keep commenting, and you see their comments as soon as you switch comments on again.
+
+If admins switched comments off for the whole instance ([Switching comments off](/instance-features#switching-comments-off)), the switch is off and locked: then nobody comments, and **Read and comment** links only allow reading. Everything stays stored.

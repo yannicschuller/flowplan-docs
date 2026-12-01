@@ -1,5 +1,5 @@
 ---
-keywords: Funktionen, Module, ausschalten, abschalten, Instanz, Workflows, KI, Lernkarten, Formulare, Hintergrundjobs, Admin
+keywords: Funktionen, Module, ausschalten, abschalten, Instanz, Workflows, KI, Lernkarten, Formulare, Hintergrundjobs, Admin, Kommentare ausschalten, Kommentare deaktivieren, Kommentarfunktion abschalten, keine Kommentare
 ---
 
 # Funktionen dieser Instanz
@@ -27,3 +27,14 @@ Schaltest du die Funktion wieder ein, ist alles wie vorher: Es wurde nichts gel�
 | Weitere Ansichten | Keine neuen Ansichten dieser Arten; vorhandene bleiben, wie sie sind. |
 | Formulare | Alle Formulare sind geschlossen – auch öffentliche – mit dem Hinweis, dass Formulare auf dieser Instanz ausgeschaltet sind; die Ansicht **Formular** zeigt einen Hinweis, Antworten bleiben. |
 | Besprechungen | Nichts wird aufgenommen, transkribiert oder zusammengefasst, Erinnerungen an Besprechungen pausieren. Aufbewahrtes Audio lässt sich weiter löschen und wird nach Ablauf der Aufbewahrung weiter entfernt. |
+
+## Kommentare ausschalten {since=0.12.4}
+
+In derselben Liste steht **Kommentare**. Anders als bei den übrigen Funktionen bleibt Vorhandenes dann nicht zum Lesen sichtbar, sondern verschwindet für alle aus dem Blick:
+
+- Niemand sieht die Leiste **Textkommentare (n)** unter Dokumenten, das Sprechblasen-Symbol mit den Kommentaren der Seite, markierte Textstellen, Kommentare am Rand, den Abschnitt **Kommentare** in Einträgen und Kommentare auf Whiteboards; **Kommentieren** fehlt in allen Menüs und in der Werkzeugleiste.
+- **Der Server nimmt nichts Neues an:** Neue Kommentare, Antworten, Bearbeitungen, Reaktionen und **Erledigen** antworten mit 403 und „Kommentare sind auf dieser Instanz ausgeschaltet.“ – auch über die API. Antworten aus Slack und Kommentare aus der Issue-Synchronisierung werden nicht übernommen, und die Suche findet keine Kommentare.
+- **Freigabelinks:** **Lesen und kommentieren** wird nicht mehr angeboten. Bestehende Links dieser Art erlauben nur noch das Lesen, Gastkommentare sind ausgeblendet; Links zum Bearbeiten bleiben, nur ohne Kommentare.
+- **Gespeichert bleibt alles:** Kommentare, Antworten, Reaktionen und Anhänge erscheinen wieder, sobald du Kommentare einschaltest; bestehende Links erlauben dann wieder das Kommentieren.
+
+Einzelne Personen können Kommentare auch nur für sich ausblenden ([Kommentare ausblenden](/collaboration#kommentare-ausblenden)).

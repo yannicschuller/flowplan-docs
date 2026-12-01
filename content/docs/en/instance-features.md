@@ -1,5 +1,5 @@
 ---
-keywords: features, modules, switch off, disable, instance, workflows, AI, flashcards, forms, background jobs, admin
+keywords: features, modules, switch off, disable, instance, workflows, AI, flashcards, forms, background jobs, admin, comments off, disable comments, turn off comments, no comments
 ---
 
 # Features of this instance
@@ -27,3 +27,14 @@ Switch the feature on again and everything is as before: nothing was deleted or 
 | More view types | No new views of these types; existing ones stay as they are. |
 | Forms | Every form is closed – public ones too – with a notice that forms are switched off on this instance; the **Form** view shows a notice, answers stay. |
 | Meetings | Nothing is recorded, transcribed or summarised, meeting reminders pause. Kept audio can still be deleted and is still removed once its retention ends. |
+
+## Switching comments off {since=0.12.4}
+
+The same list has **Comments**. Unlike the other features, what exists does not stay readable – it goes out of sight for everyone:
+
+- Nobody sees the **Text comments (n)** bar below documents, the speech bubble with the page's comments, highlighted passages, comments in the margin, the **Comments** section of records and comments on whiteboards; **Comment** is gone from every menu and from the toolbar.
+- **The server takes nothing new:** new comments, replies, edits, reactions and **Resolve** answer 403 with "Comments are switched off on this instance." – through the API too. Replies from Slack and comments from the issue sync are not taken over, and the search finds no comments.
+- **Share links:** **Read and comment** is no longer offered. Existing links of that kind only allow reading, and guest comments are hidden; links for editing stay, only without comments.
+- **Everything stays stored:** comments, replies, reactions and attachments come back as soon as you switch comments on; existing links then allow commenting again.
+
+People can also hide comments just for themselves ([Hide comments](/collaboration#hide-comments)).
