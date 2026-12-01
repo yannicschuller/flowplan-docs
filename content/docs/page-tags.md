@@ -1,5 +1,5 @@
 ---
-keywords: Tags, Schlagwörter, Etiketten, Eigenschaften, Alias, Prüfdatum, Besitzer, Wiki
+keywords: Tags, Schlagwörter, Etiketten, Eigenschaften, Alias, Prüfdatum, Besitzer, Wiki, Tags in Datenbanken, Tag-Eigenschaft, Einträge mit Tags
 ---
 
 # Tags, Eigenschaften und Aliasse
@@ -95,6 +95,10 @@ Neue Tags und Eigenschaften gehören **zum Bereich**, in dem du sie anlegst; was
 ### Tag-Ansicht
 
 **Tags** (Etikett-Symbol unten in der Seitenleiste oder `> tags` in der Schnellsuche) zeigt alle Tags mit der Zahl ihrer Seiten und Einträge. Ein Tag öffnet die Liste seiner Seiten, die zuletzt geänderte zuerst, und darunter die **Einträge** aus Datenbanken, deren Mehrfachauswahl die [Tags des Arbeitsbereichs](/database-properties#mehrfachauswahl-mit-den-tags-des-arbeitsbereichs) als Optionen hat (mit Datenbank und Bereich; ein Klick öffnet den Eintrag). Es erscheinen nur Einträge, die du lesen darfst – keine privaten Einträge anderer, keine Eigenschaften, die für dich ausgeblendet sind, nichts hinter einer Journal-PIN oder im Papierkorb. Darüber engst du die Liste mit Text oder weiteren Tags ein („Und: + Angebot“). Ein Tag ist genau dieser Tag: Haben andere Bereiche einen gleichnamigen, nimmt **Auch den gleichnamigen Tag eines anderen Bereichs** dessen Seiten und Einträge dazu. Eigentümer kommen über **Tags verwalten** zu den Einstellungen. Die Ansicht hat eine eigene Adresse (`#tags/<id>`), die du teilen oder als Lesezeichen speichern kannst. In der Suche findet `#Tag` dasselbe, siehe [Nach Tags und Eigenschaften filtern](/search-and-notifications#nach-tags-und-eigenschaften-filtern).
+
+### Tags in Datenbanken
+
+Einträge einer Datenbank können dieselben Tags tragen wie Seiten: Gib einer Mehrfachauswahl die **Tags des Arbeitsbereichs** als Optionen – siehe [Mehrfachauswahl mit den Tags des Arbeitsbereichs](/database-properties#mehrfachauswahl-mit-den-tags-des-arbeitsbereichs). Die Eigenschaften von Einträgen selbst gehören zu einer Datenbank; Eigenschaften, die sich mehrere Datenbanken teilen, gibt es nicht ([Eigenschaften pro Datenbank](/database-properties#eigenschaften-pro-datenbank)).
 
 ### Kopien, Vorlagen und Papierkorb
 
