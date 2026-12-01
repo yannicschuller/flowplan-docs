@@ -19,6 +19,17 @@ If a date needs no time – for example in a form other people fill in – switc
 
 **URL, email and phone** properties show as links in tables, lists, boards, galleries and records: web addresses open in a new tab (shortened to host and path, the full address in the tooltip), email addresses in your mail app, phone numbers in your phone app. To change one, click the pencil next to the link (on hover or via Tab on a computer, always shown on phones) or the empty part of the cell; <kbd>Enter</kbd> saves, <kbd>Esc</kbd> discards. Only `http://` and `https://` addresses, email addresses and phone numbers become links – anything else stays plain text.
 
+### Column header menu {since=0.12.4}
+
+Right-click the header of a column in a table (on touch screens hold it briefly and let go, from the keyboard ++⇧ F10++ or the context menu key) to open its menu:
+
+- **Edit property** – like a click on the header.
+- **Sort ascending**, **Sort descending** – the column becomes the view's first sort, other sorts stay after it.
+- **Hide column** – as under **Configure view**; the title column always stays.
+- **Fit width to content** – as wide as the header and the cells shown right now (between 80 and 800 px). Double-clicking the column's edge does the same. **Fit all columns** does it for every visible column.
+
+What you may not change is left out: sorting, hiding and widths only for whoever may change the view; **Edit property** not in linked databases, whose properties are edited in the source database.
+
 ### Rename and merge options
 
 Records store a select or multi-select value as the option's name. When you rename an option in the property dialog, the dialog lists what changes along with it before saving, for example *Rename “Open” to “To do” in 12 records.*

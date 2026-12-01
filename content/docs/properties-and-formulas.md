@@ -19,6 +19,17 @@ Brauchst du bei einem Datum keine Uhrzeit – etwa in einem Formular, das andere
 
 **URL, E-Mail und Telefon** erscheinen in Tabelle, Liste, Board, Galerie und im Eintrag als Link: Webadressen öffnen sich in einem neuen Tab (gekürzt auf Host und Pfad, die volle Adresse steht im Tooltip), E-Mail-Adressen im Mailprogramm, Telefonnummern in der Telefon-App. Zum Ändern klickst du auf den Stift neben dem Link (am Computer beim Überfahren oder mit der Tab-Taste, am Handy immer sichtbar) oder auf die freie Fläche der Zelle; <kbd>Enter</kbd> speichert, <kbd>Esc</kbd> verwirft. Nur `http://`- und `https://`-Adressen, E-Mail-Adressen und Telefonnummern werden zu Links – alles andere bleibt einfacher Text.
 
+### Menü der Spaltenüberschrift {since=0.12.4}
+
+Ein Rechtsklick auf die Überschrift einer Spalte in der Tabelle (auf Touchscreens kurz halten und loslassen, mit der Tastatur ++⇧ F10++ oder die Kontextmenütaste) öffnet ihr Menü:
+
+- **Eigenschaft bearbeiten** – wie ein Klick auf die Überschrift.
+- **Aufsteigend sortieren**, **Absteigend sortieren** – die Spalte wird die erste Sortierung der Ansicht, weitere bleiben dahinter.
+- **Spalte ausblenden** – wie unter **Ansicht konfigurieren**; die Titelspalte bleibt immer.
+- **Breite an Inhalt anpassen** – so breit wie die Überschrift und die gerade angezeigten Zellen (zwischen 80 und 800 px). Ein Doppelklick auf den Rand der Spalte tut dasselbe. **Alle Spalten anpassen** macht es für alle sichtbaren Spalten.
+
+Was du nicht ändern darfst, fehlt: Sortieren, Ausblenden und Breiten nur, wer die Ansicht ändern darf; **Eigenschaft bearbeiten** nicht in verknüpften Datenbanken, deren Eigenschaften in der Quelldatenbank bearbeitet werden.
+
 ### Optionen umbenennen und zusammenführen
 
 Einträge speichern bei Auswahl und Mehrfachauswahl den Namen der Option. Benennst du im Eigenschaftsdialog eine Option um, listet der Dialog vor dem Speichern, was sich mitändert, etwa *„Offen“ in „Zu erledigen“ umbenennen (12 Einträge).*
