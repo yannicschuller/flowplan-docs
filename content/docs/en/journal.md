@@ -22,9 +22,11 @@ A journal is a page with one sub-page per day. In the morning today's page is re
 
 {since=0.12.3} A day where only [Completed this day](#completed-this-day) lists something counts as empty – unless **Keep days with completed tasks** (off by default) keeps it as a log.
 
-{since=0.10.0} An empty day goes to the [trash](/pages-and-spaces#trash), restorable, without the tasks that moved on. Opening its date again, or a workflow writing into it, brings that day back; a day you deleted yourself stays in the trash.
+{since=0.10.0} An empty day goes to the [trash](/pages-and-spaces#trash), restorable, without the tasks that moved on. Opening its date or a workflow writing into it brings it back; a day you deleted yourself stays there.
 
-{since=0.12.0} Each new day re-checks the last week: empty days go too, unless they hold open tasks or you restored them.
+{since=0.12.0} Each new day re-checks the last week too, except days you restored.
+
+{since=0.12.5} So does a daily check, even if nobody opens the journal; today and yesterday stay.
 
 ### Create the day's page: automatically or on the first write
 
@@ -41,7 +43,7 @@ Every day remembers which version of the template it was created from. A day tha
 
 ### Remove empty days
 
-**Set up journal → Days → Find empty days** lists old days on which nothing was written: only the template, no open tasks of its own, no tracker values or places, no files, comments, sub-pages, favourites, shares or links from other pages, title and icon unchanged (case or spacing do not count). Today stays. Untick what should stay, move the rest with **Move … days to the trash** (restorable). Flowplan itself only removes last week's empty days.
+**Set up journal → Days → Find empty days** lists old days on which nothing was written: only the template, no open tasks of its own, no tracker values or places, no files, comments, sub-pages, favourites, shares or links from other pages, title and icon unchanged (case or spacing do not count). Today stays. Untick what should stay, move the rest with **Move … days to the trash** (restorable).
 
 ## Daily template
 
@@ -121,7 +123,7 @@ The streak, heatmap and tracker history on the journal page and the review of a 
 
 ## PIN lock
 
-Under **Set up journal → Lock**, a PIN of 6 to 8 digits protects the journal (shorter PINs set earlier keep working): days, search, previews and images stay hidden until the PIN is entered. After 15 minutes or with the lock button it locks itself again. After five wrong attempts there is a five-minute pause, after twenty in one day it is over until the next day – across server restarts too. Five wrong PINs from another person notify the journal's creator. Only the person who created the journal and the workspace owners may set or change a PIN. Changing or removing it requires the current PIN – a wrong one counts against the same limits as when unlocking, and after five wrong ones the person who created the journal is notified as well. If the PIN is forgotten, owners can remove it on the lock screen with **Reset PIN**. They confirm it with their password, an authenticator code or a passkey (or a sign-in less than ten minutes old). The reset is recorded in the activity log and the journal's creator is notified. The lock also covers sub-pages of days, databases below the journal (their records, relations, calendar subscriptions and CalDAV) as well as export, the content archive, comments and duplicating – unlock first for those. It protects against glances but is no encryption: whoever has access to the server's backups sees the content.
+Under **Set up journal → Lock**, a PIN of 6 to 8 digits protects the journal (shorter PINs set earlier keep working): days, search, previews and images stay hidden until the PIN is entered. After 15 minutes or with the lock button it locks itself again. After five wrong attempts there is a five-minute pause, after twenty in one day it is over until the next day – across server restarts too. Five wrong PINs from another person notify the journal's creator. Only the person who created the journal and the workspace owners may set or change a PIN. Changing or removing it requires the current PIN – a wrong one counts against the same limits as unlocking, and after five wrong ones the journal's creator is notified as well. If the PIN is forgotten, owners can remove it on the lock screen with **Reset PIN**. They confirm it with their password, an authenticator code or a passkey (or a sign-in less than ten minutes old). The reset is recorded in the activity log and the journal's creator is notified. The lock also covers sub-pages of days, databases below the journal (their records, relations, calendar subscriptions and CalDAV) as well as export, the content archive, comments and duplicating – unlock first for those. It protects against glances but is no encryption: whoever has access to the server's backups sees the content.
 
 A journal with a PIN stays private: setting the PIN revokes every share link and publication of the journal and the pages below it, switches off public forms of its databases and takes the journal out of links and publications of pages above it. The message after locking says how many there were; the security log records it. No new links, publications or public forms can be created for a journal with a PIN – not even while it is unlocked. Sharing or publishing a page above it with its sub-pages leaves the journal out. Forms for members only stay.
 

@@ -27,6 +27,8 @@ Ein Journal ist eine Seite mit einer Unterseite pro Tag. Morgens liegt die heuti
 
 {since=0.12.0} Jeder neue Tag prüft auch die übrigen Tage der letzten Woche: Leere verschwinden ebenso, außer sie haben offene Aufgaben oder du hast sie selbst wiederhergestellt.
 
+{since=0.12.5} Das prüft Flowplan auch einmal täglich, wenn niemand das Journal öffnet. Heute und gestern bleiben.
+
 ### Seite des Tages anlegen: automatisch oder beim ersten Schreiben
 
 Unter **Journal einrichten → Tage** legst du fest, wann die heutige Seite entsteht:
@@ -42,7 +44,7 @@ Jeder Tag merkt sich, aus welcher Fassung der Vorlage er entstanden ist. Ein Tag
 
 ### Leere Tage entfernen
 
-**Journal einrichten → Tage → Leere Tage suchen** listet alte Tage, an denen nichts geschrieben wurde: nur die Vorlage, keine eigenen offenen Aufgaben, keine Tracker-Werte oder Orte, keine Dateien, Kommentare, Unterseiten, Favoriten, Freigaben oder Links von anderen Seiten, Titel und Symbol unverändert (Groß- und Kleinschreibung oder Leerzeichen zählen nicht als Änderung). Heute bleibt immer. Du wählst ab, was bleiben soll, und verschiebst den Rest mit **… Tage in den Papierkorb** – von dort lassen sich Tage wiederherstellen. Von selbst entfernt Flowplan nur leere Tage der Vorwoche.
+**Journal einrichten → Tage → Leere Tage suchen** listet alte Tage, an denen nichts geschrieben wurde: nur die Vorlage, keine eigenen offenen Aufgaben, keine Tracker-Werte oder Orte, keine Dateien, Kommentare, Unterseiten, Favoriten, Freigaben oder Links von anderen Seiten, Titel und Symbol unverändert (Groß- und Kleinschreibung oder Leerzeichen zählen nicht als Änderung). Heute bleibt immer. Du wählst ab, was bleiben soll, und verschiebst den Rest mit **… Tage in den Papierkorb** – von dort lassen sich Tage wiederherstellen.
 
 ## Tagesvorlage
 
