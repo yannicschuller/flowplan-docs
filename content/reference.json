@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@55c3536e",
+  "source": "github.com/yannicschuller/flowplan@80c1d9b5",
   "slash": {
     "groups": {
       "recent": [
@@ -2399,17 +2399,24 @@
     "SPACE_GIT_ALLOW_PRIVATE",
     "SPACE_GIT_EXPORT",
     "TENOR_API_KEY",
+    "TRANSCRIBE_DEFAULT_LIVE",
+    "TRANSCRIBE_DEFAULT_MAX_MINUTES",
+    "TRANSCRIBE_DEFAULT_MINUTES",
     "WEB_PUSH_PRIVATE_KEY",
     "WEB_PUSH_PUBLIC_KEY",
     "WEB_PUSH_SUBJECT",
     "WHISPER_API_KEY",
+    "WHISPER_CONCURRENCY",
     "WHISPER_DIARIZE",
     "WHISPER_LANGUAGE",
     "WHISPER_MAX_MB",
     "WHISPER_MODEL",
     "WHISPER_PROMPT",
+    "WHISPER_PROVIDER",
+    "WHISPER_QUEUE_SECONDS",
     "WHISPER_RESPONSE_FORMAT",
     "WHISPER_TIMEOUT_SECONDS",
+    "WHISPER_UPLOAD_MAX_MB",
     "WHISPER_URL",
     "WHISPER_VAD"
   ]

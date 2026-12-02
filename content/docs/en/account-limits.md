@@ -61,6 +61,18 @@ Old links to **Account & security → Your limits** and **AI → AI quota** lead
 
 Over SCIM: a service with a SCIM token can link an existing account with a confirmed address without creating one – `POST /Users` with `"urn:ietf:params:scim:schemas:extension:flowplan:2.0:User": {"linkExisting": true}` (no matching account: 404) – and then add it to or remove it from a group with `PATCH /Groups/…`. The account's name, address, password and state stay as they are as long as the request does not name them; an account is only deactivated with `"active": false` or `DELETE /Users/…`.
 
+## Transcription minutes {since=0.12.6}
+
+Voice notes, meeting recordings and live transcription count against the person who records: by the length of the audio, per calendar month in UTC. Before sending, Flowplan reserves the length; afterwards the real length counts, and a failed transcription counts nothing. Live windows count their overlap once. Under [Limits per group](#limits-per-group) and per account you set:
+
+- **Transcription (min/month)**: 0 = unlimited.
+- **Longest recording (min)**: the recording dialog and the meeting block stop there; the server refuses longer recordings.
+- **Live transcription**: on or off.
+
+As with storage: the account's own value, else the most generous of its groups, else the defaults above. Admins are not limited. Everyone sees what is left in the recording dialog, in the meeting block and under Settings → Storage & AI. Meeting summaries count against the [AI quotas](/ai) as before.
+
+Example for a hosted instance: Free (defaults) 60 min/month, 30 min per recording, no live; Plus 600 min, 120 min, live; Pro 1,800 min, 120 min, live.
+
 ## Export / import {since=0.11.3}
 
 Under **Limits & retention → Export / import** you set everything for the plans in one go – limits per group, AI quotas, AI models and the defaults – with one JSON file. It is the same format as the billing service's plan import: each side reads its fields and skips the other's (prices, names, descriptions, order, `_ids` …). **AI → Quotas** links here.

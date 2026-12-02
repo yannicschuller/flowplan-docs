@@ -61,6 +61,18 @@ Alte Links auf **Konto & Sicherheit → Deine Grenzen** und **KI → KI-Kontinge
 
 Über SCIM: Ein Dienst mit SCIM-Token kann ein bestehendes Konto mit bestätigter Adresse verknüpfen, ohne es anzulegen – `POST /Users` mit `"urn:ietf:params:scim:schemas:extension:flowplan:2.0:User": {"linkExisting": true}` (ohne passendes Konto: 404) – und es dann per `PATCH /Groups/…` in eine Gruppe aufnehmen oder herausnehmen. Name, Adresse, Passwort und Zustand des Kontos bleiben dabei, wie sie sind, solange die Anfrage sie nicht nennt; deaktiviert wird ein Konto nur mit `"active": false` oder `DELETE /Users/…`.
 
+## Transkriptionsminuten {since=0.12.6}
+
+Sprachnotizen, Besprechungsaufnahmen und Live-Transkription zählen für die Person, die aufnimmt: nach Länge des Audios, je Kalendermonat in UTC. Vor dem Senden reserviert Flowplan die Länge; danach zählt die echte Länge, eine fehlgeschlagene Transkription zählt nichts. Überlappende Live-Fenster zählen einmal. Unter [Grenzen pro Gruppe](#grenzen-pro-gruppe) und je Konto legst du fest:
+
+- **Transkription (Min./Monat)**: 0 = unbegrenzt.
+- **Längste Aufnahme (Min.)**: Aufnahmedialog und Besprechungsblock beenden dort; längere Aufnahmen lehnt der Server ab.
+- **Live-Transkription**: an oder aus.
+
+Wie beim Speicher: der eigene Wert des Kontos, sonst der großzügigste seiner Gruppen, sonst die Standards oben. Für Admins gelten keine Grenzen. Was übrig ist, sieht jede Person im Aufnahmedialog, im Besprechungsblock und unter Einstellungen → Speicher & KI. Zusammenfassungen von Besprechungen zählen wie bisher zu den [KI-Kontingenten](/ai).
+
+Beispiel für eine gehostete Instanz: Free (Standard) 60 Min./Monat, 30 Min. je Aufnahme, ohne Live; Plus 600 Min., 120 Min., Live; Pro 1.800 Min., 120 Min., Live.
+
 ## Export / Import {since=0.11.3}
 
 Unter **Grenzen & Aufbewahrung → Export / Import** stellst du alles für die Tarife auf einmal ein – Grenzen pro Gruppe, KI-Kontingente, KI-Modelle und die Standards – mit einer JSON-Datei. Es ist dasselbe Format wie der Tarif-Import des Abrechnungsdienstes: Jede Seite liest ihre Felder und übergeht die der anderen (Preise, Namen, Beschreibungen, Reihenfolge, `_ids` …). Unter **KI → Kontingente** führt ein Link hierher.
