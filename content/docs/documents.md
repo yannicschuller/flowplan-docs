@@ -37,6 +37,7 @@ Am Zeilenanfang oder nach einem Leerzeichen öffnet `/` das Blockmenü direkt an
 | Whiteboard | `/board` | Whiteboard im Dokument einbetten |
 | Zeichnen | `/zeichnen`, `/draw`, `/handschrift` | Handschrift und Skizzen mit Stift oder Finger ([Handschrift in Dokumenten](/notebooks#handschrift-in-dokumenten)) |
 | Verknüpfte Datenbank | `/db` | Ansicht einer vorhandenen Datenbank |
+| Abfrage, Aufgaben-Abfrage {since=0.12.6} | `/abfrage`, `/aufgaben-abfrage` | Seiten und Einträge einer Sammlung oder eines Filters bzw. Aufgaben, live und mit den Rechten der lesenden Person ([Abfrage-Block](/query-block)) |
 | Spalten | `/spalten` | Zwei oder drei Spalten nebeneinander ([Spalten](#spalten)) |
 | Einbetten | `/embed` | Player für YouTube, Vimeo, Loom, Spotify, Figma, CodePen; sonst Linkkarte |
 | Spoiler | `/spoiler` | Verdeckter Text, per Klick sichtbar |
