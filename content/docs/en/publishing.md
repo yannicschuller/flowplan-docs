@@ -30,6 +30,20 @@ When the **Publish on the web** switch is greyed out, the reason is shown below 
 
 Anyone who has the link can pass it on – a published page is public. To control who sees it, use a link with a [password and expiry date](/sharing#password-and-expiry-date) or [invite people](/sharing#share-a-page-with-a-person).
 
+### Who may share publicly on this instance {since=0.12.6}
+
+The administration can limit public sharing against abuse ([Account limits](/account-limits#public-sharing)): new accounts may then publish, create links in the **Links** tab and make forms public only some days after they were created and with a confirmed e-mail address, and there can be a daily limit of new public links and publications. The share dialog then greys out the switch and **+ New link** and says why – with the date it becomes possible. Sharing with people and members-only forms are not affected.
+
+## Links to other sites {since=0.12.6}
+
+On published and shared pages, public forms and shared records and whiteboards, a click on a link to another site first shows where it leads (“Open link: example.com?”) – the full address included. **Open** opens it in a new tab without passing on where the visitor came from, **Cancel** or <kbd>Esc</kbd> stays. Links within the instance, e-mail addresses and phone numbers open as before. This way nobody lands on a lookalike sign-in page unawares.
+
+## Note under public pages {since=0.12.6}
+
+When the instance links a legal notice or privacy policy, the footer of published and shared pages and public forms also says “Content created by users – the operator is not its author.” It does not appear on the sign-in page.
+
+If the instance has an [own address for public pages](/configuration-storage#own-address-for-public-pages), public links point there; old links keep working and redirect.
+
 ## Light, dark and back to the view {since=0.11.0}
 
 Shared and published pages – [single shared records](/sharing#share-a-single-record) too – have a small sun or moon button at the top right. It cycles through **automatic** (like the visitor's device), **light** and **dark**. The browser remembers the choice on this device, like [Light and dark](/offline-and-apps#light-and-dark) in the app (in local storage under `flowplan-theme`, no cookie). The publisher cannot preset it: without a choice of their own, the page follows the device.

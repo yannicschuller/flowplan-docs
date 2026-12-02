@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@80c1d9b5",
+  "source": "github.com/yannicschuller/flowplan@41a427c7",
   "slash": {
     "groups": {
       "recent": [
@@ -2365,6 +2365,7 @@
     "PG_CLIENT_MAJOR",
     "PLUGIN_ALLOWED_ORIGINS",
     "PRIVACY_URL",
+    "PUBLIC_PAGES_URL",
     "PUID",
     "PUSH_RELAY",
     "PUSH_RELAY_URL",

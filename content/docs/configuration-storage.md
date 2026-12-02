@@ -81,3 +81,45 @@ Details: [Instanz umziehen](/move-instance).
 | `FLOWPLAN_DRAWIO_DIR` | `vendor/drawio` im App-Ordner (Image: `/app/vendor/drawio`) | Ordner der draw.io-Kopie, die Flowplan bei leerem `DRAWIO_URL` unter `/drawio/` ausliefert – nur für eigene Builds, die sie woanders ablegen. {since=0.11.4} |
 | `FLOWPLAN_HIDE_SPONSOR` | `false` | `true` blendet unter **Einstellungen → Über Flowplan** nur den Teil **Flowplan unterstützen ♥** (Link zu GitHub Sponsors) aus. Lizenz und Quellcode bleiben immer sichtbar. In den Apps für iPhone, iPad und Android ist der Link unabhängig davon nie zu sehen; in Browsern und der Desktop-App schon. |
 | `FLOWPLAN_INSTALL_METHOD` | erkannt | Wie diese Instanz installiert ist, für **Für Bug-Report kopieren** unter **Einstellungen → Über Flowplan** (nur Admins, [Fehlersuche](/troubleshooting#was-in-einen-fehlerbericht-gehoert)) {since=0.12.2}: freier Text wie `docker-compose`, `coolify`, `kubernetes`, `helm`, `yunohost`, `casaos` oder `bare-metal`, höchstens 40 Zeichen; Wörter, die wie ein Hostname, eine IP-Adresse, eine URL oder eine E-Mail-Adresse aussehen, fallen weg. Ohne sie erkennt Flowplan Kubernetes, Docker, Podman oder keinen Container. Die `compose.yaml` und das Helm-Chart setzen `docker-compose` und `helm`. |
+
+## Eigene Adresse für öffentliche Seiten {since=0.12.6}
+
+| Variable | Standard | Bedeutung |
+| --- | --- | --- |
+| `PUBLIC_PAGES_URL` | *leer* | Optional: eine zweite Adresse für öffentliche Seiten, z. B. `https://share.example.org` – veröffentlichte Seiten, Links aus dem Reiter **Links**, öffentliche Formulare und **Inhalt melden**. `APP_URL` bleibt die Adresse der App. |
+
+Stellt jemand eine Phishing-Seite auf eine öffentliche Seite, sperren Browser und Filter den Host, auf dem sie liegt. Mit einer eigenen Adresse für öffentliche Seiten ist das dieser Host – nicht die App, in der sich deine Leute anmelden. Beide Adressen erreichen denselben Container; Flowplan unterscheidet sie am Hostnamen. Ist sie gesetzt:
+
+- Jede öffentliche Adresse wird damit gebaut: im Teilen-Dialog, bei Formularlinks und QR-Codes, in Linkvorschauen und Meldungen.
+- Unter der öffentlichen Adresse antworten nur öffentliche Pfade: `/share/…`, `/forms/…`, `/report` und was sie brauchen. Ihre Startseite und jeder Pfad der App (Anmeldung, Einstellungen) leiten zu `APP_URL` weiter; die übrige API antwortet mit 404.
+- Unter der öffentlichen Adresse gibt es keine Anmeldung: Das Sitzungscookie der App wird dort weder gelesen noch gesetzt. Nur das Entsperren passwortgeschützter Links und die Sprache bleiben.
+- Alte `/share/…`-Links und `/report` unter der App-Adresse leiten (308) zur öffentlichen Adresse weiter. Formulare nur für Mitglieder bleiben unter der App-Adresse, die die Sitzung hat; öffentliche ziehen um.
+- **In meinen Arbeitsbereich kopieren** führt zur App-Adresse; **In Flowplan lernen** gibt es dort nicht, wie bei einer eigenen Domain.
+- [Eigene Domains für Veröffentlichungen](/publishing#eigene-domain) funktionieren wie bisher.
+
+::: steps
+
+1. Flowplan auf 0.12.6 oder neuer aktualisieren.
+2. Die öffentliche Domain auf den Server zeigen lassen und im Proxy anlegen, mit demselben Ziel wie die App (unten).
+3. `PUBLIC_PAGES_URL=https://share.example.org` setzen und Flowplan neu starten. `APP_URL` bleibt, wie sie ist.
+4. Einen alten `/share/…`-Link unter der App-Adresse öffnen: Er sollte unter der öffentlichen Adresse landen.
+
+:::
+
+Der Proxy muss den ursprünglichen `Host`-Header weitergeben (Pangolin, Traefik, Caddy und Coolify tun das von selbst; nginx braucht `proxy_set_header Host $host;`). Ohne ihn kann Flowplan die beiden Adressen nicht unterscheiden.
+
+**Coolify:** Im Feld **Domains** der Anwendung beide Adressen mit Komma getrennt eintragen, z. B. `https://app.example.org,https://share.example.org`; Coolify holt für beide Zertifikate. Dann die Variable setzen und neu deployen.
+
+**nginx, Caddy, Traefik:** ein zweiter Server-Block, eine zweite Site oder ein zweiter Router für die öffentliche Domain, der an denselben Container auf Port 3000 weiterleitet, mit eigenem Zertifikat. Caddy: `app.example.org, share.example.org { reverse_proxy flowplan:3000 }`. Traefik: ``Host(`app.example.org`) || Host(`share.example.org`)`` am selben Service.
+
+**Pangolin:**
+
+::: steps
+
+1. Unter **Resources** eine zweite **HTTPS-Ressource** für die öffentliche Domain anlegen, z. B. `share.flowplan.org`.
+2. Als Ziel dieselbe Site und `http://<container>:3000` wie bei der Ressource der App wählen – ohne Match-Pfad, ohne Pfad-Umschreibung.
+3. **Authentifizierung** für sie ausschalten und keine Zugriffsregeln anlegen: Besucher kommen ohne Konto.
+4. DNS: nur nötig, wenn die Domain nicht in Pangolin verwaltet wird – dann auf den Pangolin-Server zeigen lassen.
+5. Keinen eigenen Host-Header setzen, der die öffentliche Domain durch die der App ersetzt: Flowplan braucht die öffentliche Domain im `Host`.
+
+:::

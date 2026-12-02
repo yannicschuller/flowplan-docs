@@ -81,3 +81,45 @@ Details: [Moving an instance](/move-instance).
 | `FLOWPLAN_DRAWIO_DIR` | `vendor/drawio` in the app folder (image: `/app/vendor/drawio`) | Folder of the draw.io copy Flowplan serves under `/drawio/` when `DRAWIO_URL` is empty – only for builds of your own that keep it elsewhere. {since=0.11.4} |
 | `FLOWPLAN_HIDE_SPONSOR` | `false` | `true` hides only the **Support Flowplan ♥** part (link to GitHub Sponsors) under **Settings → About Flowplan**. Licence and source code always stay visible. In the iPhone, iPad and Android apps the link never shows regardless; in browsers and the desktop app it does. |
 | `FLOWPLAN_INSTALL_METHOD` | detected | How this instance is installed, for **Copy for bug report** under **Settings → About Flowplan** (admins only, [Troubleshooting](/troubleshooting#what-to-put-in-a-bug-report)) {since=0.12.2}: free text such as `docker-compose`, `coolify`, `kubernetes`, `helm`, `yunohost`, `casaos` or `bare-metal`, at most 40 characters; words that look like a host name, an IP address, a URL or an e-mail address are dropped. Without it Flowplan detects Kubernetes, Docker, Podman or no container. The `compose.yaml` and the Helm chart set `docker-compose` and `helm`. |
+
+## Own address for public pages {since=0.12.6}
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `PUBLIC_PAGES_URL` | *empty* | Optional: a second address for public pages, e.g. `https://share.example.org` – published pages, links from the **Links** tab, public forms and **Report content**. `APP_URL` stays the address of the app. |
+
+If someone puts a phishing page on a public page, browsers and filters block the host it is on. With an address of its own for public pages that is this host – not the app your people sign in to. Both addresses reach the same container; Flowplan tells them apart by the host name. Once it is set:
+
+- Every public address is built with it: in the share dialog, the form links and QR codes, link previews and reports.
+- On the public address only public paths answer: `/share/…`, `/forms/…`, `/report` and what they need. Its root and every app path (sign-in, settings) redirect to `APP_URL`; the rest of the API answers 404.
+- There is no sign-in on the public address: the app's session cookie is neither read nor set there. Only the unlock of password-protected links and the language are kept.
+- Old `/share/…` links and `/report` on the app address redirect (308) to the public address. Members-only forms stay on the app address, which has the session; public ones move.
+- **Copy to my workspace** leads to the app address; **Study in Flowplan** isn’t offered there, as on a custom domain.
+- [Custom domains for publications](/publishing#custom-domain) work as before.
+
+::: steps
+
+1. Update Flowplan to 0.12.6 or later.
+2. Point the public domain at the server and add it to the proxy, with the same target as the app (below).
+3. Set `PUBLIC_PAGES_URL=https://share.example.org` and restart Flowplan. Leave `APP_URL` as it is.
+4. Open an old `/share/…` link on the app address: it should land on the public address.
+
+:::
+
+The proxy has to pass on the original `Host` header (Pangolin, Traefik, Caddy and Coolify do by default; nginx needs `proxy_set_header Host $host;`). Without it Flowplan can't tell the two addresses apart.
+
+**Coolify:** in the application's **Domains** field, enter both addresses separated by a comma, e.g. `https://app.example.org,https://share.example.org`; Coolify requests certificates for both. Then set the variable and redeploy.
+
+**nginx, Caddy, Traefik:** a second server block, site or router for the public domain that forwards to the same container on port 3000, with its own certificate. Caddy: `app.example.org, share.example.org { reverse_proxy flowplan:3000 }`. Traefik: ``Host(`app.example.org`) || Host(`share.example.org`)`` on the same service.
+
+**Pangolin:**
+
+::: steps
+
+1. Under **Resources**, add a second **HTTPS resource** for the public domain, e.g. `share.flowplan.org`.
+2. As its target choose the same site and `http://<container>:3000` as the app resource – no match path, no path rewrite.
+3. Turn **authentication** off for it and add no access rules: visitors come without an account.
+4. DNS: only needed when the domain isn't managed in Pangolin – then point it at the Pangolin server.
+5. Don't set a custom host header that would replace the public domain with the app's: Flowplan needs the public domain in `Host`.
+
+:::
