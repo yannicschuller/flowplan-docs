@@ -74,8 +74,8 @@ Die Lernen-Ansicht zeigt, was heute noch zu tun ist: **neu**, **in der Lernphase
 - **Heute mehr lernen** gibt dir für heute **+10 neue Karten** oder **+50 Wiederholungen** – am nächsten Lerntag gilt wieder die normale Grenze.
 - **Meine Einstellungen**: eigene Grenzen und eine eigene Behaltensrate für diesen Stapel. Ein leeres Feld übernimmt die Vorgabe des Stapels. Das ändert nichts für andere.
 - {since=0.12.6} **Kartenliste**: jede Karte mit deinem Lernstand ([Kartenaktionen](#kartenliste-und-kartenaktionen)).
-- {since=0.12.6} **Benutzerdefiniert lernen**: vergessene Karten wiederholen, vorausschauend wiederholen, neue Karten vorschauen oder pauken – Vorschau und Pauken ändern deinen Lernstand nie ([Benutzerdefiniert lernen](/flashcards-custom-study)).
-- {since=0.10.0} **Statistik** klappt die [Statistik](#statistik) des Stapels auf, **Karten importieren** öffnet den [Import](/flashcards-import), **Mit KI erstellen** die [KI-Vorschläge](/flashcards-ai), **Exportieren** lädt die Karten als CSV oder Anki-Paket.
+- {since=0.12.6} **[Benutzerdefiniert lernen](/flashcards-custom-study)**: Vergessenes, vorausschauend, Vorschau oder Pauken – die letzten beiden lassen deinen Lernstand unverändert.
+- {since=0.10.0} **Statistik** klappt die [Statistik](/flashcards-optimize#statistik) des Stapels auf, **Karten importieren** öffnet den [Import](/flashcards-import), **Mit KI erstellen** die [KI-Vorschläge](/flashcards-ai), **Exportieren** lädt die Karten als CSV oder Anki-Paket.
 
 ## Lernen im Fokusmodus
 
@@ -101,11 +101,13 @@ Der Fokusmodus füllt den Bildschirm mit einer Karte. {since=0.11.0} Oben stehen
 - {since=0.11.0} Am Ende zeigt eine Zusammenfassung, wie viele Karten du gelernt hast (jede Karte einmal gezählt, dazu wie viele davon neu waren), die Lernzeit, den Anteil „gewusst“ (Gut oder Leicht) und deine Serie. Darunter verteilen sich deine Wertungen auf Nochmal, Schwer, Gut und Leicht, und es steht da, wie viele Karten morgen fällig sind.
 - {since=0.10.0} Sind nur noch Karten in der Lernphase übrig, die erst später wiederkommen, zeigt die Sitzung **Nächste Karte in 25 Min** und lädt sie zur Zeit von selbst. **Früher zeigen** (oder <kbd>Leertaste</kbd>) holt sie sofort.
 
+{since=0.12.6} **Vorlesen und Ton.** Das Lautsprecher-Symbol an Vorder- und Rückseite liest sie vor (ein zweiter Tipp hört auf) – in der Sprache, die die [Stapeloptionen](#stapeloptionen) für die Seite nennen, sonst in der Sprache der Oberfläche. Bei Lücken liest es „…“ statt der Antwort. **Von selbst vorlesen** liest beim Zeigen bzw. Aufdecken. Hat eine Seite Ton (eine Audiodatei im Dokument), spielt ein Pfeil-Knopf ihn noch einmal ab; mit **Ton auf Karten von selbst abspielen** startet er beim Zeigen. Es liest die Sprachausgabe deines Geräts (Web Speech API), auch in der App; fehlt eine passende Stimme, bleibt es eventuell still.
+
 Der Fokusmodus ist vollständig mit Tastatur und Screenreader bedienbar: Die Antwort wird nach dem Aufdecken vorgelesen, jeder Knopf nennt Wertung und nächsten Termin. {since=0.11.0} Beim Aufdecken klappt die Antwort kurz unter der Frage auf; die Frage bleibt an ihrem Platz. Wer in den Einstellungen weniger Bewegung wählt oder sie im System reduziert, sieht keine Animationen.
 
 ## Kartenliste und Kartenaktionen {since=0.12.6}
 
-**Kartenliste** in der Lernen-Ansicht zeigt die Karten des Stapels mit deinem Lernstand: Zustand, Fälligkeit, Intervall und wie oft vergessen. Filtere oder durchsuche sie – {since=0.12.6} auch nach Lernstand, etwa `is:due` oder `prop:lapses>2`, und sortiere per Klick auf eine Spalte ([Suche nach Lernstand](/flashcards-custom-study#suche-nach-lernstand)); jede Zeile hat ein Menü **…**, und eine Aktion wirkt auf alle angehakten Zeilen. **Rückgängig** nimmt die letzte zurück.
+**Kartenliste** in der Lernen-Ansicht zeigt die Karten des Stapels mit deinem Lernstand: Zustand, Fälligkeit, Intervall und wie oft vergessen. Filtere oder durchsuche sie – {since=0.12.6} auch [nach Lernstand](/flashcards-custom-study#suche-nach-lernstand), etwa `is:due` – und sortiere per Klick auf eine Spalte; jede Zeile hat ein Menü **…**, und eine Aktion wirkt auf alle angehakten Zeilen. **Rückgängig** nimmt die letzte zurück.
 
 - **Eintrag bearbeiten** öffnet den Eintrag.
 - **Karteninfo**: Stabilität, Schwierigkeit, Abrufwahrscheinlichkeit und jede Wertung mit Datum.
@@ -129,6 +131,12 @@ Flowplan nutzt **FSRS-6**, das Verfahren, das auch Anki anbietet. Es schätzt f�
 
 **Karten einrichten** enthält die Optionen des Stapels, **Meine Einstellungen** deine eigenen (leer: die des Stapels): Lernschritte (1m 10m, geschrieben wie in Anki), Wiederlernschritte (10m), maximales Intervall, Geschwister zurückstellen und Lernbremsen – eine Karte, die du 8-mal vergessen hast (0: aus), wird in der Kartenliste als **Lernbremse** markiert; mit **Markieren und aussetzen** wird sie auch ausgesetzt.
 
+{since=0.12.6} Dazu kommen:
+
+- **Wiederholungen gleichmäßig verteilen**: Bekommt eine Karte ein Intervall ab 3 Tagen, rückt Flowplan ihr Fälligkeitsdatum um bis zu etwa 5–15 % (höchstens eine Woche) zu Tagen, an denen weniger deiner Karten fällig sind – über alle Stapel. Stabilität und Schwierigkeit bleiben, wie FSRS sie berechnet; der nächste Abstand zählt ab der Wiederholung. Unter den Knöpfen steht das Intervall vor dem Verteilen.
+- **Leichte Tage**: Wochentage, an denen weniger fällig wird (etwa das Wochenende). Mit Verteilen bekommen sie deutlich weniger Karten, ohne rückt eine Karte nur vom leichten Tag weg.
+- **Vorlesen**: die Sprache der Vorder- und der Rückseite, **Von selbst vorlesen** (nichts, Vorderseite, Rückseite, beide Seiten) und **Ton auf Karten von selbst abspielen** – siehe [Lernen im Fokusmodus](#lernen-im-fokusmodus).
+
 ## Alle Stapel: Lernen {since=0.10.0}
 
 **Lernen** unten in der Seitenleiste (oder „Lernen: fällige Karten“ in der Schnellsuche, eine eigene Tastenkombination in den [Tastenkürzeln](/keyboard-shortcuts)) zeigt alle Stapel des Arbeitsbereichs mit dem, was heute noch übrig ist: neu, in der Lernphase, fällig – innerhalb deiner Tagesgrenzen. {since=0.11.0} Oben steht **Heute dran: … Karten** – alle drei zusammen; **fällig** meint nur die Wiederholungen. **Lernen** neben einem Stapel startet ihn, **Alle Stapel lernen** lernt die Stapel nacheinander, jeden mit seinen Grenzen; am Ende eines Stapels geht es mit **Weiter mit …** zum nächsten. Darunter steht die Statistik aller Stapel und oben deine Serie.
@@ -142,21 +150,6 @@ Auf der [Startseite](/first-steps#startseite-anpassen) zeigt das Widget **Fälli
 ## Erinnerung, App und offline {since=0.10.0}
 
 Lernerinnerung, Widget **Karten fällig**, Lernen ohne Verbindung sowie API und MCP: [Lernkarten: Erinnerung, App, offline und API](/flashcards-app).
-
-## Statistik {since=0.10.0}
-
-Die Statistik zeigt nur deine eigenen Zahlen – für einen Stapel (**Statistik** in der Lernen-Ansicht) oder für alle (unter **Lernen**):
-
-| Kennzahl | Bedeutung |
-| --- | --- |
-| Heute | Wertungen, neue Karten, Minuten und Anteil richtig |
-| Serie | Lerntage in Folge bis heute; lernst du heute noch nicht, zählt die Serie bis gestern weiter |
-| Wertungen pro Tag | ein Jahr als Kästchen, je dunkler, desto mehr; als Tabelle pro Monat |
-| Fällig in den nächsten 30 Tagen | Karten je Lerntag; überfällige zählen heute |
-| Wahre Behaltensrate | Anteil der Wiederholungen, die du nicht mit „Nochmal“ bewertet hast, über 7, 30 und 365 Tage – neben deiner Zielrate. {since=0.11.0} Mit weniger als 20 Wiederholungen in 30 Tagen zeigt die Kachel statt einer Zahl **Noch zu wenige Wiederholungen** |
-| Karten nach Zustand | neu, in der Lernphase, jung (unter 21 Tagen im Gedächtnis, also Stabilität unter 21 Tagen), reif (ab 21 Tagen), ausgesetzt |
-
-Tage sind Lerntage (Beginn 04:00). Zu jedem Diagramm gibt es eine Tabelle für Screenreader.
 
 ## Importieren und exportieren {since=0.10.0}
 

@@ -24,7 +24,7 @@ What applies afterwards:
 - Parameters for **this deck** come first, then those for **all decks**, then the defaults. {since=0.11.0} Before all of them come those of a **part of the deck**. Other people keep their own.
 - When you apply, Flowplan works out the stability and difficulty of your cards again from their history, as Anki does. Due dates stay; from the next rating FSRS schedules with the new parameters – offline in the apps as well.
 - **Reset to defaults** in the dialog brings the default parameters back.
-- The deck's [statistics](/flashcards#statistics) name the memory model: the defaults or your parameters, with the date and the number of ratings.
+- The deck's [statistics](#statistics) name the memory model: the defaults or your parameters, with the date and the number of ratings.
 
 ### Parts of a deck {since=0.11.0}
 
@@ -58,6 +58,21 @@ The recommendation resembles Anki's “optimal retention” and its simulator, b
 Flowplan looks for the parameters with which FSRS-6 would have predicted your past ratings best – the same goal as Anki's optimiser, in code of its own without an extra program. Reviews count when they come at least one study day after the one before; reviews on the same day only change the card's state. The parameters stay within the bounds FSRS sets, and a short history moves them only a little from the defaults. The same ratings always give the same parameters. The numbers are similar to Anki's, but not the same.
 
 {since=0.11.0} Like Anki's optimiser (fsrs-rs), Flowplan first estimates the initial stability per first rating (Again, Hard, Good, Easy) from the first review a day or more later, leaving out outliers: very rare intervals and intervals over 100 days (over a year for Easy). Cards with such intervals do not count for the other parameters either. Only then are all parameters fitted together.
+
+## Statistics {since=0.10.0}
+
+The statistics show your own numbers only – for one deck (**Statistics** in the study view) or for all (under **Study**):
+
+| Figure | Meaning |
+| --- | --- |
+| Today | ratings, new cards, minutes and share correct |
+| Streak | study days in a row up to today; if you have not studied yet today, the streak counts on up to yesterday |
+| Ratings per day | a year as squares, the darker the more; as a table per month |
+| Due in the next 30 days | cards per study day; overdue ones count today |
+| True retention | the share of reviews you did not rate “Again”, over 7, 30 and 365 days – next to your target. {since=0.11.0} With fewer than 20 reviews in 30 days the tile shows **Too few reviews yet** instead of a number |
+| Cards by state | new, learning, young (remembered under 21 days, that is stability under 21 days), mature (21 days or more), suspended |
+
+Days are study days (starting at 04:00). Every chart has a table for screen readers.
 
 ## API
 

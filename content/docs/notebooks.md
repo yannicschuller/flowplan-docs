@@ -30,6 +30,8 @@ Ein **Notizbuch** ist eine Seite aus Blättern zum Beschreiben – mit dem Apple
 
 Dazu **A4** oder **Letter**, **Hochformat** oder **Querformat** und **Hell** oder **Dunkel**. Auf dunklem Papier erscheint schwarze Tinte hell, der Textmarker leuchtet.
 
+{since=0.12.6} Weitere Formate: **A5**, **B5**, **Quadratisch**, **Breitbild 16:9** (wie eine Präsentation, im Querformat) und **Eigenes Format** mit Breite und Höhe in Millimetern (etwa 25 bis 1000 mm). Als Papierfarbe gibt es außerdem **Creme**, **Grau**, **Hellblau** und **Hellgrün**; die Linien passen sich der Farbe an. Der PDF-Export übernimmt Format und Farbe. Ältere App-Versionen zeigen ein Blatt in einem neuen Format oder einer neuen Farbe im Papier des Notizbuchs (oder A4, hell).
+
 Das Rollen-Symbol in der Leiste (oder **Papier ändern …** im Menü eines Blatts) öffnet die Auswahl. **Anwenden auf**:
 
 - **Dieses Blatt** – nur das aktuelle Blatt bekommt eigenes Papier;

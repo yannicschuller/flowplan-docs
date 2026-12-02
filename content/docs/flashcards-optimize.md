@@ -24,7 +24,7 @@ Was danach gilt:
 - Parameter für **diesen Stapel** gehen vor, sonst die für **alle Stapel**, sonst die Standardparameter. {since=0.11.0} Noch davor kommen die eines **Teils des Stapels**. Andere Personen behalten ihre eigenen.
 - Mit dem Übernehmen rechnet Flowplan Stabilität und Schwierigkeit deiner Karten aus ihrem Verlauf neu, wie Anki. Fälligkeiten bleiben; ab der nächsten Wertung plant FSRS mit den neuen Parametern – auch offline in den Apps.
 - **Auf Vorgabe zurücksetzen** im Dialog bringt die Standardparameter zurück.
-- Die [Statistik](/flashcards#statistik) des Stapels nennt das Gedächtnismodell: Standard oder deine Parameter, mit Datum und Zahl der Wertungen.
+- Die [Statistik](#statistik) des Stapels nennt das Gedächtnismodell: Standard oder deine Parameter, mit Datum und Zahl der Wertungen.
 
 ### Teile eines Stapels {since=0.11.0}
 
@@ -58,6 +58,21 @@ Die Empfehlung ähnelt Ankis „optimaler Behaltensrate“ und seinem Simulator,
 Flowplan sucht die Parameter, mit denen FSRS-6 deine bisherigen Wertungen am besten vorausgesagt hätte – dasselbe Ziel wie Ankis Optimierer, aber in eigenem Code ohne Zusatzprogramm. Gezählt werden Wiederholungen, die mindestens einen Lerntag nach der vorigen kommen; Wiederholungen am selben Tag verändern nur den Zustand der Karte. Die Parameter bleiben in den Grenzen, die FSRS vorgibt, und ein kurzer Verlauf zieht sie nur wenig von den Standardwerten weg. Dieselben Wertungen ergeben immer dieselben Parameter. Die Zahlen sind ähnlich, aber nicht gleich denen von Anki.
 
 {since=0.11.0} Wie Ankis Optimierer (fsrs-rs) schätzt Flowplan zuerst die Anfangsstabilität je erster Wertung (Nochmal, Schwer, Gut, Leicht) aus der ersten Wiederholung nach mindestens einem Tag, und lässt dabei Ausreißer weg: sehr seltene Abstände und Abstände über 100 Tagen (bei Leicht über einem Jahr). Karten mit solchen Abständen zählen auch für die übrigen Parameter nicht. Erst dann werden alle Parameter gemeinsam angepasst.
+
+## Statistik {since=0.10.0}
+
+Die Statistik zeigt nur deine eigenen Zahlen – für einen Stapel (**Statistik** in der Lernen-Ansicht) oder für alle (unter **Lernen**):
+
+| Kennzahl | Bedeutung |
+| --- | --- |
+| Heute | Wertungen, neue Karten, Minuten und Anteil richtig |
+| Serie | Lerntage in Folge bis heute; lernst du heute noch nicht, zählt die Serie bis gestern weiter |
+| Wertungen pro Tag | ein Jahr als Kästchen, je dunkler, desto mehr; als Tabelle pro Monat |
+| Fällig in den nächsten 30 Tagen | Karten je Lerntag; überfällige zählen heute |
+| Wahre Behaltensrate | Anteil der Wiederholungen, die du nicht mit „Nochmal“ bewertet hast, über 7, 30 und 365 Tage – neben deiner Zielrate. {since=0.11.0} Mit weniger als 20 Wiederholungen in 30 Tagen zeigt die Kachel statt einer Zahl **Noch zu wenige Wiederholungen** |
+| Karten nach Zustand | neu, in der Lernphase, jung (unter 21 Tagen im Gedächtnis, also Stabilität unter 21 Tagen), reif (ab 21 Tagen), ausgesetzt |
+
+Tage sind Lerntage (Beginn 04:00). Zu jedem Diagramm gibt es eine Tabelle für Screenreader.
 
 ## API
 

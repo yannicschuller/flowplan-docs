@@ -75,7 +75,7 @@ The study view shows what is left today: **new**, **learning** and **due**, each
 - **My settings**: your own limits and your own retention for this deck. An empty field takes the deck's default. Nothing changes for others.
 - {since=0.12.6} **Card list**: every card with your own state ([card actions](#card-list-and-card-actions)).
 - {since=0.12.6} **[Custom study](/flashcards-custom-study)**: forgotten cards, review ahead, preview or cram – the last two keep your learning state.
-- {since=0.10.0} **Statistics** opens the deck's [statistics](#statistics), **Import cards** the [import](/flashcards-import), **Create with AI** the [AI suggestions](/flashcards-ai), **Export** downloads the cards as CSV or an Anki package.
+- {since=0.10.0} **Statistics** opens the deck's [statistics](/flashcards-optimize#statistics), **Import cards** the [import](/flashcards-import), **Create with AI** the [AI suggestions](/flashcards-ai), **Export** downloads the cards as CSV or an Anki package.
 
 ## Studying in focus mode
 
@@ -100,6 +100,8 @@ The focus mode fills the screen with one card. {since=0.11.0} At the top are the
 - {since=0.11.0} While you swipe, the card takes the rating's colour and shows the rating large in its middle. On touch devices a line above the buttons recalls the directions: “← Again · ↑ Easy · ↓ Hard · Good →”.
 - {since=0.11.0} At the end a summary shows how many cards you studied (each card counted once, with how many of them were new), the study time, the share known (Good or Easy) and your streak. Below, your ratings spread over Again, Hard, Good and Easy, and how many cards are due tomorrow.
 - {since=0.10.0} When only cards in the learning phase are left that come back later, the session shows **Next card in 25 min** and loads it by itself when it is time. **Show sooner** (or <kbd>Space</kbd>) brings it at once.
+
+{since=0.12.6} **Reading aloud and sound.** The speaker icon on each side reads it aloud in the language the [deck options](#deck-options) give, else the interface language; gaps are read as "…". A side with sound (audio in the document) gets a replay button. Both can start by themselves (deck options). Reading uses the browser's speech output and your device's voices, in the apps too.
 
 The focus mode works fully with the keyboard and a screen reader: the answer is read out after revealing, every button says its rating and the next date. {since=0.11.0} On revealing, the answer briefly folds down below the question; the question stays in its place. If you choose less motion in the settings or reduce it in your system, there are no animations.
 
@@ -129,6 +131,12 @@ Flowplan uses **FSRS-6**, the method Anki offers as well. For every card it esti
 
 **Set up cards** holds the deck's options, **My settings** your own (empty: the deck's): learning steps (1m 10m, written as in Anki), relearning steps (10m), maximum interval, burying siblings, and leeches – a card forgotten 8 times (0: off) is marked a **leech** in the card list; with **Tag and suspend** it is suspended too.
 
+{since=0.12.6} Also:
+
+- **Balance the review load**: an interval of 3 days or more moves by up to about 5–15 % (a week at most) towards days with fewer of your cards due, across all decks. Stability and difficulty stay as FSRS computed them; undo keeps the date.
+- **Easy days**: weekdays on which fewer cards fall due.
+- **Reading aloud**: the language of each side, **Read aloud automatically** and **Play sound on cards automatically**.
+
 ## All decks: Study {since=0.10.0}
 
 **Study** at the bottom of the sidebar (or “Study: due cards” in quick search, a shortcut of your own in the [keyboard shortcuts](/keyboard-shortcuts)) shows all decks of the workspace with what is left today: new, learning, due – within your daily limits. {since=0.11.0} At the top, **Today: … cards** counts all three together; **due** means the reviews only. **Study** next to a deck starts it, **Study all decks** goes through the decks one after the other, each with its limits; at the end of a deck **Continue with …** moves on to the next. Below are the statistics of all decks, at the top your streak.
@@ -142,21 +150,6 @@ On the [home page](/first-steps#customize-your-home-page) the widget **Due cards
 ## Reminder, app and offline {since=0.10.0}
 
 Study reminder, widget **Cards due**, studying without a connection, and API and MCP: [Flashcards: reminder, app, offline and API](/flashcards-app).
-
-## Statistics {since=0.10.0}
-
-The statistics show your own numbers only – for one deck (**Statistics** in the study view) or for all (under **Study**):
-
-| Figure | Meaning |
-| --- | --- |
-| Today | ratings, new cards, minutes and share correct |
-| Streak | study days in a row up to today; if you have not studied yet today, the streak counts on up to yesterday |
-| Ratings per day | a year as squares, the darker the more; as a table per month |
-| Due in the next 30 days | cards per study day; overdue ones count today |
-| True retention | the share of reviews you did not rate “Again”, over 7, 30 and 365 days – next to your target. {since=0.11.0} With fewer than 20 reviews in 30 days the tile shows **Too few reviews yet** instead of a number |
-| Cards by state | new, learning, young (remembered under 21 days, that is stability under 21 days), mature (21 days or more), suspended |
-
-Days are study days (starting at 04:00). Every chart has a table for screen readers.
 
 ## Import and export {since=0.10.0}
 

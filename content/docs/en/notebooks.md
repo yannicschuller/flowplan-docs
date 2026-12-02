@@ -30,6 +30,8 @@ A **notebook** is a page of sheets to write on – with the Apple Pencil, anothe
 
 Plus **A4** or **Letter**, **portrait** or **landscape**, and **light** or **dark**. On dark paper, black ink shows light and the highlighter glows.
 
+{since=0.12.6} More sizes: **A5**, **B5**, **Square**, **Widescreen 16:9** (like a presentation, in landscape) and **Custom size** with width and height in millimetres (about 25 to 1000 mm). Paper also comes in **Cream**, **Grey**, **Light blue** and **Light green**; the lines match the colour. The PDF export keeps size and colour. Older app versions show a sheet in a new size or colour with the notebook's paper (or light A4).
+
 The lines icon in the toolbar (or **Change paper …** in a sheet's menu) opens the choice. **Apply to**:
 
 - **This sheet** – only the current sheet gets its own paper;
