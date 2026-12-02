@@ -1,5 +1,5 @@
 ---
-keywords: Aufgabe, To-do, Checkliste, abhaken, zuweisen, fällig, Meine Aufgaben
+keywords: Aufgabe, To-do, Checkliste, abhaken, zuweisen, fällig, Meine Aufgaben, wiederkehrend, wiederholen, Erinnerung, erinnern
 ---
 
 # Aufgaben in Dokumenten
@@ -46,6 +46,22 @@ Eine Aufgabe hat einen von fünf Status, wie in Obsidian: **Offen** `[ ]`, **In 
 - **In Arbeit** und **Verschoben** zählen als offen: Sie stehen unter **Meine Aufgaben** (mit ihrem Status), in den Widgets der App, bekommen die Erinnerung am Fälligkeitstag und ziehen im Journal auf den nächsten Tag um. **Abgebrochen** zählt als abgeschlossen, aber nicht als erledigt: Die Aufgabe verschwindet aus „Meine Aufgaben“, zieht nicht um und erscheint im Rückblick des Journals nicht bei den erledigten Aufgaben.
 - Abhaken unter **Meine Aufgaben** oder in einem Widget macht eine Aufgabe in Arbeit zu einer erledigten.
 - Ältere Apps und Desktop-Versionen zeigen die Status als abgehakt (erledigt, abgebrochen) oder offen (alle anderen).
+
+## Wiederkehrende Aufgaben {since=0.12.6}
+
+Eine Aufgabe kann sich wiederholen: Klick auf ihren Datums-Chip (oder den Kalender-Knopf in der Werkzeugleiste) und wähle unter **🔁** **Täglich**, **Werktags (Mo–Fr)**, **Wöchentlich**, **Monatlich** oder **Jährlich**. **alle** setzt den Abstand (alle 2 Wochen, alle 3 Tage); eine wöchentliche Regel nimmt die Tage (Mo, Di …), eine monatliche den Tag ihres Datums oder **am letzten Tag** (31. Januar → 28./29. Februar → 31. März). Eine Aufgabe ohne Datum bekommt ihren ersten Tag. Der Chip zeigt dann 🔁, sein Tooltip die Regel.
+
+Hakst du eine wiederkehrende Aufgabe ab, bleibt sie erledigt, und direkt darunter erscheint die nächste – gleicher Text und Unteraufgaben, offen, mit dem nächsten Fälligkeitsdatum. Die Regel wandert zur neuen Aufgabe, Ab- und wieder Anhaken der alten legt also nichts nach. Normalerweise rechnet das nächste Datum ab der Fälligkeit (eine wöchentliche Aufgabe, fällig Montag, erledigt Mittwoch, folgt am nächsten Montag); mit **Ab Erledigung rechnen** ab dem Tag, an dem du sie abgehakt hast (Blumen gießen alle 3 Tage). Ein Rückgängig nimmt beides zurück. Das gilt genauso, wenn du die Aufgabe unter **Meine Aufgaben**, in einem Widget oder aus einer Benachrichtigung abhakst; **Meine Aufgaben** zeigt die neue sofort, mit einem kleinen 🔁. Eine abgebrochene wiederkehrende Aufgabe legt keine nächste an.
+
+**Beim Hinzufügen** unter **Meine Aufgaben** kann die Regel im Text stehen: „Müll rausbringen jeden Montag“, „Miete monatlich am letzten Tag“, „Bericht alle 2 Wochen am Freitag“, „Blumen gießen alle 3 Tage nach Erledigung“, „Zeiten erfassen werktags“ – auch auf Englisch („every monday“, „every weekday“) und Französisch („chaque lundi“). Die Wörter verschwinden aus dem Text; ohne Datum ist die Aufgabe am ersten Tag der Regel fällig. In einer Aufgaben-Datenbank bekommt der Eintrag stattdessen seine [Wiederholung](/databases#wiederkehrende-aufgaben) (Einträge rechnen immer ab ihrem Datum).
+
+In Markdown steht eine Regel wie bei Obsidian Tasks vor dem Datum: `- [ ] Müll 🔁 every week on Monday 📅 2026-12-07`; beim Import bleibt sie erhalten.
+
+## Erinnerungen an Seiten {since=0.12.6}
+
+**⋯ → Erinnern …** im Menü einer Seite (bei einem Eintrag in seinem Menü **⋯** oder im Rechtsklick-Menü der Tabelle) erinnert dich zu einer Zeit deiner Wahl an die Seite: **In 1 Stunde**, **Morgen, 9:00**, **Nächsten Montag, 9:00** oder **Eigene Zeit …** mit Datum und Uhrzeit, in der Zeitzone deines Geräts. Eine Notiz ist optional und steht in der Erinnerung. Zu dieser Minute kommt eine Benachrichtigung der Art **Seiten-Erinnerungen** – im Posteingang, als Push und per E-Mail, wie unter [Benachrichtigungen](/notifications) eingestellt; ein Klick öffnet die Seite.
+
+Erinnerungen gehören nur dir: Niemand sonst sieht sie, und sie stehen nicht in der Aktivität der Seite. **Meine Erinnerungen** oben in **Meine Aufgaben** listet deine offenen, die nächste zuerst – Zeit oder Notiz ändern, Seite öffnen oder löschen. Erinnerungen setzen darf, wer die Seite lesen kann. Kannst du sie zu der Zeit nicht mehr lesen oder liegt die Seite im Papierkorb, verfällt die Erinnerung ungesehen; Erinnerungen an [archivierte Seiten](/archive-and-upkeep) kommen weiter an. Wird die Seite endgültig gelöscht, gehen sie mit. Was liegen bleibt, während der Server nicht läuft, kommt, sobald er wieder läuft.
 
 ## Aufgaben in eine Datenbank verschieben {since=0.11.1}
 

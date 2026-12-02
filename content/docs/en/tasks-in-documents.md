@@ -1,5 +1,5 @@
 ---
-keywords: task, to-do, todo, checklist, check off, assign, due date, my tasks
+keywords: task, to-do, todo, checklist, check off, assign, due date, my tasks, recurring, repeat, reminder, remind me
 ---
 
 # Tasks in documents
@@ -46,6 +46,22 @@ A task has one of five statuses, as in Obsidian: **Open** `[ ]`, **In progress**
 - **In progress** and **Deferred** count as open: they are listed under **My tasks** (with their status) and in the app's widgets, get the reminder on their due date and move on to the next day in a journal. **Cancelled** counts as closed but not as done: the task leaves "My tasks", does not move to the next day and is not listed among the completed tasks in the journal review.
 - Ticking off a task in progress under **My tasks** or in a widget makes it done.
 - Older app and desktop versions show the statuses as ticked (done, cancelled) or open (all others).
+
+## Recurring tasks {since=0.12.6}
+
+A task can repeat: click its date chip (or the calendar button in the toolbar) and choose under **🔁** **Daily**, **Every weekday (Mon–Fri)**, **Weekly**, **Monthly** or **Yearly**. **every** sets the step (every 2 weeks, every 3 days); a weekly rule takes the days (Mo, Tu …), a monthly one the day of its date or **on the last day** (31 January → 28/29 February → 31 March). A task without a date gets its first day. The chip then shows 🔁, its tooltip the rule.
+
+When you tick a recurring task off, it stays done and the next one appears right after it – the same text and subtasks, open, with the next due date. The rule moves on to the new task, so unticking and ticking the old one again adds nothing. Normally the next date counts from the due date (a weekly task due Monday and done on Wednesday follows next Monday); with **Count from completion** it counts from the day you ticked it off (watering plants every 3 days). One undo takes both back. This works the same when you tick the task off under **My tasks**, in a widget or from a notification; **My tasks** shows the new one at once, with a small 🔁. Cancelling a recurring task makes no next one.
+
+**When adding a task** under **My tasks**, the rule can be part of the text: "Take out the bins every monday", "Rent monthly on the last day", "Report every 2 weeks on friday", "Water plants every 3 days when done", "Stand-up every weekday" – in German too ("jeden Montag", "werktags", "alle 2 Wochen", "monatlich am letzten Tag", "nach Erledigung") and French ("chaque lundi", "tous les mois"). The words leave the text; without a date the task is due on the rule's first day. Into a task database the record gets its [repeat](/databases#repeating-tasks) instead (records always count from their date).
+
+In Markdown a rule is written as in Obsidian Tasks, before the date: `- [ ] Bins 🔁 every week on Monday 📅 2026-12-07`; importing such a line keeps it.
+
+## Reminders for pages {since=0.12.6}
+
+**⋯ → Remind me …** in a page's menu (for a record: in its **⋯** menu or the right-click menu in the table) reminds you of the page at a time you choose: **In 1 hour**, **Tomorrow, 9:00**, **Next Monday, 9:00** or **Custom …** with date and time, in your device's time zone. An optional note shows in the reminder. At that minute you get a notification of the kind **Page reminders** – in the inbox, as push and by e-mail as set under [notifications](/notifications); a click opens the page.
+
+Reminders are only yours: nobody else sees them, and they are not in the page's activity. **My reminders** at the top of **My tasks** lists your open ones, soonest first – change the time or note, open the page or delete one. Anyone who can read a page may set reminders on it. If you can no longer read it at that time, or the page is in the trash, the reminder lapses unseen; reminders of [archived pages](/archive-and-upkeep) still arrive. Deleting the page for good removes them. Reminders missed while the server was down arrive as soon as it runs again.
 
 ## Moving tasks to a database {since=0.11.1}
 
