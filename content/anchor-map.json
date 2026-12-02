@@ -238,7 +238,8 @@
 ["api-und-mcp","api-and-mcp","flashcards-app","api-und-mcp","api-and-mcp"],
 ["lueckentext","cloze","flashcards-card-types","lueckentext","cloze"],
 ["antwort-eintippen","type-the-answer","flashcards-card-types","antwort-eintippen","type-the-answer"],
-["multiple-choice","multiple-choice","flashcards-card-types","multiple-choice","multiple-choice"]],"mobile-apps":[
+["multiple-choice","multiple-choice","flashcards-card-types","multiple-choice","multiple-choice"],
+["im-journal","in-the-journal","flashcards-app","im-journal","in-the-journal"]],"mobile-apps":[
 ["instanz-im-eigenen-netz-ohne-https","an-instance-on-your-own-network-without-https","app-network","instanz-im-eigenen-netz-ohne-https","an-instance-on-your-own-network-without-https"],
 ["eigene-zertifikate","own-certificates","app-network","eigene-zertifikate","own-certificates"]],"views":[
 ["abhaengigkeiten-gantt","dependencies-gantt","timeline","abhaengigkeiten-gantt","dependencies-gantt"]],"media-and-files":[

@@ -80,6 +80,8 @@ In einem Dokument `/zeichnen` tippen (auch `/draw`, `/dessin`, `/Handschrift` od
 
 Die Handschrift gehört zum Block und wird beim Zeichnen gespeichert. Für gemeinsames Bearbeiten heißt das: Zeichnen mehrere Personen zugleich im selben Block, werden ihre Striche zusammengeführt statt überschrieben; Text drumherum bearbeitet ihr wie immer gleichzeitig. Kopierte oder duplizierte Blöcke (auch in ein anderes Dokument) nehmen ihre Zeichnung mit und sind danach unabhängig. Rechte, Sperren und Papierkorb gelten wie für das Dokument; auf veröffentlichten Seiten, in geteilten Links und in den Exporten erscheint der Block als Bild.
 
+**In Einträgen** {since=0.12.6}: Auch im Dokument eines Datenbank-Eintrags fügst du mit `/zeichnen` einen Zeichenblock ein. Die Zeichnung gehört zum Eintrag – es gelten seine Rechte, auch [Rechte pro Eintrag](/databases#rechte-pro-eintrag); ein duplizierter Eintrag bekommt eine eigene Kopie, und mit dem Eintrag geht sie in den Papierkorb. Die Suche findet den Eintrag über getippten und erkannten Text. So schreibst du [Lernkarten von Hand](/flashcards-card-types#handschrift-und-notizzettel).
+
 ## Handschrift erkennen (iPhone und iPad)
 
 In der Flowplan-App für iPhone und iPad erkennt das Gerät selbst, was du schreibst – die Striche verlassen das Gerät dafür nicht:
@@ -94,4 +96,4 @@ Im Browser und in der Desktop-App gibt es keine Erkennung; **In Text umwandeln**
 - In [verschlüsselten Bereichen](/encrypted-spaces) gibt es keine Notizbücher und keine Zeichenblöcke.
 - Gesperrte Seiten zeigen die Handschrift, ändern lässt sie sich erst nach dem Entsperren.
 - Die Seiten-Versionen eines Notizbuchs halten nur sein Aussehen; jedes Blatt hat seine eigenen Versionen der Handschrift.
-- Zeichenblöcke gibt es in Dokumenten und Journal-Tagen, nicht in den Dokumenten von Datenbank-Einträgen.
+- Zeichenblöcke gibt es in Dokumenten, Journal-Tagen und {since=0.12.6} in den Dokumenten von Datenbank-Einträgen – höchstens 500 je Dokument oder Eintrag.

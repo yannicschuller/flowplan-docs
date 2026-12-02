@@ -1,10 +1,10 @@
 ---
-keywords: Lernkarten, Kartentypen, Lückentext, Cloze, Antwort eintippen, Multiple Choice, Anki-Lücken, c1, Antwortoptionen
+keywords: Lernkarten, Kartentypen, Lückentext, Cloze, Antwort eintippen, Multiple Choice, Anki-Lücken, c1, Antwortoptionen, Handschrift, Notizzettel, Zeichenfläche, Kanji
 ---
 
 # Lernkarten: Kartentypen
 
-Außer Vorder- und Rückseite kennt Flowplan Lückentext, Antwort eintippen und Multiple Choice – hier, wie du sie schreibst und wie Flowplan sie abfragt. Welcher Typ für einen Eintrag gilt und wie du Stapel anlegst, steht unter [Lernkarten](/flashcards#kartentypen); Bilder lernst du mit der [Bildverdeckung](/flashcards-occlusion).
+Außer Vorder- und Rückseite kennt Flowplan Lückentext, Antwort eintippen und Multiple Choice – hier, wie du sie schreibst und wie Flowplan sie abfragt; dazu handgeschriebene Karten und den Notizzettel. Welcher Typ für einen Eintrag gilt und wie du Stapel anlegst, steht unter [Lernkarten](/flashcards#kartentypen); Bilder lernst du mit der [Bildverdeckung](/flashcards-occlusion).
 
 ## Lückentext
 
@@ -36,3 +36,22 @@ Die Karte zeigt die richtige Antwort (die Rückseite) zwischen falschen. Die fal
 - Wähle mit einem Tipp oder den Tasten <kbd>A</kbd> bis <kbd>E</kbd> (vor dem Aufdecken auch <kbd>1</kbd> bis <kbd>5</kbd>). Richtig schlägt **Gut** vor, falsch **Nochmal**; du kannst anders bewerten.
 - {since=0.11.0} Nach der Wahl trägt die richtige Antwort ✓ „richtig“, eine falsche Wahl ✗ „deine Wahl, falsch“ – nicht nur eine Farbe. Ist die Rückseite nur die richtige Antwort, steht sie nicht noch einmal darunter.
 - Multiple Choice ist leichter als freies Erinnern – gut für den Einstieg; zum Behalten taugen Vorder-/Rückseite und Antwort eintippen mehr.
+
+## Handschrift und Notizzettel {since=0.12.6}
+
+Wie in GoodNotes oder der Zeichenfläche von AnkiMobile lernst du mit der Hand – auf der Karte und beim Antworten.
+
+### Handgeschriebene Karten
+
+Im Dokument eines Eintrags fügst du mit `/zeichnen` einen [Zeichenblock](/notebooks#handschrift-in-dokumenten) ein und schreibst Vorder- oder Rückseite von Hand: ein Kanji, eine Formel, eine Skizze. Nimmt die Karte ihre Seiten aus dem [Dokument](/flashcards#inhalte-aus-dem-dokument), erscheint die Zeichnung im Fokusmodus als Bild – nur lesend, auch offline und auf geteilten Links. Am einfachsten: **Titel als Vorderseite, Dokument als Rückseite** und im Dokument nur der Zeichenblock – dann ist die Antwort die Handschrift. Mit `---` darüber steht auch auf der Vorderseite Handschrift.
+
+- Wo nur Text Platz hat – in der [Kartenliste](/flashcards#kartenliste-und-kartenaktionen), in der Karteninfo –, steht für die Zeichnung **[Handschrift]**.
+- Bei **Antwort eintippen** zählt nur der getippte Text; eine Karte, deren Antwort nur Handschrift ist, wird nicht abgefragt. **Multiple Choice** mit handgeschriebener Antwort fragt Flowplan wie Vorder-/Rückseite ab.
+- Die Zeichnung gehört zum Eintrag: Wer ihn sehen darf, sieht sie; ein duplizierter Eintrag bekommt eine eigene Kopie.
+
+### Notizzettel
+
+<kbd>S</kbd> oder der Stift oben im Fokusmodus legt einen durchsichtigen **Notizzettel** über die Karte. Darauf schreibst du mit Stift, Finger oder Maus – Schriftzeichen üben, eine Rechnung ausprobieren –, bevor du aufdeckst. Die Leiste rechts oben hat **Stift**, **Radierer**, **Notizzettel leeren** und **Schließen**.
+
+- Mit dem Apple Pencil wird die aufgelegte Hand ignoriert; auf dem Telefon schreibt der Finger, und die Karte bewegt sich dabei nicht. Schreiben deckt nie auf und wertet nicht – das tun die Knöpfe und Tasten wie sonst.
+- Der Notizzettel bleibt offen, bis du ihn schließt (<kbd>Esc</kbd> schließt zuerst ihn, dann die Sitzung), ist aber bei jeder neuen Karte leer. Was du schreibst, wird nie gespeichert.

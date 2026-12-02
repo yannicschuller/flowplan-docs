@@ -1,5 +1,5 @@
 ---
-keywords: Link, Erwähnung, @, Backlinks, Wikilink, Blocklink, Graph, Verlinkt von
+keywords: Link, Erwähnung, @, Backlinks, Wikilink, Blocklink, Graph, Verlinkt von, Einbetten, Transklusion
 ---
 
 # Links, Erwähnungen und Graph
@@ -59,6 +59,19 @@ Ein Klick öffnet die Seite (bei einem Eintrag den Eintrag im Dialog), scrollt z
 - Auch wer eine Seite nur lesen darf, kann Links auf ihre Blöcke kopieren.
 - Für **Text links ausrichten** gibt es kein Tastenkürzel mehr (++⌘ ⇧ L++ kopiert jetzt den Blocklink); links ist die Standardausrichtung, die Werkzeugleiste bietet sie weiter an.
 
+## Seiten einbetten {since=0.12.6}
+
+**Seite einbetten** zeigt eine andere Seite oder einen ihrer Abschnitte live im Dokument – wie `![[Notiz]]` in Obsidian. Tippe `/einbetten` (oder wähle im Blockmenü **Block darunter einfügen** und dann **Seite einbetten**), suche die Seite und wähle unter **Abschnitt** **Ganze Seite** oder eine Überschrift; **Einbetten** fügt den Block ein. Schneller geht es mit `![[Titel]]` oder `![[Titel#Überschrift]]` allein in einer Zeile – getippt oder eingefügt: Gibt es ein Dokument mit diesem Titel, wird daraus die Einbettung.
+
+- **Immer aktuell:** Der Block zeigt den Inhalt, wie er gerade ist. Ändert jemand die Quelle, folgt die Einbettung nach wenigen Sekunden, ohne Neuladen.
+- **Ein Abschnitt** reicht von seiner Überschrift bis zur nächsten Überschrift derselben oder einer höheren Ebene. Benennst du die Überschrift um, bleibt der Abschnitt eingebettet.
+- **Nur lesbar:** Bearbeitet wird an der Quelle – ein Klick auf den Kopf mit Titel und Abschnitt oder auf **Öffnen** führt dorthin. Direkt in der Einbettung schreiben geht (noch) nicht.
+- **Rechte:** Jeder sieht den Inhalt mit seinen eigenen Rechten. Wer die Quelle nicht lesen darf, sieht nur **Kein Zugriff** – ohne Titel und Inhalt. Liegt die Quelle im Papierkorb, im Archiv, hinter einer Journal-PIN oder in einem [verschlüsselten Bereich](/encrypted-spaces), steht dort ein Hinweis.
+- **Grenzen:** Einbetten lassen sich Dokumente; gezeigt werden höchstens 300 Blöcke, der Rest steht auf der Seite. Eine Einbettung in einer Einbettung erscheint noch, eine Ebene tiefer nur als Link. Eine Seite, die sich selbst einbettet, zeigt einen Hinweis.
+- **Verlinkt von:** Eine Einbettung zählt als Link auf die Quelle – unter **Verlinkt von** und im Graphen.
+- **Export:** Der Markdown-Export schreibt `![[Titel#Abschnitt]]`, das der Obsidian-Import wieder als Einbettung liest. Word, PDF, EPUB und Drucken enthalten den aktuellen Inhalt.
+- **Veröffentlicht und geteilt:** Auf veröffentlichten Seiten und über Freigabelinks erscheint eine Einbettung nur, wenn derselbe Link die Quelle mit freigibt; sonst bleibt die Stelle leer.
+
 ## Graph der Verlinkungen
 
 Das Netz-Symbol unten in der Seitenleiste (oder `> graph` in der Schnellsuche) zeigt alle Seiten als Punkte und ihre Links als Linien. Datenbank-Einträge erscheinen als eigene Punkte, sobald sie verlinken oder verlinkt sind; ein Klick öffnet den Eintrag. Große Punkte haben viele Verbindungen; Farben unterscheiden Dokumente, Datenbanken, Einträge, Whiteboards und Journale.
@@ -67,7 +80,7 @@ Das Netz-Symbol unten in der Seitenleiste (oder `> graph` in der Schnellsuche) z
 - Überfahren hebt eine Seite und ihre Nachbarn hervor; **Hervorheben** markiert Seiten nach Titel.
 - **Unterseiten verbinden** zeigt zusätzlich die Seitenhierarchie (gestrichelt), **Seiten ohne Verbindung** blendet einzelne Seiten ein oder aus.
 - **Journaltage** steuert die Tage von [Journalen](/journal): **ausblenden**, **je Monat ein Punkt** (Standard; der Punkt sammelt die Links aller Tage des Monats, ein Klick öffnet das Journal) oder **einzeln zeigen**. Die Zeile oben nennt Seiten und Journaltage getrennt.
-- Als Verbindung zählen Links auf Seiten und Einträge (auch aus dem Text eines Eintrags), eingebettete Whiteboards, verknüpfte Datenbanken und synchronisierte Blöcke. Der Graph zeigt nur, was du sehen darfst.
+- Als Verbindung zählen Links auf Seiten und Einträge (auch aus dem Text eines Eintrags), eingebettete Seiten und Whiteboards, verknüpfte Datenbanken und synchronisierte Blöcke. Der Graph zeigt nur, was du sehen darfst.
 
 ## Nicht verlinkte Erwähnungen
 

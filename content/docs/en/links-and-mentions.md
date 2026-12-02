@@ -1,5 +1,5 @@
 ---
-keywords: link, mention, @, backlinks, wikilink, block link, graph, linked from
+keywords: link, mention, @, backlinks, wikilink, block link, graph, linked from, embed, transclusion
 ---
 
 # Links, mentions and the graph
@@ -59,6 +59,19 @@ A click opens the page (for a record, the record in its dialog), scrolls to the 
 - People who may only read a page can copy links to its blocks, too.
 - **Align left** no longer has a keyboard shortcut (++⌘ ⇧ L++ now copies the block link); left is the default alignment and stays in the toolbar.
 
+## Embedding pages {since=0.12.6}
+
+**Embed page** shows another page or one of its sections live in a document – like `![[Note]]` in Obsidian. Type `/embed` (or choose **Add block below** in the block menu and then **Embed page**), search for the page and choose **Whole page** or a heading under **Section**; **Embed** inserts the block. It is quicker with `![[Title]]` or `![[Title#Heading]]` alone on a line – typed or pasted: when there is a document of that title, it becomes the embed.
+
+- **Always current:** the block shows the content as it is right now. When someone changes the source, the embed follows within seconds, without reloading.
+- **A section** runs from its heading to the next heading of the same or a higher level. Renaming the heading keeps the section embedded.
+- **Read-only:** you edit at the source – a click on the header with title and section, or on **Open**, takes you there. Writing directly in the embed is not possible (yet).
+- **Permissions:** everyone sees the content with their own permissions. Whoever may not read the source sees only **No access** – no title, no content. When the source is in the trash or the archive, behind a journal PIN or in an [encrypted space](/encrypted-spaces), a note says so.
+- **Limits:** documents can be embedded; at most 300 blocks are shown, the rest is on the page. An embed inside an embed still shows, one level deeper only as a link. A page that embeds itself shows a note.
+- **Linked from:** an embed counts as a link to its source – under **Linked from** and in the graph.
+- **Export:** the Markdown export writes `![[Title#Section]]`, which the Obsidian import reads back as an embed. Word, PDF, EPUB and printing contain the current content.
+- **Published and shared:** on published pages and through share links an embed only appears when the same link also shares the source; otherwise the spot stays empty.
+
 ## Graph of links
 
 The network icon at the bottom of the sidebar (or `> graph` in the quick search) shows all pages as dots and their links as lines. Database records appear as dots of their own once they link or are linked; a click opens the record. Large dots have many connections; colours tell documents, databases, records, whiteboards and journals apart.
@@ -67,7 +80,7 @@ The network icon at the bottom of the sidebar (or `> graph` in the quick search)
 - Hovering highlights a page and its neighbours; **Highlight** marks pages by title.
 - **Connect sub-pages** also shows the page hierarchy (dashed), **Pages without links** shows or hides single pages.
 - **Journal days** controls the days of [journals](/journal): **hide**, **one dot per month** (default; the dot gathers the links of all days of the month, a click opens the journal) or **show each day**. The line at the top counts pages and journal days separately.
-- Links to pages and records (also from a record's text), embedded whiteboards, linked databases and synced blocks count as connections. The graph only shows what you may see.
+- Links to pages and records (also from a record's text), embedded pages and whiteboards, linked databases and synced blocks count as connections. The graph only shows what you may see.
 
 ## Unlinked mentions
 

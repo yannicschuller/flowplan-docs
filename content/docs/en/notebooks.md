@@ -80,6 +80,8 @@ Type `/draw` in a document (also `/zeichnen`, `/dessin`, `/handwriting` or `/ske
 
 The handwriting belongs to the block and is saved as you draw. For working together this means: when several people draw in the same block at once, their strokes are merged instead of overwritten; the text around it you edit together as always. Copied or duplicated blocks (also into another document) take their drawing along and are independent afterwards. Permissions, locking and the trash work as for the document; on published pages, in share links and in exports the block shows as a picture.
 
+**In records** {since=0.12.6}: a database record's document takes a drawing block with `/draw` too. The drawing belongs to the record – its permissions apply, [permissions per record](/databases#permissions-per-record) included; a duplicated record gets its own copy, and the drawing goes to the trash with the record. Search finds the record by typed and recognised text. This is how you write [flashcards by hand](/flashcards-card-types#handwriting-and-scratchpad).
+
 ## Recognising handwriting (iPhone and iPad)
 
 In the Flowplan app for iPhone and iPad the device itself recognises what you write – the strokes do not leave the device for this:
@@ -94,4 +96,4 @@ In the browser and the desktop app there is no recognition; **Convert to text** 
 - [Encrypted spaces](/encrypted-spaces) have no notebooks and no drawing blocks.
 - Locked pages show the handwriting; it can be changed after unlocking.
 - A notebook's page versions only hold its appearance; each sheet has its own versions of the handwriting.
-- Drawing blocks exist in documents and journal days, not in the documents of database records.
+- Drawing blocks exist in documents, journal days and {since=0.12.6} the documents of database records – at most 500 per document or record.

@@ -44,6 +44,8 @@ Einrichten darf, wer die Datenbank bearbeiten darf. Änderst du die Zuordnung sp
 
 Für Bilder, Formeln, Code oder längere Antworten nimmst du das Dokument des Eintrags. Die einfachste Form: **Titel als Vorderseite, Dokument als Rückseite**. Brauchst du auch auf der Vorderseite mehr als einen Satz, teile das Dokument mit einer horizontalen Linie – `---` tippen, wie beim [Präsentieren](/reading-and-presenting). Alles über der ersten Linie ist die Frage, alles darunter die Antwort. Ohne Linie ist das ganze Dokument die Antwort.
 
+{since=0.12.6} Auch Handschrift geht: Ein [Zeichenblock](/notebooks#handschrift-in-dokumenten) im Dokument erscheint auf der Karte als Bild – etwa ein Kanji als Antwort ([Handschrift und Notizzettel](/flashcards-card-types#handschrift-und-notizzettel)).
+
 ## Kartentypen {since=0.10.0}
 
 | Kartentyp | So fragt Flowplan | Karten je Eintrag |
@@ -91,6 +93,7 @@ Der Fokusmodus füllt den Bildschirm mit einer Karte. {since=0.11.0} Oben stehen
 
 - <kbd>Z</kbd> (oder ++⌘/Strg Z++) macht die letzte Wertung rückgängig; die Karte kommt unbewertet zurück. Das geht für die letzten Wertungen der Sitzung, höchstens 24 Stunden zurück.
 - <kbd>H</kbd> zeigt den Hinweis, <kbd>Esc</kbd> beendet die Sitzung.
+- {since=0.12.6} <kbd>S</kbd> oder der Stift oben öffnet den **Notizzettel** über der Karte: mit Stift oder Finger schreiben, bei der nächsten Karte ist er leer ([Notizzettel](/flashcards-card-types#notizzettel)).
 - {since=0.12.6} **…** über der Karte enthält die [Kartenaktionen](#kartenliste-und-kartenaktionen), mit den Tasten von Anki: <kbd>-</kbd> zurückstellen, <kbd>@</kbd> aussetzen, ++⌘/Strg 1++ bis ++⌘/Strg 4++ markieren, <kbd>I</kbd> Karteninfo, <kbd>E</kbd> Eintrag öffnen. <kbd>Z</kbd> macht auch sie rückgängig. Sie brauchen eine Verbindung.
 - **Wischen** auf Telefon und Tablet geht erst nach dem Aufdecken. Eine Geste, die am Bildschirmrand (24 Pixel) beginnt, gehört dem System oder der App – etwa „Zurück“ – und bewegt die Karte nicht. Die Knöpfe sind immer da.
 - {since=0.11.0} Beim Wischen färbt sich die Karte in der Farbe der Wertung und zeigt sie groß in der Mitte. Auf Touch-Geräten erinnert eine Zeile über den Knöpfen an die Richtungen: „← Nochmal · ↑ Leicht · ↓ Schwer · Gut →“.
@@ -153,10 +156,6 @@ Die Statistik zeigt nur deine eigenen Zahlen – für einen Stapel (**Statistik*
 | Karten nach Zustand | neu, in der Lernphase, jung (unter 21 Tagen im Gedächtnis, also Stabilität unter 21 Tagen), reif (ab 21 Tagen), ausgesetzt |
 
 Tage sind Lerntage (Beginn 04:00). Zu jedem Diagramm gibt es eine Tabelle für Screenreader.
-
-## Im Journal {since=0.10.0}
-
-Unter jedem Journaltag steht bei [An diesem Tag erledigt](/journal#an-diesem-tag-erledigt) eine Zeile je Stapel, in dem du an diesem Tag gelernt hast, etwa **32 Karten gelernt** in Spanisch A1 – mit Uhrzeit der letzten Wertung und Link zum Stapel. Das Journal zählt nach dem **Kalendertag** in deiner Zeitzone wie alle seine Einträge, nicht nach dem Lerntag: Wer um 01:30 lernt, findet die Zeile am neuen Tag, die Statistik zählt die Karten noch zum Vortag. Die Zeile gehört immer dir – auch bei **Alle** sieht niemand, was andere gelernt haben. Ein Tag, an dem du nur gelernt hast, ist nicht leer und bleibt.
 
 ## Importieren und exportieren {since=0.10.0}
 

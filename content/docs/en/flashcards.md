@@ -44,6 +44,8 @@ Anyone who may edit the database may set up its cards. If you change the mapping
 
 For images, formulas, code or longer answers, use the record's document. The simplest form: **title as the front, document as the back**. If the front needs more than a sentence too, split the document with a horizontal line – type `---`, as for [presenting](/reading-and-presenting). Everything above the first line is the question, everything below it the answer. Without a line, the whole document is the answer.
 
+{since=0.12.6} Handwriting works too: a [drawing block](/notebooks#handwriting-in-documents) in the document shows on the card as a picture – a Kanji as the answer, say ([Handwriting and scratchpad](/flashcards-card-types#handwriting-and-scratchpad)).
+
 ## Card types {since=0.10.0}
 
 | Card type | How Flowplan asks | Cards per record |
@@ -91,6 +93,7 @@ The focus mode fills the screen with one card. {since=0.11.0} At the top are the
 
 - <kbd>Z</kbd> (or ++⌘/Ctrl Z++) undoes the last rating; the card comes back unrated. This works for the last ratings of the session, at most 24 hours back.
 - <kbd>H</kbd> shows the hint, <kbd>Esc</kbd> ends the session.
+- {since=0.12.6} <kbd>S</kbd> or the pencil at the top opens the **Scratchpad** over the card: write with a pen or finger; it is blank again with the next card ([Scratchpad](/flashcards-card-types#scratchpad)).
 - {since=0.12.6} **…** above the card holds the [card actions](#card-list-and-card-actions), with Anki's keys: <kbd>-</kbd> bury, <kbd>@</kbd> suspend, ++⌘/Ctrl 1++ to ++⌘/Ctrl 4++ flag, <kbd>I</kbd> card info, <kbd>E</kbd> open the record. <kbd>Z</kbd> undoes them too. They need a connection.
 - **Swiping** on phones and tablets works after revealing. A gesture that starts at the edge of the screen (24 pixels) belongs to the system or the app – such as “back” – and does not move the card. The buttons are always there.
 - {since=0.11.0} While you swipe, the card takes the rating's colour and shows the rating large in its middle. On touch devices a line above the buttons recalls the directions: “← Again · ↑ Easy · ↓ Hard · Good →”.
@@ -153,10 +156,6 @@ The statistics show your own numbers only – for one deck (**Statistics** in th
 | Cards by state | new, learning, young (remembered under 21 days, that is stability under 21 days), mature (21 days or more), suspended |
 
 Days are study days (starting at 04:00). Every chart has a table for screen readers.
-
-## In the journal {since=0.10.0}
-
-Below every journal day, [Completed this day](/journal#completed-this-day) has one line per deck you studied that day, such as **Studied 32 cards** in Spanish A1 – with the time of the last rating and a link to the deck. The journal counts by the **calendar day** in your time zone like all its entries, not by the study day: study at 01:30 and the line is on the new day, while the statistics still count the cards for the day before. The line is always yours – under **All** too, nobody sees what others studied. A day on which you only studied is not empty and stays.
 
 ## Import and export {since=0.10.0}
 

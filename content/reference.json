@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@fa5612b7",
+  "source": "github.com/yannicschuller/flowplan@d8626359",
   "slash": {
     "groups": {
       "recent": [
@@ -844,10 +844,6 @@
         "description": [
           "Handschrift und Skizzen mit Stift oder Finger",
           "Handwriting and sketches with a pen or finger"
-        ],
-        "note": [
-          "Nicht in Einträgen einer Datenbank",
-          "Not in database records"
         ]
       },
       {
@@ -909,6 +905,29 @@
         "description": [
           "Aufnehmen und als Text einfügen",
           "Record and insert as text"
+        ]
+      },
+      {
+        "id": "page-embed",
+        "group": "advanced",
+        "name": [
+          "Seite einbetten",
+          "Embed page"
+        ],
+        "keywords": [
+          "einbetten",
+          "embed",
+          "transclusion",
+          "transklusion",
+          "seite",
+          "page",
+          "abschnitt",
+          "section",
+          "![["
+        ],
+        "description": [
+          "Eine andere Seite oder einen Abschnitt live zeigen",
+          "Show another page or a section, live"
         ]
       },
       {
