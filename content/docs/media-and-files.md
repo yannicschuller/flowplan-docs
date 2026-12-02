@@ -70,6 +70,12 @@ Wer die Seite des PDFs bearbeiten darf, schreibt sofort darauf: Es sind dieselbe
 
 **Bereich übernehmen:** Mit **Bereich** umfährst du einen Teil einer Seite (oder ziehst schräg darüber für ein Rechteck). **Einfügen** setzt ihn als Bild in das Dokument oder Notizbuch, in dem du zuletzt gearbeitet hast; du kannst den Bereich auch dorthin ziehen. Das Bild wird scharf aus der PDF-Seite erzeugt und wie jedes Bild hochgeladen. Darunter steht „Name.pdf, S. 3“ – ein Klick darauf öffnet das PDF im Seitenfenster an genau dieser Seite.
 
+### Links und Inhaltsverzeichnis in PDFs {since=0.12.6}
+
+Links in einem PDF funktionieren im PDF-Viewer und im Seitenfenster – praktisch bei digitalen Planern und Lehrbüchern. Ein Link auf eine andere Stelle im PDF springt zu dieser Seite. Ein Link auf eine Website oder eine E-Mail-Adresse fragt erst **Link öffnen: example.com?**; **Öffnen** öffnet ihn in einem neuen Tab, **Abbrechen** bleibt hier. Angeboten werden nur Webadressen (http, https) und E-Mail-Links – Skripte, Links auf Dateien deines Geräts und andere Arten von Links in einem PDF werden ignoriert. Während du anmerkst, gehört die Seite dem Stift und Links reagieren nicht; im Seitenfenster funktionieren sie, wenn weder **Anmerken** noch **Bereich** an ist.
+
+Hat das PDF ein Inhaltsverzeichnis (Lesezeichen), zeigt **Inhalt** es an (das Listensymbol in der Leiste des Viewers, die Schaltfläche **Inhalt** im Seitenfenster), verschachtelt wie im PDF; ein Tipp springt zum Kapitel, das Kapitel der aktuellen Seite ist hervorgehoben.
+
 ### Dateien ansehen
 
 3D- und CAD-Dateien, 2D-Zeichnungen, HTML-Dateien, Tabellen, Präsentationen und Textdokumente öffnen sich in einer eigenen Vorschau – siehe [Dateien ansehen](/file-previews).

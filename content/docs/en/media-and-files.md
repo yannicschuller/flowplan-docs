@@ -70,6 +70,12 @@ If you may edit the PDF's page, you write on it right away: these are the same a
 
 **Taking a region:** with **Region** you draw around part of a page (or drag across it for a rectangle). **Insert** puts it as a picture into the document or notebook you worked in last; you can also drag the region there. The picture is drawn sharply from the PDF page and uploaded like any image. Below it, “Name.pdf, p. 3” opens the PDF in the side panel at exactly that page.
 
+### Links and contents in PDFs {since=0.12.6}
+
+Links in a PDF work in the PDF viewer and in the side panel – handy for digital planners and textbooks. A link to another place in the PDF jumps to that page. A link to a website or an email address first asks **Open link: example.com?**; **Open** opens it in a new tab, **Cancel** stays. Only web addresses (http, https) and email links are offered – scripts, links to files on your device and other kinds of links in a PDF are ignored. While you annotate, the pen has the page and links take no taps; in the side panel they work when neither **Annotate** nor **Region** is on.
+
+If the PDF has a table of contents (outline), **Contents** (the list icon in the viewer's bar, the **Contents** button in the side panel) shows it, nested as in the PDF; a tap jumps to the chapter, and the chapter of the page you are on is highlighted.
+
 ### File previews
 
 3D and CAD files, 2D drawings, HTML files, spreadsheets, presentations and text documents open in a preview of their own – see [File previews](/file-previews).

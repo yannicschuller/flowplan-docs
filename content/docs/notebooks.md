@@ -52,7 +52,9 @@ Neben den festen Breiten stellt der Regler-Knopf die Strichstärke frei ein, mit
 
 **PDF als Anhang** {since=0.11.0}: Im Dialog **PDF einfügen** wählst du **Als Blätter** (wie bisher) oder **Als Anhang**. Ein Anhang bleibt ein ganzes PDF und wird kein Blatt: Er steht in der Leiste **Anhänge** über den Blättern und öffnet sich mit einem Tipp im [Seitenfenster](/media-and-files#pdf-im-seitenfenster) neben deinen Blättern – zum Lesen, Anmerken und Übernehmen von Bereichen, die als Bild mit Link zur PDF-Seite auf dem Blatt landen. Das **×** am Anhang nimmt ihn aus der Leiste; die Datei bleibt an der Seite.
 
-Alle Werkzeuge im Einzelnen – Tastenkürzel, Lieblingsstifte, Formen und Lineal, Lasso, Handschrift in Text, Bilder und Sticker, Audio – stehen unter [Werkzeuge im Notizbuch](/notebook-tools).
+Alle Werkzeuge im Einzelnen
+
+**Links und Inhaltsverzeichnis des PDFs** {since=0.12.6}: Links in einem importierten PDF funktionieren auf seinen Blättern weiter. Ein Link auf eine andere Seite des PDFs springt zum Blatt dieser Seite; ein Link auf eine Website oder eine E-Mail-Adresse fragt erst nach (**Link öffnen: example.com?**). Damit Links beim Schreiben nicht stören, reagieren sie nur, wenn kein Schreibwerkzeug in der Hand ist – mit dem **Lasso** oder dem **Laserpointer**, und für Leser des Notizbuchs immer; mit jedem anderen Werkzeug wirkt ein Tipp wie gewohnt auf dem Blatt. Hat das PDF ein Inhaltsverzeichnis, wird es beim Einfügen zum Inhalt des Notizbuchs: Seine Kapitel stehen im Reiter **Inhalt** der Seitenübersicht, auf den Blättern ihrer Seiten und in Blattreihenfolge zwischen deinen eigenen Kapiteln. – Tastenkürzel, Lieblingsstifte, Formen und Lineal, Lasso, Handschrift in Text, Bilder und Sticker, Audio – stehen unter [Werkzeuge im Notizbuch](/notebook-tools).
 
 ## Seitenübersicht
 

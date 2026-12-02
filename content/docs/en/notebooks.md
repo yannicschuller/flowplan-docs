@@ -52,7 +52,9 @@ With 'Insert PDF …' (in the plus menu or under 'More actions') you add a PDF t
 
 **PDF as an attachment** {since=0.11.0}: in the **Insert PDF** dialog you choose **As sheets** (as before) or **As an attachment**. An attachment stays a whole PDF and does not become a sheet: it sits in the **Attachments** strip above the sheets and opens with a tap in the [side panel](/media-and-files#pdf-in-the-side-panel) beside your sheets – to read, annotate and take regions from, which land on the sheet as a picture with a link to the PDF page. The **×** on an attachment takes it off the strip; the file stays on the page.
 
-Every tool in detail – keyboard shortcuts, favourite pens, shapes and ruler, lasso, handwriting to text, pictures and stickers, audio – is under [Notebook tools](/notebook-tools).
+Every tool in detail
+
+**Links and contents of the PDF** {since=0.12.6}: links in an imported PDF keep working on its sheets. A link to another page of the PDF jumps to the sheet made from that page; a link to a website or an email address asks first (**Open link: example.com?**). So that links don't get in the way of writing, they react only when no writing tool is in hand – with the **Lasso** or the **Laser pointer**, and always for readers of the notebook; with any other tool a tap works on the sheet as usual. If the PDF has a table of contents, it becomes the notebook's contents when you insert the PDF: its chapters appear in the **Contents** tab of the page overview, on the sheets of their pages and among your own chapters in sheet order. – keyboard shortcuts, favourite pens, shapes and ruler, lasso, handwriting to text, pictures and stickers, audio – is under [Notebook tools](/notebook-tools).
 
 ## Page overview
 
