@@ -50,7 +50,7 @@ The `…` menu at the top right of every page is grouped in sections – **Appea
 
 Clicking a page's icon also opens the picker for an emoji, an icon or your own picture; **Add cover** appears when the pointer is over the title (always on a phone). If you prefer the icon small next to the title rather than large above it, choose **Next to the title** under **Settings → Appearance & language → Page icon** – **Add cover** then sits in a narrow row above the title. The icon size you choose (small, medium, large) applies to the view above the title; next to the title the icon is as high as a line of the title.
 
-**Removing old cover images**: a cover you replaced or removed stays as an image of the page and can still be chosen under **Change cover → Existing image**. Images that nothing in the workspace uses any more – no page, record, whiteboard or comment – carry the **Not used** badge there and a **Remove** button. After a confirmation the image goes to the [trash](#trash) under **Deleted files**, from where you can restore it – just like deleting in [Media](/media-and-files#deleting-media), with the same rights: whoever may edit the page, not readers and guests. The current cover and images still in use cannot be removed there. [Encrypted spaces](/encrypted-spaces) have neither covers nor this badge. {since=0.11.0}
+**Removing old cover images**: a cover you replaced or removed stays selectable under **Change cover → Existing image**. Images that nothing in the workspace uses any more – no page, record, whiteboard or comment – carry the **Not used** badge there and a **Remove** button. After a confirmation the image goes to the [trash](#trash) under **Deleted files**, from where you can restore it – as in [Media](/media-and-files#deleting-media), for whoever may edit the page. The current cover and images still in use cannot be removed there. [Encrypted spaces](/encrypted-spaces) have neither covers nor this badge. {since=0.11.0}
 
 **On a phone** a page's top bar holds only ☰ (sidebar), the title – fully readable, long titles wrap – and `⋯`. **Follow** (bell), **Favourite** (star) and **Share** sit at the top of the `⋯` menu with their state, **Reading mode** below them. The comments button shows in the bar only when the page has open comments, with their count; otherwise **Comments** is in the menu. The cloud for the saving state appears only when there is something to report: offline, while changes are on their way, or after an error.
 
@@ -86,8 +86,9 @@ The star in the header (on a phone **Favourite** in the `⋯` menu) puts a page 
 
 Via `…` next to a space → **Edit space …** or **Settings → Spaces**:
 
-- rename it, give it an emoji or an icon from the icon library {since=0.12.4} and one of nine colours, or an image of your own: **Upload image** next to **Choose icon** crops a PNG, JPEG, WebP or GIF to a small square (as for the workspace image); only people who can see the space receive it, and **Remove** goes back to the default folder icon,
+- rename it, give it an emoji or an icon from the icon library {since=0.12.4} and one of nine colours, or an image of your own: **Upload image** next to **Choose icon** crops a PNG, JPEG, WebP or GIF to a small square; only people who can see the space receive it, and **Remove** goes back to the default folder icon,
 - switch the visibility between open (all members) and private,
+- **Who has access** (workspace owners): add, change or remove the permissions of [groups](/workspaces-and-permissions#groups) and people, {since=0.12.6}
 - **Duplicate space**: an independent copy of all active pages, records and attachments; comments, versions and shares are not copied,
 - **Git export** (only for the owner of the space, when the administration has switched it on): push the space into a Git repository daily or weekly, see [Git export of a space](/markdown-git-export#git-export-of-a-space),
 - move it to the trash. The last active space stays until there is another one.

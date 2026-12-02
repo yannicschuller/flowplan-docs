@@ -68,6 +68,10 @@ Guests are people outside the team, such as customers or freelancers. They only 
 
 **Settings → Groups & permissions**: under **Groups** create a group such as "Design" or "Sales" and tick members with **Manage** (with a search when there are many). Under **Access to spaces** set each space's visibility and below it **View** or **Edit** per group; single pages get a group through **Share**. New members of a group get its permissions right away. Only someone who can see a private space can make it visible or give groups rights on it – owners included (see [How permissions work together](#how-permissions-work-together)). {since=0.11.5}
 
+**Rename and delete:** in a group's dialog (**Manage**) change its name with **Rename**. Shares, space permissions, SSO mappings, AI rules and limits belong to the group itself and keep applying; only an exported [limits file](/account-limits) still names the group by its old name – export it again. **Delete group …** first shows where the group is used – access to spaces, shares of pages and databases, permissions on records, property visibility, SSO mappings, the instance's AI rules and limits – and asks to confirm. What the group granted goes; people keep the access they have in other ways. Properties only this group could see are then visible to the database's owners only. Groups from SCIM, LDAP or SSO – such as the billing service's plan groups – are not workspace groups and cannot be renamed or deleted here: they are managed where they come from. {since=0.12.6}
+
+Who has extra permissions in a space can also be seen and changed in the space itself: `…` → **Edit space …** → **Who has access** (see [Manage spaces](/pages-and-spaces#manage-spaces)). {since=0.12.6}
+
 With single sign-on, groups from the identity provider can maintain members and groups automatically – see [Map SSO groups](/sso-oidc#map-sso-groups-to-workspaces).
 
 Shelves and books of the [library](/library#permissions-for-shelves-and-books) follow the same permissions: a shelf is a space, a book a page. {since=0.11.0}
