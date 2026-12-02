@@ -42,6 +42,10 @@ Die Liste zeigt nur, wo du schreiben darfst. Zuletzt benutzte Ziele stehen oben;
 
 **Als Aufgabe für heute** macht aus der ersten Zeile eine offene Aufgabe – fällig heute oder am Tag aus dem Text, zugewiesen dir oder der Person aus dem Text. Sie erscheint sofort unter **Meine Aufgaben** und im Symbol der App.
 
+Die App merkt sich **Als Aufgabe für heute** je Ziel: Hakst du es einmal fürs Journal an, wird dort jede Erfassung eine Aufgabe, bis du es wieder abwählst – das Senden setzt es nicht zurück. Der Eingang und deine anderen Ziele behalten ihre eigene Wahl; *(gemerkt)* neben dem Kästchen zeigt das. Ohne das Kästchen bleibt eine Erfassung ins Journal eine Notiz.
+
+Was du in deine eigene Seite **Aufgaben** von Meine Aufgaben erfasst, wird immer eine Aufgabe – angehakt oder nicht. Dort ist das Kästchen angehakt und ausgegraut, mit *(hier immer)*. {since=0.12.5}
+
 ## Kürzel im Text
 
 Was du tippst, liest Flowplan beim Tippen mit und zeigt es als **Chips** unter dem Text, etwa für „Angebot schreiben morgen 15 Uhr #kunde @anna !hoch“:

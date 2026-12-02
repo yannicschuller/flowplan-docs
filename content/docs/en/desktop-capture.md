@@ -42,6 +42,10 @@ The list only shows where you may write. Recently used targets come first; the a
 
 **As a task for today** turns the first line into an open task – due today or on the day from the text, assigned to you or to the person from the text. It shows up at once under **My tasks** and in the app's tray icon.
 
+The app remembers **As a task for today** for each target: tick it once for the journal, and every capture there becomes a task until you untick it – sending does not clear it. The inbox and your other targets keep their own choice; *(remembered)* next to the box shows it. Without the box, a journal capture stays a note.
+
+Everything you capture into your own page **Tasks** of My tasks is a task, with the box ticked or not. There the box is ticked and greyed out, with *(always here)*. {since=0.12.5}
+
 ## Shorthand in the text
 
 Flowplan reads what you type as you type and shows it as **chips** below the text – for example for “Write offer tomorrow 3pm #client @anna !high”:
