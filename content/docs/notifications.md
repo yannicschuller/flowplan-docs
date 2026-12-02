@@ -15,6 +15,7 @@ Der **Posteingang** sammelt:
 - [Datums-Erinnerungen](/databases#datums-erinnerungen) – nur für Datumsfelder, die du sehen darfst: Verbirgt eine Leseregel das Feld, lässt sich keine Erinnerung setzen, und eine vorhandene bleibt stumm; bei wiederkehrenden Einträgen holt Flowplan verpasste Termine höchstens ein Jahr zurück nach, {since=0.11.5}
 - Kommentare und Einträge von Gästen über Freigabelinks,
 - mit dir geteilte Seiten und Arbeitsbereiche,
+- Anfragen, jemandem Zugang zu einer Seite zu geben, die du teilen darfst, und wie über deine eigenen entschieden wurde, {since=0.12.5}
 - Änderungen an Seiten, denen du folgst (eigene Seiten folgst du beim Anlegen automatisch; die Glocke oben rechts schaltet das Folgen um, auf dem Telefon **Folgen** im Menü `⋯`),
 - Meldungen aus Automationen.
 
@@ -53,6 +54,10 @@ Ungelesenes ist markiert und lässt sich filtern. Ein Klick öffnet die Stelle, 
 ### Benachrichtigungen von Workflows
 
 [Workflows](/workflows) melden sich über zwei eigene Arten, die du unter **Einstellungen → Benachrichtigungen** je Kanal abschalten kannst: **Nachrichten von Workflows** (was ein Workflow verschickt) und **Fehler, Pausen und Freigaben von Workflows** – so verpasst du keine Freigabe, wenn du die Nachrichten stummschaltest. Eine Freigabe-Benachrichtigung öffnet die Workflow-Seite mit dem Reiter **Freigaben**.
+
+### Zugangsanfragen {since=0.12.5}
+
+Bittet jemand mit Lesezugriff darum, dass eine weitere Person eine Seite ansehen darf ([Zugang für jemanden anfragen](/sharing#zugang-fuer-jemanden-anfragen)), bekommen alle, die die Seite teilen dürfen, eine Benachrichtigung der Art **Zugangsanfragen für andere** – standardmäßig im Posteingang, als Push, per E-Mail und in Chat-Apps. Im Posteingang stehen **Genehmigen** und **Ablehnen** direkt in der Zeile; ein Klick auf die Zeile öffnet die Seite mit **Seite teilen**. Ist entschieden, verschwindet die Benachrichtigung bei allen, und wer gefragt hat, erfährt das Ergebnis über dieselbe Art.
 
 ### Lernerinnerungen {since=0.10.0}
 

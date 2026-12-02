@@ -31,6 +31,17 @@ A page or database can be shared with someone who is not in the workspace – wi
 
 A share in **People** can also give a member *less* than their workspace role on this page – read only, for example: see [How permissions work together](/workspaces-and-permissions#how-permissions-work-together).
 
+### Request access for someone {since=0.12.5}
+
+If you may only read a page, you can still pass it on – through a request to those who may share it. **Share → People → Request access for someone**: enter an e-mail address (members are suggested), optionally a short **message**, then **Send request**. You can only ask for **View** – never more than you have.
+
+- **Who decides:** exactly those who may add people under **People** themselves – the owners of the workspace and of the space, as long as they can see the page. They get a notification of the kind **Access requests for others** (inbox, push and e-mail as they set it) with **Approve** and **Decline**, and also see open requests at the top of the **People** tab.
+- **Approve** does what **People → View → Add** does for that address: someone outside the workspace joins as a guest, someone without an account gets the invitation, and the usual e-mail goes out. Someone who can already see the page keeps their access as it is.
+- The first decision counts; the others' notifications go away. You hear in your inbox whether it was approved or declined.
+- **Your open requests** lists your requests, and **Withdraw** takes one back. Several people asking for the same address make one request. After 30 days without a decision it expires.
+- At most three requests per page are open at once, and an hourly limit applies. You don't learn who can see the page.
+- Guests and visitors through links can't ask, and neither can anyone in encrypted spaces or in a journal with a PIN they haven't entered.
+
 ## Visitors without an account
 
 For people who have no account – visitors, customers, the family outside the workspace – the options are in two tabs of **Share**:

@@ -15,6 +15,7 @@ The **Inbox** collects:
 - [date reminders](/databases#date-reminders) – only for date fields you may see: when a read rule hides the field, no reminder can be set and an existing one stays silent; for repeating records, Flowplan catches up on missed occurrences for at most a year, {since=0.11.5}
 - comments and records from guests via share links,
 - pages and workspaces shared with you,
+- requests to give someone access to a page you may share, and how your own were decided, {since=0.12.5}
 - changes on pages you follow (you follow your own pages when creating them; the bell at the top right toggles following, on a phone **Follow** in the `⋯` menu),
 - messages from automations.
 
@@ -53,6 +54,10 @@ Unread items are marked and can be filtered. A click opens the spot, for text co
 ### Notifications from workflows
 
 [Workflows](/workflows) use two kinds of their own that you can switch off per channel under **Settings → Notifications**: **Messages from workflows** (what a workflow sends) and **Errors, pauses and approvals of workflows** – so you never miss an approval when you mute the messages. An approval notification opens the workflow page on the **Approvals** tab.
+
+### Access requests {since=0.12.5}
+
+When someone with read access asks for another person to be able to view a page ([Request access for someone](/sharing#request-access-for-someone)), everyone who may share the page gets a notification of the kind **Access requests for others** – by default in the inbox, as push, by e-mail and in chat apps. In the inbox, **Approve** and **Decline** sit right in the row; clicking the row opens the page with **Share page**. Once decided, the notification goes away for everyone, and whoever asked hears the outcome through the same kind.
 
 ### Study reminders {since=0.10.0}
 

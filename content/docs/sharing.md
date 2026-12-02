@@ -31,6 +31,17 @@ Eine Seite oder Datenbank lässt sich mit einer Person teilen, die nicht im Arbe
 
 Eine Freigabe unter **Personen** kann einem Mitglied auf dieser Seite auch *weniger* geben als seine Rolle im Arbeitsbereich – etwa nur Lesen: siehe [Wie Rechte zusammenwirken](/workspaces-and-permissions#wie-rechte-zusammenwirken).
 
+### Zugang für jemanden anfragen {since=0.12.5}
+
+Darfst du eine Seite nur lesen, kannst du sie trotzdem weitergeben – über eine Anfrage an die, die teilen dürfen. **Teilen → Personen → Zugang für jemanden anfragen**: E-Mail-Adresse eingeben (Mitglieder werden vorgeschlagen), auf Wunsch eine kurze **Nachricht**, dann **Anfrage senden**. Anfragen lässt sich nur **Ansehen** – nie mehr, als du selbst hast.
+
+- **Wer entscheidet:** genau die, die unter **Personen** selbst hinzufügen dürfen – die Eigentümer des Arbeitsbereichs und des Bereichs, sofern sie die Seite sehen. Sie bekommen eine Benachrichtigung der Art **Zugangsanfragen für andere** (Posteingang, Push und E-Mail nach ihren Einstellungen) mit **Genehmigen** und **Ablehnen** und sehen offene Anfragen auch oben im Reiter **Personen**.
+- **Genehmigen** wirkt wie **Personen → Ansehen → Hinzufügen** für diese Adresse: Wer nicht im Arbeitsbereich ist, kommt als Gast dazu, wer kein Konto hat, bekommt die Einladung, und die übliche E-Mail geht hinaus. Wer die Seite schon sehen kann, behält seinen Zugriff unverändert.
+- Es zählt die erste Entscheidung; die Benachrichtigungen der anderen verschwinden. Du erfährst im Posteingang, ob genehmigt oder abgelehnt wurde.
+- Unter **Deine offenen Anfragen** siehst du deine Anfragen und kannst sie **Zurückziehen**. Fragen mehrere für dieselbe Adresse an, ist das eine Anfrage. Nach 30 Tagen ohne Entscheidung läuft sie ab.
+- Je Seite sind höchstens drei Anfragen gleichzeitig offen, dazu gilt ein Stundenlimit. Wer die Seite sehen kann, erfährst du dabei nicht.
+- Gäste und Besucher über Links können nicht anfragen, ebenso wenig in verschlüsselten Bereichen oder in einem Journal mit PIN, die du nicht eingegeben hast.
+
 ## Besucher ohne Konto
 
 Für Menschen ohne Konto – Besucher, Kunden, die Familie außerhalb des Arbeitsbereichs – stehen die Möglichkeiten in zwei Reitern von **Teilen**:
