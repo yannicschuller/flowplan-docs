@@ -43,6 +43,14 @@ Ist KI auf deiner Instanz eingerichtet und für die Seite freigegeben, wandelt �
 
 **Eigene Papiervorlagen.** Im Papier-Dialog unter **Eigene › Vorlage hinzufügen …** wird ein Bild oder eine PDF-Seite (z. B. eine Planerseite) zu Papier, gestreckt oder gekachelt. Vorlagen gehören dem Arbeitsbereich; wer sie anlegt (oder ein Besitzer), kann sie umbenennen oder löschen. Blätter behalten ihr Papier, auch wenn die Vorlage gelöscht wird.
 
+## Klebeband {since=0.12.6}
+
+Mit **Klebeband** (Pflaster-Symbol in der Leiste des Notizbuchs) deckst du Teile eines Blatts ab – Vokabeln, Formeln, Antworten –, um dich selbst abzufragen. Ziehe über das Blatt, und ein Streifen klebt darüber; die Farbe wählst du in der Leiste darunter. Ein Tippen wählt einen Streifen aus, **×** oder ++Entf++ zieht ihn ab. **Fertig** (oder ++Esc++) legt das Klebeband weg.
+
+Ein Tippen auf einen Streifen deckt auf, was darunter steht – er wird durchsichtig –, ein zweites deckt wieder zu. Das geht, solange kein Schreibwerkzeug in der Hand ist: beim Lesen, mit dem Lasso oder dem Laserpointer. **Weitere Aktionen › Klebeband: alles aufdecken** bzw. **alles verdecken** gilt für alle Streifen auf einmal. Was aufgedeckt ist, gilt nur für dich und nur bis zum Neuladen; die Streifen selbst sieht jeder, der das Notizbuch sieht. Kopien, der Papierkorb des Notizbuchs und Archive behalten sie.
+
+**Lernkarten daraus.** **Weitere Aktionen › Lernkarten aus Klebeband …** (oder **Lernkarten daraus …** beim Klebeband) macht aus dem aktuellen Blatt [Bildverdeckungskarten](/flashcards-occlusion): Flowplan legt im gewählten Stapel einen Eintrag mit einem Bild des Blatts an, und jeder Streifen wird eine Maske – eine Karte je Streifen. Du brauchst Schreibrecht am Stapel; er muss Bildverdeckung als Kartentyp kennen, wie jeder Stapel, der über **Neue Seite › Datenbank › Lernkarten** angelegt wurde.
+
 ## Audio aufnehmen
 
 Tippe in der Leiste des Notizbuchs auf das Mikrofon und wähle **Aufnahme starten**. Während die Aufnahme läuft (bis zu drei Stunden), merkt sich Flowplan zu allem, was du schreibst, den Moment in der Aufnahme. Die Leiste zeigt Zeit und Pegel; du kannst pausieren und beenden. Beim Beenden wird die Aufnahme hochgeladen und dem Notizbuch angehängt; sie zählt zum Speicher – schon während sie hochgeladen wird, zusammen mit unfertigen Besprechungsaufnahmen und Transkriptionen. {since=0.11.5} Lädt die Seite neu oder bricht die Verbindung ab, bleibt die Aufnahme auf dem Gerät und Flowplan bietet beim nächsten Öffnen an, sie zu speichern. Das Angebot bekommt nur das Konto, das aufgenommen hat; auch nach dem Abmelden bleibt die Aufnahme dafür auf dem Gerät. {since=0.11.5}

@@ -74,6 +74,7 @@ The study view shows what is left today: **new**, **learning** and **due**, each
 - **Study more today** gives you **+10 new cards** or **+50 reviews** for today – on the next study day the normal limit applies again.
 - **My settings**: your own limits and your own retention for this deck. An empty field takes the deck's default. Nothing changes for others.
 - {since=0.12.6} **Card list**: every card with your own state ([card actions](#card-list-and-card-actions)).
+- {since=0.12.6} **[Custom study](/flashcards-custom-study)**: forgotten cards, review ahead, preview or cram – the last two keep your learning state.
 - {since=0.10.0} **Statistics** opens the deck's [statistics](#statistics), **Import cards** the [import](/flashcards-import), **Create with AI** the [AI suggestions](/flashcards-ai), **Export** downloads the cards as CSV or an Anki package.
 
 ## Studying in focus mode
@@ -104,7 +105,7 @@ The focus mode works fully with the keyboard and a screen reader: the answer is 
 
 ## Card list and card actions {since=0.12.6}
 
-**Card list** in the study view shows the deck's cards with your own state: state, due date, interval and lapses. Filter or search them; each row has a menu **…**, and an action works on all ticked rows. **Undo** takes the last one back.
+**Card list** in the study view shows the deck's cards with your own state: state, due date, interval and lapses. Filter or search them – {since=0.12.6} also [by learning state](/flashcards-custom-study#search-by-learning-state), e.g. `is:due` – and sort by clicking a column heading; each row has a menu **…**, and an action works on all ticked rows. **Undo** takes the last one back.
 
 - **Edit record** opens the record.
 - **Card info**: stability, difficulty, retrievability and every rating with its date.

@@ -43,6 +43,14 @@ When AI is set up on your instance and allowed for the page, "Convert to text" t
 
 **Own paper templates.** In the paper dialog, **Own › Add template …** turns a picture or a PDF page (a planner page, say) into paper, stretched or tiled. Templates belong to the workspace; whoever added one (or an owner) can rename or delete it. Sheets keep their paper even when the template is deleted.
 
+## Tape {since=0.12.6}
+
+With **Tape** (the plaster icon in the notebook bar) you cover parts of a sheet – vocabulary, formulas, answers – to quiz yourself. Drag over the sheet and a strip sticks over it; pick its colour in the bar below. A tap selects a strip, **×** or ++Delete++ peels it off. **Done** (or ++Esc++) puts the tape away.
+
+A tap on a strip reveals what is under it – it turns see-through –, a second tap covers it again. This works while no writing tool is in hand: when reading, with the lasso or the laser pointer. **More actions › Tape: reveal all** or **cover all** applies to every strip at once. What is revealed is yours alone and lasts until you reload; the strips themselves are seen by everyone who sees the notebook. Copies, the notebook's trash and archives keep them.
+
+**Flashcards from tape.** **More actions › Flashcards from tape …** (or **Flashcards from it …** in the tape bar) turns the current sheet into [image occlusion cards](/flashcards-occlusion): Flowplan adds a record with a picture of the sheet to the deck you choose, and every strip becomes a mask – one card per strip. You need write access to the deck; it must know image occlusion as a card type, like every deck created with **New page › Database › Flashcards**.
+
 ## Recording audio
 
 Tap the microphone in the notebook bar and choose **Start recording**. While it runs (up to three hours), Flowplan remembers for everything you write the moment in the recording. The bar shows the time and the level; you can pause and stop. When you stop, the recording is uploaded and attached to the notebook; it counts against your storage – already while it uploads, together with unfinished meeting recordings and transcriptions. {since=0.11.5} If the page reloads or the connection drops, the recording stays on the device and Flowplan offers to save it the next time you open the notebook. Only the account that recorded it gets that offer; it keeps the recording on the device for that account after a sign-out as well. {since=0.11.5}

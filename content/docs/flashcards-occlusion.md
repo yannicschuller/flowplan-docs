@@ -45,6 +45,10 @@ Auf dem Telefon oder Tablet zoomst du das Bild mit zwei Fingern – nur das Bild
 
 Für Screenreader: Das Bild wird mit seinem Alternativtext angesagt, dazu „Bereich 3 von 7 verdeckt“, nach dem Aufdecken die Beschriftung. Gib dem Bild im Editor der Bildverdeckung einen **Alternativtext**; fehlt er, weist der Editor darauf hin.
 
+## Aus Klebeband im Notizbuch {since=0.12.6}
+
+Streifen aus [Klebeband](/notebook-tools#klebeband) auf einem Notizbuchblatt werden auf Wunsch Bildverdeckungskarten: **Lernkarten aus Klebeband …** legt im gewählten Stapel einen Eintrag mit einem Bild des Blatts an, jeder Streifen ist eine rechteckige Maske. Danach sind es ganz normale Masken – du änderst, gruppierst oder beschriftest sie mit **Bildverdeckung bearbeiten (Lernkarten)**.
+
 ## Anki {since=0.10.0}
 
 Notizen vom Typ **Image Occlusion** (Anki 23.10 und neuer) kommen beim [Anki-Import](/flashcards-import#aus-anki-importieren) mit ihren Masken: Rechtecke, Ellipsen und Polygone, Masken mit derselben Nummer als Gruppe, Ankis „Alle verdecken“ als **Alle verdecken, eine abfragen**. Der Lernstand gilt je Maske. Textfelder auf dem Bild kommen als **Texte auf dem Bild** mit, an ihrem Platz und in ihrer Größe: Sie stehen auf beiden Seiten der Karte über den Masken und werden nie abgefragt; Screenreader lesen sie mit. Im Editor der Bildverdeckung änderst du ihren Wortlaut oder entfernst sie. {since=0.11.0} Nur Formen unbekannter Art übernimmt Flowplan nicht; der Bericht nennt ihre Zahl. Der [Export als Anki-Paket](/flashcards-import#als-anki-paket-exportieren) schreibt die Karten als Image-Occlusion-Notizen zurück, eine je Bild – die Texte auf dem Bild als Ankis Textfelder. {since=0.11.0}

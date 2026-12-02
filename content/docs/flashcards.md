@@ -74,6 +74,7 @@ Die Lernen-Ansicht zeigt, was heute noch zu tun ist: **neu**, **in der Lernphase
 - **Heute mehr lernen** gibt dir für heute **+10 neue Karten** oder **+50 Wiederholungen** – am nächsten Lerntag gilt wieder die normale Grenze.
 - **Meine Einstellungen**: eigene Grenzen und eine eigene Behaltensrate für diesen Stapel. Ein leeres Feld übernimmt die Vorgabe des Stapels. Das ändert nichts für andere.
 - {since=0.12.6} **Kartenliste**: jede Karte mit deinem Lernstand ([Kartenaktionen](#kartenliste-und-kartenaktionen)).
+- {since=0.12.6} **Benutzerdefiniert lernen**: vergessene Karten wiederholen, vorausschauend wiederholen, neue Karten vorschauen oder pauken – Vorschau und Pauken ändern deinen Lernstand nie ([Benutzerdefiniert lernen](/flashcards-custom-study)).
 - {since=0.10.0} **Statistik** klappt die [Statistik](#statistik) des Stapels auf, **Karten importieren** öffnet den [Import](/flashcards-import), **Mit KI erstellen** die [KI-Vorschläge](/flashcards-ai), **Exportieren** lädt die Karten als CSV oder Anki-Paket.
 
 ## Lernen im Fokusmodus
@@ -104,7 +105,7 @@ Der Fokusmodus ist vollständig mit Tastatur und Screenreader bedienbar: Die Ant
 
 ## Kartenliste und Kartenaktionen {since=0.12.6}
 
-**Kartenliste** in der Lernen-Ansicht zeigt die Karten des Stapels mit deinem Lernstand: Zustand, Fälligkeit, Intervall und wie oft vergessen. Filtere oder durchsuche sie; jede Zeile hat ein Menü **…**, und eine Aktion wirkt auf alle angehakten Zeilen. **Rückgängig** nimmt die letzte zurück.
+**Kartenliste** in der Lernen-Ansicht zeigt die Karten des Stapels mit deinem Lernstand: Zustand, Fälligkeit, Intervall und wie oft vergessen. Filtere oder durchsuche sie – {since=0.12.6} auch nach Lernstand, etwa `is:due` oder `prop:lapses>2`, und sortiere per Klick auf eine Spalte ([Suche nach Lernstand](/flashcards-custom-study#suche-nach-lernstand)); jede Zeile hat ein Menü **…**, und eine Aktion wirkt auf alle angehakten Zeilen. **Rückgängig** nimmt die letzte zurück.
 
 - **Eintrag bearbeiten** öffnet den Eintrag.
 - **Karteninfo**: Stabilität, Schwierigkeit, Abrufwahrscheinlichkeit und jede Wertung mit Datum.

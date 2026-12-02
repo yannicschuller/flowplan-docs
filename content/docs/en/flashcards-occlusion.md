@@ -45,6 +45,10 @@ On a phone or tablet you zoom the picture with two fingers – only the picture,
 
 For screen readers: the picture is announced with its alternative text, plus “Area 3 of 7 covered”, after revealing the label. Give the picture an **alternative text** in the image occlusion editor; if it has none, the editor points it out.
 
+## From tape in a notebook {since=0.12.6}
+
+Strips of [tape](/notebook-tools#tape) on a notebook sheet can become image occlusion cards: **Flashcards from tape …** adds a record with a picture of the sheet to the deck you choose, each strip a rectangular mask. From then on they are ordinary masks – change, group or label them with **Edit image occlusion (flashcards)**.
+
 ## Anki {since=0.10.0}
 
 Notes of the type **Image Occlusion** (Anki 23.10 and later) come with their masks in the [Anki import](/flashcards-import#import-from-anki): rectangles, ellipses and polygons, masks of the same number as a group, Anki's “Hide all” as **Hide all, ask one**. The learning state applies per mask. Text on the picture comes along as **Text on the picture**, in its place and size: it shows on both sides of the card above the masks and is never asked; screen readers read it too. In the image occlusion editor you change its wording or remove it. {since=0.11.0} Only shapes of an unknown kind are not taken over; the report gives their number. The [export as an Anki package](/flashcards-import#export-as-an-anki-package) writes the cards back as Image Occlusion notes, one per picture – the text on the picture as Anki's text fields. {since=0.11.0}
