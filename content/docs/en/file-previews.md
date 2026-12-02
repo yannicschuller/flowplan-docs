@@ -1,5 +1,5 @@
 ---
-keywords: preview, 3d, cad, stl, step, obj, gltf, 3mf, iges, dxf, dwg, drawing, layer, measure, html, scripts, spreadsheet, csv, excel, xlsx, numbers, apple
+keywords: preview, 3d, cad, stl, step, obj, gltf, 3mf, iges, dxf, dwg, drawing, layer, measure, html, scripts, spreadsheet, csv, excel, xlsx, numbers, apple, pages
 ---
 
 # File previews
@@ -51,3 +51,5 @@ In a document it also works without the preview: in the file card's block menu (
 ## Presentations and text documents {since=0.12.0}
 
 **PowerPoint** and **Impress** presentations (`.pptx`, `.odp`) as well as **Word** and **OpenDocument** texts (`.docx`, `.odt`) become a card when uploaded that opens a read-only content preview – in documents, **Media**, files properties and published pages. Presentations show slide by slide: title, text with bullet levels, tables, pictures and the speaker notes (folded); move on with the arrows, the arrow keys or a swipe, on a computer also with a slide list. Text documents appear as one page with headings, lists, tables and pictures. It is a preview of the content, not the exact layout – **Download** gives you the original. Up to 20 MB per file (`FLOWPLAN_OFFICE_PREVIEW_MB`, at most 100); old `.ppt` and `.doc` files are downloaded.
+
+**Apple Pages** documents (`.pages`) get the same card and preview as a text document: paragraphs, headings (from the paragraph styles), lists with their levels and pictures in the text. Tables, text boxes beside the body text, headers, footers and footnotes are missing; a page layout document shows the text of its text boxes. If the text cannot be read, the preview shows the thumbnail Pages saves with the file. Password-protected Pages files and ones from iWork ’09 and older are downloaded. Search finds their text too. {since=0.12.5}

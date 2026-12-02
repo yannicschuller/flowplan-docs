@@ -1,5 +1,5 @@
 ---
-keywords: Confluence, BookStack, Evernote, ENEX, Google Docs, Takeout, Word, docx, OneNote, import
+keywords: Confluence, BookStack, Evernote, ENEX, Google Docs, Takeout, Word, docx, Pages, OneNote, import
 ---
 
 # From Confluence, BookStack, Evernote, Google Docs and Word
@@ -101,6 +101,10 @@ Import Word documents (`.docx`) under **Settings → Import & export → Import*
 Paragraphs, headings, bold, italic, underline, strike-through, lists (numbered and bulleted, also nested), tables (with merged columns), links and images come along. Comments, footnotes, headers and footers are dropped. Word's lock files (`~$….docx`) are skipped.
 
 **Older Word files (`.doc`, Word 97–2003)** cannot be read by Flowplan. Open the file in Word, LibreOffice or Pages and save it as `.docx`, then import it. When a ZIP holds `.doc` or OneNote files next to `.docx` files, the `.docx` files are imported and the others are listed in the preview with the reason.
+
+### Apple Pages {since=0.12.5}
+
+Import **Pages documents (`.pages`)** the same way with **Microsoft Word** – one at a time or several as a ZIP; a `.pages` file is also detected automatically. Paragraphs, headings (from paragraph styles such as “Title” and “Heading 2”), lists (numbered and bulleted, with their levels) and pictures in the text come along. Not carried over: the layout, character formatting such as bold, tables, text boxes beside the body text, headers and footers, footnotes, comments and pictures fixed on the page; a page layout document brings the text of its text boxes. Flowplan refuses password-protected Pages files and ones from iWork ’09 and older with a note: remove the password (**File → Set Password**) or save the file again in a current version of Pages. For tables or formatting, export from Pages as Word (**File → Export To → Word**) and import the `.docx` file.
 
 ### OneNote
 

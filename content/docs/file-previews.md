@@ -1,5 +1,5 @@
 ---
-keywords: Vorschau, 3D, CAD, STL, STEP, OBJ, glTF, 3MF, IGES, DXF, DWG, Zeichnung, Layer, Messen, HTML, Skripte, Tabelle, CSV, Excel, XLSX, Numbers, Apple
+keywords: Vorschau, 3D, CAD, STL, STEP, OBJ, glTF, 3MF, IGES, DXF, DWG, Zeichnung, Layer, Messen, HTML, Skripte, Tabelle, CSV, Excel, XLSX, Numbers, Apple, Pages
 ---
 
 # Dateien ansehen
@@ -51,3 +51,5 @@ Im Dokument geht es auch ohne Vorschau: Im Blockmenü der Dateikarte (an ihrem G
 ## Präsentationen und Textdokumente {since=0.12.0}
 
 **PowerPoint**- und **Impress**-Präsentationen (`.pptx`, `.odp`) sowie **Word**- und **OpenDocument**-Texte (`.docx`, `.odt`) werden beim Hochladen zu einer Karte, die eine schreibgeschützte Inhaltsvorschau öffnet – in Dokumenten, den **Medien**, Dateien-Eigenschaften und veröffentlichten Seiten. Präsentationen zeigst du Folie für Folie: Titel, Text mit Aufzählungsebenen, Tabellen, Bilder und die Notizen (aufklappbar); weiter mit den Pfeilen, den Pfeiltasten oder Wischen, am Computer zusätzlich eine Folienliste. Textdokumente erscheinen als eine Seite mit Überschriften, Listen, Tabellen und Bildern. Es ist eine Vorschau des Inhalts, nicht das genaue Layout – das Original bekommst du mit **Herunterladen**. Bis 20 MB je Datei (`FLOWPLAN_OFFICE_PREVIEW_MB`, höchstens 100); alte `.ppt`- und `.doc`-Dateien lädst du herunter.
+
+**Apple-Pages**-Dokumente (`.pages`) bekommen dieselbe Karte und Vorschau wie ein Textdokument: Absätze, Überschriften (aus den Absatzstilen), Listen mit ihren Ebenen und Bilder im Text. Tabellen, Textfelder neben dem Fließtext, Kopf- und Fußzeilen und Fußnoten fehlen; ein Layoutdokument zeigt den Text seiner Textfelder. Lässt sich der Text nicht lesen, zeigt die Vorschau das Vorschaubild, das Pages mitspeichert. Pages-Dateien mit Passwort und solche aus iWork ’09 und älter lädst du herunter. Die Suche findet auch ihren Text. {since=0.12.5}

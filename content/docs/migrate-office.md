@@ -1,5 +1,5 @@
 ---
-keywords: Confluence, BookStack, Evernote, ENEX, Google Docs, Takeout, Word, docx, OneNote, Import
+keywords: Confluence, BookStack, Evernote, ENEX, Google Docs, Takeout, Word, docx, Pages, OneNote, Import
 ---
 
 # Von Confluence, BookStack, Evernote, Google Docs und Word
@@ -101,6 +101,10 @@ Word-Dokumente (`.docx`) importierst du unter **Einstellungen → Import & Expor
 Übernommen werden Absätze, Überschriften, Fett, Kursiv, Unterstrichen, Durchgestrichen, Listen (nummeriert und mit Aufzählungszeichen, auch verschachtelt), Tabellen (mit verbundenen Spalten), Links und Bilder. Kommentare, Fußnoten, Kopf- und Fußzeilen fallen weg. Word-Sperrdateien (`~$….docx`) werden übergangen.
 
 **Ältere Word-Dateien (`.doc`, Word 97–2003)** kann Flowplan nicht lesen. Öffne die Datei in Word, LibreOffice oder Pages und speichere sie als `.docx`; dann importieren. Enthält ein ZIP neben `.docx`- auch `.doc`- oder OneNote-Dateien, werden die `.docx`-Dateien importiert und die übrigen in der Vorschau mit Grund aufgeführt.
+
+### Apple Pages {since=0.12.5}
+
+**Pages-Dokumente (`.pages`)** importierst du genauso über **Microsoft Word** – einzeln oder mehrere als ZIP; eine `.pages`-Datei wird auch automatisch erkannt. Übernommen werden Absätze, Überschriften (aus Absatzstilen wie „Titel“ und „Überschrift 2“), Listen (nummeriert und mit Aufzählungszeichen, mit ihren Ebenen) und Bilder im Text. Nicht übernommen werden das Layout, Zeichenformate wie Fett, Tabellen, Textfelder neben dem Fließtext, Kopf- und Fußzeilen, Fußnoten, Kommentare und auf der Seite fixierte Bilder; ein Layoutdokument bringt den Text seiner Textfelder mit. Pages-Dateien mit Passwort und solche aus iWork ’09 und älter lehnt Flowplan mit einem Hinweis ab: Entferne das Passwort (**Ablage → Passwort festlegen**) oder sichere die Datei in einer aktuellen Pages-Version neu. Brauchst du Tabellen oder Formatierung, exportiere in Pages als Word (**Ablage → Exportieren → Word**) und importiere die `.docx`-Datei.
 
 ### OneNote
 
