@@ -71,6 +71,7 @@ The study view shows what is left today: **new**, **learning** and **due**, each
 - **Start studying** opens the focus mode.
 - **Study more today** gives you **+10 new cards** or **+50 reviews** for today – on the next study day the normal limit applies again.
 - **My settings**: your own limits and your own retention for this deck. An empty field takes the deck's default. Nothing changes for others.
+- {since=0.12.6} **Card list**: every card with your own state ([card actions](#card-list-and-card-actions)).
 - {since=0.10.0} **Statistics** opens the deck's [statistics](#statistics), **Import cards** the [import](/flashcards-import), **Create with AI** the [AI suggestions](/flashcards-ai), **Export** downloads the cards as CSV or an Anki package.
 
 ## Studying in focus mode
@@ -90,12 +91,25 @@ The focus mode fills the screen with one card. {since=0.11.0} At the top are the
 
 - <kbd>Z</kbd> (or ++⌘/Ctrl Z++) undoes the last rating; the card comes back unrated. This works for the last ratings of the session, at most 24 hours back.
 - <kbd>H</kbd> shows the hint, <kbd>Esc</kbd> ends the session.
+- {since=0.12.6} **…** above the card holds the [card actions](#card-list-and-card-actions), with Anki's keys: <kbd>-</kbd> bury, <kbd>@</kbd> suspend, ++⌘/Ctrl 1++ to ++⌘/Ctrl 4++ flag, <kbd>I</kbd> card info, <kbd>E</kbd> open the record. <kbd>Z</kbd> undoes them too. They need a connection.
 - **Swiping** on phones and tablets works after revealing. A gesture that starts at the edge of the screen (24 pixels) belongs to the system or the app – such as “back” – and does not move the card. The buttons are always there.
 - {since=0.11.0} While you swipe, the card takes the rating's colour and shows the rating large in its middle. On touch devices a line above the buttons recalls the directions: “← Again · ↑ Easy · ↓ Hard · Good →”.
 - {since=0.11.0} At the end a summary shows how many cards you studied (each card counted once, with how many of them were new), the study time, the share known (Good or Easy) and your streak. Below, your ratings spread over Again, Hard, Good and Easy, and how many cards are due tomorrow.
 - {since=0.10.0} When only cards in the learning phase are left that come back later, the session shows **Next card in 25 min** and loads it by itself when it is time. **Show sooner** (or <kbd>Space</kbd>) brings it at once.
 
 The focus mode works fully with the keyboard and a screen reader: the answer is read out after revealing, every button says its rating and the next date. {since=0.11.0} On revealing, the answer briefly folds down below the question; the question stays in its place. If you choose less motion in the settings or reduce it in your system, there are no animations.
+
+## Card list and card actions {since=0.12.6}
+
+**Card list** in the study view shows the deck's cards with your own state: state, due date, interval and lapses. Filter or search them; each row has a menu **…**, and an action works on all ticked rows. **Undo** takes the last one back.
+
+- **Edit record** opens the record.
+- **Card info**: stability, difficulty, retrievability and every rating with its date.
+- **Bury until tomorrow**: the card waits until the next study day.
+- **Suspend**: the card stops coming until you unsuspend it.
+- **Flag**: red, orange, green or blue.
+- **Set due date**: in some days or on a date. Not for new cards.
+- **Reset (new again)**: the card is new again; its ratings stay in the statistics.
 
 ## How Flowplan schedules
 
@@ -106,6 +120,10 @@ Flowplan uses **FSRS-6**, the method Anki offers as well. For every card it esti
 - **Review**: after that, the card comes back after days, weeks or months. So that the cards of one day do not all come back on the same day, Flowplan spreads the gaps a little.
 - **Siblings**: once you study one card of a record, its reverse card waits for the next study day.
 - **The study day starts at 04:00** in your time zone – studying after midnight still counts for the day before. Flowplan takes the time zone from your device.
+
+### Deck options {since=0.12.6}
+
+**Set up cards** holds the deck's options, **My settings** your own (empty: the deck's): learning steps (1m 10m, written as in Anki), relearning steps (10m), maximum interval, burying siblings, and leeches – a card forgotten 8 times (0: off) is marked a **leech** in the card list; with **Tag and suspend** it is suspended too.
 
 ## All decks: Study {since=0.10.0}
 
