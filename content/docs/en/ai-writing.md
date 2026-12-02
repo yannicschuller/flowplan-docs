@@ -1,10 +1,10 @@
 ---
-keywords: writing assistant, rewrite, translate, summary, chatgpt
+keywords: writing assistant, rewrite, translate, summary, chatgpt, title, rename, file name
 ---
 
 # Writing assistant and summaries
 
-The AI writes, shortens, translates and improves text at the cursor and summarises pages, meetings and comments.
+The AI writes, shortens, translates and improves text at the cursor, suggests titles and summarises pages, meetings and comments.
 
 ## Writing assistant
 
@@ -52,6 +52,17 @@ With **Link existing pages** (in the writing assistant, on by default; your brow
 - Introductions and closing lines such as "Sure! Here is the list:" or "I hope this helps!" do not end up in the document – not as a bullet of their own either.
 - The **on-device AI** and end-to-end encrypted spaces do not link: that would mean searching the text on the server.
 - Administrators can switch the **Link pages** feature off, and so can you under **Settings → AI**.
+
+## Title suggestions {since=0.12.6}
+
+Pages made from uploads, scans or photos often keep names like "Scan_2026-12-02.pdf" or "IMG_1234" that are hard to find later. The AI suggests a better title from the content.
+
+- **Page:** page menu **…** → **Suggest a title with AI**. **Record:** **More actions** (**…**) in the record's header → **Suggest a title with AI** (for records whose title is text).
+- A small window below the title shows up to three suggestions: short, neutral and with the words you would search for – the subject, the kind of document (invoice, contract, minutes …) and names, places or dates that identify it, in the language of the content. Pick one and change it in the field if you like: **Apply** renames the page as if you had typed it. **New suggestions** asks again; **Dismiss** or ++Esc++ leaves the title as it is.
+- The AI reads the text of the page and of its files – PDFs, Office documents and scans as recognised for the search (OCR), handwriting on PDFs. If a file has not been read yet, Flowplan says there is nothing to name instead of guessing.
+- **Hint next to the title:** if a title looks like a file name or a placeholder – a file extension at the end, camera and scanner names such as "IMG_1234", only a date, "Untitled" or "Document (3)", long runs of underscores or hex – and the page has content, **Suggest a better title?** appears next to it. Nothing is sent to the AI until you tap it. The **×** hides the hint for this page; your browser remembers that.
+- Only for people who may rename the page – not in end-to-end encrypted spaces, on locked pages or journal days. Each suggestion is one short request with your model and counts towards your [AI quota](/ai-quotas). In the Flowplan apps it runs on [Apple's on-device model](/ai#on-device-ai-apple) where possible.
+- Administrators and everyone can switch **Suggest titles** off under **Settings → AI**. As long as it was never set, it follows the **Writing assistant** switch.
 
 ## Summaries
 

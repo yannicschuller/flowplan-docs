@@ -53,6 +53,17 @@ Mit **Mit bestehenden Seiten verlinken** (im Schreibassistenten, voreingestellt 
 - Mit der **KI auf dem Gerät** und in Ende-zu-Ende-verschlüsselten Bereichen wird nicht verlinkt: Dafür müsste der Text auf dem Server durchsucht werden.
 - Die Administration kann die Funktion **Seiten verlinken** ausschalten, du selbst unter **Einstellungen → KI**.
 
+## Titel vorschlagen {since=0.12.6}
+
+Seiten aus Uploads, Scans oder Fotos behalten oft Namen wie „Scan_2026-12-02.pdf“ oder „IMG_1234“, die man später schwer findet. Die KI schlägt aus dem Inhalt einen besseren Titel vor.
+
+- **Seite:** Seitenmenü **…** → **Titel mit KI vorschlagen**. **Eintrag:** **Weitere Aktionen** (**…**) im Kopf des Eintrags → **Titel mit KI vorschlagen** (bei Einträgen mit Text als Titel).
+- Ein kleines Fenster unter dem Titel zeigt bis zu drei Vorschläge: kurz, sachlich und mit den Wörtern, nach denen man sucht – das Thema, die Art des Dokuments (Rechnung, Vertrag, Protokoll …) und Namen, Orte oder Daten, die es kennzeichnen, in der Sprache des Inhalts. Wähle einen und ändere ihn im Feld, wenn du magst: **Übernehmen** benennt die Seite um, als hättest du den Titel getippt. **Neue Vorschläge** fragt noch einmal; **Verwerfen** oder ++Esc++ lässt den Titel, wie er ist.
+- Die KI liest den Text der Seite und ihrer Dateien – PDFs, Office-Dokumente und Scans, wie sie für die Suche erkannt wurden (OCR), Handschrift auf PDFs. Ist eine Datei noch nicht gelesen, sagt Flowplan, dass es nichts zu benennen gibt, statt zu raten.
+- **Hinweis neben dem Titel:** Sieht ein Titel wie ein Dateiname oder Platzhalter aus – eine Dateiendung am Ende, Kamera- und Scannernamen wie „IMG_1234“, nur ein Datum, „Ohne Titel“ oder „Dokument (3)“, lange Folgen von Unterstrichen oder Hex – und hat die Seite Inhalt, erscheint daneben **Besseren Titel vorschlagen?**. An die KI geht erst etwas, wenn du darauf tippst. Das **×** blendet den Hinweis für diese Seite aus; dein Browser merkt sich das.
+- Nur für Personen, die die Seite umbenennen dürfen – nicht in Ende-zu-Ende-verschlüsselten Bereichen, auf gesperrten Seiten und Journaltagen. Jeder Vorschlag ist eine kurze Anfrage mit deinem Modell und zählt zu deinem [KI-Kontingent](/ai-quotas). In den Flowplan-Apps läuft er wo möglich mit [Apples Modell auf dem Gerät](/ai#ki-auf-dem-geraet-apple).
+- Die Administration und jede Person können **Titel vorschlagen** unter **Einstellungen → KI** ausschalten. Solange es nie gesetzt wurde, folgt es dem Schalter **Schreibassistent**.
+
 ## Zusammenfassungen
 
 Die KI liefert eine kurze **Zusammenfassung**, die **Kernpunkte** und die **offenen Aufgaben** – in der Sprache des Inhalts.

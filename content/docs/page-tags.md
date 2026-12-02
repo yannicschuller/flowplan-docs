@@ -16,6 +16,8 @@ Damit Anleitungen, Richtlinien und Wissensseiten nicht unbemerkt veralten, kann 
 
 Ist das Prüfdatum erreicht, zeigt die Seite oben den Hinweis „Diese Seite wartet auf eine Prüfung (Besitzer: …)“. **Geprüft** verschiebt das Datum um den Rhythmus ab heute; ein einmaliges Datum verschwindet. Der Besitzer bekommt am Fälligkeitstag eine Erinnerung („„Titel“ wartet auf deine Prüfung“) – einmal je Prüfdatum, im Posteingang und je nach Einstellung als Push oder E-Mail (Art „Datums-Erinnerungen“).
 
+Markiert der Besitzer selbst die Prüfung (**Als geprüft markieren**), sehen alle Leser „Geprüft bis …“ bis zum nächsten Prüfdatum; die Liste aller überfälligen Prüfungen steht in der Inhaltspflege – siehe [Geprüfte Seiten](/archive-and-upkeep#gepruefte-seiten). Archivierte Seiten bekommen keine Erinnerungen. {since=0.12.6}
+
 > [!NOTE]
 > Über die API setzen die Befehle `page.owner` und `page.review` Besitzer und Prüfdatum. Ein Restore-Archiv nimmt Prüfdatum und Rhythmus mit, den Besitzer nicht – er gehört zum alten Arbeitsbereich.
 

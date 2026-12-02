@@ -45,6 +45,7 @@ The `…` menu at the top right of every page is grouped in sections – **Appea
 | Open a page beside it … | Open a second page on the right in the [split view](/tabs-and-split-view#split-view). |
 | Owner and review … | Who looks after the page and when it should be checked again, see [Owner and review date](/page-tags#owner-and-review-date). |
 | Version history | Compare and restore earlier states. |
+| Archive | See [Archive](/archive-and-upkeep#archiving-pages). |
 | Move to trash | Removes the page with its sub-pages; restorable. |
 
 Clicking a page's icon also opens the picker for an emoji, an icon or your own picture; **Add cover** appears when the pointer is over the title (always on a phone). If you prefer the icon small next to the title rather than large above it, choose **Next to the title** under **Settings → Appearance & language → Page icon** – **Add cover** then sits in a narrow row above the title. The icon size you choose (small, medium, large) applies to the view above the title; next to the title the icon is as high as a line of the title.

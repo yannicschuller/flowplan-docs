@@ -16,6 +16,8 @@ So that guides, policies and knowledge pages do not go stale unnoticed, every pa
 
 Once the review date has come, the page shows the hint “This page is waiting for a review (owner: …)” at the top. **Reviewed** moves the date on by the rhythm, counted from today; a one-off date disappears. The owner gets a reminder on the due day (““Title” is waiting for your review”) – once per review date, in the inbox and, depending on the settings, as push or e-mail (kind “Date reminders”).
 
+When the owner marks the review themselves (**Mark as verified**), every reader sees “Verified until …” up to the next review date; the list of all overdue reviews is in content upkeep – see [Verified pages](/archive-and-upkeep#verified-pages). Archived pages get no reminders. {since=0.12.6}
+
 > [!NOTE]
 > Through the API, the commands `page.owner` and `page.review` set owner and review date. A restore archive keeps review date and rhythm but not the owner, who belongs to the old workspace.
 

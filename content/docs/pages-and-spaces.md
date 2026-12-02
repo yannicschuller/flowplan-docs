@@ -45,6 +45,7 @@ Das Menü `…` oben rechts auf jeder Seite ist in Abschnitte gegliedert – **D
 | Seite daneben öffnen … | Eine zweite Seite in der [geteilten Ansicht](/tabs-and-split-view#geteilte-ansicht) rechts daneben öffnen. |
 | Besitzer und Prüfung … | Wer sich um die Seite kümmert und wann sie wieder geprüft werden soll, siehe [Besitzer und Prüfdatum](/page-tags#besitzer-und-pruefdatum). |
 | Versionsverlauf | Frühere Stände vergleichen und wiederherstellen. |
+| Archivieren | Siehe [Archiv](/archive-and-upkeep#seiten-archivieren). |
 | In den Papierkorb | Seite samt Unterseiten entfernen, wiederherstellbar. |
 
 Ein Klick auf das Symbol einer Seite öffnet ebenfalls die Auswahl für Emoji, Symbol oder eigenes Bild; **Cover hinzufügen** erscheint, wenn der Mauszeiger über dem Titel steht (auf dem Handy immer). Wer das Symbol lieber klein neben dem Titel sieht statt groß darüber, wählt unter **Einstellungen → Darstellung & Sprache → Seitensymbol** **Neben dem Titel** – dann steht **Cover hinzufügen** in einer schmalen Zeile über dem Titel. Ein Emoji im Titel selbst ist dafür nicht nötig, und Dateinamen beim Export bleiben ohne Emoji. Die gewählte Größe des Symbols (klein, mittel, groß) gilt für die Ansicht über dem Titel; neben dem Titel ist das Symbol so hoch wie eine Titelzeile. Beim Drucken erscheint die Seite so, wie du sie siehst.
