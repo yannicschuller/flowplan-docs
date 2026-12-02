@@ -109,7 +109,14 @@ How to move: [Confluence](/migrate-office#from-confluence).
 | Blog post | – | no counterpart | No separate blog type – use a database with a date and a feed view. |
 | Info / note / warning panel | Callout | the same |  |
 | Expand macro | Toggle | the same |  |
-| Macros | Blocks (/) | similar | Info, code and expand macros become blocks; what other macros show comes as plain content or is missing. |
+| Macros | Blocks (/) | similar | Info, code and expand macros become blocks, as do the knowledge-base macros (below); what other macros show comes as plain content or is missing. |
+| Table of contents macro {since=0.12.6} | Table of contents block | the same | Lists the page's headings, live. |
+| Children display macro {since=0.12.6} | Sub-pages block | the same | Depth 1–3, sorted by page tree, title or last change; with your permissions. |
+| Recently updated macro {since=0.12.6} | Recently updated block | the same | In the space or the whole workspace, with editor and time. |
+| Status macro {since=0.12.6} | Status badge | the same | Text in one of the option colours, right in the text. |
+| Excerpt / excerpt include {since=0.12.6} | Synced block | the same | The excerpt is the original, includes show it; when the source is not in the import, a note stays. |
+| Page properties {since=0.12.6} | Page properties | the same | The key/value table becomes the page's properties. |
+| Page properties report {since=0.12.6} | Sub-pages block with a tag filter | similar | Lists the pages with the report's label, without its columns. |
 | Labels | Tags | the same |  |
 | Page restrictions | Permissions (Share) | the same |  |
 | Page history | Versions | the same |  |

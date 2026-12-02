@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@0fed5938",
+  "source": "github.com/yannicschuller/flowplan@fa5612b7",
   "slash": {
     "groups": {
       "recent": [
@@ -389,6 +389,83 @@
         "description": [
           "Details ein- und ausblenden",
           "Show and hide details"
+        ]
+      },
+      {
+        "id": "toc",
+        "group": "blocks",
+        "name": [
+          "Inhaltsverzeichnis",
+          "Table of contents"
+        ],
+        "keywords": [
+          "toc",
+          "inhalt",
+          "contents",
+          "outline",
+          "gliederung",
+          "headings"
+        ],
+        "description": [
+          "Die Überschriften dieser Seite, zum Springen",
+          "This page's headings, to jump to"
+        ]
+      },
+      {
+        "id": "sub-pages",
+        "group": "blocks",
+        "name": [
+          "Unterseiten",
+          "Sub-pages"
+        ],
+        "keywords": [
+          "unterseiten",
+          "subpages",
+          "children",
+          "seitenbaum",
+          "pages"
+        ],
+        "description": [
+          "Die Unterseiten dieser Seite, immer aktuell",
+          "This page's sub-pages, always up to date"
+        ]
+      },
+      {
+        "id": "recent-pages",
+        "group": "blocks",
+        "name": [
+          "Zuletzt geändert",
+          "Recently updated"
+        ],
+        "keywords": [
+          "recent",
+          "zuletzt",
+          "updated",
+          "changes",
+          "aenderungen"
+        ],
+        "description": [
+          "Die zuletzt bearbeiteten Seiten dieses Bereichs",
+          "The pages of this space edited last"
+        ]
+      },
+      {
+        "id": "status",
+        "group": "blocks",
+        "name": [
+          "Status-Badge",
+          "Status badge"
+        ],
+        "keywords": [
+          "status",
+          "badge",
+          "lozenge",
+          "label",
+          "etikett"
+        ],
+        "description": [
+          "Ein farbiges Etikett im Text",
+          "A coloured label in the text"
         ]
       },
       {

@@ -38,6 +38,8 @@ Am Zeilenanfang oder nach einem Leerzeichen öffnet `/` das Blockmenü direkt an
 | Zeichnen | `/zeichnen`, `/draw`, `/handschrift` | Handschrift und Skizzen mit Stift oder Finger ([Handschrift in Dokumenten](/notebooks#handschrift-in-dokumenten)) |
 | Verknüpfte Datenbank | `/db` | Ansicht einer vorhandenen Datenbank |
 | Abfrage, Aufgaben-Abfrage {since=0.12.6} | `/abfrage`, `/aufgaben-abfrage` | Seiten und Einträge einer Sammlung oder eines Filters bzw. Aufgaben, live und mit den Rechten der lesenden Person ([Abfrage-Block](/query-block)) |
+| Inhaltsverzeichnis, Unterseiten, Zuletzt geändert {since=0.12.6} | `/inhaltsverzeichnis`, `/unterseiten`, `/zuletzt` | Überschriften der Seite, ihre Unterseiten oder die zuletzt geänderten Seiten – live ([mehr](/blocks#inhaltsverzeichnis-unterseiten-und-zuletzt-geaendert)) |
+| Status-Badge {since=0.12.6} | `/status` | Farbiges Etikett im Text ([Status-Badge](/blocks#status-badge)) |
 | Spalten | `/spalten` | Zwei oder drei Spalten nebeneinander ([Spalten](#spalten)) |
 | Einbetten | `/embed` | Player für YouTube, Vimeo, Loom, Spotify, Figma, CodePen; sonst Linkkarte |
 | Spoiler | `/spoiler` | Verdeckter Text, per Klick sichtbar |

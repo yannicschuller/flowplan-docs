@@ -21,7 +21,18 @@ What it turns into:
 - **Info, tip, note and warning macros** become callouts (info → note, tip → tip, note → warning, warning → caution), **code macros** code blocks, **expand** toggles, **task lists** tasks with their status.
 - **Images** and **attachments** are uploaded; attachments the text does not show are listed as links at the end of the page. **Links to other pages** of the space point to the imported pages. Anchor links (`Page.html#Page-Heading`, `#…` on the same page, `ac:anchor` in the XML export) lead to the heading or anchor.
 - In the XML export only the current version of each page counts; older versions and blog posts are skipped. Creation and modification dates are kept.
-- Macros without a counterpart (such as table of contents or Jira queries) are dropped; the preview names them.
+- Knowledge-base macros keep what they do (see the table); {since=0.12.6} labels become [tags](/page-tags).
+- Macros without a counterpart (such as Jira queries) are dropped; the preview names them and the **import report** lists them with the pages concerned.
+
+| Confluence macro | In Flowplan |
+| --- | --- |
+| Table of contents (`toc`) | [Table of contents](/blocks#table-of-contents-sub-pages-and-recently-updated) block (down to heading 4) |
+| Children display (`children`) | [Sub-pages](/blocks#table-of-contents-sub-pages-and-recently-updated) block with depth and sort order |
+| Recently updated (`recently-updated`) | **Recently updated** block (the space or the whole workspace) |
+| Status | [Status badge](/blocks#status-badge) with its colour and text |
+| Excerpt (`excerpt`), excerpt include (`excerpt-include`) | [Synced block](/documents#synced-blocks): the excerpt is the original, every include shows the same block. When the source page is not in the import, a note stands there (import report). Imported as a database, the excerpt is copied |
+| Page properties (`details`) | The page's properties; the table stays visible (hidden: only the properties) |
+| Page properties report (`detailssummary`) | **Sub-pages** block over three levels, filtered by the report's label (the report's columns are left out) |
 
 ## From BookStack {since=0.10.0}
 

@@ -109,7 +109,14 @@ So ziehst du um: [Confluence](/migrate-office#von-confluence).
 | Blog post | – | keine Entsprechung | Keine eigene Blog-Art – nimm eine Datenbank mit Datum und Feed-Ansicht. |
 | Info / note / warning panel | Callout | gleich |  |
 | Expand macro | Aufklappbarer Block | gleich |  |
-| Macros | Blöcke (/) | ähnlich | Info-, Code- und Aufklapp-Makros werden zu Blöcken; was andere Makros zeigen, kommt als normaler Inhalt oder fehlt. |
+| Macros | Blöcke (/) | ähnlich | Info-, Code- und Aufklapp-Makros werden zu Blöcken, ebenso die Makros einer Wissensdatenbank (unten); was andere Makros zeigen, kommt als normaler Inhalt oder fehlt. |
+| Table of contents macro {since=0.12.6} | Block Inhaltsverzeichnis | gleich | Listet die Überschriften der Seite, live. |
+| Children display macro {since=0.12.6} | Block Unterseiten | gleich | Tiefe 1–3, nach Seitenbaum, Titel oder Änderung sortiert; mit deinen Rechten. |
+| Recently updated macro {since=0.12.6} | Block Zuletzt geändert | gleich | Im Bereich oder im ganzen Arbeitsbereich, mit Bearbeiter und Zeit. |
+| Status macro {since=0.12.6} | Status-Badge | gleich | Text in einer der Optionsfarben, mitten im Text. |
+| Excerpt / excerpt include {since=0.12.6} | Synchronisierter Block | gleich | Der Auszug ist das Original, Einbindungen zeigen ihn; fehlt die Quelle im Import, bleibt ein Hinweis. |
+| Page properties {since=0.12.6} | Seiteneigenschaften | gleich | Die Schlüssel-Wert-Tabelle wird zu Eigenschaften der Seite. |
+| Page properties report {since=0.12.6} | Block Unterseiten mit Tag-Filter | ähnlich | Listet die Seiten mit dem Label des Berichts, ohne seine Spalten. |
 | Labels | Tags | gleich |  |
 | Page restrictions | Rechte (Teilen) | gleich |  |
 | Page history | Versionen | gleich |  |

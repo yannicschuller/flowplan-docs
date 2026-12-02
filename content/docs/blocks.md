@@ -1,5 +1,5 @@
 ---
-keywords: Block, Griff, Blockmenü, verschieben, ziehen, auswählen, duplizieren, einrücken, Textrichtung, Tabs, Reiter
+keywords: Block, Griff, Blockmenü, verschieben, ziehen, auswählen, duplizieren, einrücken, Textrichtung, Tabs, Reiter, Inhaltsverzeichnis, Unterseiten, Zuletzt geändert, Status-Badge
 new: mehrere-bloecke-auswaehlen 2026-11-13
 ---
 
@@ -77,6 +77,20 @@ Installiere das Paket mit deinem Paketmanager.
 ````
 
 Enthält ein Tab selbst Codeblöcke, wird der äußere Zaun länger (`` ````tabs ``) – oder du nimmst `~~~tabs`. Eine Optionszeile des Plugins wie `top, multi` wird beim Import ignoriert.
+
+## Inhaltsverzeichnis, Unterseiten und Zuletzt geändert {since=0.12.6}
+
+Drei Blöcke halten eine Wissensdatenbank zusammen. Du fügst sie mit `/` ein; das Zahnrad oben rechts im Block öffnet ihre Einstellungen.
+
+- **Inhaltsverzeichnis** (`/inhaltsverzeichnis`, `/toc`) listet die Überschriften der Seite bis zur gewählten Ebene (1–4); ein Klick springt dorthin. Es folgt jeder Änderung sofort.
+- **Unterseiten** (`/unterseiten`) listet die Unterseiten dieser Seite – nur die direkten oder bis zu drei Ebenen, wie im Seitenbaum, nach Titel oder zuletzt geänderte zuerst. Mit **Nur mit Tag** zeigt er nur Seiten mit diesem Tag, als eine Liste.
+- **Zuletzt geändert** (`/zuletzt`) zeigt die 5, 10, 20 oder 50 zuletzt bearbeiteten Seiten dieses Bereichs oder des ganzen Arbeitsbereichs, mit Bearbeiter und Zeit. Journaltage blendest du bei Bedarf ein.
+
+Die Listen sind live: Neue, umbenannte oder geänderte Seiten erscheinen nach wenigen Sekunden. Jede Person sieht nur Seiten, die sie öffnen darf; Seiten im Papierkorb, [archivierte Seiten](/archive-and-upkeep), Journale hinter einer PIN und verschlüsselte Seiten fehlen. Auf [veröffentlichten Seiten](/publishing) und über Freigabelinks zeigen Unterseiten und Zuletzt geändert nichts – das Inhaltsverzeichnis schon. Exporte (Markdown-Download, Word, PDF, EPUB) enthalten die Listen so, wie sie beim Export für dich aussehen; Sicherungen und Git-Synchronisation schreiben nur einen Hinweis, der Confluence-Export die passenden Makros.
+
+## Status-Badge {since=0.12.6}
+
+Ein **Status-Badge** (`/status`) ist ein kurzes farbiges Etikett mitten im Text, etwa „IN ARBEIT“ oder „FREIGEGEBEN“. Ein Klick darauf öffnet ein kleines Fenster: Text ändern, eine der neun Farben der Auswahloptionen wählen oder das Badge entfernen. Markdown schreibt es als `**[Text]**`, Word und PDF als fett gefärbten Text, der Confluence-Export als Status-Makro.
 
 ## Textrichtung
 

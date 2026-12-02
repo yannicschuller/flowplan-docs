@@ -1,5 +1,5 @@
 ---
-keywords: block, handle, block menu, move, drag, select, duplicate, indent, text direction, tabs
+keywords: block, handle, block menu, move, drag, select, duplicate, indent, text direction, tabs, table of contents, sub-pages, recently updated, status badge
 new: selecting-several-blocks 2026-11-13
 ---
 
@@ -77,6 +77,20 @@ Install the package with your package manager.
 ````
 
 If a tab contains code blocks itself, the outer fence gets longer (`` ````tabs ``) – or use `~~~tabs`. A plugin options line such as `top, multi` is ignored on import.
+
+## Table of contents, sub-pages and recently updated {since=0.12.6}
+
+Three blocks hold a knowledge base together. Insert them with `/`; the gear at the top right of the block opens their settings.
+
+- **Table of contents** (`/toc`) lists the page's headings down to the chosen level (1–4); a click jumps there. It follows every change right away.
+- **Sub-pages** (`/sub-pages`) lists the sub-pages of this page – the direct ones only or up to three levels, in page tree order, by title or last changed first. With **Only with tag** it shows only pages with that tag, as one list.
+- **Recently updated** (`/recent`) shows the 5, 10, 20 or 50 pages of this space or the whole workspace edited last, with editor and time. Journal days can be shown too.
+
+The lists are live: new, renamed or changed pages appear within seconds. Everyone sees only pages they may open; pages in the trash, [archived pages](/archive-and-upkeep), journals behind a PIN and encrypted pages are left out. On [published pages](/publishing) and through share links, sub-pages and recently updated show nothing – the table of contents does. Exports (the Markdown download, Word, PDF, EPUB) hold the lists as they look for you at export time; backups and the Git sync write a note, the Confluence export the matching macros.
+
+## Status badge {since=0.12.6}
+
+A **status badge** (`/status`) is a short coloured label right in the text, such as “IN PROGRESS” or “APPROVED”. A click on it opens a small window: change the text, pick one of the nine option colours or remove the badge. Markdown writes it as `**[Text]**`, Word and PDF as bold coloured text, the Confluence export as a status macro.
 
 ## Text direction
 
