@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@bcf1aec9",
+  "source": "github.com/yannicschuller/flowplan@d3ee411e",
   "slash": {
     "groups": {
       "recent": [
@@ -2360,6 +2360,7 @@
     "OTEL_EXPORTER_OTLP_LOGS_ENDPOINT",
     "OTEL_EXPORTER_OTLP_LOGS_HEADERS",
     "OTEL_SERVICE_NAME",
+    "PEXELS_API_KEY",
     "PGCONNECT_TIMEOUT",
     "PGID",
     "PG_CLIENT_MAJOR",

@@ -61,6 +61,7 @@ Was ein Chip übernimmt, verschwindet aus dem Titel. Ein **×** am Chip lässt d
 | Abstände | `in 3 Tagen`, `nächste Woche` · `in two weeks`, `next week` · `dans une semaine`, `la semaine prochaine` | Tag (nächste Woche: deren Montag) |
 | Daten | `24.12.`, `24.12.2026`, `2026-12-24`, `24. Dezember` · `12/24`, `Dec 24th` · `24/12`, `le 5 novembre` | dieser Tag (ohne Jahr: der nächste) |
 | Uhrzeit | `15 Uhr`, `um 15:30` · `3pm`, `at 3:30 pm` · `15h`, `à 9h30` | Uhrzeit zum Datum (allein: heute) |
+| Ende, Dauer | `15:00-15:30`, `15.00 - 15.30`, `von 15 bis 16 Uhr`, `für 2 Std.` · `3-4pm`, `for 30m`, `for 1h30` · `de 15h à 16h`, `pendant 1h` | Ende zur Uhrzeit (über Mitternacht: am Tag danach) – ins Enddatum der Kalender- oder Timeline-Ansicht dieses Datums, sonst in die einzige Datumseigenschaft wie „Ende“; ohne Uhrzeit oder Enddatum bleibt der Text {since=0.12.6} |
 | Schlagwort | `#kunde` | Option einer Mehrfachauswahl (zuerst „Tags“), wenn es sie gibt |
 | Person | `@anna` | Personen-Eigenschaft (zuerst „Zuständig“) – Vorname, Name ohne Leerzeichen oder E-Mail-Name, wenn genau eine Person passt |
 | Priorität | `!hoch`, `!dringend`, `!niedrig` · `!high`, `!urgent`, `!low` · `!haute`, `!basse` · `!1`–`!4`, `!!!`, `!!` | Option einer Auswahl „Priorität“ (oder mit Prioritäts-Optionen) |

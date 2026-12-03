@@ -14,11 +14,11 @@ Eine eigene Administration gibt es nicht mehr: Die Instanz ist ein Teil der [Ein
 
 Die Abschnitte sind gruppiert in **Personen** (Benutzer, Anmeldung & SSO, Arbeitsbereiche), **Daten** (Speicher & Sicherung, Grenzen & Aufbewahrung, Markdown- & Git-Export), **Dienste** (E-Mail, Push-Benachrichtigungen, Chat-Apps, KI, Erweiterungen & Domains), **Sicherheit** (Angriffe & Vorfälle, [Meldungen](/content-reports), Verschlüsselung, Aktivitätsprotokoll – siehe [Sicherheit](/security-monitoring#sicherheit)) und **Betrieb** (Überwachung, Wartung & Hinweise, Instanz). Ein Punkt in der Seitenleiste markiert Abschnitte mit Warnungen. Jeder Abschnitt beginnt oben mit einer **Zustandszeile** – etwa „Geplante Sicherung aus“ mit dem Link zum Schalter oder „S3 aus“ mit dem Link zur Anleitung. Jede Einstellung hat genau einen Ort. Schalter und Auswahlfelder speichern sofort, daneben steht „Speichert …“ bzw. „Gespeichert“; einzelne Textfelder zeigen **Speichern**, sobald du sie geändert hast.
 
-Jeder Abschnitt hat eine eigene Adresse, z. B. `/#settings/instance/storage` oder `/#settings/instance/monitoring`, auch mit einer Stelle darin wie `/#settings/instance/threats/incident/<id>` für einen Sicherheitsvorfall. `/#settings/instance` öffnet die Startseite der Einstellungen bei **Instanz auf einen Blick**. Alte Adressen mit `#admin` führen weiter an die neue Stelle, Lesezeichen und Links in E-Mails funktionieren also weiter.
+Jeder Abschnitt hat eine eigene Adresse, z. B. `/#settings/instance/storage` oder `/#settings/instance/monitoring`, auch mit einer Stelle darin wie `/#settings/instance/threats/incident/<id>` für einen Sicherheitsvorfall. `/#settings/instance` öffnet **Instanz auf einen Blick**. Alte Adressen mit `#admin` führen weiter an die neue Stelle, Lesezeichen und Links in E-Mails funktionieren also weiter.
 
 ### Instanz auf einen Blick {since=0.11.6}
 
-Auf der Startseite der Einstellungen folgt für Admins unter **Für dich** der Teil **Instanz auf einen Blick**. Jede Kachel ist ein Link in ihren Abschnitt:
+**Instanz auf einen Blick** ist eine eigene Seite: **Übersicht** oben in der Gruppe **Instanz** der Seitenleiste der Einstellungen, oder **Zur Instanz-Übersicht** auf der Karte mit dem Zustand der Instanz auf der Startseite der Einstellungen. {since=0.12.6} Jede Kachel ist ein Link in ihren Abschnitt:
 
 - **Konten & Sitzungen**, mit dem Verlauf der aktiven Personen der letzten 24 Stunden.
 - **Speicher & Sicherung**: belegter Speicher, die letzte Sicherung und ein Balken, der Datenbank und Dateien zeigt.

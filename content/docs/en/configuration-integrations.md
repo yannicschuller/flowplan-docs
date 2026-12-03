@@ -71,7 +71,17 @@ The mail server must support plus addressing (`inbox+anything@…` is delivered 
 | `NETBOX_ALLOW_PRIVATE` | *empty* | `true` also allows internal addresses and `http://` for the [NetBox import on whiteboards](/en/whiteboard-racks#import-and-export) – for example a NetBox in the same network. Without it, only public HTTPS addresses. The address and token are never stored on the server. |
 | `PLUGIN_ALLOWED_ORIGINS` | *empty* | HTTPS origins owners may register [block extensions](/plugins) from, comma-separated (e.g. `https://plugins.example.org`). Without it only when the administration switches on **Block extensions from any HTTPS address**. The origins are also added to the `frame-src` of the Content Security Policy. |
 | `GIPHY_API_KEY` / `TENOR_API_KEY` | *empty* | Key for the [GIF search on whiteboards](/whiteboards#images-icons-and-records) at GIPHY or Tenor (if both are set, GIPHY wins). Without a key the **GIFs** tab is hidden. Searches run through the server; chosen GIFs up to 8 MB are stored on the server. |
+| `PEXELS_API_KEY` | *empty* | API key for the covers' [image library](#image-library-pexels). A key saved under **Settings → Instance → Extensions & domains** takes precedence. {since=0.12.6} |
 | `EXPORT_GIT_*` | *empty* | Deprecated: the Git export of the whole instance, see [Push into a Git repository](/markdown-git-export#push-into-a-git-repository). Keeps working; the Git export of spaces is the better choice. |
+
+### Image library (Pexels) {since=0.12.6}
+
+With the image library people pick photos from [Pexels](https://www.pexels.com) as [covers](/pages-and-spaces#page-actions) for pages and records. Get a free API key at [pexels.com/api](https://www.pexels.com/api/) and enter it under **Settings → Instance → Extensions & domains → Image library** (stored encrypted like the AI providers' keys, never sent to a browser), or set `PEXELS_API_KEY`. The switch **Image library in the cover dialog** turns it off; off or without a key, the tab is gone and the API answers 404.
+
+- **Outbound connections:** only to `api.pexels.com` and `images.pexels.com`, with fixed address patterns, no redirects, time and size limits, through the same check as link previews. Allow HTTPS to these two hosts.
+- **Privacy:** browsers load even the thumbnails from Flowplan, never from Pexels, which only learns the search words and the instance's key.
+- **Storage:** a chosen photo (about 1920 pixels wide) becomes a file of the page like an upload – quota, the person's upload limit (at most 15 MB), type check, no metadata – with its photographer and Pexels links, as [Pexels' guidelines](https://www.pexels.com/api/documentation/#guidelines) require.
+- **Limits:** per person 30 searches a minute (300 an hour), 400 thumbnails and 20 photos in 10 minutes; results are cached for 10 minutes.
 
 ## Calendar sync
 

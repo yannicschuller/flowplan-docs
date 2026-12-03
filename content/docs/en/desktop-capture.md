@@ -61,6 +61,7 @@ What a chip takes over disappears from the title. The **×** on a chip keeps the
 | Spans | `in 3 Tagen`, `nächste Woche` · `in two weeks`, `next week` · `dans une semaine`, `la semaine prochaine` | a day (next week: its Monday) |
 | Dates | `24.12.`, `24.12.2026`, `2026-12-24`, `24. Dezember` · `12/24`, `Dec 24th` · `24/12`, `le 5 novembre` | that day (without a year: the next one) |
 | Times | `15 Uhr`, `um 15:30` · `3pm`, `at 3:30 pm` · `15h`, `à 9h30` | time of the date (alone: today) |
+| End, duration | `15:00-15:30`, `von 15 bis 16 Uhr`, `für 2 Std.` · `3-4pm`, `for 30m`, `for 1h30` · `de 15h à 16h`, `pendant 1h` | the end – into the end date of the calendar view on that date, else the one property like “End”; otherwise text {since=0.12.6} |
 | Tag | `#client` | an option of a multi-select (“Tags” first), if it exists |
 | Person | `@anna` | a person property (“Assignee” first) – first name, full name without spaces or e-mail name, when exactly one person matches |
 | Priority | `!hoch`, `!niedrig` · `!high`, `!urgent`, `!low` · `!haute`, `!basse` · `!1`–`!4`, `!!!`, `!!` | an option of a “Priority” select (or one with priority options) |
@@ -141,11 +142,11 @@ Each has a name, a target, a shortcut (**Change**, **Off**), **Try it** and **Re
 - **What the AI sees:** the text in the window and the names of the databases, their properties and options – no content. Databases closed to the AI are left out.
 - **Off:** the button is missing when the administration or you switched off AI (or AI actions).
 
-**Improve text** comes with the desktop app's next version: as when [capturing in the browser](/offline-and-apps#capture-into-a-database), the AI corrects spelling and grammar and you decide in a preview. The shorthand (`#tag`, `@person`, `!priority`, dates) and links stay; if the AI changed or dropped any of it, the window warns you before you take the text. Only with a connection and when the writing assistant is allowed for you.
+**Improve text** comes with the desktop app's next version: as when [capturing in the browser](/offline-and-apps#capture-into-a-database), the AI corrects spelling and grammar in a preview; it warns you if shorthand or links changed. Only online and with the writing assistant allowed.
 
 ## Setup and the one-time hint
 
-After the first sign-in the app shows one more step: **How Flowplan should run on this computer** – **Turn on quick capture** (with the shortcut, **Change**, **Try it now**; a taken shortcut is reported), **Icon in the menu bar / notification area**, **Start when you sign in to the computer** and **Start minimized / in the background** (only together with starting at sign-in). The switches start with your system's defaults (icon: on for Mac, off for Windows and Linux), everything can be skipped and changed later under **Settings** – they are the same settings.
+After the first sign-in the app shows one more step: **How Flowplan should run on this computer** – **Turn on quick capture** (with the shortcut, **Change**, **Try it now**; a taken shortcut is reported), **Icon in the menu bar / notification area**, **Start when you sign in to the computer** and **Start minimized / in the background** (only together with starting at sign-in). Everything can be skipped and changed later under **Settings**.
 
 People who had the app before and never captured see “New: quick capture with …” once in the lower left of the window, with **Try it** and **Settings**. After closing it, a click or the first capture, the hint never comes back.
 

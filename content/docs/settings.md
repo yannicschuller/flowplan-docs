@@ -39,13 +39,14 @@ Nach der Einführung wartet in der Seitenleiste die Liste **Erste Schritte** mit
 
 ### Die Seitenleiste {since=0.11.6}
 
-Ganz oben steht **Übersicht**, die Startseite. Darunter folgen die Abschnitte in den Gruppen **Persönlich**, **Verbindungen**, **Arbeitsbereich** und **Hilfe & Info** – jeweils bis zu deiner [Stufe](#einstellungsstufen). Admins sehen danach die Überschrift **Instanz – nur für Admins** mit den Gruppen **Personen**, **Daten**, **Dienste**, **Sicherheit** und **Betrieb**. Ein Punkt neben einem Abschnitt heißt: Dort wartet eine Warnung. Ein Klick auf die Überschrift einer Gruppe klappt sie zu und wieder auf, **Alle aufklappen** und **Alle zuklappen** alle auf einmal; das merkt sich dein Gerät, die Gruppen der Instanz sind anfangs zugeklappt, und die Gruppe des geöffneten Abschnitts bleibt immer offen. {since=0.12.3} Solange ein Abschnitt offen ist, hat die Seitenleiste ein eigenes Suchfeld. Eine eigene Administration gibt es nicht mehr; in der Befehlspalette (++⌘/Strg K++) führt **Einstellungen: Instanz** zu den Einstellungen der Instanz.
+Ganz oben steht **Übersicht**, die Startseite. Darunter folgen die Abschnitte in den Gruppen **Persönlich**, **Verbindungen**, **Arbeitsbereich** und **Hilfe & Info** – jeweils bis zu deiner [Stufe](#einstellungsstufen). Admins sehen danach die Überschrift **Instanz – nur für Admins** mit **Übersicht** ([Instanz auf einen Blick](/administration#instanz-auf-einen-blick), {since=0.12.6}) und den Gruppen **Personen**, **Daten**, **Dienste**, **Sicherheit** und **Betrieb**. Ein Punkt neben einem Abschnitt heißt: Dort wartet eine Warnung. Ein Klick auf die Überschrift einer Gruppe klappt sie zu und wieder auf, **Alle aufklappen** und **Alle zuklappen** alle auf einmal; das merkt sich dein Gerät, die Gruppen der Instanz sind anfangs zugeklappt, und die Gruppe des geöffneten Abschnitts bleibt immer offen. {since=0.12.3} Solange ein Abschnitt offen ist, hat die Seitenleiste ein eigenes Suchfeld. Eine eigene Administration gibt es nicht mehr; in der Befehlspalette (++⌘/Strg K++) führt **Einstellungen: Instanz** zu den Einstellungen der Instanz.
 
 ### Die Startseite {since=0.11.6}
 
 - **Suche** („Einstellung suchen …“): findet einzelne Einstellungen in allen Abschnitten, auch solche über deiner Stufe (siehe unten); Treffer aus der Instanz sind mit „Instanz“ gekennzeichnet.
-- **Für dich**: dein Speicher und dein KI-Kontingent als Ringe ([Speicher & KI](/account-limits#speicher-ki-in-den-einstellungen)) und **Dein Setup** mit **Erscheinungsbild** (samt kleiner Vorschau, die deine Wahl sofort zeigt), **Benachrichtigungen** und **Dieses Gerät** (Offline-Nutzung hier).
-- **Instanz auf einen Blick** (nur für Admins): Kacheln zu Konten, Speicher, Überwachung, fehlgeschlagenen Anmeldungen, Funktionen und Version, darunter ein Live-Streifen ([Instanz auf einen Blick](/administration#instanz-auf-einen-blick)).
+- **Für dich**: **Konto & Sicherheit** mit der Adresse, mit der du angemeldet bist, der Kontoart (E-Mail, LDAP oder SSO) und dem Weg zu Anmeldung & Geräten und – ab Stufe Normal – zum **Sicherheitscheck** {since=0.12.6}; **Dein Setup** mit **Erscheinungsbild** (samt kleiner Vorschau, die deine Wahl sofort zeigt), **Benachrichtigungen** und **Dieses Gerät** (Offline-Nutzung hier); dein Speicher und dein KI-Kontingent als Ringe ([Speicher & KI](/account-limits#speicher-ki-in-den-einstellungen)).
+- **Arbeitsbereich auf einen Blick**: deine Rolle, Mitglieder und Gäste, Bereiche und Seiten, je eine Kachel, die zu **Allgemein**, **Mitglieder**, **Bereiche** und **Import & Export** führt – bis zu deiner Stufe. {since=0.12.6}
+- **Instanz** (nur für Admins): eine Karte mit dem Zustand der Instanz – Störungen und Hinweise, Version, Laufzeit – und **Zur Instanz-Übersicht**, die [Instanz auf einen Blick](/administration#instanz-auf-einen-blick) öffnet. {since=0.12.6}
 - **Einstellungsstufe**: der Schalter für deine [Stufe](#einstellungsstufen).
 
 Jede Kachel führt in ihren Abschnitt.
@@ -56,7 +57,7 @@ Was du einstellst, siehst du gleich: **Darstellung & Sprache** zeigt eine Beispi
 
 ### Auf dem Telefon {since=0.11.6}
 
-Auf dem Telefon steht die Startseite untereinander: Suche, die Ringe, **Dein Setup**, für Admins die Kacheln der Instanz – zwei nebeneinander – und der Live-Streifen, dann der Schalter für die Stufe und **Alle Bereiche**. Darunter folgt die Liste aller Abschnitte nach Gruppen, mit einer Zeile Fakten je Abschnitt und einem Punkt bei Warnungen. Ein Abschnitt öffnet sich bildschirmfüllend; oben bleibt **← Einstellungen** stehen und führt zurück.
+Auf dem Telefon steht die Startseite untereinander: Suche, **Konto & Sicherheit**, **Dein Setup**, die Ringe, die Kacheln des Arbeitsbereichs – zwei nebeneinander – und für Admins die Karte der Instanz, dann der Schalter für die Stufe und **Alle Bereiche**. Darunter folgt die Liste aller Abschnitte nach Gruppen, mit einer Zeile Fakten je Abschnitt und einem Punkt bei Warnungen. Ein Abschnitt öffnet sich bildschirmfüllend; oben bleibt **← Einstellungen** stehen und führt zurück.
 
 ## Einstellungsstufen {since=0.9.7}
 

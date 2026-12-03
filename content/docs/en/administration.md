@@ -14,11 +14,11 @@ There is no separate administration any more: the instance is part of [Settings]
 
 The sections are grouped into **People** (Users, Sign-in & SSO, Workspaces), **Data** (Storage & backup, Limits & retention, Markdown & Git export), **Services** (E-mail, Push notifications, Chat apps, AI, Extensions & domains), **Security** (Threats & incidents, [Reports](/content-reports), Encryption, Activity log – see [Security](/en/security-monitoring#security)) and **Operations** (Monitoring, Maintenance & notices, Instance). A dot in the sidebar marks sections with warnings. Every section starts with a **status line** – e.g. “Scheduled backup off” with a link to the switch, or “S3 off” with a link to the guide. Every setting has exactly one home. Switches and choices save at once, with “Saving …” or “Saved” next to them; single text fields show **Save** once you have changed them.
 
-Every section has its own address, e.g. `/#settings/instance/storage` or `/#settings/instance/monitoring`, also with a place inside it such as `/#settings/instance/threats/incident/<id>` for a security incident. `/#settings/instance` opens the settings start page at **Instance at a glance**. Old `#admin` addresses still lead to the new place.
+Every section has its own address, e.g. `/#settings/instance/storage` or `/#settings/instance/monitoring`, also with a place inside it such as `/#settings/instance/threats/incident/<id>` for a security incident. `/#settings/instance` opens **Instance at a glance**. Old `#admin` addresses still lead to the new place.
 
 ### Instance at a glance {since=0.11.6}
 
-On the settings start page, admins get **Instance at a glance** below **For you**. Every tile is a link into its section:
+**Instance at a glance** is a page of its own: **Overview** at the top of the **Instance** group in the settings sidebar, or **To the instance overview** on the card with the instance's state on the settings start page. {since=0.12.6} Every tile is a link into its section:
 
 - **Accounts & sessions**, with a trend of the people active in the last 24 hours.
 - **Storage & backup**: storage used, the last backup and a bar that shows database and files.
@@ -67,7 +67,7 @@ Empty fields fall back to the [environment variables](/configuration). Everyone 
 
 ### Workflows
 
-**Limits & retention → Workflows** holds the limits of [workflows](/workflows): runs per minute (per workflow and workspace), steps per run, cascade depth, items per “For each”, AI tokens and e-mails per workflow and day, how long runs are kept, the longest wait, active workflows per workspace, the HTTP node (on/off, only certain hosts, internal addresses) and e-mails to addresses outside the members. **… also to addresses from placeholders** {since=0.10.0} allows such e-mail to addresses from form answers, inbound e-mails or AI answers as well – off by default, because otherwise anyone sending such data could direct the instance's e-mail to an address of their choice. The update to 0.10.0 leaves the switch on when active or paused workflows already send such e-mail; a note lists them until you decide here. A value from the environment or an earlier decision is left alone. Left empty, the value from the [environment](/configuration-integrations#workflows) applies. Next to it, monitoring shows the load: active workflows, runs per minute, waiting and running steps, the oldest step due, the failure rate and today's AI tokens.
+**Limits & retention → Workflows** holds the limits of [workflows](/workflows): runs per minute (per workflow and workspace), steps per run, cascade depth, items per “For each”, AI tokens and e-mails per workflow and day, how long runs are kept, the longest wait, active workflows per workspace, the HTTP node (on/off, only certain hosts, internal addresses) and e-mails to addresses outside the members. **… also to addresses from placeholders** {since=0.10.0} allows such e-mail to addresses from form answers, inbound e-mails or AI answers as well – off by default, because otherwise anyone sending such data could direct the instance's e-mail to an address of their choice. After the update to 0.10.0 the switch stays on where workflows already send such e-mail. Left empty, the value from the [environment](/configuration-integrations#workflows) applies. Next to it, monitoring shows the load: active workflows, runs per minute, waiting and running steps, the oldest step due, the failure rate and today's AI tokens.
 
 ## Markdown & Git export
 

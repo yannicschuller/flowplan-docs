@@ -71,7 +71,17 @@ Der Mailserver muss Plus-Adressierung unterstützen (`inbox+irgendwas@…` lande
 | `NETBOX_ALLOW_PRIVATE` | *leer* | `true` erlaubt den [NetBox-Import auf Whiteboards](/whiteboard-racks#importieren-und-exportieren) auch interne Adressen und `http://` – etwa ein NetBox im selben Netz. Ohne diese Variable nur öffentliche HTTPS-Adressen. Adresse und Token werden nie auf dem Server gespeichert. |
 | `PLUGIN_ALLOWED_ORIGINS` | *leer* | HTTPS-Ursprünge, von denen Eigentümer [Block-Erweiterungen](/plugins) registrieren dürfen, durch Komma getrennt (z. B. `https://plugins.example.org`). Ohne die Variable nur, wenn die Administration **Block-Erweiterungen von jeder HTTPS-Adresse** einschaltet. Die Ursprünge werden auch in die `frame-src` der Content Security Policy aufgenommen. |
 | `GIPHY_API_KEY` / `TENOR_API_KEY` | *leer* | Schlüssel für die [GIF-Suche auf Whiteboards](/whiteboards#bilder-symbole-und-eintraege) bei GIPHY bzw. Tenor (ist beides gesetzt, gilt GIPHY). Ohne Schlüssel fehlt der Reiter **GIFs**. Gesucht wird über den Server; gewählte GIFs werden bis 8 MB auf dem Server gespeichert. |
+| `PEXELS_API_KEY` | *leer* | API-Schlüssel für die [Bildbibliothek](#bildbibliothek-pexels) der Cover. Ein unter **Einstellungen → Instanz → Erweiterungen & Domains** gespeicherter Schlüssel hat Vorrang. {since=0.12.6} |
 | `EXPORT_GIT_*` | *leer* | Veraltet: der Git-Export der ganzen Instanz, siehe [In ein Git-Repository übertragen](/markdown-git-export#in-ein-git-repository-uebertragen). Läuft weiter; besser ist der Git-Export der Bereiche. |
+
+### Bildbibliothek (Pexels) {since=0.12.6}
+
+Mit der Bildbibliothek wählen Personen Fotos von [Pexels](https://www.pexels.com) als [Cover](/pages-and-spaces#seitenaktionen) für Seiten und Einträge. Einen kostenlosen API-Schlüssel gibt es unter [pexels.com/api](https://www.pexels.com/api/). Trag ihn unter **Einstellungen → Instanz → Erweiterungen & Domains → Bildbibliothek** ein (er wird verschlüsselt gespeichert wie die Schlüssel der KI-Anbieter und nie an einen Browser geschickt) oder setz `PEXELS_API_KEY`. Der Schalter **Bildbibliothek im Cover-Dialog** schaltet sie ganz ab; ohne Schlüssel oder ausgeschaltet fehlt der Reiter und die Schnittstelle antwortet mit 404.
+
+- **Ausgehende Verbindungen:** nur zu `api.pexels.com` (Suche, ausgewählte Fotos, ein Foto) und `images.pexels.com` (Vorschaubilder und das gewählte Foto, etwa 1920 Pixel breit), mit festen Adressmustern, ohne Weiterleitungen, mit Zeit- und Größengrenzen, über dieselbe Prüfung wie Link-Vorschauen. Die Firewall muss HTTPS zu diesen beiden Hosts erlauben.
+- **Datenschutz:** Browser laden auch die Vorschaubilder von Flowplan, nie von Pexels. Pexels erfährt nur die Suchwörter und den Schlüssel der Instanz, keine Personen.
+- **Speicher:** Ein gewähltes Foto wird eine Datei der Seite wie ein Upload – mit Kontingent, Upload-Grenze der Person (höchstens 15 MB), Typprüfung und ohne Metadaten. Fotograf und Links zu Pexels werden mit der Datei gespeichert, wie es die [Richtlinien von Pexels](https://www.pexels.com/api/documentation/#guidelines) verlangen.
+- **Grenzen:** je Person 30 Suchen pro Minute (300 pro Stunde), 400 Vorschaubilder und 20 übernommene Fotos in 10 Minuten. Suchergebnisse hält der Server 10 Minuten vor, damit das Stundenlimit von Pexels (je Schlüssel) reicht.
 
 ## Kalender-Sync
 

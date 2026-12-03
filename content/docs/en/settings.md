@@ -39,13 +39,14 @@ You open **Settings** in the sidebar. Your personal settings and – if you are 
 
 ### The sidebar {since=0.11.6}
 
-At the very top is **Overview**, the start page. Below it come the sections in the groups **Personal**, **Connections**, **Workspace** and **Help & info** – each up to your [level](#settings-levels). Admins then see the heading **Instance – admins only** with the groups **People**, **Data**, **Services**, **Security** and **Operations**. A dot next to a section means a warning is waiting there. A click on a group's heading folds and unfolds it, **Expand all** and **Collapse all** do so for every group; your device remembers it, the instance's groups start folded, and the group of the open section always stays open. {since=0.12.3} While a section is open, the sidebar has a search field of its own. There is no separate administration any more; in the command palette (++⌘/Ctrl K++), **Settings: Instance** takes you to the instance's settings.
+At the very top is **Overview**, the start page. Below it come the sections in the groups **Personal**, **Connections**, **Workspace** and **Help & info** – each up to your [level](#settings-levels). Admins then see the heading **Instance – admins only** with **Overview** ([Instance at a glance](/administration#instance-at-a-glance), {since=0.12.6}) and the groups **People**, **Data**, **Services**, **Security** and **Operations**. A dot next to a section means a warning is waiting there. A click on a group's heading folds and unfolds it, **Expand all** and **Collapse all** do so for every group; your device remembers it, the instance's groups start folded, and the group of the open section always stays open. {since=0.12.3} While a section is open, the sidebar has a search field of its own. There is no separate administration any more; in the command palette (++⌘/Ctrl K++), **Settings: Instance** takes you to the instance's settings.
 
 ### The start page {since=0.11.6}
 
 - **Search** (“Search settings …”): finds single settings in every section, also those above your level (see below); hits from the instance are labelled “Instance”.
-- **For you**: your storage and your AI quota as rings ([Storage & AI](/account-limits#storage-ai-in-the-settings)) and **Your setup** with **Appearance** (with a small preview that shows your choice right away), **Notifications** and **This device** (offline use here).
-- **Instance at a glance** (admins only): tiles for accounts, storage, monitoring, failed sign-ins, features and version, with a live strip below ([Instance at a glance](/administration#instance-at-a-glance)).
+- **For you**: **Account & security** with the address you are signed in with, the kind of account (e-mail, LDAP or SSO) and the way to sign-in & devices and – from level Normal – the **Security check** {since=0.12.6}; **Your setup** with **Appearance** (with a small preview that shows your choice right away), **Notifications** and **This device** (offline use here); your storage and your AI quota as rings ([Storage & AI](/account-limits#storage-ai-in-the-settings)).
+- **Workspace at a glance**: your role, members and guests, spaces and pages, each a tile leading into **General**, **Members**, **Spaces** and **Import & export** – up to your level. {since=0.12.6}
+- **Instance** (admins only): one card with the instance's state – problems and notices, version, uptime – and **To the instance overview**, which opens [Instance at a glance](/administration#instance-at-a-glance). {since=0.12.6}
 - **Settings level**: the switch for your [level](#settings-levels).
 
 Every tile leads into its section.
@@ -56,7 +57,7 @@ What you set, you see at once: **Appearance & language** shows a sample page tha
 
 ### On a phone {since=0.11.6}
 
-On a phone the start page is stacked: search, the rings, **Your setup**, for admins the instance's tiles – two to a row – and the live strip, then the level switch and **All sections**. Below follows the list of all sections by group, with one line of facts per section and a dot for warnings. A section opens full screen; **← Settings** stays at the top and takes you back.
+On a phone the start page is stacked: search, **Account & security**, **Your setup**, the rings, the workspace's tiles – two to a row – and for admins the instance's card, then the level switch and **All sections**. Below follows the list of all sections by group, with one line of facts per section and a dot for warnings. A section opens full screen; **← Settings** stays at the top and takes you back.
 
 ## Settings levels {since=0.9.7}
 
