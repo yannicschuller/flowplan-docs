@@ -551,7 +551,25 @@ function read(slug: string, locale: Locale) {
   return { title, lead, body: cut < 0 ? "" : rest.slice(cut), source: sourceOf(slug, locale) };
 }
 
+// The pages do not change while the server runs (they are part of the
+// image), so a rendered page is kept: the start page names ~150 pages with
+// their summaries and rendered every one of them on each request – seconds
+// on a small server (status.flowplan.org reported the docs as slow). In
+// development the files change, so nothing is kept there.
+// Which sections count as new depends on the day, so it is worked out on
+// every call from the marks kept with the page.
+const rendered = new Map<string, { doc: Doc; marks: { id: string; date: string }[] } | null>();
+const keepRendered = process.env.NODE_ENV === "production";
 export function loadDoc(slug: string, locale: Locale = "de"): Doc | null {
+  const key = `${locale}:${slug}`;
+  let entry = keepRendered ? rendered.get(key) : undefined;
+  if (entry === undefined) {
+    entry = renderDoc(slug, locale);
+    if (keepRendered) rendered.set(key, entry);
+  }
+  return entry && { ...entry.doc, fresh: freshSections(entry.marks) };
+}
+function renderDoc(slug: string, locale: Locale): { doc: Doc; marks: { id: string; date: string }[] } | null {
   if (!docSlugs.includes(slug)) return null;
   const { title, lead, body, source } = read(slug, locale);
   const { html, toc } = render(body, locale);
@@ -560,7 +578,7 @@ export function loadDoc(slug: string, locale: Locale = "de"): Doc | null {
   const { prev, next } = neighbours(slug);
   const page = (s: string) => ({ slug: s, title: docTitle(s, locale) });
   const front = raw(slug, locale);
-  return {
+  const doc: Doc = {
     slug,
     title,
     summary: plain(leadHtml),
@@ -575,9 +593,10 @@ export function loadDoc(slug: string, locale: Locale = "de"): Doc | null {
     next: next ? page(next) : undefined,
     related: relatedPages(slug, locale).map(page),
     minutes: readingMinutes(`<p>${leadHtml}</p>${html}`),
-    fresh: freshSections(front.fresh.filter((m) => toc.some((e) => e.id === m.id))),
+    fresh: [],
     filter: front.filter || hasReference(front.body),
   };
+  return { doc, marks: front.fresh.filter((m) => toc.some((e) => e.id === m.id)) };
 }
 
 // ---- Single pages in a further language (#367, PAGE_LOCALES) ----
