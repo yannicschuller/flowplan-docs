@@ -84,9 +84,20 @@ Unter **Formular teilen** das Formular einschalten und den Link kopieren.
 **QR-Code** daneben zeigt den Link als QR-Code – als SVG oder PNG zum Herunterladen oder mit **Drucken** auf einem Blatt mit Titel und Link, etwa zum Aushängen. {since=0.11.1}
 
 - **Nur Mitglieder**: Antworten erfordern eine Anmeldung; die Antwort trägt den Namen der Person. Wer den Link ohne Anmeldung öffnet, bekommt **Anmelden**: Es führt zur Anmeldeseite mit allen Wegen der Instanz – Passwort, Passkey, Verzeichnis (LDAP) oder Single Sign-on – und danach zurück zum Formular. {since=0.11.1}
-- **Anonym**: Jede Person mit dem Link kann antworten, ohne Konto und ohne Namen. Dateien aus anonymen Antworten zählen gegen ein Tagesbudget: 200 MB je Formular und `FLOWPLAN_ANONYMOUS_UPLOAD_MB` für die ganze Instanz ([Konfiguration](/configuration)); je Formular werden außerdem höchstens 1000 Antworten pro Stunde angenommen.
+- **Anonym**: Jede Person mit dem Link kann antworten, ohne Konto und ohne Namen. Dateien aus anonymen Antworten zählen gegen ein Tagesbudget: 200 MB je Formular und `FLOWPLAN_ANONYMOUS_UPLOAD_MB` für die ganze Instanz ([Konfiguration](/configuration)). Wie anonyme Formulare vor Spam geschützt sind, steht unten.
 
 Unter öffentlichen Formularen (nicht **Nur Mitglieder**) steht der Link **Inhalt melden**, etwa für Formulare, die Passwörter abfragen. Schließt die Administration ein Formular nach einer Meldung, wird es ausgeschaltet und du bekommst eine Begründung ([Meldungen zu öffentlichen Inhalten](/content-reports)). {since=0.12.4}
+
+### Schutz vor Spam {since=0.12.6}
+
+Anonyme Formulare kann jede Person mit dem Link ausfüllen – auch Programme, die massenhaft Antworten schicken. Flowplan schützt sie deshalb ohne Captcha, ohne Cookies und ohne Dienste Dritter:
+
+- **Rechenaufgabe**: Beim Öffnen holt die Seite eine kleine Aufgabe vom Server, die der Browser unbemerkt löst, während die Person das Formular ausfüllt (auf einem Handy etwa eine halbe Sekunde). Ohne gelöste Aufgabe nimmt Flowplan keine Antwort an; jede Aufgabe gilt zehn Minuten und nur für eine Antwort. Wer das Formular per Skript oder API beantworten will, muss sie ebenfalls lösen.
+- **Verstecktes Feld**: Ein Feld, das Menschen nie sehen. Füllt ein Programm es aus, wird die Antwort verworfen – mit der normalen Dankeseite.
+- **Mindestzeit**: Antworten, die weniger als drei Sekunden nach dem Öffnen eintreffen, werden abgewiesen („Bitte warte einen Moment und sende noch einmal“). Das Formular wartet diese Zeit selbst ab; nur Programme bekommen die Meldung.
+- **Limits**: Je Formular höchstens **5 Antworten pro Person in 10 Minuten** und **200 Antworten pro Stunde** insgesamt (Formulare mit Anmeldung: 1000). Die Person wird an einem Schlüssel aus ihrer Adresse erkannt; die Adresse selbst speichert Flowplan nicht, den Schlüssel nur zehn Minuten.
+
+Unter **Formular teilen** stellst du bei anonymen Formularen unter **Schutz vor Spam** beide Limits ein (pro Person 1–100, pro Stunde 1–1000) und siehst die **blockierten Antworten** der letzten sieben Tage, aufgeteilt nach Grund: Sicherheitsprüfung nicht bestanden, verstecktes Feld, zu schnell und Limit erreicht. Formulare **Nur für Mitglieder** sind davon nicht betroffen.
 
 Personen- und Relationsfragen gibt es nur in Formularen für Mitglieder, weil sie Mitglieder und Einträge sichtbar machen würden.
 

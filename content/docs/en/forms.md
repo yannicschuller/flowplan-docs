@@ -84,9 +84,20 @@ Under **Share form**, switch the form on and copy the link.
 **QR code** next to it shows the link as a QR code – to download as SVG or PNG, or with **Print** on a sheet with the title and the link, e.g. to put up on a wall. {since=0.11.1}
 
 - **Members only**: answering requires signing in; the answer carries the person's name. Anyone who opens the link without being signed in gets **Sign in**: it leads to the sign-in page with every way the instance offers – password, passkey, directory (LDAP) or single sign-on – and back to the form afterwards. {since=0.11.1}
-- **Anonymous**: anyone with the link can answer, without an account and without a name. Files from anonymous answers count against a daily budget: 200 MB per form and `FLOWPLAN_ANONYMOUS_UPLOAD_MB` for the whole instance ([Configuration](/en/configuration)); each form also accepts at most 1000 answers per hour.
+- **Anonymous**: anyone with the link can answer, without an account and without a name. Files from anonymous answers count against a daily budget: 200 MB per form and `FLOWPLAN_ANONYMOUS_UPLOAD_MB` for the whole instance ([Configuration](/en/configuration)). How anonymous forms are protected against spam is described below.
 
 Under public forms (not **Members only**), there is the link **Report content**, for instance for forms that ask for passwords. If the administration closes a form after a report, it is switched off and you get a statement of reasons ([Reports of public content](/content-reports)). {since=0.12.4}
+
+### Spam protection {since=0.12.6}
+
+Anyone with the link can fill in an anonymous form – programs that send answers in bulk too. Flowplan therefore protects them without a captcha, without cookies and without third-party services:
+
+- **Computing task**: when the form opens, the page fetches a small task from the server, which the browser solves unnoticed while the person fills in the form (about half a second on a phone). Without a solved task Flowplan takes no answer; each task is valid for ten minutes and for one answer. Scripts or API clients that answer the form have to solve it as well.
+- **Hidden field**: a field people never see. If a program fills it in, the answer is dropped – with the normal thank-you page.
+- **Minimum time**: answers that arrive less than three seconds after the form was opened are refused ("Please wait a moment and send again"). The form waits out this time itself; only programs get the message.
+- **Limits**: per form at most **5 answers per person in 10 minutes** and **200 answers per hour** in total (forms with sign-in: 1000). The person is recognised by a key derived from their address; Flowplan never stores the address itself, and the key only for ten minutes.
+
+Under **Share form**, anonymous forms have **Spam protection**: set both limits there (per person 1–100, per hour 1–1000) and see the **blocked answers** of the last seven days by reason – failed security check, hidden field, too fast and limit reached. Forms for **Members only** are not affected.
 
 Person and relation questions only exist in forms for members, because they would reveal members and records.
 
