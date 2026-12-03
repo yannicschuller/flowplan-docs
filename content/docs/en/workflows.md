@@ -73,7 +73,7 @@ Built-in values: `$today`, `$now`, `$run`, `$workflow`, `$runner`, and inside �
 
 - **Dry run**: writing nodes only report what they would do (“would create record …”); e-mail, chat and push are not sent, waits are skipped, approvals count as approved or rejected (your choice). AI nodes run and cost tokens. A dry run checks the same rights as test and live runs: it fails on private records, protected properties, journals behind a PIN and encrypted spaces just the same. {since=0.11.5}
 - **Test run**: acts for real – as **you**, not as the person the workflow runs as. When AI or trigger data choose recipients or targets, a test run needs the [setting for that](#workflow-settings) too; a dry run always works. {since=0.10.0}
-- Trigger data: **example**, the **last real event**, a **record** or **page** to pick, or **your own values**.
+- Trigger data: **example**, the **last real event**, a **record** or **page** to pick, or **your own values**. The example names no real page or record: when a step writes to the trigger's page or record, the run says to choose a page, a record or the last real event for it. {since=0.12.6}
 
 Tests always use the draft. The result shows as a status ring at every node; a click shows input and output.
 

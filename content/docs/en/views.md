@@ -137,7 +137,7 @@ Records including their document content one below the other, like a blog or a l
 
 ## Chart
 
-**Configure chart** chooses columns, bars, line or donut, the grouping and the calculation – count, sum, average, minimum, maximum. Date values can be summarised by day, week, month or year. A click on a data point shows the records behind it; **Export as CSV** exports all values.
+**Configure chart** (with edit rights only) chooses columns, bars, line or donut, the grouping and the calculation – count, sum, average, minimum, maximum. Dates are summarised by day, week, month or year. A data point shows its records; **Results as CSV** exports the values you may read.
 
 - **Series** split every group by another property, side by side or stacked.
 - **More values** put up to four additional calculations next to the main value, such as "sum of costs" next to "sum of revenue" per month. Every value becomes a series of its own with a legend; series and more values cannot be combined.
