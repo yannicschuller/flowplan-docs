@@ -13,23 +13,23 @@ Sprachnotizen im Editor werden immer als Audio gespeichert. Mit einem Whisper-Di
 | Variable | Standard | Bedeutung |
 | --- | --- | --- |
 | `WHISPER_URL` | *leer* | Adresse eines OpenAI-kompatiblen Whisper-Servers (`POST /v1/audio/transcriptions`), z. B. `http://whisper:8000`. Schaltet die Transkription ein. |
-| `WHISPER_PROVIDER` | *leer* | `mistral`: die API von Mistral (automatisch, wenn `WHISPER_URL` `https://api.mistral.ai` ist). Sonst OpenAI-kompatibel. {since=0.12.6} |
+| `WHISPER_PROVIDER` | *leer* | `mistral`: die API von Mistral (automatisch, wenn `WHISPER_URL` `https://api.mistral.ai` ist). Sonst OpenAI-kompatibel. {since=0.13.0} |
 | `WHISPER_MODEL` | `Systran/faster-whisper-small` | Modellname, wie ihn der Dienst erwartet. |
 | `WHISPER_LANGUAGE` | *leer* | Sprache der Aufnahmen. Gesetzt hat sie Vorrang; leer gilt bei Besprechungen eines Arbeitsbereichs mit genau einer Besprechungssprache diese, sonst `de`. {since=0.12.4} |
 | `WHISPER_API_KEY` | *leer* | Nur falls der Dienst einen Schlüssel verlangt. |
 | `WHISPER_MAX_MB` | `200` | Größte Aufnahme in MB. |
-| `WHISPER_UPLOAD_MAX_MB` | *leer* | Größte Datei, die der Dienst annimmt (OpenAI: `25`). Größere Aufnahmen werden in Teile geteilt und nacheinander transkribiert. {since=0.12.6} |
-| `WHISPER_CONCURRENCY` | `2` | Transkriptionen gleichzeitig über alle Instanzen; die übrigen warten. `0` = unbegrenzt. {since=0.12.6} |
-| `WHISPER_QUEUE_SECONDS` | `1800` | Wie lange eine Transkription auf ihren Platz wartet, bevor sie abbricht. {since=0.12.6} |
+| `WHISPER_UPLOAD_MAX_MB` | *leer* | Größte Datei, die der Dienst annimmt (OpenAI: `25`). Größere Aufnahmen werden in Teile geteilt und nacheinander transkribiert. {since=0.13.0} |
+| `WHISPER_CONCURRENCY` | `2` | Transkriptionen gleichzeitig über alle Instanzen; die übrigen warten. `0` = unbegrenzt. {since=0.13.0} |
+| `WHISPER_QUEUE_SECONDS` | `1800` | Wie lange eine Transkription auf ihren Platz wartet, bevor sie abbricht. {since=0.13.0} |
 | `WHISPER_RESPONSE_FORMAT` | `verbose_json` | Antwortformat der Spracherkennung; bei Fehler einmal `json`. |
 | `WHISPER_DIARIZE` | *leer* | `on`: Sprechertrennung anfragen (`diarize=true`), nur bei Diensten, die es können. |
 | `WHISPER_TIMEOUT_SECONDS` | *leer* | Wie lange eine Transkription dauern darf, in Sekunden. Ohne Angabe eine Minute pro MB Audio, mindestens 3 Minuten, höchstens 2 Stunden. Für langsame CPUs höher setzen. |
 | `WHISPER_PROMPT` | *leer* | Vokabular für alle Arbeitsbereiche (Namen, Abkürzungen, durch Kommas getrennt), geht als `prompt` an Whisper – vor dem Glossar des Arbeitsbereichs, zusammen höchstens etwa 550 Zeichen. |
 | `WHISPER_VAD` | *leer* | `on`: Stille vorher überspringen (`vad_filter=true`, faster-whisper/speaches) – weniger erfundene Zeilen. |
 | `MEETING_LIVE_TRANSCRIPTION` | `on` | `off`: Besprechungen erst nach dem Beenden transkribieren statt schon während der Aufnahme – für alle, unabhängig von den Grenzen. |
-| `TRANSCRIBE_DEFAULT_MINUTES` | *leer* | Transkriptionsminuten je Person und Monat; leer oder `0` = unbegrenzt. {since=0.12.6} |
-| `TRANSCRIBE_DEFAULT_MAX_MINUTES` | *leer* | Längste einzelne Aufnahme in Minuten (höchstens 120); leer = 120. {since=0.12.6} |
-| `TRANSCRIBE_DEFAULT_LIVE` | `on` | `off`: Live-Transkription von Besprechungen nur für Gruppen und Konten, die sie erlauben. {since=0.12.6} |
+| `TRANSCRIBE_DEFAULT_MINUTES` | *leer* | Transkriptionsminuten je Person und Monat; leer oder `0` = unbegrenzt. {since=0.13.0} |
+| `TRANSCRIBE_DEFAULT_MAX_MINUTES` | *leer* | Längste einzelne Aufnahme in Minuten (höchstens 120); leer = 120. {since=0.13.0} |
+| `TRANSCRIBE_DEFAULT_LIVE` | `on` | `off`: Live-Transkription von Besprechungen nur für Gruppen und Konten, die sie erlauben. {since=0.13.0} |
 
 Beispiel mit [speaches](https://github.com/speaches-ai/speaches) (früher faster-whisper-server) im selben Compose-Projekt:
 
@@ -61,7 +61,7 @@ whisper-server -m models/ggml-large-v3-turbo.bin --host 0.0.0.0 --port 8080 \
 
 Lange Aufnahmen: whisper.cpp mit large-v3-turbo brauchte auf einem M2 rund 380 Sekunden für 8,4 MB; auf einer CPU dauert es deutlich länger. Flowplan wartet eine Minute pro MB; reicht das nicht, `WHISPER_TIMEOUT_SECONDS` erhöhen. Bricht eine Transkription ab, sehen Admins im Besprechungsblock die Ursache.
 
-### Cloud-Dienste: OpenAI und Mistral {since=0.12.6}
+### Cloud-Dienste: OpenAI und Mistral {since=0.13.0}
 
 Statt eines eigenen Whisper kann Flowplan eine Cloud-API nutzen. **Die Aufnahmen verlassen dann deinen Server** und gehen an diesen Anbieter – nenne das in deiner Datenschutzerklärung und bei Besprechungen im Einwilligungstext.
 
@@ -83,7 +83,7 @@ Bei Mistral fragt Flowplan Zeitstempel je Segment an, schickt mit `WHISPER_DIARI
 
 Aufteilen (`WHISPER_UPLOAD_MAX_MB`): WebM (Aufnahmen im Browser), Ogg und WAV werden an Stellen geteilt, an denen jeder Teil für sich abspielbar ist; die Segmente der Teile werden mit verschobenen Zeiten zusammengefügt. Andere Formate (M4A, MP3, AAC) über der Grenze werden mit einer Meldung abgelehnt. Der Browser nimmt mit 32 kbit/s auf, in 25 MB passen also rund 100 Minuten.
 
-{since=0.12.6} Wie viele Minuten jemand im Monat transkribieren darf, steht unter [Transkriptionsminuten](/account-limits#transkriptionsminuten).
+{since=0.13.0} Wie viele Minuten jemand im Monat transkribieren darf, steht unter [Transkriptionsminuten](/account-limits#transkriptionsminuten).
 
 ## KI
 

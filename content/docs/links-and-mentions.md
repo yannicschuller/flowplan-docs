@@ -59,7 +59,7 @@ Ein Klick öffnet die Seite (bei einem Eintrag den Eintrag im Dialog), scrollt z
 - Auch wer eine Seite nur lesen darf, kann Links auf ihre Blöcke kopieren.
 - Für **Text links ausrichten** gibt es kein Tastenkürzel mehr (++⌘ ⇧ L++ kopiert jetzt den Blocklink); links ist die Standardausrichtung, die Werkzeugleiste bietet sie weiter an.
 
-## Seiten einbetten {since=0.12.6}
+## Seiten einbetten {since=0.13.0}
 
 **Seite einbetten** zeigt eine andere Seite oder einen ihrer Abschnitte live im Dokument – wie `![[Notiz]]` in Obsidian. Tippe `/einbetten` (oder wähle im Blockmenü **Block darunter einfügen** und dann **Seite einbetten**), suche die Seite und wähle unter **Abschnitt** **Ganze Seite** oder eine Überschrift; **Einbetten** fügt den Block ein. Schneller geht es mit `![[Titel]]` oder `![[Titel#Überschrift]]` allein in einer Zeile – getippt oder eingefügt: Gibt es ein Dokument mit diesem Titel, wird daraus die Einbettung.
 

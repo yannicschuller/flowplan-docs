@@ -16,7 +16,7 @@ Eine Aufgabe (`/todo` oder `[]` + Leerzeichen) mit einer Erwähnung wie `@Anna` 
 
 **Oben** {since=0.12.1} stehen nur das Feld **Aufgabe hinzufügen …**, **Liste / Board** und **Filter**. **Filter (2)** zeigt, wie viele Filter gesetzt sind; am Computer geht ein Feld unter dem Knopf auf, auf dem Handy ein Blatt von unten. Darin liegen Arbeitsbereiche (**Dieser Arbeitsbereich** oder **Alle Arbeitsbereiche**), Quelle, Person, Fälligkeit, **Erledigte zeigen**, Aufgaben ohne Person aus deinen Seiten, Datenbank, Suche und **Als Ansicht speichern**. Gesetzte Filter stehen als kleine Chips unter der Zeile, etwa „Fällig: Heute ×“ oder „Alle Arbeitsbereiche ×“; ein Klick auf einen entfernt ihn, **Zurücksetzen** entfernt alle.
 
-**Eigenschaften von Einträgen:** {since=0.12.6} Einträge aus Datenbanken zeigen unter ihrem Titel – in der Liste und auf den Karten im Board – die Eigenschaften, die die Karten im Board ihrer Datenbank zeigen: etwa einen Typ wie „REV“ in seiner Farbe, Tags, das verknüpfte Projekt als Link, Personen, Daten, Zahlen und Häkchen. Status, Fälligkeit und die Personen stehen ohnehin daneben und kommen nicht doppelt. Mit **Eigenschaften** neben **Filter** wählst du je Datenbank selbst, welche erscheinen; **Wie im Board** nimmt wieder die des Boards. Die Wahl gilt nur für dich, auf allen Geräten. Du siehst nur Eigenschaften, die du lesen darfst, und verknüpfte Einträge, die du öffnen darfst. Formeln, Rollups, Dateien und Checklisten lassen sich hier nicht anzeigen.
+**Eigenschaften von Einträgen:** {since=0.13.0} Einträge aus Datenbanken zeigen unter ihrem Titel – in der Liste und auf den Karten im Board – die Eigenschaften, die die Karten im Board ihrer Datenbank zeigen: etwa einen Typ wie „REV“ in seiner Farbe, Tags, das verknüpfte Projekt als Link, Personen, Daten, Zahlen und Häkchen. Status, Fälligkeit und die Personen stehen ohnehin daneben und kommen nicht doppelt. Mit **Eigenschaften** neben **Filter** wählst du je Datenbank selbst, welche erscheinen; **Wie im Board** nimmt wieder die des Boards. Die Wahl gilt nur für dich, auf allen Geräten. Du siehst nur Eigenschaften, die du lesen darfst, und verknüpfte Einträge, die du öffnen darfst. Formeln, Rollups, Dateien und Checklisten lassen sich hier nicht anzeigen.
 
 **Aufgaben ohne @Name:** Eine Aufgabe ohne Person erscheint unter **Meine Aufgaben**, wenn sie in einem Tag deines Journals steht, auf deiner Seite **Aufgaben** oder – mit Datum – in einer Seite, die du angelegt hast. Mit dem Schalter **Auch Aufgaben ohne Person aus meinen Seiten** unter **Filter** kommen alle offenen Aufgaben ohne Person aus deinen Seiten dazu, auch ohne Datum. Er ist anfangs aus und gilt für dich auf allen Geräten. {since=0.11.5}
 
@@ -49,7 +49,7 @@ Eine Aufgabe hat einen von fünf Status, wie in Obsidian: **Offen** `[ ]`, **In 
 - Abhaken unter **Meine Aufgaben** oder in einem Widget macht eine Aufgabe in Arbeit zu einer erledigten.
 - Ältere Apps und Desktop-Versionen zeigen die Status als abgehakt (erledigt, abgebrochen) oder offen (alle anderen).
 
-## Wiederkehrende Aufgaben {since=0.12.6}
+## Wiederkehrende Aufgaben {since=0.13.0}
 
 Eine Aufgabe kann sich wiederholen: Klick auf ihren Datums-Chip (oder den Kalender-Knopf in der Werkzeugleiste) und wähle unter **🔁** **Täglich**, **Werktags (Mo–Fr)**, **Wöchentlich**, **Monatlich** oder **Jährlich**. **alle** setzt den Abstand (alle 2 Wochen, alle 3 Tage); eine wöchentliche Regel nimmt die Tage (Mo, Di …), eine monatliche den Tag ihres Datums oder **am letzten Tag** (31. Januar → 28./29. Februar → 31. März). Eine Aufgabe ohne Datum bekommt ihren ersten Tag. Der Chip zeigt dann 🔁, sein Tooltip die Regel.
 
@@ -59,7 +59,7 @@ Hakst du eine wiederkehrende Aufgabe ab, bleibt sie erledigt, und direkt darunte
 
 In Markdown steht eine Regel wie bei Obsidian Tasks vor dem Datum: `- [ ] Müll 🔁 every week on Monday 📅 2026-12-07`; beim Import bleibt sie erhalten.
 
-## Erinnerungen an Seiten {since=0.12.6}
+## Erinnerungen an Seiten {since=0.13.0}
 
 **⋯ → Erinnern …** im Menü einer Seite (bei einem Eintrag in seinem Menü **⋯** oder im Rechtsklick-Menü der Tabelle) erinnert dich zu einer Zeit deiner Wahl an die Seite: **In 1 Stunde**, **Morgen, 9:00**, **Nächsten Montag, 9:00** oder **Eigene Zeit …** mit Datum und Uhrzeit, in der Zeitzone deines Geräts. Eine Notiz ist optional und steht in der Erinnerung. Zu dieser Minute kommt eine Benachrichtigung der Art **Seiten-Erinnerungen** – im Posteingang, als Push und per E-Mail, wie unter [Benachrichtigungen](/notifications) eingestellt; ein Klick öffnet die Seite.
 

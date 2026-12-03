@@ -21,7 +21,7 @@ What it turns into:
 - **Info, tip, note and warning macros** become callouts (info → note, tip → tip, note → warning, warning → caution), **code macros** code blocks, **expand** toggles, **task lists** tasks with their status.
 - **Images** and **attachments** are uploaded; attachments the text does not show are listed as links at the end of the page. **Links to other pages** of the space point to the imported pages. Anchor links (`Page.html#Page-Heading`, `#…` on the same page, `ac:anchor` in the XML export) lead to the heading or anchor.
 - In the XML export only the current version of each page counts; older versions and blog posts are skipped. Creation and modification dates are kept.
-- Knowledge-base macros keep what they do (see the table); {since=0.12.6} labels become [tags](/page-tags).
+- Knowledge-base macros keep what they do (see the table); {since=0.13.0} labels become [tags](/page-tags).
 - Macros without a counterpart (such as Jira queries) are dropped; the preview names them and the **import report** lists them with the pages concerned.
 
 | Confluence macro | In Flowplan |

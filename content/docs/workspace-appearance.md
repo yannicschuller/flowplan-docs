@@ -48,7 +48,7 @@ Fertige Link-Regeln für gängige Dienste findest du im [Flowplan Marketplace](h
 
 Unter **Einstellungen → Arbeitsbereich → Druckvorlagen** legen Eigentümerinnen und Eigentümer [Druckvorlagen](/print-and-pdf#druckvorlagen) für alle im Arbeitsbereich an – benannte Druckoptionen wie „Sauber für extern“ – und wählen mit dem Stern eine Standardvorlage. Mitglieder und Gäste wählen sie im Druckfenster, ändern können sie sie nicht.
 
-## Funktionen des Arbeitsbereichs {since=0.12.6}
+## Funktionen des Arbeitsbereichs {since=0.13.0}
 
 Unter **Einstellungen → Arbeitsbereich → Funktionen** schalten Eigentümerinnen und Eigentümer Bausteine für den ganzen Arbeitsbereich aus – mit denselben Karten wie in den eigenen [Einstellungen](/settings#bausteine-als-karten). Ausgeschaltet kann niemand in diesem Arbeitsbereich mehr etwas davon anlegen:
 

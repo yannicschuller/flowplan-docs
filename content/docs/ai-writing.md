@@ -53,7 +53,7 @@ Mit **Mit bestehenden Seiten verlinken** (im Schreibassistenten, voreingestellt 
 - Mit der **KI auf dem Gerät** und in Ende-zu-Ende-verschlüsselten Bereichen wird nicht verlinkt: Dafür müsste der Text auf dem Server durchsucht werden.
 - Die Administration kann die Funktion **Seiten verlinken** ausschalten, du selbst unter **Einstellungen → KI**.
 
-## Titel vorschlagen {since=0.12.6}
+## Titel vorschlagen {since=0.13.0}
 
 Seiten aus Uploads, Scans oder Fotos behalten oft Namen wie „Scan_2026-12-02.pdf“ oder „IMG_1234“, die man später schwer findet. Die KI schlägt aus dem Inhalt einen besseren Titel vor.
 

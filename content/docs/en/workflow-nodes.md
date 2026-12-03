@@ -30,7 +30,7 @@ This list is generated from Flowplan's node catalogue; `GET /api/workflows/catal
 | E-mail received | `trigger.mail.received` | An e-mail arrives at an address that goes to this workflow. | out | `mail`, `authenticated` |
 | New journal day | `trigger.journal.day` | A day’s page is created in a journal. | out | `day`, `date`, `journal` |
 
-**When “Page changed” fires**: the trigger waits until nothing has changed for a while and then runs once – not on every keystroke. When only the title changed, that is 10 seconds after the last change; as soon as the content changed too, 2 minutes (typing takes a while). Set it per trigger under **Wait after the last change**: **Right away** (after one quiet second), **10 s**, **1 min**, **2 min** or **5 min**. A trigger that watches titles only is not held back by typing in the text; one that watches both runs once per round of changes, with all of them in `changes`. {since=0.12.6}
+**When “Page changed” fires**: the trigger waits until nothing has changed for a while and then runs once – not on every keystroke. When only the title changed, that is 10 seconds after the last change; as soon as the content changed too, 2 minutes (typing takes a while). Set it per trigger under **Wait after the last change**: **Right away** (after one quiet second), **10 s**, **1 min**, **2 min** or **5 min**. A trigger that watches titles only is not held back by typing in the text; one that watches both runs once per round of changes, with all of them in `changes`. {since=0.13.0}
 
 ## Logic
 
@@ -97,9 +97,9 @@ This list is generated from Flowplan's node catalogue; `GET /api/workflows/catal
 | AI: Classify | `ai.classify` | Puts a text into one of the categories. | out, unclear | `category`, `categories`, `confidence` |
 | AI: Extract fields | `ai.extract` | Reads named values from a text. | out | `fields`, `missing` |
 | AI: Custom prompt | `ai.prompt` | A prompt of your own, answered as text or JSON. | out | `text`, `json` |
-| AI: Generate title | `ai.title` | Gives a page or record of an earlier step a short title from its content. | out | `title`, `changed`, `before` {since=0.12.6} |
+| AI: Generate title | `ai.title` | Gives a page or record of an earlier step a short title from its content. | out | `title`, `changed`, `before` {since=0.13.0} |
 
-**AI: Generate title** names the record or page under **Title for**: the triggering record when **Record** is empty, or a record or page from a placeholder. The title comes from the content – a record's document, or its properties when it has no text (choose them under **Title from**). **Pattern** puts the title into fixed text: `…` is the generated part, `{Category}` the value of a property of the record. **At most characters** limits the whole title (default 80). **Replace the title**: **Only if empty or a default title** (the default) replaces an empty title, “Untitled” or a file name like “IMG_1234” – a real title stays; **Always** replaces any title. It writes as the person the workflow runs as. Example: a **Form answer** trigger and the pattern `[{Category}] …` give every answer a title like “[Question] Invoice address”. {since=0.12.6}
+**AI: Generate title** names the record or page under **Title for**: the triggering record when **Record** is empty, or a record or page from a placeholder. The title comes from the content – a record's document, or its properties when it has no text (choose them under **Title from**). **Pattern** puts the title into fixed text: `…` is the generated part, `{Category}` the value of a property of the record. **At most characters** limits the whole title (default 80). **Replace the title**: **Only if empty or a default title** (the default) replaces an empty title, “Untitled” or a file name like “IMG_1234” – a real title stays; **Always** replaces any title. It writes as the person the workflow runs as. Example: a **Form answer** trigger and the pattern `[{Category}] …` give every answer a title like “[Question] Invoice address”. {since=0.13.0}
 
 ## HTTP
 

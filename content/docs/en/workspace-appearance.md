@@ -48,7 +48,7 @@ You'll find ready-made link rules for common services in the [Flowplan Marketpla
 
 Under **Settings → Workspace → Print presets** owners create [print presets](/print-and-pdf#print-presets) for everyone in the workspace – named print options such as “Clean for external” – and pick a default preset with the star. Members and guests pick them in the print window but cannot change them.
 
-## Workspace features {since=0.12.6}
+## Workspace features {since=0.13.0}
 
 Under **Settings → Workspace → Features** owners switch building blocks off for the whole workspace – with the same cards as in your own [settings](/settings#building-blocks-as-cards). Switched off, nobody in this workspace can create anything of it any more:
 

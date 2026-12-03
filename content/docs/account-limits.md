@@ -61,7 +61,7 @@ Alte Links auf **Konto & Sicherheit → Deine Grenzen** und **KI → KI-Kontinge
 
 Über SCIM: Ein Dienst mit SCIM-Token kann ein bestehendes Konto mit bestätigter Adresse verknüpfen, ohne es anzulegen – `POST /Users` mit `"urn:ietf:params:scim:schemas:extension:flowplan:2.0:User": {"linkExisting": true}` (ohne passendes Konto: 404) – und es dann per `PATCH /Groups/…` in eine Gruppe aufnehmen oder herausnehmen. Name, Adresse, Passwort und Zustand des Kontos bleiben dabei, wie sie sind, solange die Anfrage sie nicht nennt; deaktiviert wird ein Konto nur mit `"active": false` oder `DELETE /Users/…`.
 
-## Transkriptionsminuten {since=0.12.6}
+## Transkriptionsminuten {since=0.13.0}
 
 Sprachnotizen, Besprechungsaufnahmen und Live-Transkription zählen für die Person, die aufnimmt: nach Länge des Audios, je Kalendermonat in UTC. Vor dem Senden reserviert Flowplan die Länge; danach zählt die echte Länge, eine fehlgeschlagene Transkription zählt nichts. Überlappende Live-Fenster zählen einmal. Unter [Grenzen pro Gruppe](#grenzen-pro-gruppe) und je Konto legst du fest:
 
@@ -73,7 +73,7 @@ Wie beim Speicher: der eigene Wert des Kontos, sonst der großzügigste seiner G
 
 Beispiel für eine gehostete Instanz: Free (Standard) 60 Min./Monat, 30 Min. je Aufnahme, ohne Live; Plus 600 Min., 120 Min., Live; Pro 1.800 Min., 120 Min., Live.
 
-## Öffentlich teilen {since=0.12.6}
+## Öffentlich teilen {since=0.13.0}
 
 Gegen Missbrauch öffentlicher Seiten – Phishing, Spam – auf Instanzen, bei denen sich jede Person registrieren kann. Unter **Grenzen & Aufbewahrung → Öffentlich teilen**:
 

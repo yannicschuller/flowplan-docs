@@ -68,9 +68,9 @@ Guests are people outside the team, such as customers or freelancers. They only 
 
 **Settings → Groups & permissions**: under **Groups** create a group such as "Design" or "Sales" and tick members with **Manage** (with a search when there are many). Under **Access to spaces** set each space's visibility and below it **View** or **Edit** per group; single pages get a group through **Share**. New members of a group get its permissions right away. Only someone who can see a private space can make it visible or give groups rights on it – owners included (see [How permissions work together](#how-permissions-work-together)). {since=0.11.5}
 
-**Rename and delete:** in a group's dialog (**Manage**) change its name with **Rename**. Shares, space permissions, SSO mappings, AI rules and limits belong to the group itself and keep applying; only an exported [limits file](/account-limits) still names the group by its old name – export it again. **Delete group …** first shows where the group is used – access to spaces, shares of pages and databases, permissions on records, property visibility, SSO mappings, the instance's AI rules and limits – and asks to confirm. What the group granted goes; people keep the access they have in other ways. Properties only this group could see are then visible to the database's owners only. Groups from SCIM, LDAP or SSO – such as the billing service's plan groups – are not workspace groups and cannot be renamed or deleted here: they are managed where they come from. {since=0.12.6}
+**Rename and delete:** in a group's dialog (**Manage**) change its name with **Rename**. Shares, space permissions, SSO mappings, AI rules and limits belong to the group itself and keep applying; only an exported [limits file](/account-limits) still names the group by its old name – export it again. **Delete group …** first shows where the group is used – access to spaces, shares of pages and databases, permissions on records, property visibility, SSO mappings, the instance's AI rules and limits – and asks to confirm. What the group granted goes; people keep the access they have in other ways. Properties only this group could see are then visible to the database's owners only. Groups from SCIM, LDAP or SSO – such as the billing service's plan groups – are not workspace groups and cannot be renamed or deleted here: they are managed where they come from. {since=0.13.0}
 
-Who has extra permissions in a space can also be seen and changed in the space itself: `…` → **Edit space …** → **Who has access** (see [Manage spaces](/pages-and-spaces#manage-spaces)). {since=0.12.6}
+Who has extra permissions in a space can also be seen and changed in the space itself: `…` → **Edit space …** → **Who has access** (see [Manage spaces](/pages-and-spaces#manage-spaces)). {since=0.13.0}
 
 With single sign-on, groups from the identity provider can maintain members and groups automatically – see [Map SSO groups](/sso-oidc#map-sso-groups-to-workspaces).
 
@@ -78,7 +78,7 @@ Shelves and books of the [library](/library#permissions-for-shelves-and-books) f
 
 ## How permissions work together
 
-1. The **space** sets the basis: open to all members or private for the people it is shared with. A [sub-space](/subspaces) takes its space's access or has its own, which may be narrower. {since=0.12.6}
+1. The **space** sets the basis: open to all members or private for the people it is shared with. A [sub-space](/subspaces) takes its space's access or has its own, which may be narrower. {since=0.13.0}
 2. **Pages** inherit the permissions of their space and parent pages; under **Share**, people or groups are added.
 3. **Records** of a database can be made read-only or private (see [Databases](/databases#permissions-per-record)). A detached occurrence and the next record of a [repeating task](/databases#repeating-tasks) keep the original's creator, record permissions and grants. {since=0.11.5}
 4. **Properties** of a database can be made visible or editable only for editors, owners or selected groups (see [Property visibility](/properties-and-formulas#property-visibility)).

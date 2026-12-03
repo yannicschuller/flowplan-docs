@@ -82,7 +82,7 @@ Details: [Moving an instance](/move-instance).
 | `FLOWPLAN_HIDE_SPONSOR` | `false` | `true` hides only the **Support Flowplan ♥** part (link to GitHub Sponsors) under **Settings → About Flowplan**. Licence and source code always stay visible. In the iPhone, iPad and Android apps the link never shows regardless; in browsers and the desktop app it does. |
 | `FLOWPLAN_INSTALL_METHOD` | detected | How this instance is installed, for **Copy for bug report** under **Settings → About Flowplan** (admins only, [Troubleshooting](/troubleshooting#what-to-put-in-a-bug-report)) {since=0.12.2}: free text such as `docker-compose`, `coolify`, `kubernetes`, `helm`, `yunohost`, `casaos` or `bare-metal`, at most 40 characters; words that look like a host name, an IP address, a URL or an e-mail address are dropped. Without it Flowplan detects Kubernetes, Docker, Podman or no container. The `compose.yaml` and the Helm chart set `docker-compose` and `helm`. |
 
-## Own address for public pages {since=0.12.6}
+## Own address for public pages {since=0.13.0}
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
@@ -99,7 +99,7 @@ If someone puts a phishing page on a public page, browsers and filters block the
 
 ::: steps
 
-1. Update Flowplan to 0.12.6 or later.
+1. Update Flowplan to 0.13.0 or later.
 2. Point the public domain at the server and add it to the proxy, with the same target as the app (below).
 3. Set `PUBLIC_PAGES_URL=https://share.example.org` and restart Flowplan. Leave `APP_URL` as it is.
 4. Open an old `/share/…` link on the app address: it should land on the public address.

@@ -16,7 +16,7 @@ A task (`/todo` or `[]` + space) with a mention such as `@Anna` is assigned to A
 
 **At the top** {since=0.12.1} there are only the field **Add a task …**, **List / Board** and **Filters**. **Filters (2)** shows how many filters are set; on a computer a panel opens below the button, on a phone a sheet from the bottom. It holds the workspaces (**This workspace** or **All workspaces**), source, person, due range, **Show completed**, unassigned tasks from your pages, database, search and **Save as view**. Filters that are set show as small chips below the row, such as "Due: Today ×" or "All workspaces ×"; a click on one removes it, **Reset** removes them all.
 
-**Properties of records:** {since=0.12.6} Records from databases show below their title – in the list and on the board's cards – the properties their database's board shows on its cards: a type such as "REV" in its colour, tags, the linked project as a link, people, dates, numbers and checkboxes. The status, the due date and the people are shown next to them anyway and don't appear twice. With **Properties** next to **Filters** you choose per database which ones appear; **As on the board** goes back to the board's. Your choice applies only to you, on all your devices. You only see properties you may read and linked records you may open. Formulas, rollups, files and checklists can't be shown here.
+**Properties of records:** {since=0.13.0} Records from databases show below their title – in the list and on the board's cards – the properties their database's board shows on its cards: a type such as "REV" in its colour, tags, the linked project as a link, people, dates, numbers and checkboxes. The status, the due date and the people are shown next to them anyway and don't appear twice. With **Properties** next to **Filters** you choose per database which ones appear; **As on the board** goes back to the board's. Your choice applies only to you, on all your devices. You only see properties you may read and linked records you may open. Formulas, rollups, files and checklists can't be shown here.
 
 **Tasks without @name:** A task without a person appears under **My tasks** when it is in a day of your journal, on your page **Tasks** or – with a date – in a page you created. The switch **Also unassigned tasks from my pages** under **Filters** adds all open tasks without a person from your pages, also without a date. It is off at first and applies to you on all your devices. {since=0.11.5}
 
@@ -49,7 +49,7 @@ A task has one of five statuses, as in Obsidian: **Open** `[ ]`, **In progress**
 - Ticking off a task in progress under **My tasks** or in a widget makes it done.
 - Older app and desktop versions show the statuses as ticked (done, cancelled) or open (all others).
 
-## Recurring tasks {since=0.12.6}
+## Recurring tasks {since=0.13.0}
 
 A task can repeat: click its date chip (or the calendar button in the toolbar) and choose under **🔁** **Daily**, **Every weekday (Mon–Fri)**, **Weekly**, **Monthly** or **Yearly**. **every** sets the step (every 2 weeks, every 3 days); a weekly rule takes the days (Mo, Tu …), a monthly one the day of its date or **on the last day** (31 January → 28/29 February → 31 March). A task without a date gets its first day. The chip then shows 🔁, its tooltip the rule.
 
@@ -59,7 +59,7 @@ When you tick a recurring task off, it stays done and the next one appears right
 
 In Markdown a rule is written as in Obsidian Tasks, before the date: `- [ ] Bins 🔁 every week on Monday 📅 2026-12-07`; importing such a line keeps it.
 
-## Reminders for pages {since=0.12.6}
+## Reminders for pages {since=0.13.0}
 
 **⋯ → Remind me …** in a page's menu (for a record: in its **⋯** menu or the right-click menu in the table) reminds you of the page at a time you choose: **In 1 hour**, **Tomorrow, 9:00**, **Next Monday, 9:00** or **Custom …** with date and time, in your device's time zone. An optional note shows in the reminder. At that minute you get a notification of the kind **Page reminders** – in the inbox, as push and by e-mail as set under [notifications](/notifications); a click opens the page.
 

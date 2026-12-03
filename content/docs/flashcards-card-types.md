@@ -37,7 +37,7 @@ Die Karte zeigt die richtige Antwort (die Rückseite) zwischen falschen. Die fal
 - {since=0.11.0} Nach der Wahl trägt die richtige Antwort ✓ „richtig“, eine falsche Wahl ✗ „deine Wahl, falsch“ – nicht nur eine Farbe. Ist die Rückseite nur die richtige Antwort, steht sie nicht noch einmal darunter.
 - Multiple Choice ist leichter als freies Erinnern – gut für den Einstieg; zum Behalten taugen Vorder-/Rückseite und Antwort eintippen mehr.
 
-## Handschrift und Notizzettel {since=0.12.6}
+## Handschrift und Notizzettel {since=0.13.0}
 
 Wie in GoodNotes oder der Zeichenfläche von AnkiMobile lernst du mit der Hand – auf der Karte und beim Antworten.
 

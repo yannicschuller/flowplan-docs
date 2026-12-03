@@ -30,7 +30,7 @@ Ein **Notizbuch** ist eine Seite aus Blättern zum Beschreiben – mit dem Apple
 
 Dazu **A4** oder **Letter**, **Hochformat** oder **Querformat** und **Hell** oder **Dunkel**. Auf dunklem Papier erscheint schwarze Tinte hell, der Textmarker leuchtet.
 
-{since=0.12.6} Weitere Formate: **A5**, **B5**, **Quadratisch**, **Breitbild 16:9** (wie eine Präsentation, im Querformat) und **Eigenes Format** mit Breite und Höhe in Millimetern (etwa 25 bis 1000 mm). Als Papierfarbe gibt es außerdem **Creme**, **Grau**, **Hellblau** und **Hellgrün**; die Linien passen sich der Farbe an. Der PDF-Export übernimmt Format und Farbe. Ältere App-Versionen zeigen ein Blatt in einem neuen Format oder einer neuen Farbe im Papier des Notizbuchs (oder A4, hell).
+{since=0.13.0} Weitere Formate: **A5**, **B5**, **Quadratisch**, **Breitbild 16:9** (wie eine Präsentation, im Querformat) und **Eigenes Format** mit Breite und Höhe in Millimetern (etwa 25 bis 1000 mm). Als Papierfarbe gibt es außerdem **Creme**, **Grau**, **Hellblau** und **Hellgrün**; die Linien passen sich der Farbe an. Der PDF-Export übernimmt Format und Farbe. Ältere App-Versionen zeigen ein Blatt in einem neuen Format oder einer neuen Farbe im Papier des Notizbuchs (oder A4, hell).
 
 Das Rollen-Symbol in der Leiste (oder **Papier ändern …** im Menü eines Blatts) öffnet die Auswahl. **Anwenden auf**:
 
@@ -56,7 +56,7 @@ Neben den festen Breiten stellt der Regler-Knopf die Strichstärke frei ein, mit
 
 Alle Werkzeuge im Einzelnen
 
-**Links und Inhaltsverzeichnis des PDFs** {since=0.12.6}: Links in einem importierten PDF funktionieren auf seinen Blättern weiter. Ein Link auf eine andere Seite des PDFs springt zum Blatt dieser Seite; ein Link auf eine Website oder eine E-Mail-Adresse fragt erst nach (**Link öffnen: example.com?**). Damit Links beim Schreiben nicht stören, reagieren sie nur, wenn kein Schreibwerkzeug in der Hand ist – mit dem **Lasso** oder dem **Laserpointer**, und für Leser des Notizbuchs immer; mit jedem anderen Werkzeug wirkt ein Tipp wie gewohnt auf dem Blatt. Hat das PDF ein Inhaltsverzeichnis, wird es beim Einfügen zum Inhalt des Notizbuchs: Seine Kapitel stehen im Reiter **Inhalt** der Seitenübersicht, auf den Blättern ihrer Seiten und in Blattreihenfolge zwischen deinen eigenen Kapiteln. – Tastenkürzel, Lieblingsstifte, Formen und Lineal, Lasso, Handschrift in Text, Bilder und Sticker, Audio – stehen unter [Werkzeuge im Notizbuch](/notebook-tools).
+**Links und Inhaltsverzeichnis des PDFs** {since=0.13.0}: Links in einem importierten PDF funktionieren auf seinen Blättern weiter. Ein Link auf eine andere Seite des PDFs springt zum Blatt dieser Seite; ein Link auf eine Website oder eine E-Mail-Adresse fragt erst nach (**Link öffnen: example.com?**). Damit Links beim Schreiben nicht stören, reagieren sie nur, wenn kein Schreibwerkzeug in der Hand ist – mit dem **Lasso** oder dem **Laserpointer**, und für Leser des Notizbuchs immer; mit jedem anderen Werkzeug wirkt ein Tipp wie gewohnt auf dem Blatt. Hat das PDF ein Inhaltsverzeichnis, wird es beim Einfügen zum Inhalt des Notizbuchs: Seine Kapitel stehen im Reiter **Inhalt** der Seitenübersicht, auf den Blättern ihrer Seiten und in Blattreihenfolge zwischen deinen eigenen Kapiteln. – Tastenkürzel, Lieblingsstifte, Formen und Lineal, Lasso, Handschrift in Text, Bilder und Sticker, Audio – stehen unter [Werkzeuge im Notizbuch](/notebook-tools).
 
 ## Seitenübersicht
 
@@ -82,7 +82,7 @@ In einem Dokument `/zeichnen` tippen (auch `/draw`, `/dessin`, `/Handschrift` od
 
 Die Handschrift gehört zum Block und wird beim Zeichnen gespeichert. Für gemeinsames Bearbeiten heißt das: Zeichnen mehrere Personen zugleich im selben Block, werden ihre Striche zusammengeführt statt überschrieben; Text drumherum bearbeitet ihr wie immer gleichzeitig. Kopierte oder duplizierte Blöcke (auch in ein anderes Dokument) nehmen ihre Zeichnung mit und sind danach unabhängig. Rechte, Sperren und Papierkorb gelten wie für das Dokument; auf veröffentlichten Seiten, in geteilten Links und in den Exporten erscheint der Block als Bild.
 
-**In Einträgen** {since=0.12.6}: Auch im Dokument eines Datenbank-Eintrags fügst du mit `/zeichnen` einen Zeichenblock ein. Die Zeichnung gehört zum Eintrag – es gelten seine Rechte, auch [Rechte pro Eintrag](/databases#rechte-pro-eintrag); ein duplizierter Eintrag bekommt eine eigene Kopie, und mit dem Eintrag geht sie in den Papierkorb. Die Suche findet den Eintrag über getippten und erkannten Text. So schreibst du [Lernkarten von Hand](/flashcards-card-types#handschrift-und-notizzettel).
+**In Einträgen** {since=0.13.0}: Auch im Dokument eines Datenbank-Eintrags fügst du mit `/zeichnen` einen Zeichenblock ein. Die Zeichnung gehört zum Eintrag – es gelten seine Rechte, auch [Rechte pro Eintrag](/databases#rechte-pro-eintrag); ein duplizierter Eintrag bekommt eine eigene Kopie, und mit dem Eintrag geht sie in den Papierkorb. Die Suche findet den Eintrag über getippten und erkannten Text. So schreibst du [Lernkarten von Hand](/flashcards-card-types#handschrift-und-notizzettel).
 
 ## Handschrift erkennen (iPhone und iPad)
 
@@ -98,4 +98,4 @@ Im Browser und in der Desktop-App gibt es keine Erkennung; **In Text umwandeln**
 - In [verschlüsselten Bereichen](/encrypted-spaces) gibt es keine Notizbücher und keine Zeichenblöcke.
 - Gesperrte Seiten zeigen die Handschrift, ändern lässt sie sich erst nach dem Entsperren.
 - Die Seiten-Versionen eines Notizbuchs halten nur sein Aussehen; jedes Blatt hat seine eigenen Versionen der Handschrift.
-- Zeichenblöcke gibt es in Dokumenten, Journal-Tagen und {since=0.12.6} in den Dokumenten von Datenbank-Einträgen – höchstens 500 je Dokument oder Eintrag.
+- Zeichenblöcke gibt es in Dokumenten, Journal-Tagen und {since=0.13.0} in den Dokumenten von Datenbank-Einträgen – höchstens 500 je Dokument oder Eintrag.

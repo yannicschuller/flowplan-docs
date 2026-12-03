@@ -27,15 +27,15 @@ Schaltest du die Funktion wieder ein, ist alles wie vorher: Es wurde nichts gel�
 | Weitere Ansichten | Keine neuen Ansichten dieser Arten; vorhandene bleiben, wie sie sind. |
 | Formulare | Alle Formulare sind geschlossen – auch öffentliche – mit dem Hinweis, dass Formulare auf dieser Instanz ausgeschaltet sind; die Ansicht **Formular** zeigt einen Hinweis, Antworten bleiben. |
 | Besprechungen | Nichts wird aufgenommen, transkribiert oder zusammengefasst, Erinnerungen an Besprechungen pausieren. Aufbewahrtes Audio lässt sich weiter löschen und wird nach Ablauf der Aufbewahrung weiter entfernt. |
-| PDF-Anmerkungen | Keine neuen Anmerkungen in PDFs; vorhandene bleiben sichtbar und werden mit exportiert. {since=0.12.6} |
-| Kalender-Abgleich | Keine Kalender-Abos, kein CalDAV und kein Kalender-Sync; Abo-Links und CalDAV antworten mit „nicht gefunden“, der Abgleich pausiert. Geht mit **Weitere Ansichten** aus. {since=0.12.6} |
-| Zeiterfassung | Keine Zeiteinträge und keine Auswertungen; vorhandene Zeiten bleiben in den Einträgen. {since=0.12.6} |
-| Veröffentlichen & öffentliche Links | Nichts Neues wird veröffentlicht oder per Link geteilt; veröffentlichte Seiten, geschützte Links und öffentliche Formulare sind nicht erreichbar, bis du es wieder einschaltest. Interne Formulare bleiben. {since=0.12.6} |
-| Marketplace & Erweiterungen | Kein Marketplace und keine neuen Block-Erweiterungen; vorhandene Erweiterungen werden nicht geladen. {since=0.12.6} |
+| PDF-Anmerkungen | Keine neuen Anmerkungen in PDFs; vorhandene bleiben sichtbar und werden mit exportiert. {since=0.13.0} |
+| Kalender-Abgleich | Keine Kalender-Abos, kein CalDAV und kein Kalender-Sync; Abo-Links und CalDAV antworten mit „nicht gefunden“, der Abgleich pausiert. Geht mit **Weitere Ansichten** aus. {since=0.13.0} |
+| Zeiterfassung | Keine Zeiteinträge und keine Auswertungen; vorhandene Zeiten bleiben in den Einträgen. {since=0.13.0} |
+| Veröffentlichen & öffentliche Links | Nichts Neues wird veröffentlicht oder per Link geteilt; veröffentlichte Seiten, geschützte Links und öffentliche Formulare sind nicht erreichbar, bis du es wieder einschaltest. Interne Formulare bleiben. {since=0.13.0} |
+| Marketplace & Erweiterungen | Kein Marketplace und keine neuen Block-Erweiterungen; vorhandene Erweiterungen werden nicht geladen. {since=0.13.0} |
 
-Die Karten gibt es für die Instanz wie in den eigenen Einstellungen ([Bausteine als Karten](/settings#bausteine-als-karten)); gibt es auf der Instanz schon etwas davon, nennt die Nachfrage die Zahl. {since=0.12.6}
+Die Karten gibt es für die Instanz wie in den eigenen Einstellungen ([Bausteine als Karten](/settings#bausteine-als-karten)); gibt es auf der Instanz schon etwas davon, nennt die Nachfrage die Zahl. {since=0.13.0}
 
-## Mit dem Assistenten {since=0.12.6}
+## Mit dem Assistenten {since=0.13.0}
 
 **Assistent öffnen** über der Liste fragt, wofür die Instanz da ist, wer sich registrieren kann und wie viele sie nutzen, und schlägt eine Auswahl vor – mit **Für alle abschalten** gilt sie hier, mit **Nur für neue Konten ausblenden** bei den Funktionen für neue Konten. Dazu kommen Schutz-Einstellungen zum Anhaken; geändert wird erst mit **Übernehmen** ([Funktionen auswählen](/feature-assistant#fuer-die-ganze-instanz)).
 

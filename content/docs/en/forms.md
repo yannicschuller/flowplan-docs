@@ -88,7 +88,7 @@ Under **Share form**, switch the form on and copy the link.
 
 Under public forms (not **Members only**), there is the link **Report content**, for instance for forms that ask for passwords. If the administration closes a form after a report, it is switched off and you get a statement of reasons ([Reports of public content](/content-reports)). {since=0.12.4}
 
-### Spam protection {since=0.12.6}
+### Spam protection {since=0.13.0}
 
 Anyone with the link can fill in an anonymous form – programs that send answers in bulk too. Flowplan therefore protects them without a captcha, without cookies and without third-party services:
 

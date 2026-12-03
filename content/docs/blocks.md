@@ -35,7 +35,7 @@ Ein Klick auf den Griff wählt den Block aus und öffnet das **Blockmenü** (am 
 - **Kompakt** und **Volle Breite** bei verknüpften Datenbanken (siehe unten)
 - **Mehrere auswählen** – der Auswahlmodus auf Touch-Geräten
 
-### Verknüpfte Datenbanken: Kompakt und Volle Breite {since=0.12.6}
+### Verknüpfte Datenbanken: Kompakt und Volle Breite {since=0.13.0}
 
 Das Blockmenü einer [verknüpften Datenbank](/views#verknuepfte-datenbanken) hat zwei Schalter:
 
@@ -55,7 +55,7 @@ Auf Touch-Geräten startet **Mehrere auswählen** im Blockmenü den **Auswahlmod
 - <kbd>Tab</kbd> am Anfang eines Absatzes oder einer Überschrift rückt ein (bis zu acht Stufen), ++⇧ Tab++ rückt zurück. Steht direkt darüber ein [aufklappbarer Block](/documents#aufklappbare-bloecke), schiebt <kbd>Tab</kbd> den Block stattdessen hinein und ++⇧ Tab++ wieder heraus. Früher eingerückte Zeilen bleiben, wie sie sind.
 - **Ohne Tastatur** {since=0.9.8}: Im [Blockmenü](#blockmenue) stehen **Einrücken** und **Ausrücken** – sie tun dasselbe wie <kbd>Tab</kbd> und ++⇧ Tab++ und sind ausgegraut, wenn sich nichts bewegen würde. Mit [mehreren ausgewählten Blöcken](#mehrere-bloecke-auswaehlen) (auf Touch-Geräten über **Mehrere auswählen**) rücken alle auf einmal ein, ein Rückgängig holt alle zurück. In der Formatierungsleiste stehen sie immer neben **Liste** und rücken dort genauso ein, im Text wie in Listen ([Listen und Einrücken](/formatting#text-formatieren)). {since=0.12.5}
 - <kbd>Backspace</kbd> am Anfang einer eingerückten Zeile nimmt zuerst eine Stufe weg.
-- In Listen verschachtelt <kbd>Tab</kbd> den Eintrag unter den vorigen. Im ersten Punkt einer Liste oder Aufgabenliste (auch in einer Liste mit nur einem Punkt) rückt <kbd>Tab</kbd> stattdessen die ganze Liste vom linken Rand ein, bis zu acht Stufen wie ein Absatz; ++⇧ Tab++ in einem Punkt der obersten Ebene einer eingerückten Liste rückt sie zuerst wieder aus, erst am Rand wird ein Punkt zum Absatz. Der erste Unterpunkt einer verschachtelten Liste bleibt, wo er ist. {since=0.12.6} Geht nichts davon, passiert nichts – <kbd>Tab</kbd> verlässt den Text nie. <kbd>Enter</kbd> in einem leeren Listenpunkt rückt nur diesen Punkt eine Ebene höher, eine Ebene pro <kbd>Enter</kbd>; auf der obersten Ebene wird er ein normaler Absatz. <kbd>Enter</kbd> am Ende eines Punkts mit Unterpunkten beginnt einen neuen ersten Unterpunkt. In Codeblöcken fügt <kbd>Tab</kbd> zwei Leerzeichen ein, in Tabellen springt es zur nächsten Zelle. Über die [Blockauswahl](#mehrere-bloecke-auswaehlen) schiebt <kbd>Tab</kbd> auch Codeblöcke und Tabellen in einen aufklappbaren Block.
+- In Listen verschachtelt <kbd>Tab</kbd> den Eintrag unter den vorigen. Im ersten Punkt einer Liste oder Aufgabenliste (auch in einer Liste mit nur einem Punkt) rückt <kbd>Tab</kbd> stattdessen die ganze Liste vom linken Rand ein, bis zu acht Stufen wie ein Absatz; ++⇧ Tab++ in einem Punkt der obersten Ebene einer eingerückten Liste rückt sie zuerst wieder aus, erst am Rand wird ein Punkt zum Absatz. Der erste Unterpunkt einer verschachtelten Liste bleibt, wo er ist. {since=0.13.0} Geht nichts davon, passiert nichts – <kbd>Tab</kbd> verlässt den Text nie. <kbd>Enter</kbd> in einem leeren Listenpunkt rückt nur diesen Punkt eine Ebene höher, eine Ebene pro <kbd>Enter</kbd>; auf der obersten Ebene wird er ein normaler Absatz. <kbd>Enter</kbd> am Ende eines Punkts mit Unterpunkten beginnt einen neuen ersten Unterpunkt. In Codeblöcken fügt <kbd>Tab</kbd> zwei Leerzeichen ein, in Tabellen springt es zur nächsten Zelle. Über die [Blockauswahl](#mehrere-bloecke-auswaehlen) schiebt <kbd>Tab</kbd> auch Codeblöcke und Tabellen in einen aufklappbaren Block.
 
 ## Tabs {since=0.9.6}
 
@@ -88,7 +88,7 @@ Installiere das Paket mit deinem Paketmanager.
 
 Enthält ein Tab selbst Codeblöcke, wird der äußere Zaun länger (`` ````tabs ``) – oder du nimmst `~~~tabs`. Eine Optionszeile des Plugins wie `top, multi` wird beim Import ignoriert.
 
-## Inhaltsverzeichnis, Unterseiten und Zuletzt geändert {since=0.12.6}
+## Inhaltsverzeichnis, Unterseiten und Zuletzt geändert {since=0.13.0}
 
 Drei Blöcke halten eine Wissensdatenbank zusammen. Du fügst sie mit `/` ein; das Zahnrad oben rechts im Block öffnet ihre Einstellungen.
 
@@ -98,7 +98,7 @@ Drei Blöcke halten eine Wissensdatenbank zusammen. Du fügst sie mit `/` ein; d
 
 Die Listen sind live: Neue, umbenannte oder geänderte Seiten erscheinen nach wenigen Sekunden. Jede Person sieht nur Seiten, die sie öffnen darf; Seiten im Papierkorb, [archivierte Seiten](/archive-and-upkeep), Journale hinter einer PIN und verschlüsselte Seiten fehlen. Auf [veröffentlichten Seiten](/publishing) und über Freigabelinks zeigen Unterseiten und Zuletzt geändert nichts – das Inhaltsverzeichnis schon. Exporte (Markdown-Download, Word, PDF, EPUB) enthalten die Listen so, wie sie beim Export für dich aussehen; Sicherungen und Git-Synchronisation schreiben nur einen Hinweis, der Confluence-Export die passenden Makros.
 
-## Status-Badge {since=0.12.6}
+## Status-Badge {since=0.13.0}
 
 Ein **Status-Badge** (`/status`) ist ein kurzes farbiges Etikett mitten im Text, etwa „IN ARBEIT“ oder „FREIGEGEBEN“. Ein Klick darauf öffnet ein kleines Fenster: Text ändern, eine der neun Farben der Auswahloptionen wählen oder das Badge entfernen. Markdown schreibt es als `**[Text]**`, Word und PDF als fett gefärbten Text, der Confluence-Export als Status-Makro.
 

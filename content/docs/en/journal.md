@@ -67,7 +67,7 @@ Above every day there is a bar:
 
 Under **Day bar**, place and appointments can be switched off for the whole journal.
 
-**Appointments from** {since=0.12.6} (below): a checkbox per database with a date you may see (with its space) and for the iCal calendar. All on by default, new databases too. With several date properties, pick which counts.
+**Appointments from** {since=0.13.0} (below): a checkbox per database with a date you may see (with its space) and for the iCal calendar. All on by default, new databases too. With several date properties, pick which counts.
 
 ### Completed this day
 

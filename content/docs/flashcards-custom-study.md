@@ -6,7 +6,7 @@ keywords: Lernkarten, benutzerdefiniert lernen, Custom Study, vergessene Karten,
 
 Neben dem täglichen Lernen kannst du gezielt üben: vergessene Karten wiederholen, vor einer Prüfung vorausschauend lernen, neue Karten ansehen oder einen Teil des Stapels pauken – auf Wunsch, ohne dass sich dein Lernstand ändert. In der Kartenliste suchst und sortierst du Karten nach ihrem Lernstand. Grundlagen der Stapel stehen unter [Lernkarten](/flashcards).
 
-## Benutzerdefiniert lernen {since=0.12.6}
+## Benutzerdefiniert lernen {since=0.13.0}
 
 In der Lernen-Ansicht öffnet **Benutzerdefiniert lernen** einen Dialog. Du wählst eine Art, wie viele Karten höchstens kommen (bis 200) und startest die Sitzung im gewohnten [Fokusmodus](/flashcards#lernen-im-fokusmodus).
 
@@ -23,7 +23,7 @@ Ausgesetzte und zurückgestellte Karten bleiben draußen; beim Pauken kommen zur
 
 Beim Üben stehen unter den Knöpfen keine Intervalle, sondern was in der Sitzung passiert: **Nochmal** und **Schwer** bringen die Karte nach ein paar anderen **gleich wieder**, **Gut** und **Leicht** machen sie **fertig**. In einer Sitzung, die neu plant, kommt eine vergessene Karte ebenfalls nach drei anderen wieder. **Rückgängig** (<kbd>Z</kbd>) funktioniert wie immer. Benutzerdefiniertes Lernen braucht eine Verbindung.
 
-## Suche nach Lernstand {since=0.12.6}
+## Suche nach Lernstand {since=0.13.0}
 
 Das Suchfeld der [Kartenliste](/flashcards#kartenliste-und-kartenaktionen) und die Art **Pauken** verstehen neben Wörtern auch den Lernstand – ähnlich wie die Suche in Anki. Mehrere Angaben gelten zusammen, ein Minus davor schließt aus (`-is:new`), Anführungszeichen halten Wörter zusammen. **Suche nach Lernstand** unter dem Feld klappt die Übersicht auf.
 
@@ -43,7 +43,7 @@ Das Suchfeld der [Kartenliste](/flashcards#kartenliste-und-kartenaktionen) und d
 
 Vergleiche gehen mit `=`, `!=`, `<`, `<=`, `>` und `>=`. Neue Karten haben noch keine Fälligkeit, kein Intervall, keine Stabilität und Schwierigkeit. Deutsche Wörter verstehen die Suchen auch, etwa `ist:fällig` oder `schlagwort:biologie`.
 
-## Spalten der Kartenliste {since=0.12.6}
+## Spalten der Kartenliste {since=0.13.0}
 
 Die Kartenliste zeigt Zustand, Fälligkeit, Intervall und wie oft eine Karte vergessen wurde. Unter **Spalten** blendest du Stabilität, Schwierigkeit, Wiederholungen und Schlagwörter dazu; die Wahl merkt sich dein Gerät. Ein Klick auf eine Überschrift sortiert nach dieser Spalte, ein zweiter absteigend, ein dritter zurück in die Reihenfolge des Anlegens. Neue Karten stehen beim Sortieren immer am Ende.
 

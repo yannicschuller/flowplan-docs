@@ -33,7 +33,7 @@ Das Menü `…` oben rechts auf jeder Seite ist in Abschnitte gegliedert – **D
 
 | Aktion | Wirkung |
 | --- | --- |
-| Icon ändern, Cover ändern | **Emoji**, **Symbole** (Symbolbibliothek in zehn Farben), **Bild** oder **Symbol entfernen** {since=0.12.4}; Titelbild hochladen, ein vorhandenes Bild wählen oder mit **Zeichnen** selbst eines zeichnen (Stifte, Farben, Radierer; ein gezeichnetes Cover öffnet **Zeichnung bearbeiten** wieder {since=0.11.3}), die Position einstellen, es [zuschneiden oder drehen](/media-and-files#bilder-dateien-und-einbettungen) {since=0.12.6}. |
+| Icon ändern, Cover ändern | **Emoji**, **Symbole** (Symbolbibliothek in zehn Farben), **Bild** oder **Symbol entfernen** {since=0.12.4}; Titelbild hochladen, ein vorhandenes Bild wählen oder mit **Zeichnen** selbst eines zeichnen (Stifte, Farben, Radierer; ein gezeichnetes Cover öffnet **Zeichnung bearbeiten** wieder {since=0.11.3}), die Position einstellen, es [zuschneiden oder drehen](/media-and-files#bilder-dateien-und-einbettungen) {since=0.13.0}. |
 | Volle Breite | Inhalt nutzt die ganze Fensterbreite – für alle, die die Seite öffnen. Wer unter **Einstellungen → Darstellung & Sprache → Editor** [Seiten in voller Breite anzeigen](/offline-and-apps#hell-und-dunkel) eingeschaltet hat, sieht jede Seite so; dann steht hier „Deine Einstellung“. {since=0.9.6} |
 | Schrift wechseln | Standard, Serif oder Mono für diese Seite. |
 | Seite sperren | Schützt vor versehentlichen Änderungen, bis jemand entsperrt ([Details](/workspaces-and-permissions#seiten-sperren-und-schuetzen)). |
@@ -52,7 +52,7 @@ Ein Klick auf das Symbol einer Seite öffnet ebenfalls die Auswahl für Emoji, S
 
 **Alte Coverbilder entfernen**: Ein ersetztes oder entferntes Cover bleibt unter **Cover ändern → Vorhandenes Bild** wählbar. Bilder, die nirgends im Arbeitsbereich mehr vorkommen, tragen dort **Nicht verwendet** und den Knopf **Entfernen**: Nach einer Rückfrage landet das Bild im [Papierkorb](#papierkorb) unter **Gelöschte Dateien** – wie in den [Medien](/media-and-files#medien-loeschen), für alle, die die Seite bearbeiten dürfen. In [verschlüsselten Bereichen](/encrypted-spaces) gibt es keine Cover. {since=0.11.0}
 
-**Fotos aus der Bildbibliothek**: Ist die [Bildbibliothek](/configuration-integrations#bildbibliothek-pexels) eingerichtet, sucht **Cover ändern** im Reiter **Bildbibliothek** Fotos von Pexels (oder **Zufällig** passend zum Titel). Das Foto wird wie ein Upload gespeichert; der Fotograf steht klein auf dem Cover. {since=0.12.6}
+**Fotos aus der Bildbibliothek**: Ist die [Bildbibliothek](/configuration-integrations#bildbibliothek-pexels) eingerichtet, sucht **Cover ändern** im Reiter **Bildbibliothek** Fotos von Pexels (oder **Zufällig** passend zum Titel). Das Foto wird wie ein Upload gespeichert; der Fotograf steht klein auf dem Cover. {since=0.13.0}
 
 **Auf dem Telefon** hat die obere Leiste einer Seite nur ☰ (Seitenleiste), den Titel – ganz lesbar, lange Titel brechen um – und `⋯`. **Folgen** (Glocke), **Favorit** (Stern) und **Teilen** stehen oben im Menü `⋯` mit ihrem Zustand, darunter **Lesemodus**. Der Kommentar-Knopf erscheint in der Leiste nur, wenn die Seite offene Kommentare hat, mit ihrer Anzahl; sonst steht **Kommentare** im Menü. Die Wolke für den Speicherstand zeigt sich nur, wenn es etwas zu melden gibt: ohne Verbindung, solange Änderungen unterwegs sind, oder bei einem Fehler.
 
@@ -92,7 +92,7 @@ Der Stern in der Kopfzeile (auf dem Telefon **Favorit** im Menü `⋯`) legt ein
 
 - umbenennen, ein Emoji oder ein Symbol aus der Symbolbibliothek {since=0.12.4} und eine von neun Farben vergeben oder ein eigenes Bild: **Bild hochladen** neben **Symbol auswählen** schneidet ein PNG, JPEG, WebP oder GIF quadratisch zu (wie beim Bild des Arbeitsbereichs); nur wer den Bereich sehen darf, bekommt es, und **Entfernen** führt zurück zum Standard-Ordnersymbol,
 - Sichtbarkeit zwischen öffentlich (alle Mitglieder) und privat wechseln,
-- **Wer hat Zugriff** (für Eigentümer des Arbeitsbereichs): Gruppen und Personen mit eigenen Rechten hinzufügen, zwischen **Ansehen** und **Bearbeiten** wechseln oder entfernen – wie unter [Gruppen & Rechte](/workspaces-and-permissions#gruppen); Rechte vergibt nur, wer den Bereich sieht, {since=0.12.6}
+- **Wer hat Zugriff** (für Eigentümer des Arbeitsbereichs): Gruppen und Personen mit eigenen Rechten hinzufügen, zwischen **Ansehen** und **Bearbeiten** wechseln oder entfernen – wie unter [Gruppen & Rechte](/workspaces-and-permissions#gruppen); Rechte vergibt nur, wer den Bereich sieht, {since=0.13.0}
 - **Bereich duplizieren**: unabhängige Kopie aller aktiven Seiten, Einträge und Anhänge; Kommentare, Versionen und Freigaben werden nicht übernommen,
 - **Git-Export** (nur für die Eigentümerin oder den Eigentümer des Bereichs, wenn die Administration ihn eingeschaltet hat): den Bereich täglich oder wöchentlich in ein Git-Repository übertragen, siehe [Git-Export eines Bereichs](/markdown-git-export#git-export-eines-bereichs),
 - in den Papierkorb verschieben. Der letzte aktive Bereich bleibt erhalten, bis ein weiterer existiert.

@@ -13,23 +13,23 @@ Voice notes in the editor are always stored as audio. With a Whisper service in 
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `WHISPER_URL` | *empty* | Address of an OpenAI-compatible Whisper server (`POST /v1/audio/transcriptions`), e.g. `http://whisper:8000`. Turns transcription on. |
-| `WHISPER_PROVIDER` | *empty* | `mistral`: Mistral's API (automatic when `WHISPER_URL` is `https://api.mistral.ai`). Otherwise OpenAI-compatible. {since=0.12.6} |
+| `WHISPER_PROVIDER` | *empty* | `mistral`: Mistral's API (automatic when `WHISPER_URL` is `https://api.mistral.ai`). Otherwise OpenAI-compatible. {since=0.13.0} |
 | `WHISPER_MODEL` | `Systran/faster-whisper-small` | The model name as the service expects it. |
 | `WHISPER_LANGUAGE` | *empty* | Language of the recordings (e.g. `en`). When set, it comes first; when empty, meetings of a workspace with exactly one meeting language use that one, otherwise `de`. {since=0.12.4} |
 | `WHISPER_API_KEY` | *empty* | Only if the service requires a key. |
 | `WHISPER_MAX_MB` | `200` | Largest recording in MB. |
-| `WHISPER_UPLOAD_MAX_MB` | *empty* | Largest file the service accepts (OpenAI: `25`). Larger recordings are split into parts and transcribed one after another. {since=0.12.6} |
-| `WHISPER_CONCURRENCY` | `2` | Transcriptions at a time across all instances; the others wait. `0` = no limit. {since=0.12.6} |
-| `WHISPER_QUEUE_SECONDS` | `1800` | How long a transcription waits for its turn before it fails. {since=0.12.6} |
+| `WHISPER_UPLOAD_MAX_MB` | *empty* | Largest file the service accepts (OpenAI: `25`). Larger recordings are split into parts and transcribed one after another. {since=0.13.0} |
+| `WHISPER_CONCURRENCY` | `2` | Transcriptions at a time across all instances; the others wait. `0` = no limit. {since=0.13.0} |
+| `WHISPER_QUEUE_SECONDS` | `1800` | How long a transcription waits for its turn before it fails. {since=0.13.0} |
 | `WHISPER_RESPONSE_FORMAT` | `verbose_json` | Response format of speech recognition; falls back to `json` once. |
 | `WHISPER_DIARIZE` | *empty* | `on`: ask for speaker separation (`diarize=true`), only for services that support it. |
 | `WHISPER_TIMEOUT_SECONDS` | *empty* | How long one transcription may take, in seconds. Without it a minute per MB of audio, at least 3 minutes, at most 2 hours. Raise it for slow CPUs. |
 | `WHISPER_PROMPT` | *empty* | Vocabulary for all workspaces (names, acronyms, separated by commas), sent to Whisper as `prompt` – before the workspace's glossary, together at most about 550 characters. |
 | `WHISPER_VAD` | *empty* | `on`: skip silence first (`vad_filter=true`, faster-whisper/speaches) – fewer made-up lines. |
 | `MEETING_LIVE_TRANSCRIPTION` | `on` | `off`: transcribe meetings only after they stop instead of while recording – for everyone, whatever the limits say. |
-| `TRANSCRIBE_DEFAULT_MINUTES` | *empty* | Transcription minutes per person and month; empty or `0` = unlimited. {since=0.12.6} |
-| `TRANSCRIBE_DEFAULT_MAX_MINUTES` | *empty* | Longest single recording in minutes (at most 120); empty = 120. {since=0.12.6} |
-| `TRANSCRIBE_DEFAULT_LIVE` | `on` | `off`: live transcription of meetings only for groups and accounts that allow it. {since=0.12.6} |
+| `TRANSCRIBE_DEFAULT_MINUTES` | *empty* | Transcription minutes per person and month; empty or `0` = unlimited. {since=0.13.0} |
+| `TRANSCRIBE_DEFAULT_MAX_MINUTES` | *empty* | Longest single recording in minutes (at most 120); empty = 120. {since=0.13.0} |
+| `TRANSCRIBE_DEFAULT_LIVE` | `on` | `off`: live transcription of meetings only for groups and accounts that allow it. {since=0.13.0} |
 
 Example with [speaches](https://github.com/speaches-ai/speaches) (formerly faster-whisper-server) in the same Compose project:
 
@@ -61,7 +61,7 @@ whisper-server -m models/ggml-large-v3-turbo.bin --host 0.0.0.0 --port 8080 \
 
 Long recordings: whisper.cpp with large-v3-turbo needed about 380 seconds for 8.4 MB on an M2; on a CPU it takes considerably longer. Flowplan waits a minute per MB; if that is not enough, raise `WHISPER_TIMEOUT_SECONDS`. When a transcription fails, admins see the cause in the meeting block.
 
-### Cloud services: OpenAI and Mistral {since=0.12.6}
+### Cloud services: OpenAI and Mistral {since=0.13.0}
 
 Instead of a Whisper of your own, Flowplan can use a cloud API. **The recordings then leave your server** and go to that provider – mention it in your privacy notice and, for meetings, in the consent text.
 
@@ -83,7 +83,7 @@ With Mistral, Flowplan asks for segment timestamps, sends `diarize=true` with `W
 
 Splitting (`WHISPER_UPLOAD_MAX_MB`): WebM (browser recordings), Ogg and WAV are cut at points where each part plays on its own; the parts' segments are joined with shifted times. Other formats (M4A, MP3, AAC) above the limit are refused with a message. The browser records at 32 kbit/s, so about 100 minutes fit into 25 MB.
 
-{since=0.12.6} How many minutes a person may transcribe per month: [Transcription minutes](/account-limits#transcription-minutes).
+{since=0.13.0} How many minutes a person may transcribe per month: [Transcription minutes](/account-limits#transcription-minutes).
 
 ## AI
 

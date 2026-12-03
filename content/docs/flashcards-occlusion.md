@@ -45,7 +45,7 @@ Auf dem Telefon oder Tablet zoomst du das Bild mit zwei Fingern – nur das Bild
 
 Für Screenreader: Das Bild wird mit seinem Alternativtext angesagt, dazu „Bereich 3 von 7 verdeckt“, nach dem Aufdecken die Beschriftung. Gib dem Bild im Editor der Bildverdeckung einen **Alternativtext**; fehlt er, weist der Editor darauf hin.
 
-## Aus Klebeband im Notizbuch {since=0.12.6}
+## Aus Klebeband im Notizbuch {since=0.13.0}
 
 Streifen aus [Klebeband](/notebook-tools#klebeband) auf einem Notizbuchblatt werden auf Wunsch Bildverdeckungskarten: **Lernkarten aus Klebeband …** legt im gewählten Stapel einen Eintrag mit einem Bild des Blatts an, jeder Streifen ist eine rechteckige Maske. Danach sind es ganz normale Masken – du änderst, gruppierst oder beschriftest sie mit **Bildverdeckung bearbeiten (Lernkarten)**.
 

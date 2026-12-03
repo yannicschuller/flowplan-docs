@@ -6,7 +6,7 @@ keywords: archive, archiving, content upkeep, content manager, stale pages, no o
 
 Pages nobody needs any more go to the archive instead of the trash; content upkeep finds stale pages, pages without an owner and overdue reviews, and verified pages show “Verified until …”.
 
-## Archiving pages {since=0.12.6}
+## Archiving pages {since=0.13.0}
 
 A page that is no longer current but should stay on record – a finished project, an old policy – is archived with **… → Archive** (in the page menu at the top or by right-clicking it in the sidebar). Its sub-pages go along. Several pages at once: select them in the sidebar and choose **Archive** under **⋯** in the selection bar.
 
@@ -26,7 +26,7 @@ Every space has an archive: **⋯** next to the space name → **Archive**. It l
 > [!NOTE]
 > The search finds archived pages only when asked: through the API with `archived=1` on `GET /api/search`. The commands `page.archive` and `page.unarchive` archive a page and bring it back. A space's Markdown export includes archived pages and marks them in the frontmatter (`flowplan: archived:` with the day); a restore archive keeps them in the archive.
 
-## Content upkeep {since=0.12.6}
+## Content upkeep {since=0.13.0}
 
 Content upkeep shows the pages someone should look after – one filter at a time:
 
@@ -44,7 +44,7 @@ Selected pages can be **archived** together (in the archive: **restored**), or g
 
 Only pages you may read appear.
 
-## Verified pages {since=0.12.6}
+## Verified pages {since=0.13.0}
 
 When the [owner](/page-tags#owner-and-review-date) of a page with a review date is happy with it, they choose **Mark as verified** – in the hint of the due page or at any time under **… → Owner and review …**. The review date moves on by the rhythm as with **Reviewed**, and everyone reading the page sees “Verified until …” with the next review date at the top. Once that date has come it turns into “Review due”, and the owner is reminded as before. Without a further review date it says “Verified on …”.
 

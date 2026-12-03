@@ -53,7 +53,7 @@ With **Link existing pages** (in the writing assistant, on by default; your brow
 - The **on-device AI** and end-to-end encrypted spaces do not link: that would mean searching the text on the server.
 - Administrators can switch the **Link pages** feature off, and so can you under **Settings → AI**.
 
-## Title suggestions {since=0.12.6}
+## Title suggestions {since=0.13.0}
 
 Pages made from uploads, scans or photos often keep names like "Scan_2026-12-02.pdf" or "IMG_1234" that are hard to find later. The AI suggests a better title from the content.
 

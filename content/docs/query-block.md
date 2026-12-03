@@ -6,7 +6,7 @@ keywords: Abfrage, Abfrage-Block, Aufgaben-Abfrage, Dataview, Tasks-Plugin, gesp
 
 Ein Abfrage-Block zeigt im Dokument, was eine [Sammlung](/search-and-notifications#sammlungen) oder ein Filter gerade findet – oder deine offenen Aufgaben – und bleibt dabei aktuell.
 
-## Abfrage einfügen {since=0.12.6}
+## Abfrage einfügen {since=0.13.0}
 
 Tippe `/abfrage` und wähle **Abfrage**. Der Block öffnet gleich seine Einstellungen (später über ⚙ oben rechts im Block):
 
@@ -19,7 +19,7 @@ Tippe `/abfrage` und wähle **Abfrage**. Der Block öffnet gleich seine Einstell
 
 Ein Klick auf einen Treffer öffnet die Seite oder den Eintrag. Archivierte Seiten und der Papierkorb bleiben außen vor.
 
-## Aufgaben-Abfrage {since=0.12.6}
+## Aufgaben-Abfrage {since=0.13.0}
 
 `/aufgaben-abfrage` fügt eine Abfrage für Aufgaben ein – aus [Aufgaben in Dokumenten](/tasks-in-documents) und aus Aufgaben-Datenbanken, wie sie auch **Meine Aufgaben** zeigt. Filtern kannst du nach
 

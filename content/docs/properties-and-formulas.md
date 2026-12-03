@@ -13,7 +13,7 @@ Relationen verbinden Datenbanken, Rollups rechnen über verknüpfte Einträge, F
 
 Ein Klick auf den Spaltenkopf oder **Ansicht und Eigenschaften** öffnet den Eigenschaftsdialog: Name, Typ (einer von {{facts.fieldTypes}} Eigenschaftstypen), Optionen und Format. Typwechsel übernehmen vorhandene Werte, soweit sie passen. Formate für Zahlen umfassen Währungen, Prozent, Dezimalstellen und Tausendertrennzeichen und gelten auch für Formeln mit Zahlenergebnis; Datumsfelder zeigen kurz, lang oder ISO und optional Uhrzeiten. Unter dem Feld blendet **+ Uhrzeit** ein Uhrzeitfeld ein, das mit 09:00 beginnt (ohne Datum für heute); **Uhrzeit entfernen** macht wieder einen ganztägigen Termin daraus, **Datum entfernen** löscht Datum und Uhrzeit. {since=0.9.8}
 
-Eine neue Eigenschaft legst du in jeder Ansicht über **⋯ → Eigenschaft hinzufügen …** an – auch in Listen, Boards und Galerien, die keine Spaltenköpfe haben; in Tabellen auch mit **+** am Ende der Spaltenköpfe. {since=0.12.6}
+Eine neue Eigenschaft legst du in jeder Ansicht über **⋯ → Eigenschaft hinzufügen …** an – auch in Listen, Boards und Galerien, die keine Spaltenköpfe haben; in Tabellen auch mit **+** am Ende der Spaltenköpfe. {since=0.13.0}
 
 Eine Zahl kann eine eigene **Einheit** haben (bis 12 Zeichen, etwa kg, m, h oder m²), die hinter jedem Wert steht – „12,5 kg“, auch bei Summe, Durchschnitt, Minimum und Maximum. Du tippst nur die Zahl; „12 kg“ beim Einfügen oder im CSV-Import wird zu 12. Werte bleiben Zahlen, Sortieren, Filter und Summen funktionieren weiter, CSV-Export und API liefern die reine Zahl. Bei Währung und Prozent gibt es keine Einheit. {since=0.11.6}
 
@@ -92,7 +92,7 @@ Einzelne Eigenschaften wie „Gehalt“ oder „Interne Notiz“ lassen sich auf
 
 Filter und Sortierungen einer Ansicht, die eine verborgene Eigenschaft nutzen, wirken für diese Person wie auf leere Werte; die Bedingung selbst (etwa der Vergleichswert) bleibt in der Ansicht gespeichert.
 
-## Eigenschaften in Kalender-Terminen {since=0.12.6}
+## Eigenschaften in Kalender-Terminen {since=0.13.0}
 
 Was Termine in Kalender-Apps neben dem Titel zeigen – im [Abo, über CalDAV](/views#kalender-abonnieren) und im [Kalender-Sync](/views#mit-google-kalender-oder-outlook-synchronisieren) –, legst du unter **Ansicht konfigurieren → Termine in Kalender-Apps** einer Kalender- oder Timeline-Ansicht fest:
 

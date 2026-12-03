@@ -30,7 +30,7 @@ A **notebook** is a page of sheets to write on – with the Apple Pencil, anothe
 
 Plus **A4** or **Letter**, **portrait** or **landscape**, and **light** or **dark**. On dark paper, black ink shows light and the highlighter glows.
 
-{since=0.12.6} More sizes: **A5**, **B5**, **Square**, **Widescreen 16:9** (like a presentation, in landscape) and **Custom size** with width and height in millimetres (about 25 to 1000 mm). Paper also comes in **Cream**, **Grey**, **Light blue** and **Light green**; the lines match the colour. The PDF export keeps size and colour. Older app versions show a sheet in a new size or colour with the notebook's paper (or light A4).
+{since=0.13.0} More sizes: **A5**, **B5**, **Square**, **Widescreen 16:9** (like a presentation, in landscape) and **Custom size** with width and height in millimetres (about 25 to 1000 mm). Paper also comes in **Cream**, **Grey**, **Light blue** and **Light green**; the lines match the colour. The PDF export keeps size and colour. Older app versions show a sheet in a new size or colour with the notebook's paper (or light A4).
 
 The lines icon in the toolbar (or **Change paper …** in a sheet's menu) opens the choice. **Apply to**:
 
@@ -56,7 +56,7 @@ With 'Insert PDF …' (in the plus menu or under 'More actions') you add a PDF t
 
 Every tool in detail
 
-**Links and contents of the PDF** {since=0.12.6}: links in an imported PDF keep working on its sheets. A link to another page of the PDF jumps to the sheet made from that page; a link to a website or an email address asks first (**Open link: example.com?**). So that links don't get in the way of writing, they react only when no writing tool is in hand – with the **Lasso** or the **Laser pointer**, and always for readers of the notebook; with any other tool a tap works on the sheet as usual. If the PDF has a table of contents, it becomes the notebook's contents when you insert the PDF: its chapters appear in the **Contents** tab of the page overview, on the sheets of their pages and among your own chapters in sheet order. – keyboard shortcuts, favourite pens, shapes and ruler, lasso, handwriting to text, pictures and stickers, audio – is under [Notebook tools](/notebook-tools).
+**Links and contents of the PDF** {since=0.13.0}: links in an imported PDF keep working on its sheets. A link to another page of the PDF jumps to the sheet made from that page; a link to a website or an email address asks first (**Open link: example.com?**). So that links don't get in the way of writing, they react only when no writing tool is in hand – with the **Lasso** or the **Laser pointer**, and always for readers of the notebook; with any other tool a tap works on the sheet as usual. If the PDF has a table of contents, it becomes the notebook's contents when you insert the PDF: its chapters appear in the **Contents** tab of the page overview, on the sheets of their pages and among your own chapters in sheet order. – keyboard shortcuts, favourite pens, shapes and ruler, lasso, handwriting to text, pictures and stickers, audio – is under [Notebook tools](/notebook-tools).
 
 ## Page overview
 
@@ -82,7 +82,7 @@ Type `/draw` in a document (also `/zeichnen`, `/dessin`, `/handwriting` or `/ske
 
 The handwriting belongs to the block and is saved as you draw. For working together this means: when several people draw in the same block at once, their strokes are merged instead of overwritten; the text around it you edit together as always. Copied or duplicated blocks (also into another document) take their drawing along and are independent afterwards. Permissions, locking and the trash work as for the document; on published pages, in share links and in exports the block shows as a picture.
 
-**In records** {since=0.12.6}: a database record's document takes a drawing block with `/draw` too. The drawing belongs to the record – its permissions apply, [permissions per record](/databases#permissions-per-record) included; a duplicated record gets its own copy, and the drawing goes to the trash with the record. Search finds the record by typed and recognised text. This is how you write [flashcards by hand](/flashcards-card-types#handwriting-and-scratchpad).
+**In records** {since=0.13.0}: a database record's document takes a drawing block with `/draw` too. The drawing belongs to the record – its permissions apply, [permissions per record](/databases#permissions-per-record) included; a duplicated record gets its own copy, and the drawing goes to the trash with the record. Search finds the record by typed and recognised text. This is how you write [flashcards by hand](/flashcards-card-types#handwriting-and-scratchpad).
 
 ## Recognising handwriting (iPhone and iPad)
 
@@ -98,4 +98,4 @@ In the browser and the desktop app there is no recognition; **Convert to text** 
 - [Encrypted spaces](/encrypted-spaces) have no notebooks and no drawing blocks.
 - Locked pages show the handwriting; it can be changed after unlocking.
 - A notebook's page versions only hold its appearance; each sheet has its own versions of the handwriting.
-- Drawing blocks exist in documents, journal days and {since=0.12.6} the documents of database records – at most 500 per document or record.
+- Drawing blocks exist in documents, journal days and {since=0.13.0} the documents of database records – at most 500 per document or record.

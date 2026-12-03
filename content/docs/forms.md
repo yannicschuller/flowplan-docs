@@ -88,7 +88,7 @@ Unter **Formular teilen** das Formular einschalten und den Link kopieren.
 
 Unter öffentlichen Formularen (nicht **Nur Mitglieder**) steht der Link **Inhalt melden**, etwa für Formulare, die Passwörter abfragen. Schließt die Administration ein Formular nach einer Meldung, wird es ausgeschaltet und du bekommst eine Begründung ([Meldungen zu öffentlichen Inhalten](/content-reports)). {since=0.12.4}
 
-### Schutz vor Spam {since=0.12.6}
+### Schutz vor Spam {since=0.13.0}
 
 Anonyme Formulare kann jede Person mit dem Link ausfüllen – auch Programme, die massenhaft Antworten schicken. Flowplan schützt sie deshalb ohne Captcha, ohne Cookies und ohne Dienste Dritter:
 

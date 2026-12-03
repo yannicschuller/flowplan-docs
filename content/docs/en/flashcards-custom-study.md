@@ -6,7 +6,7 @@ keywords: flashcards, custom study, forgotten cards, review ahead, study early, 
 
 Besides your daily study you can practise on purpose: review forgotten cards, review ahead before an exam, look at new cards or cram part of a deck – if you like, without changing your learning state. In the card list you search and sort cards by their learning state. The basics of decks are under [Flashcards](/flashcards).
 
-## Custom study {since=0.12.6}
+## Custom study {since=0.13.0}
 
 In the study view, **Custom study** opens a dialog. You pick a kind, how many cards may come at most (up to 200) and start the session in the usual [focus mode](/flashcards#studying-in-focus-mode).
 
@@ -23,7 +23,7 @@ Suspended and buried cards stay out; cramming takes buried cards, and suspended 
 
 When you practise, the buttons show what happens in the session instead of intervals: **Again** and **Hard** bring the card back **again soon**, after a few others; **Good** and **Easy** mark it **done**. In a session that reschedules, a forgotten card also comes back after three others. **Undo** (<kbd>Z</kbd>) works as always. Custom study needs a connection.
 
-## Search by learning state {since=0.12.6}
+## Search by learning state {since=0.13.0}
 
 The search field of the [card list](/flashcards#card-list-and-card-actions) and the kind **Cram** understand the learning state as well as words – much like Anki's search. Several terms apply together, a minus in front excludes (`-is:new`), and quotes keep words together. **Search by learning state** below the field folds out an overview.
 
@@ -43,7 +43,7 @@ The search field of the [card list](/flashcards#card-list-and-card-actions) and 
 
 Comparisons take `=`, `!=`, `<`, `<=`, `>` and `>=`. New cards have no due date, interval, stability or difficulty yet. The searches understand German words too, such as `ist:fällig` or `schlagwort:biologie`.
 
-## Card list columns {since=0.12.6}
+## Card list columns {since=0.13.0}
 
 The card list shows the state, due date, interval and how often a card was forgotten. Under **Columns** you add stability, difficulty, reviews and tags; your device remembers the choice. A click on a heading sorts by that column, a second one descending, a third back to the order the cards were added. New cards always come last when sorting.
 

@@ -6,7 +6,7 @@ keywords: Funktionen auswählen, Funktionsassistent, Was brauchst du, Assistent 
 
 Flowplan hat viele Funktionen, und kaum jemand braucht alle. Es gibt sie als Bausteine, die du für dich, einen Arbeitsbereich oder die ganze Instanz ein- und ausschaltest – von Hand oder mit dem Funktionsassistenten, der kurz fragt, wofür du Flowplan nutzt, und eine Auswahl vorschlägt, jede Funktion mit ihrem Grund. Ausgeblendetes bleibt erhalten und ist einen Klick entfernt.
 
-## Die Bausteine {since=0.12.6}
+## Die Bausteine {since=0.13.0}
 
 Unter **Einstellungen → Funktionen** stehen die Funktionen als 20 Karten in fünf Gruppen, jede mit Bild, einem Satz und ihrem Schalter. Fährst du mit der Maus über eine Karte oder steht der Fokus darauf, zeigt eine kurze Animation ohne Ton, was die Funktion tut; auf Telefon und Tablet tippst du auf das Bild ([Bausteine als Karten](/settings#bausteine-als-karten)).
 
@@ -20,7 +20,7 @@ Unter **Einstellungen → Funktionen** stehen die Funktionen als 20 Karten in f�
 
 **Dokumente**, **Datenbanken** und **Aufgaben & Erinnerungen** sind das, was Flowplan ausmacht: Sie haben keinen Schalter. Manche Bausteine brauchen andere: **Kalender-Abgleich** braucht **Weitere Ansichten**. Schaltest du einen Baustein aus, geht mit, was ihn braucht (**Damit geht auch: „Kalender-Abgleich“**); schaltest du einen ein, kommt mit, was er braucht.
 
-## Drei Ebenen {since=0.12.6}
+## Drei Ebenen {since=0.13.0}
 
 Eine Funktion kann auf drei Ebenen aus sein. Jede Ebene kann nur weiter einschränken – was die Instanz ausgeschaltet hat, schaltet kein Arbeitsbereich und keine Person wieder ein.
 
@@ -32,7 +32,7 @@ Eine Funktion kann auf drei Ebenen aus sein. Jede Ebene kann nur weiter einschr�
 
 Admins legen außerdem fest, mit welchen Funktionen **neue Konten** starten ([Funktionen für neue Konten](/administration#instanz)) – das ist nur eine Vorgabe, die jede Person ändern kann.
 
-## Wo der Assistent erscheint {since=0.12.6}
+## Wo der Assistent erscheint {since=0.13.0}
 
 - **In der Einführung eines neuen Kontos** als Schritt **Was brauchst du?**, nach **Womit möchtest du starten?** ([Die Einführung](/settings#die-einfuehrung)). Die Antwort dort beantwortet schon die erste Frage, etwa **Studium & Schreiben** → **Lernen**. Konten, die die Einführung schon hinter sich haben, sehen den Schritt nicht – auch nicht, wenn sie die Einführung noch einmal öffnen.
 - **Jederzeit** unter **Einstellungen → Funktionen → Funktionsassistent → Assistent öffnen**.
@@ -40,7 +40,7 @@ Admins legen außerdem fest, mit welchen Funktionen **neue Konten** starten ([Fu
 
 **Schritt überspringen** (in der Einführung) oder **Abbrechen** ändert nichts.
 
-## Die Fragen {since=0.12.6}
+## Die Fragen {since=0.13.0}
 
 Eine Frage nach der anderen, als große Kacheln; die Punkte oben zeigen, wo du bist und welche Fragen beantwortet sind. Jede Frage ist freiwillig.
 
@@ -57,7 +57,7 @@ Eine Frage nach der anderen, als große Kacheln; die Punkte oben zeigen, wo du b
 
 Mit der Tastatur: ++tab++ erreicht die Antworten, ++space++ wählt eine; **Weiter** und **Zurück** wechseln die Frage. Nach der letzten zeigt **Vorschlag ansehen** das Ergebnis.
 
-## Der Vorschlag {since=0.12.6}
+## Der Vorschlag {since=0.13.0}
 
 Die Bausteine erscheinen als Karten in ihren Gruppen, wie unter **Einstellungen → Funktionen**. Unter jeder steht, warum sie an oder aus ist, etwa „Weil du „Lernen“ gewählt hast: Lernkarten an“ oder „Whiteboards: vorerst aus – jederzeit einschaltbar“. Was ein Baustein braucht, kommt mit („Weitere Ansichten an, weil Kalender-Abgleich es braucht“). Ohne jede Antwort bleibt alles an – der Assistent blendet nie aus, wonach niemand gefragt hat. Oben steht, wie viele es sind – etwa **6 von 20 Funktionen für dich**.
 
@@ -65,13 +65,13 @@ Mit den Schaltern passt du den Vorschlag an; eine umgestellte Karte sagt **Von d
 
 Was die Administration für die Instanz oder die Eigentümer für den Arbeitsbereich ausgeschaltet haben, ist ausgegraut, nennt den Grund und lässt sich nicht einschalten; der Assistent ändert daran nichts.
 
-## Mit eigenen Worten (KI) {since=0.12.6}
+## Mit eigenen Worten (KI) {since=0.13.0}
 
 Hat die Instanz [KI](/ai) und ist die KI-Funktion **Funktionsassistent** für dich an, steht neben den Fragen ein Feld **Beschreib kurz, wofür du Flowplan nutzt**. **Mit KI vorschlagen** schickt den Text (bis 1.000 Zeichen) mit der Liste der Bausteine in einer Anfrage an die KI der Instanz – sonst nichts von dir oder deinen Seiten. Die KI wählt nur aus dieser Liste; ihre Gründe stehen auf den Karten mit **Vorschlag der KI**, deine Antworten auf die Fragen zählen mit. Auch hier ändert sich nichts ohne **Übernehmen**. Die Anfrage zählt zu deinem [KI-Kontingent](/ai-quotas).
 
 Admins schalten die Funktion unter **Einstellungen → Instanz → KI** ab, du selbst unter **Einstellungen → KI**. Ohne KI, wenn **KI** im Arbeitsbereich aus ist oder du sie ausgeblendet hast, fehlt das Feld – die Fragen funktionieren immer, auch wenn die KI einmal keinen brauchbaren Vorschlag liefert.
 
-## Für die ganze Instanz {since=0.12.6}
+## Für die ganze Instanz {since=0.13.0}
 
 Admins sehen in der Einführung nach **Instanz einrichten** den Schritt **Was braucht deine Instanz?**; jederzeit geht es unter **Einstellungen → Instanz → Name & Version → Funktionen dieser Instanz → Assistent öffnen**. Zu den sechs Fragen kommen zwei:
 
@@ -92,7 +92,7 @@ Vorgeschlagen wird nur, was etwas ändert und strenger ist als bisher; geändert
 
 Danach startet dein eigener Schritt **Was brauchst du?** gleich beim Vorschlag mit deinen Antworten.
 
-## Als Link weitergeben {since=0.12.6}
+## Als Link weitergeben {since=0.13.0}
 
 Ein Vorschlag für die Instanz lässt sich weitergeben, ohne dass sich etwas ändert: als **Einrichtungslink** oder als Einstellungsdatei. So schickt dir der [Konfigurator auf flowplan.org](#der-konfigurator-auf-flowplan-org), ein KI-Assistent über [MCP](#mit-ki-assistenten-mcp) oder eine andere Instanz einen fertigen Vorschlag.
 
@@ -111,7 +111,7 @@ Nach dem Öffnen verschwindet der Link aus der Adresszeile, damit er nicht verse
 
 `config` ist `v1.` gefolgt von base64url (ohne `=`) des UTF-8-JSON `{"level": "instance-off" | "default-hidden", "off": [Baustein-IDs], "settings": {"allowSignup": …, "publicMinAgeDays": …, "publicDailyLimit": …}, "answers": {Frage: [Antworten]}, "source": "website" | "mcp" | "app"}` – nur `level` ist Pflicht. Die IDs und die genaue Beschreibung stehen in `feature-catalog.json` im Repository (`setupLink`). Unbekannte Felder oben, falsche Werte und Feldnamen, die nach Geheimnissen klingen, machen den Link ungültig; unbekannte Bausteine, Fragen und Einstellungen werden ausgelassen.
 
-## Mit KI-Assistenten (MCP) {since=0.12.6}
+## Mit KI-Assistenten (MCP) {since=0.13.0}
 
 Über [MCP](/mcp#funktionen) liest und ändert ein KI-Assistent deine eigenen Funktionen, nie die der Instanz:
 
@@ -119,7 +119,7 @@ Nach dem Öffnen verschwindet der Link aus der Adresszeile, damit er nicht verse
 - `set_my_features` blendet Bausteine für dich aus oder ein, mit denselben Regeln wie **Einstellungen → Funktionen**.
 - `propose_instance_features` liefert einen Einrichtungslink und eine Einstellungsdatei – eine Admin-Person öffnet den Link im Browser und übernimmt ihn dort. Nicht einmal der Token einer Admin-Person ändert so die Instanz.
 
-## Der Konfigurator auf flowplan.org {since=0.12.6}
+## Der Konfigurator auf flowplan.org {since=0.13.0}
 
 Schon vor der Installation stellt der Konfigurator unter [flowplan.org/konfigurator](https://flowplan.org/konfigurator) dieselben Fragen im Browser – die sechs und die zwei zur Instanz – und zeigt den Vorschlag als Karten mit Bild, Grund und Schalter. Deine Antworten bleiben in deinem Browser: keine Cookies, nichts wird gespeichert oder verschickt.
 

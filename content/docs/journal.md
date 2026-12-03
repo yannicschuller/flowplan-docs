@@ -66,7 +66,7 @@ Das kopierte Original behält sein Kästchen (leer oder halb gefüllt) mit einem
 - **Ort**: frei eintragen; **Standort** speichert zusätzlich die Koordinaten des Geräts mit einem Link zur Karte.
 - **Termine**: Einträge aller Datenbanken mit Datum, die du sehen darfst, samt Wiederholungen. Unter **Journal einrichten → Tagesleiste** lässt sich zusätzlich ein Kalender per iCal-Link einbinden (Google, Apple, Outlook, Nextcloud …).
 
-**Termine aus** {since=0.12.6} (ebenda): ein Häkchen je Datenbank mit Datum, die du sehen darfst (samt Bereich), und für den iCal-Kalender. Voreingestellt ist alles an, auch neue Datenbanken. Bei mehreren Datumseigenschaften wählst du, welche zählt.
+**Termine aus** {since=0.13.0} (ebenda): ein Häkchen je Datenbank mit Datum, die du sehen darfst (samt Bereich), und für den iCal-Kalender. Voreingestellt ist alles an, auch neue Datenbanken. Bei mehreren Datumseigenschaften wählst du, welche zählt.
 
 ### An diesem Tag erledigt
 

@@ -61,7 +61,7 @@ Old links to **Account & security → Your limits** and **AI → AI quota** lead
 
 Over SCIM: a service with a SCIM token can link an existing account with a confirmed address without creating one – `POST /Users` with `"urn:ietf:params:scim:schemas:extension:flowplan:2.0:User": {"linkExisting": true}` (no matching account: 404) – and then add it to or remove it from a group with `PATCH /Groups/…`. The account's name, address, password and state stay as they are as long as the request does not name them; an account is only deactivated with `"active": false` or `DELETE /Users/…`.
 
-## Transcription minutes {since=0.12.6}
+## Transcription minutes {since=0.13.0}
 
 Voice notes, meeting recordings and live transcription count against the person who records: by the length of the audio, per calendar month in UTC. Before sending, Flowplan reserves the length; afterwards the real length counts, and a failed transcription counts nothing. Live windows count their overlap once. Under [Limits per group](#limits-per-group) and per account you set:
 
@@ -73,7 +73,7 @@ As with storage: the account's own value, else the most generous of its groups, 
 
 Example for a hosted instance: Free (defaults) 60 min/month, 30 min per recording, no live; Plus 600 min, 120 min, live; Pro 1,800 min, 120 min, live.
 
-## Public sharing {since=0.12.6}
+## Public sharing {since=0.13.0}
 
 Against abuse of public pages – phishing, spam – on instances anyone can sign up to. Under **Limits & retention → Public sharing**:
 

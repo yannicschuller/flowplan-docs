@@ -44,7 +44,7 @@ Anyone who may edit the database may set up its cards. If you change the mapping
 
 For images, formulas, code or longer answers, use the record's document. The simplest form: **title as the front, document as the back**. If the front needs more than a sentence too, split the document with a horizontal line – type `---`, as for [presenting](/reading-and-presenting). Everything above the first line is the question, everything below it the answer. Without a line, the whole document is the answer.
 
-{since=0.12.6} Handwriting works too: a [drawing block](/notebooks#handwriting-in-documents) in the document shows on the card as a picture – a Kanji as the answer, say ([Handwriting and scratchpad](/flashcards-card-types#handwriting-and-scratchpad)).
+{since=0.13.0} Handwriting works too: a [drawing block](/notebooks#handwriting-in-documents) in the document shows on the card as a picture – a Kanji as the answer, say ([Handwriting and scratchpad](/flashcards-card-types#handwriting-and-scratchpad)).
 
 ## Card types {since=0.10.0}
 
@@ -73,8 +73,8 @@ The study view shows what is left today: **new**, **learning** and **due**, each
 - **Start studying** opens the focus mode.
 - **Study more today** gives you **+10 new cards** or **+50 reviews** for today – on the next study day the normal limit applies again.
 - **My settings**: your own limits and your own retention for this deck. An empty field takes the deck's default. Nothing changes for others.
-- {since=0.12.6} **Card list**: every card with your own state ([card actions](#card-list-and-card-actions)).
-- {since=0.12.6} **[Custom study](/flashcards-custom-study)**: forgotten cards, review ahead, preview or cram – the last two keep your learning state.
+- {since=0.13.0} **Card list**: every card with your own state ([card actions](#card-list-and-card-actions)).
+- {since=0.13.0} **[Custom study](/flashcards-custom-study)**: forgotten cards, review ahead, preview or cram – the last two keep your learning state.
 - {since=0.10.0} **Statistics** opens the deck's [statistics](/flashcards-optimize#statistics), **Import cards** the [import](/flashcards-import), **Create with AI** the [AI suggestions](/flashcards-ai), **Export** downloads the cards as CSV or an Anki package.
 
 ## Studying in focus mode
@@ -94,20 +94,20 @@ The focus mode fills the screen with one card. {since=0.11.0} At the top are the
 
 - <kbd>Z</kbd> (or ++⌘/Ctrl Z++) undoes the last rating; the card comes back unrated. This works for the last ratings of the session, at most 24 hours back.
 - <kbd>H</kbd> shows the hint, <kbd>Esc</kbd> ends the session.
-- {since=0.12.6} <kbd>S</kbd> or the pencil at the top opens the **Scratchpad** over the card: write with a pen or finger; it is blank again with the next card ([Scratchpad](/flashcards-card-types#scratchpad)).
-- {since=0.12.6} **…** above the card holds the [card actions](#card-list-and-card-actions), with Anki's keys: <kbd>-</kbd> bury, <kbd>@</kbd> suspend, ++⌘/Ctrl 1++ to ++⌘/Ctrl 4++ flag, <kbd>I</kbd> card info, <kbd>E</kbd> open the record. <kbd>Z</kbd> undoes them too. They need a connection.
+- {since=0.13.0} <kbd>S</kbd> or the pencil at the top opens the **Scratchpad** over the card: write with a pen or finger; it is blank again with the next card ([Scratchpad](/flashcards-card-types#scratchpad)).
+- {since=0.13.0} **…** above the card holds the [card actions](#card-list-and-card-actions), with Anki's keys: <kbd>-</kbd> bury, <kbd>@</kbd> suspend, ++⌘/Ctrl 1++ to ++⌘/Ctrl 4++ flag, <kbd>I</kbd> card info, <kbd>E</kbd> open the record. <kbd>Z</kbd> undoes them too. They need a connection.
 - **Swiping** on phones and tablets works after revealing. A gesture that starts at the edge of the screen (24 pixels) belongs to the system or the app – such as “back” – and does not move the card. The buttons are always there.
 - {since=0.11.0} While you swipe, the card takes the rating's colour and shows the rating large in its middle. On touch devices a line above the buttons recalls the directions: “← Again · ↑ Easy · ↓ Hard · Good →”.
 - {since=0.11.0} At the end a summary shows how many cards you studied (each card counted once, with how many of them were new), the study time, the share known (Good or Easy) and your streak. Below, your ratings spread over Again, Hard, Good and Easy, and how many cards are due tomorrow.
 - {since=0.10.0} When only cards in the learning phase are left that come back later, the session shows **Next card in 25 min** and loads it by itself when it is time. **Show sooner** (or <kbd>Space</kbd>) brings it at once.
 
-{since=0.12.6} **Reading aloud and sound.** The speaker icon on each side reads it aloud in the language the [deck options](#deck-options) give, else the interface language; gaps are read as "…". A side with sound (audio in the document) gets a replay button. Both can start by themselves (deck options). Reading uses the browser's speech output and your device's voices, in the apps too.
+{since=0.13.0} **Reading aloud and sound.** The speaker icon on each side reads it aloud in the language the [deck options](#deck-options) give, else the interface language; gaps are read as "…". A side with sound (audio in the document) gets a replay button. Both can start by themselves (deck options). Reading uses the browser's speech output and your device's voices, in the apps too.
 
 The focus mode works fully with the keyboard and a screen reader: the answer is read out after revealing, every button says its rating and the next date. {since=0.11.0} On revealing, the answer briefly folds down below the question; the question stays in its place. If you choose less motion in the settings or reduce it in your system, there are no animations.
 
-## Card list and card actions {since=0.12.6}
+## Card list and card actions {since=0.13.0}
 
-**Card list** in the study view shows the deck's cards with your own state: state, due date, interval and lapses. Filter or search them – {since=0.12.6} also [by learning state](/flashcards-custom-study#search-by-learning-state), e.g. `is:due` – and sort by clicking a column heading; each row has a menu **…**, and an action works on all ticked rows. **Undo** takes the last one back.
+**Card list** in the study view shows the deck's cards with your own state: state, due date, interval and lapses. Filter or search them – {since=0.13.0} also [by learning state](/flashcards-custom-study#search-by-learning-state), e.g. `is:due` – and sort by clicking a column heading; each row has a menu **…**, and an action works on all ticked rows. **Undo** takes the last one back.
 
 - **Edit record** opens the record.
 - **Card info**: stability, difficulty, retrievability and every rating with its date.
@@ -127,11 +127,11 @@ Flowplan uses **FSRS-6**, the method Anki offers as well. For every card it esti
 - **Siblings**: once you study one card of a record, its reverse card waits for the next study day.
 - **The study day starts at 04:00** in your time zone – studying after midnight still counts for the day before. Flowplan takes the time zone from your device.
 
-### Deck options {since=0.12.6}
+### Deck options {since=0.13.0}
 
 **Set up cards** holds the deck's options, **My settings** your own (empty: the deck's): learning steps (1m 10m, written as in Anki), relearning steps (10m), maximum interval, burying siblings, and leeches – a card forgotten 8 times (0: off) is marked a **leech** in the card list; with **Tag and suspend** it is suspended too.
 
-{since=0.12.6} Also:
+{since=0.13.0} Also:
 
 - **Balance the review load**: an interval of 3 days or more moves by up to about 5–15 % (a week at most) towards days with fewer of your cards due, across all decks. Stability and difficulty stay as FSRS computed them; undo keeps the date.
 - **Easy days**: weekdays on which fewer cards fall due.

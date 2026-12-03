@@ -44,7 +44,7 @@ Einrichten darf, wer die Datenbank bearbeiten darf. Änderst du die Zuordnung sp
 
 Für Bilder, Formeln, Code oder längere Antworten nimmst du das Dokument des Eintrags. Die einfachste Form: **Titel als Vorderseite, Dokument als Rückseite**. Brauchst du auch auf der Vorderseite mehr als einen Satz, teile das Dokument mit einer horizontalen Linie – `---` tippen, wie beim [Präsentieren](/reading-and-presenting). Alles über der ersten Linie ist die Frage, alles darunter die Antwort. Ohne Linie ist das ganze Dokument die Antwort.
 
-{since=0.12.6} Auch Handschrift geht: Ein [Zeichenblock](/notebooks#handschrift-in-dokumenten) im Dokument erscheint auf der Karte als Bild – etwa ein Kanji als Antwort ([Handschrift und Notizzettel](/flashcards-card-types#handschrift-und-notizzettel)).
+{since=0.13.0} Auch Handschrift geht: Ein [Zeichenblock](/notebooks#handschrift-in-dokumenten) im Dokument erscheint auf der Karte als Bild – etwa ein Kanji als Antwort ([Handschrift und Notizzettel](/flashcards-card-types#handschrift-und-notizzettel)).
 
 ## Kartentypen {since=0.10.0}
 
@@ -73,8 +73,8 @@ Die Lernen-Ansicht zeigt, was heute noch zu tun ist: **neu**, **in der Lernphase
 - **Lernen starten** öffnet den Fokusmodus.
 - **Heute mehr lernen** gibt dir für heute **+10 neue Karten** oder **+50 Wiederholungen** – am nächsten Lerntag gilt wieder die normale Grenze.
 - **Meine Einstellungen**: eigene Grenzen und eine eigene Behaltensrate für diesen Stapel. Ein leeres Feld übernimmt die Vorgabe des Stapels. Das ändert nichts für andere.
-- {since=0.12.6} **Kartenliste**: jede Karte mit deinem Lernstand ([Kartenaktionen](#kartenliste-und-kartenaktionen)).
-- {since=0.12.6} **[Benutzerdefiniert lernen](/flashcards-custom-study)**: Vergessenes, vorausschauend, Vorschau oder Pauken – die letzten beiden lassen deinen Lernstand unverändert.
+- {since=0.13.0} **Kartenliste**: jede Karte mit deinem Lernstand ([Kartenaktionen](#kartenliste-und-kartenaktionen)).
+- {since=0.13.0} **[Benutzerdefiniert lernen](/flashcards-custom-study)**: Vergessenes, vorausschauend, Vorschau oder Pauken – die letzten beiden lassen deinen Lernstand unverändert.
 - {since=0.10.0} **Statistik** klappt die [Statistik](/flashcards-optimize#statistik) des Stapels auf, **Karten importieren** öffnet den [Import](/flashcards-import), **Mit KI erstellen** die [KI-Vorschläge](/flashcards-ai), **Exportieren** lädt die Karten als CSV oder Anki-Paket.
 
 ## Lernen im Fokusmodus
@@ -94,20 +94,20 @@ Der Fokusmodus füllt den Bildschirm mit einer Karte. {since=0.11.0} Oben stehen
 
 - <kbd>Z</kbd> (oder ++⌘/Strg Z++) macht die letzte Wertung rückgängig; die Karte kommt unbewertet zurück. Das geht für die letzten Wertungen der Sitzung, höchstens 24 Stunden zurück.
 - <kbd>H</kbd> zeigt den Hinweis, <kbd>Esc</kbd> beendet die Sitzung.
-- {since=0.12.6} <kbd>S</kbd> oder der Stift oben öffnet den **Notizzettel** über der Karte: mit Stift oder Finger schreiben, bei der nächsten Karte ist er leer ([Notizzettel](/flashcards-card-types#notizzettel)).
-- {since=0.12.6} **…** über der Karte enthält die [Kartenaktionen](#kartenliste-und-kartenaktionen), mit den Tasten von Anki: <kbd>-</kbd> zurückstellen, <kbd>@</kbd> aussetzen, ++⌘/Strg 1++ bis ++⌘/Strg 4++ markieren, <kbd>I</kbd> Karteninfo, <kbd>E</kbd> Eintrag öffnen. <kbd>Z</kbd> macht auch sie rückgängig. Sie brauchen eine Verbindung.
+- {since=0.13.0} <kbd>S</kbd> oder der Stift oben öffnet den **Notizzettel** über der Karte: mit Stift oder Finger schreiben, bei der nächsten Karte ist er leer ([Notizzettel](/flashcards-card-types#notizzettel)).
+- {since=0.13.0} **…** über der Karte enthält die [Kartenaktionen](#kartenliste-und-kartenaktionen), mit den Tasten von Anki: <kbd>-</kbd> zurückstellen, <kbd>@</kbd> aussetzen, ++⌘/Strg 1++ bis ++⌘/Strg 4++ markieren, <kbd>I</kbd> Karteninfo, <kbd>E</kbd> Eintrag öffnen. <kbd>Z</kbd> macht auch sie rückgängig. Sie brauchen eine Verbindung.
 - **Wischen** auf Telefon und Tablet geht erst nach dem Aufdecken. Eine Geste, die am Bildschirmrand (24 Pixel) beginnt, gehört dem System oder der App – etwa „Zurück“ – und bewegt die Karte nicht. Die Knöpfe sind immer da.
 - {since=0.11.0} Beim Wischen färbt sich die Karte in der Farbe der Wertung und zeigt sie groß in der Mitte. Auf Touch-Geräten erinnert eine Zeile über den Knöpfen an die Richtungen: „← Nochmal · ↑ Leicht · ↓ Schwer · Gut →“.
 - {since=0.11.0} Am Ende zeigt eine Zusammenfassung, wie viele Karten du gelernt hast (jede Karte einmal gezählt, dazu wie viele davon neu waren), die Lernzeit, den Anteil „gewusst“ (Gut oder Leicht) und deine Serie. Darunter verteilen sich deine Wertungen auf Nochmal, Schwer, Gut und Leicht, und es steht da, wie viele Karten morgen fällig sind.
 - {since=0.10.0} Sind nur noch Karten in der Lernphase übrig, die erst später wiederkommen, zeigt die Sitzung **Nächste Karte in 25 Min** und lädt sie zur Zeit von selbst. **Früher zeigen** (oder <kbd>Leertaste</kbd>) holt sie sofort.
 
-{since=0.12.6} **Vorlesen und Ton.** Das Lautsprecher-Symbol an Vorder- und Rückseite liest sie vor (ein zweiter Tipp hört auf) – in der Sprache, die die [Stapeloptionen](#stapeloptionen) für die Seite nennen, sonst in der Sprache der Oberfläche. Bei Lücken liest es „…“ statt der Antwort. **Von selbst vorlesen** liest beim Zeigen bzw. Aufdecken. Hat eine Seite Ton (eine Audiodatei im Dokument), spielt ein Pfeil-Knopf ihn noch einmal ab; mit **Ton auf Karten von selbst abspielen** startet er beim Zeigen. Es liest die Sprachausgabe deines Geräts (Web Speech API), auch in der App; fehlt eine passende Stimme, bleibt es eventuell still.
+{since=0.13.0} **Vorlesen und Ton.** Das Lautsprecher-Symbol an Vorder- und Rückseite liest sie vor (ein zweiter Tipp hört auf) – in der Sprache, die die [Stapeloptionen](#stapeloptionen) für die Seite nennen, sonst in der Sprache der Oberfläche. Bei Lücken liest es „…“ statt der Antwort. **Von selbst vorlesen** liest beim Zeigen bzw. Aufdecken. Hat eine Seite Ton (eine Audiodatei im Dokument), spielt ein Pfeil-Knopf ihn noch einmal ab; mit **Ton auf Karten von selbst abspielen** startet er beim Zeigen. Es liest die Sprachausgabe deines Geräts (Web Speech API), auch in der App; fehlt eine passende Stimme, bleibt es eventuell still.
 
 Der Fokusmodus ist vollständig mit Tastatur und Screenreader bedienbar: Die Antwort wird nach dem Aufdecken vorgelesen, jeder Knopf nennt Wertung und nächsten Termin. {since=0.11.0} Beim Aufdecken klappt die Antwort kurz unter der Frage auf; die Frage bleibt an ihrem Platz. Wer in den Einstellungen weniger Bewegung wählt oder sie im System reduziert, sieht keine Animationen.
 
-## Kartenliste und Kartenaktionen {since=0.12.6}
+## Kartenliste und Kartenaktionen {since=0.13.0}
 
-**Kartenliste** in der Lernen-Ansicht zeigt die Karten des Stapels mit deinem Lernstand: Zustand, Fälligkeit, Intervall und wie oft vergessen. Filtere oder durchsuche sie – {since=0.12.6} auch [nach Lernstand](/flashcards-custom-study#suche-nach-lernstand), etwa `is:due` – und sortiere per Klick auf eine Spalte; jede Zeile hat ein Menü **…**, und eine Aktion wirkt auf alle angehakten Zeilen. **Rückgängig** nimmt die letzte zurück.
+**Kartenliste** in der Lernen-Ansicht zeigt die Karten des Stapels mit deinem Lernstand: Zustand, Fälligkeit, Intervall und wie oft vergessen. Filtere oder durchsuche sie – {since=0.13.0} auch [nach Lernstand](/flashcards-custom-study#suche-nach-lernstand), etwa `is:due` – und sortiere per Klick auf eine Spalte; jede Zeile hat ein Menü **…**, und eine Aktion wirkt auf alle angehakten Zeilen. **Rückgängig** nimmt die letzte zurück.
 
 - **Eintrag bearbeiten** öffnet den Eintrag.
 - **Karteninfo**: Stabilität, Schwierigkeit, Abrufwahrscheinlichkeit und jede Wertung mit Datum.
@@ -127,11 +127,11 @@ Flowplan nutzt **FSRS-6**, das Verfahren, das auch Anki anbietet. Es schätzt f�
 - **Geschwister**: Lernst du eine Karte eines Eintrags, wartet seine umgekehrte Karte bis zum nächsten Lerntag.
 - **Der Lerntag beginnt um 04:00** in deiner Zeitzone – wer nach Mitternacht lernt, lernt noch für den Vortag. Die Zeitzone nimmt Flowplan von deinem Gerät.
 
-### Stapeloptionen {since=0.12.6}
+### Stapeloptionen {since=0.13.0}
 
 **Karten einrichten** enthält die Optionen des Stapels, **Meine Einstellungen** deine eigenen (leer: die des Stapels): Lernschritte (1m 10m, geschrieben wie in Anki), Wiederlernschritte (10m), maximales Intervall, Geschwister zurückstellen und Lernbremsen – eine Karte, die du 8-mal vergessen hast (0: aus), wird in der Kartenliste als **Lernbremse** markiert; mit **Markieren und aussetzen** wird sie auch ausgesetzt.
 
-{since=0.12.6} Dazu kommen:
+{since=0.13.0} Dazu kommen:
 
 - **Wiederholungen gleichmäßig verteilen**: Bekommt eine Karte ein Intervall ab 3 Tagen, rückt Flowplan ihr Fälligkeitsdatum um bis zu etwa 5–15 % (höchstens eine Woche) zu Tagen, an denen weniger deiner Karten fällig sind – über alle Stapel. Stabilität und Schwierigkeit bleiben, wie FSRS sie berechnet; der nächste Abstand zählt ab der Wiederholung. Unter den Knöpfen steht das Intervall vor dem Verteilen.
 - **Leichte Tage**: Wochentage, an denen weniger fällig wird (etwa das Wochenende). Mit Verteilen bekommen sie deutlich weniger Karten, ohne rückt eine Karte nur vom leichten Tag weg.

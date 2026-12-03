@@ -59,7 +59,7 @@ A click opens the page (for a record, the record in its dialog), scrolls to the 
 - People who may only read a page can copy links to its blocks, too.
 - **Align left** no longer has a keyboard shortcut (++⌘ ⇧ L++ now copies the block link); left is the default alignment and stays in the toolbar.
 
-## Embedding pages {since=0.12.6}
+## Embedding pages {since=0.13.0}
 
 **Embed page** shows another page or one of its sections live in a document – like `![[Note]]` in Obsidian. Type `/embed` (or choose **Add block below** in the block menu and then **Embed page**), search for the page and choose **Whole page** or a heading under **Section**; **Embed** inserts the block. It is quicker with `![[Title]]` or `![[Title#Heading]]` alone on a line – typed or pasted: when there is a document of that title, it becomes the embed.
 

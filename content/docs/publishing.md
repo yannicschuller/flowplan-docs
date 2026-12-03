@@ -30,15 +30,15 @@ Ist der Schalter **Im Web veröffentlichen** ausgegraut, steht darunter der Grun
 
 Wer den Link hat, kann ihn weitergeben – eine veröffentlichte Seite ist öffentlich. Willst du steuern, wer sie sieht, nimm einen Link mit [Passwort und Ablaufdatum](/sharing#passwort-und-ablaufdatum) oder [lade Personen ein](/sharing#eine-seite-mit-einer-person-teilen).
 
-### Wer auf dieser Instanz öffentlich teilen darf {since=0.12.6}
+### Wer auf dieser Instanz öffentlich teilen darf {since=0.13.0}
 
 Die Administration kann öffentliches Teilen gegen Missbrauch begrenzen ([Grenzen für Konten](/account-limits#oeffentlich-teilen)): Neue Konten dürfen dann erst einige Tage nach dem Anlegen und mit bestätigter E-Mail-Adresse veröffentlichen, Links im Reiter **Links** anlegen und Formulare öffentlich machen, und es kann eine Tagesgrenze für neue öffentliche Links und Veröffentlichungen geben. Der Teilen-Dialog graut Schalter und **+ Neuer Link** dann aus und sagt, warum – mit dem Datum, ab dem es geht. Teilen mit Personen und Formulare nur für Mitglieder betrifft das nicht.
 
-## Links zu fremden Seiten {since=0.12.6}
+## Links zu fremden Seiten {since=0.13.0}
 
 Auf veröffentlichten und geteilten Seiten, öffentlichen Formularen sowie geteilten Einträgen und Whiteboards zeigt ein Klick auf einen Link zu einer anderen Website erst, wohin er führt („Link öffnen: example.com?“) – mit der ganzen Adresse. **Öffnen** öffnet ihn in einem neuen Tab, ohne mitzugeben, woher der Besuch kam; **Abbrechen** oder <kbd>Esc</kbd> bleibt. Links innerhalb der Instanz, E-Mail-Adressen und Telefonnummern öffnen wie bisher. So landet niemand unbemerkt auf einer nachgemachten Anmeldeseite.
 
-## Hinweis unter öffentlichen Seiten {since=0.12.6}
+## Hinweis unter öffentlichen Seiten {since=0.13.0}
 
 Verlinkt die Instanz ein Impressum oder eine Datenschutzerklärung, steht in der Fußzeile veröffentlichter und geteilter Seiten und öffentlicher Formulare außerdem „Inhalt von Nutzer:innen erstellt – der Betreiber ist nicht Verfasser.“ Auf der Anmeldeseite erscheint er nicht.
 

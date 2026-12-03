@@ -14,11 +14,11 @@ Nach dem Anlegen eines Kontos führt Flowplan einmal kurz durch das Wichtigste. 
 
 1. **Willkommen**: Sprache und Erscheinungsbild (automatisch, hell oder dunkel).
 2. **Instanz einrichten** (nur für Admins): eine Ampel für Adresse und HTTPS, E-Mail-Versand, Sicherung, Anmeldung und KI, jeweils mit dem Weg zum passenden Abschnitt unter **Einstellungen → Instanz** ([Instanz einrichten](/administration#instanz-einrichten)). {since=0.9.7}
-3. **Was braucht deine Instanz?** (nur für Admins): ein paar Fragen zur Instanz, dann ein Vorschlag, welche Funktionen sie anbietet – für alle abgeschaltet oder nur für neue Konten ausgeblendet –, dazu Schutz-Einstellungen zum Anhaken ([Für die ganze Instanz](/feature-assistant#fuer-die-ganze-instanz)). {since=0.12.6}
+3. **Was braucht deine Instanz?** (nur für Admins): ein paar Fragen zur Instanz, dann ein Vorschlag, welche Funktionen sie anbietet – für alle abgeschaltet oder nur für neue Konten ausgeblendet –, dazu Schutz-Einstellungen zum Anhaken ([Für die ganze Instanz](/feature-assistant#fuer-die-ganze-instanz)). {since=0.13.0}
 4. **Woher kommst du?** **Notion**, **AFFiNE**, **Obsidian**, **Evernote**, **Confluence**, **Google Docs / Word**, **BookStack** {since=0.10.0} oder **Neu anfangen**. Wählst du ein Werkzeug, zeigt Flowplan Schritt für Schritt, wo dort der Export steckt und welche Datei du brauchst, und importiert sie mit **Datei auswählen und importieren** gleich in deinen ersten Bereich – mit Fortschritt und Ergebnis ([Umzug zu Flowplan](/migrate)). {since=0.9.7} Bei BookStack trägst du stattdessen Adresse und API-Token ein ([Von BookStack](/migrate-office#von-bookstack)). {since=0.10.0}
 5. **So heißt das hier** (nur nach der Wahl eines Werkzeugs): was du aus dem Werkzeug kennst und wie es in Flowplan heißt – gleich, ähnlich oder ohne Entsprechung ([Begriffe beim Umzug](/migrate-glossary)). {since=0.9.7}
 6. **Womit möchtest du starten?** Den Namen des Arbeitsbereichs festlegen (als Eigentümer) und sagen, **wofür du Flowplan vor allem nutzt**: **Persönlich**, **Team & Wissen**, **Projekte & Tickets**, **Studium & Schreiben** oder **Etwas anderes**. Dazu schlägt Flowplan passende Seiten vor – etwa Aufgabenliste, Journal, Gewohnheiten-Tracker und Leseliste für dich persönlich, Team-Wiki, Besprechungsprotokolle, Entscheidungsprotokoll und Projektplanung fürs Team –, die du anklickst und beim Weitergehen anlegst (etwa **2 anlegen und weiter**). **Beispielbereich anlegen** erstellt einen privaten Bereich mit Beispielseiten (Projekt, Wiki mit Besprechungsnotiz, Whiteboard); **Beispielbereich entfernen** nimmt genau diese Seiten wieder heraus, eigene Seiten darin bleiben. Hast du noch keine eigene [Einstellungsstufe](#einstellungsstufen), stellt die Antwort eine ein: **Persönlich** Einsteiger, Team, Projekte und Studium Normal; **Etwas anderes** lässt den Standard der Instanz. {since=0.9.7}
-7. **Was brauchst du?** (nur in der ersten Einführung eines neuen Kontos): sechs kurze Fragen, dann die Funktionen als Karten mit dem Grund für jede; **Übernehmen** blendet für dein Konto aus, was aus ist ([Funktionen auswählen](/feature-assistant)). {since=0.12.6}
+7. **Was brauchst du?** (nur in der ersten Einführung eines neuen Kontos): sechs kurze Fragen, dann die Funktionen als Karten mit dem Grund für jede; **Übernehmen** blendet für dein Konto aus, was aus ist ([Funktionen auswählen](/feature-assistant)). {since=0.13.0}
 8. **Das kann Flowplan**: eine kurze Tour durch Seiten und Blöcke, Datenbanken, Whiteboards, Journal, Zusammenarbeit, Teilen, Suche und Offline – mit einem Tipp und einem Link in diese Dokumentation.
 9. **Benachrichtigungen**: E-Mail-Zusammenfassungen (wenn die Instanz E-Mails verschickt) und Push auf diesem Gerät.
 10. **Auch ohne Verbindung arbeiten?** bietet die [Offline-Nutzung](/offline-and-apps#offline-nutzung-einschalten) auf diesem Gerät an, mit dem, was dafür gespeichert wird: **Offline nutzen**, **Später** oder **Nicht mehr fragen**. Fehlt, wo Offline nicht geht, in den Apps (sie fragen selbst) und wenn es schon an ist. {since=0.9.7}
@@ -41,14 +41,14 @@ Nach der Einführung wartet in der Seitenleiste die Liste **Erste Schritte** mit
 
 ### Die Seitenleiste {since=0.11.6}
 
-Ganz oben steht **Übersicht**, die Startseite. Darunter folgen die Abschnitte in den Gruppen **Persönlich**, **Verbindungen**, **Arbeitsbereich** und **Hilfe & Info** – jeweils bis zu deiner [Stufe](#einstellungsstufen). Admins sehen danach die Überschrift **Instanz – nur für Admins** mit **Übersicht** ([Instanz auf einen Blick](/administration#instanz-auf-einen-blick), {since=0.12.6}) und den Gruppen **Personen**, **Daten**, **Dienste**, **Sicherheit** und **Betrieb**. Ein Punkt neben einem Abschnitt heißt: Dort wartet eine Warnung. Ein Klick auf die Überschrift einer Gruppe klappt sie zu und wieder auf, **Alle aufklappen** und **Alle zuklappen** alle auf einmal; das merkt sich dein Gerät, die Gruppen der Instanz sind anfangs zugeklappt, und die Gruppe des geöffneten Abschnitts bleibt immer offen. {since=0.12.3} Solange ein Abschnitt offen ist, hat die Seitenleiste ein eigenes Suchfeld. Eine eigene Administration gibt es nicht mehr; in der Befehlspalette (++⌘/Strg K++) führt **Einstellungen: Instanz** zu den Einstellungen der Instanz.
+Ganz oben steht **Übersicht**, die Startseite. Darunter folgen die Abschnitte in den Gruppen **Persönlich**, **Verbindungen**, **Arbeitsbereich** und **Hilfe & Info** – jeweils bis zu deiner [Stufe](#einstellungsstufen). Admins sehen danach die Überschrift **Instanz – nur für Admins** mit **Übersicht** ([Instanz auf einen Blick](/administration#instanz-auf-einen-blick), {since=0.13.0}) und den Gruppen **Personen**, **Daten**, **Dienste**, **Sicherheit** und **Betrieb**. Ein Punkt neben einem Abschnitt heißt: Dort wartet eine Warnung. Ein Klick auf die Überschrift einer Gruppe klappt sie zu und wieder auf, **Alle aufklappen** und **Alle zuklappen** alle auf einmal; das merkt sich dein Gerät, die Gruppen der Instanz sind anfangs zugeklappt, und die Gruppe des geöffneten Abschnitts bleibt immer offen. {since=0.12.3} Solange ein Abschnitt offen ist, hat die Seitenleiste ein eigenes Suchfeld. Eine eigene Administration gibt es nicht mehr; in der Befehlspalette (++⌘/Strg K++) führt **Einstellungen: Instanz** zu den Einstellungen der Instanz.
 
 ### Die Startseite {since=0.11.6}
 
 - **Suche** („Einstellung suchen …“): findet einzelne Einstellungen in allen Abschnitten, auch solche über deiner Stufe (siehe unten); Treffer aus der Instanz sind mit „Instanz“ gekennzeichnet.
-- **Für dich**: **Konto & Sicherheit** mit der Adresse, mit der du angemeldet bist, der Kontoart (E-Mail, LDAP oder SSO) und dem Weg zu Anmeldung & Geräten und – ab Stufe Normal – zum **Sicherheitscheck** {since=0.12.6}; **Dein Setup** mit **Erscheinungsbild** (samt kleiner Vorschau, die deine Wahl sofort zeigt), **Benachrichtigungen** und **Dieses Gerät** (Offline-Nutzung hier); dein Speicher und dein KI-Kontingent als Ringe ([Speicher & KI](/account-limits#speicher-ki-in-den-einstellungen)).
-- **Arbeitsbereich auf einen Blick**: deine Rolle, Mitglieder und Gäste, Bereiche und Seiten, je eine Kachel, die zu **Allgemein**, **Mitglieder**, **Bereiche** und **Import & Export** führt – bis zu deiner Stufe. {since=0.12.6}
-- **Instanz** (nur für Admins): eine Karte mit dem Zustand der Instanz – Störungen und Hinweise, Version, Laufzeit – und **Zur Instanz-Übersicht**, die [Instanz auf einen Blick](/administration#instanz-auf-einen-blick) öffnet. {since=0.12.6}
+- **Für dich**: **Konto & Sicherheit** mit der Adresse, mit der du angemeldet bist, der Kontoart (E-Mail, LDAP oder SSO) und dem Weg zu Anmeldung & Geräten und – ab Stufe Normal – zum **Sicherheitscheck** {since=0.13.0}; **Dein Setup** mit **Erscheinungsbild** (samt kleiner Vorschau, die deine Wahl sofort zeigt), **Benachrichtigungen** und **Dieses Gerät** (Offline-Nutzung hier); dein Speicher und dein KI-Kontingent als Ringe ([Speicher & KI](/account-limits#speicher-ki-in-den-einstellungen)).
+- **Arbeitsbereich auf einen Blick**: deine Rolle, Mitglieder und Gäste, Bereiche und Seiten, je eine Kachel, die zu **Allgemein**, **Mitglieder**, **Bereiche** und **Import & Export** führt – bis zu deiner Stufe. {since=0.13.0}
+- **Instanz** (nur für Admins): eine Karte mit dem Zustand der Instanz – Störungen und Hinweise, Version, Laufzeit – und **Zur Instanz-Übersicht**, die [Instanz auf einen Blick](/administration#instanz-auf-einen-blick) öffnet. {since=0.13.0}
 - **Einstellungsstufe**: der Schalter für deine [Stufe](#einstellungsstufen).
 
 Jede Kachel führt in ihren Abschnitt.
@@ -78,7 +78,7 @@ Welche Symbole unten stehen, wählst du selbst: unter **Einstellungen → Darste
 
 Ausgeblendetes bleibt über die [Schnellsuche](/search-and-notifications) erreichbar. Auf dem Telefon fehlt es auch unter **Mehr**, nur **Einstellungen** bleibt dort immer. Blendest du **Einstellungen** aus, steht der Eintrag im Menü des Arbeitsbereichs oben links. Was der Arbeitsbereich für alle ausblendet (Lernen, Graph), bleibt ausgeblendet.
 
-## Hilfe und Feedback {since=0.12.6}
+## Hilfe und Feedback {since=0.13.0}
 
 Das **?** unten in der Seitenleiste öffnet das Hilfe-Menü mit **Tastenkürzel**, **Dokumentation** und **Feedback**:
 
@@ -92,7 +92,7 @@ Nutzt du flowplan.org und etwas geht gerade nicht? Ob eine Störung oder Wartung
 
 ### Feedback geht an
 
-Unter **Administration → Wartung & Hinweise** legen Admins fest, wohin **Fehler melden** und **Idee vorschlagen** führen {since=0.12.6}:
+Unter **Administration → Wartung & Hinweise** legen Admins fest, wohin **Fehler melden** und **Idee vorschlagen** führen {since=0.13.0}:
 
 - **Flowplan-Projekt (GitHub)** (Standard): die Formulare auf GitHub und der Discord.
 - **Formular dieser Instanz:** eine Formularansicht einer Datenbank, die du sehen kannst und deren Formular aktiviert ist ([Formulare](/forms)). Text- oder Auswahl-Eigenschaften namens **Version**, **Browser**, **Betriebssystem**/**OS**, **Bereich**/**Area** und **Art**/**Type** (Option „Fehler“ oder „Idee“) werden vorausgefüllt. Wer das Formular nicht ausfüllen darf – bei „Nur für Mitglieder“ alle außerhalb seines Arbeitsbereichs –, bekommt einen Hinweis statt einer Fehlerseite. Verschwindet das Formular (gelöscht, Ansicht entfernt, deaktiviert), sind die Einträge aus, und dieser Abschnitt sagt, warum.
@@ -104,7 +104,7 @@ Die Einstellungsdatei enthält die Wahl, nicht das Formular.
 
 Brauchst du etwas nicht, blendest du es unter **Einstellungen → Funktionen** aus. Je Funktion gibt es einen Schalter: **Lernkarten**, **Whiteboards**, **Notizbücher**, **Journal**, **Dashboards**, **Workflows**, **draw.io**, **KI**, **Weitere Ansichten** (Board, Kalender, Zeitleiste, Galerie, Diagramm, Feed und Sprints – Tabelle und Liste bleiben immer), **Formulare**, **Besprechungen** und **Kommentare** – Kommentare blendet der Schalter auch aus, wo es sie schon gibt ([Kommentare ausblenden](/collaboration#kommentare-ausblenden)).
 
-### Bausteine als Karten {since=0.12.6}
+### Bausteine als Karten {since=0.13.0}
 
 Die Funktionen stehen als 20 Karten in fünf Gruppen ([Die Bausteine](/feature-assistant#die-bausteine)). Jede Karte zeigt ein Bild, einen Satz dazu und ihren Schalter. **Dokumente**, **Datenbanken** und **Aufgaben & Erinnerungen** sind **immer an** und haben keinen Schalter. Neu schaltbar sind:
 
@@ -118,11 +118,11 @@ Hast du schon etwas davon, fragt Flowplan vor dem Ausblenden nach, etwa „Du ha
 
 Öffnest du eine Seite eines ausgeblendeten Bausteins – etwa ein Whiteboard über einen Link –, steht darüber **„Whiteboards“ ist für dich ausgeblendet.** mit **Einschalten**. Hat der Arbeitsbereich einen Baustein ausgeschaltet ([Funktionen des Arbeitsbereichs](/workspace-appearance#funktionen-des-arbeitsbereichs)), ist seine Karte ausgegraut und gesperrt, mit **In diesem Arbeitsbereich ausgeschaltet**.
 
-Fährst du mit der Maus über eine Karte oder steht der Fokus darauf, spielt eine kurze Animation ohne Ton, was die Funktion tut; auf Telefon und Tablet tippst du dafür auf das Bild, ein zweites Tippen hält sie an. Mit reduzierter Bewegung (**Animationen** oder die Einstellung des Systems) und im Datensparmodus bleibt es beim Bild. Die Bilder zeigen die deutsche oder englische Oberfläche – in den anderen Sprachen die englische. {since=0.12.6}
+Fährst du mit der Maus über eine Karte oder steht der Fokus darauf, spielt eine kurze Animation ohne Ton, was die Funktion tut; auf Telefon und Tablet tippst du dafür auf das Bild, ein zweites Tippen hält sie an. Mit reduzierter Bewegung (**Animationen** oder die Einstellung des Systems) und im Datensparmodus bleibt es beim Bild. Die Bilder zeigen die deutsche oder englische Oberfläche – in den anderen Sprachen die englische. {since=0.13.0}
 
 Ausgeblendet heißt: Die Funktion fehlt in **Neue Seite**, im „/“-Menü und in der Formatierungsleiste, in der Schnellsuche, in der Seitenleiste (etwa **Lernen**), bei den Widgets der Startseite und bei **Ansicht hinzufügen**. Bei **KI** verschwinden alle Einstiege in die KI. **Vorhandenes bleibt:** Seiten, Einträge und Ansichten dieser Art – auch die von anderen – siehst und öffnest du weiter über Links, die Seitenleiste und die Suche, und an den Rechten ändert sich nichts. Die Wahl gilt für dein Konto auf allen Geräten.
 
-**Funktionsassistent → Assistent öffnen** stellt ein paar Fragen und schlägt eine Auswahl vor, jede Funktion mit ihrem Grund; geändert wird erst mit **Übernehmen**. Was „aus“ für dich, einen Arbeitsbereich und die Instanz heißt, steht in [Funktionen auswählen](/feature-assistant). {since=0.12.6}
+**Funktionsassistent → Assistent öffnen** stellt ein paar Fragen und schlägt eine Auswahl vor, jede Funktion mit ihrem Grund; geändert wird erst mit **Übernehmen**. Was „aus“ für dich, einen Arbeitsbereich und die Instanz heißt, steht in [Funktionen auswählen](/feature-assistant). {since=0.13.0}
 
 Neue Konten beginnen mit der Auswahl, die Admins vorgeben ([Funktionen für neue Konten](/administration#instanz)); solange du nichts umschaltest, steht dort **Standard der Instanz**. Hast du selbst gewählt, führt **Standard** zur Vorgabe zurück. Konten, die es schon vorher gab, sehen alles.
 

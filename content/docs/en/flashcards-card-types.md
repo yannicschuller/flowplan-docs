@@ -37,7 +37,7 @@ The card shows the right answer (the back) among wrong ones. The wrong ones come
 - {since=0.11.0} After your pick the right answer carries ✓ “correct” and a wrong pick ✗ “your choice, wrong” – not just a colour. If the back is only the right answer, it is not repeated below.
 - Multiple choice is easier than free recall – good to start with; for remembering, front/back and type the answer work better.
 
-## Handwriting and scratchpad {since=0.12.6}
+## Handwriting and scratchpad {since=0.13.0}
 
 As in GoodNotes or AnkiMobile's whiteboard, you learn by hand – on the card and while you answer.
 

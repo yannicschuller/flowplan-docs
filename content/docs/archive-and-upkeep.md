@@ -6,7 +6,7 @@ keywords: Archiv, archivieren, Inhaltspflege, Content-Manager, veraltete Seiten,
 
 Seiten, die niemand mehr braucht, wandern ins Archiv statt in den Papierkorb; die Inhaltspflege findet veraltete Seiten, Seiten ohne Besitzer und überfällige Prüfungen, und geprüfte Seiten zeigen „Geprüft bis …“.
 
-## Seiten archivieren {since=0.12.6}
+## Seiten archivieren {since=0.13.0}
 
 Eine Seite, die nicht mehr aktuell ist, aber nachlesbar bleiben soll – ein abgeschlossenes Projekt, eine alte Richtlinie –, archivierst du über **… → Archivieren** (im Seitenmenü oben oder per Rechtsklick in der Seitenleiste). Ihre Unterseiten gehen mit. Mehrere Seiten auf einmal: in der Seitenleiste auswählen und unter **⋯** in der Auswahlleiste **Archivieren** wählen.
 
@@ -26,7 +26,7 @@ Jeder Bereich hat ein Archiv: **⋯** neben dem Bereichsnamen → **Archiv**. Es
 > [!NOTE]
 > Die Suche findet archivierte Seiten nur auf Wunsch: über die API mit `archived=1` an `GET /api/search`. Die Befehle `page.archive` und `page.unarchive` archivieren und holen eine Seite zurück. Der Markdown-Export eines Bereichs nimmt archivierte Seiten mit und vermerkt sie im Frontmatter (`flowplan: archived:` mit dem Tag); ein Restore-Archiv behält sie im Archiv.
 
-## Inhaltspflege {since=0.12.6}
+## Inhaltspflege {since=0.13.0}
 
 Die Inhaltspflege zeigt die Seiten, um die sich jemand kümmern sollte – immer nach einem Filter:
 
@@ -44,7 +44,7 @@ Ausgewählte Seiten kannst du gemeinsam **archivieren** (im Archiv: **wiederhers
 
 Es erscheinen nur Seiten, die du lesen darfst.
 
-## Geprüfte Seiten {since=0.12.6}
+## Geprüfte Seiten {since=0.13.0}
 
 Ist der [Besitzer](/page-tags#besitzer-und-pruefdatum) einer Seite mit einem Prüfdatum zufrieden, wählt er **Als geprüft markieren** – im Hinweis der fälligen Seite oder jederzeit unter **… → Besitzer und Prüfung …**. Das Prüfdatum rückt wie bei **Geprüft** um den Rhythmus weiter, und alle, die die Seite lesen, sehen oben „Geprüft bis …“ mit dem nächsten Prüfdatum. Ist das Datum erreicht, wird daraus „Überprüfung fällig“ und der Besitzer wird wie bisher erinnert. Ohne weiteres Prüfdatum steht dort „Geprüft am …“.
 

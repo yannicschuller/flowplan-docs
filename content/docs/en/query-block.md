@@ -6,7 +6,7 @@ keywords: query, query block, task query, Dataview, Tasks plugin, saved search, 
 
 A query block shows inside a document what a [collection](/search-and-notifications#collections) or a filter finds right now – or your open tasks – and keeps it up to date.
 
-## Inserting a query {since=0.12.6}
+## Inserting a query {since=0.13.0}
 
 Type `/query` and choose **Query**. The block opens its settings right away (later with ⚙ at the top right of the block):
 
@@ -19,7 +19,7 @@ Type `/query` and choose **Query**. The block opens its settings right away (lat
 
 A click on a match opens the page or record. Archived pages and the trash stay out.
 
-## Task query {since=0.12.6}
+## Task query {since=0.13.0}
 
 `/task query` inserts a query for tasks – from [tasks in documents](/tasks-in-documents) and from task databases, as **My tasks** shows them. You can filter by
 

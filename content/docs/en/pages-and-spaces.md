@@ -33,7 +33,7 @@ The `…` menu at the top right of every page is grouped in sections – **Appea
 
 | Action | Effect |
 | --- | --- |
-| Change icon, change cover | The tabs **Emoji**, **Icons** (the icon library in ten colours) and **Image**, or **Remove icon** {since=0.12.4}; upload, choose or **Draw** a cover (**Edit drawing** reopens it {since=0.11.3}), position, [crop or rotate it](/media-and-files#images-files-and-embeds) {since=0.12.6}. |
+| Change icon, change cover | The tabs **Emoji**, **Icons** (the icon library in ten colours) and **Image**, or **Remove icon** {since=0.12.4}; upload, choose or **Draw** a cover (**Edit drawing** reopens it {since=0.11.3}), position, [crop or rotate it](/media-and-files#images-files-and-embeds) {since=0.13.0}. |
 | Full width | The content uses the whole window width – for everyone who opens the page. If you turned on [Show pages at full width](/offline-and-apps#light-and-dark) under **Settings → Appearance & language → Editor**, you see every page this way; the entry then says "Your setting". {since=0.9.6} |
 | Change font | Default, serif or mono for this page. |
 | Lock page | Protects against accidental changes until someone unlocks it ([details](/workspaces-and-permissions#locking-and-protecting-pages)). |
@@ -52,7 +52,7 @@ Clicking a page's icon also opens the picker for an emoji, an icon or your own p
 
 **Removing old cover images**: a replaced or removed cover stays selectable under **Change cover → Existing image**. Images nothing in the workspace uses any more carry **Not used** and a **Remove** button: after a confirmation the image goes to the [trash](#trash) under **Deleted files** – as in [Media](/media-and-files#deleting-media), for whoever may edit the page. [Encrypted spaces](/encrypted-spaces) have no covers. {since=0.11.0}
 
-**Photos from the image library**: when the [image library](/configuration-integrations#image-library-pexels) is set up, **Change cover** has an **Image library** tab to search Pexels photos (or **Random** to match the title). The photo is stored like an upload; the photographer shows small on the cover. {since=0.12.6}
+**Photos from the image library**: when the [image library](/configuration-integrations#image-library-pexels) is set up, **Change cover** has an **Image library** tab to search Pexels photos (or **Random** to match the title). The photo is stored like an upload; the photographer shows small on the cover. {since=0.13.0}
 
 **On a phone** a page's top bar holds only ☰ (sidebar), the title – fully readable, long titles wrap – and `⋯`. **Follow** (bell), **Favourite** (star) and **Share** sit at the top of the `⋯` menu with their state, **Reading mode** below them. The comments button shows in the bar only when the page has open comments, with their count; otherwise **Comments** is in the menu. The cloud for the saving state appears only when there is something to report: offline, while changes are on their way, or after an error.
 
@@ -90,7 +90,7 @@ Via `…` next to a space → **Edit space …** or **Settings → Spaces**:
 
 - rename it, give it an emoji or an icon from the icon library {since=0.12.4} and one of nine colours, or an image of your own: **Upload image** next to **Choose icon** crops a PNG, JPEG, WebP or GIF to a small square; only people who can see the space receive it, and **Remove** goes back to the default folder icon,
 - switch the visibility between open (all members) and private,
-- **Who has access** (workspace owners): add, change or remove the permissions of [groups](/workspaces-and-permissions#groups) and people, {since=0.12.6}
+- **Who has access** (workspace owners): add, change or remove the permissions of [groups](/workspaces-and-permissions#groups) and people, {since=0.13.0}
 - **Duplicate space**: an independent copy of all active pages, records and attachments; comments, versions and shares are not copied,
 - **Git export** (only for the owner of the space, when the administration has switched it on): push the space into a Git repository daily or weekly, see [Git export of a space](/markdown-git-export#git-export-of-a-space),
 - move it to the trash. The last active space stays until there is another one.

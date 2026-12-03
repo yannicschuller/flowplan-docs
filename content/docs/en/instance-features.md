@@ -27,15 +27,15 @@ Switch the feature on again and everything is as before: nothing was deleted or 
 | More views | No new views of these types; existing ones stay as they are. |
 | Forms | Every form is closed – public ones too – with a notice that forms are switched off on this instance; the **Form** view shows a notice, answers stay. |
 | Meetings | Nothing is recorded, transcribed or summarised, meeting reminders pause. Kept audio can still be deleted and is still removed once its retention ends. |
-| PDF annotation | No new annotations on PDFs; existing ones stay visible and are exported. {since=0.12.6} |
-| Calendar sync | No calendar subscriptions, no CalDAV and no calendar sync; subscription links and CalDAV answer "not found", the sync pauses. Goes off with **More views**. {since=0.12.6} |
-| Time tracking | No time entries and no time reports; existing times stay in the records. {since=0.12.6} |
-| Publishing & public links | Nothing new is published or shared by link; published pages, protected links and public forms are not reachable until you switch it on again. Internal forms stay. {since=0.12.6} |
-| Marketplace & plugins | No marketplace and no new block extensions; existing extensions are not loaded. {since=0.12.6} |
+| PDF annotation | No new annotations on PDFs; existing ones stay visible and are exported. {since=0.13.0} |
+| Calendar sync | No calendar subscriptions, no CalDAV and no calendar sync; subscription links and CalDAV answer "not found", the sync pauses. Goes off with **More views**. {since=0.13.0} |
+| Time tracking | No time entries and no time reports; existing times stay in the records. {since=0.13.0} |
+| Publishing & public links | Nothing new is published or shared by link; published pages, protected links and public forms are not reachable until you switch it on again. Internal forms stay. {since=0.13.0} |
+| Marketplace & plugins | No marketplace and no new block extensions; existing extensions are not loaded. {since=0.13.0} |
 
-The instance has the same cards as your own settings ([Building blocks as cards](/settings#building-blocks-as-cards)); if something of a block exists on the instance, the question names how much. {since=0.12.6}
+The instance has the same cards as your own settings ([Building blocks as cards](/settings#building-blocks-as-cards)); if something of a block exists on the instance, the question names how much. {since=0.13.0}
 
-## With the assistant {since=0.12.6}
+## With the assistant {since=0.13.0}
 
 **Open assistant** above the list asks what the instance is for, who can sign up and how many will use it, and proposes a set – with **Switch off for everyone** it applies here, with **Hide for new accounts only** to the features for new accounts. Protective settings to tick come with it; nothing changes until **Apply** ([Choosing features](/feature-assistant#for-the-whole-instance)).
 

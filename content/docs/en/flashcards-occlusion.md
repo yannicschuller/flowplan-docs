@@ -45,7 +45,7 @@ On a phone or tablet you zoom the picture with two fingers – only the picture,
 
 For screen readers: the picture is announced with its alternative text, plus “Area 3 of 7 covered”, after revealing the label. Give the picture an **alternative text** in the image occlusion editor; if it has none, the editor points it out.
 
-## From tape in a notebook {since=0.12.6}
+## From tape in a notebook {since=0.13.0}
 
 Strips of [tape](/notebook-tools#tape) on a notebook sheet can become image occlusion cards: **Flashcards from tape …** adds a record with a picture of the sheet to the deck you choose, each strip a rectangular mask. From then on they are ordinary masks – change, group or label them with **Edit image occlusion (flashcards)**.
 

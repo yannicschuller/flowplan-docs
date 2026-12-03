@@ -61,11 +61,11 @@ What a chip takes over disappears from the title. The **×** on a chip keeps the
 | Spans | `in 3 Tagen`, `nächste Woche` · `in two weeks`, `next week` · `dans une semaine`, `la semaine prochaine` | a day (next week: its Monday) |
 | Dates | `24.12.`, `24.12.2026`, `2026-12-24`, `24. Dezember` · `12/24`, `Dec 24th` · `24/12`, `le 5 novembre` | that day (without a year: the next one) |
 | Times | `15 Uhr`, `um 15:30` · `3pm`, `at 3:30 pm` · `15h`, `à 9h30` | time of the date (alone: today) |
-| End, duration | `15:00-15:30`, `von 15 bis 16 Uhr`, `für 2 Std.` · `3-4pm`, `for 30m`, `for 1h30` · `de 15h à 16h`, `pendant 1h` | the end – into the end date of the calendar view on that date, else the one property like “End”; otherwise text {since=0.12.6} |
+| End, duration | `15:00-15:30`, `von 15 bis 16 Uhr`, `für 2 Std.` · `3-4pm`, `for 30m`, `for 1h30` · `de 15h à 16h`, `pendant 1h` | the end – into the end date of the calendar view on that date, else the one property like “End”; otherwise text {since=0.13.0} |
 | Tag | `#client` | an option of a multi-select (“Tags” first), if it exists |
 | Person | `@anna` | a person property (“Assignee” first) – first name, full name without spaces or e-mail name, when exactly one person matches |
 | Priority | `!hoch`, `!niedrig` · `!high`, `!urgent`, `!low` · `!haute`, `!basse` · `!1`–`!4`, `!!!`, `!!` | an option of a “Priority” select (or one with priority options) |
-| Linked record | `>094 - Højkant`, `>Højkant`, `>Project: 094 - Højkant` | a record of a relation that you may read {since=0.12.6} |
+| Linked record | `>094 - Højkant`, `>Højkant`, `>Project: 094 - Højkant` | a record of a relation that you may read {since=0.13.0} |
 
 - The due date goes into the first date property (first one named “Due”, “Fällig”, “Échéance” …). A time counts in your computer's time zone, also when the record is only sent later from the queue.
 - `#27` is a number, not a tag; `name@example.org` stays an e-mail address; an exclamation mark at the end of a sentence stays one.
@@ -74,7 +74,7 @@ What a chip takes over disappears from the title. The **×** on a chip keeps the
 
 ### Linking records with >
 
-**>** and a title link a record of the database a relation of the target points to: “Shoot tomorrow >094 - Højkant” sets the project “094 - Højkant”. Flowplan takes the longest title after the **>**, case and accents aside (`>hojkant`); without an equal title, a unique start or part is enough (`>Højkant`). With several relations, name one with a colon: `>Project: 094 - Højkant`. When no record or several match, the text stays. Only records you may read count. {since=0.12.6}
+**>** and a title link a record of the database a relation of the target points to: “Shoot tomorrow >094 - Højkant” sets the project “094 - Højkant”. Flowplan takes the longest title after the **>**, case and accents aside (`>hojkant`); without an equal title, a unique start or part is enough (`>Højkant`). With several relations, name one with a colon: `>Project: 094 - Højkant`. When no record or several match, the text stays. Only records you may read count. {since=0.13.0}
 
 When several match, the chip offers them to pick.
 
@@ -82,7 +82,7 @@ When several match, the chip offers them to pick.
 
 Next to the chips, **+ Property** lists the properties of the target database you may set – relation, select, person, date, number, checkbox, text and more – each with a small picker. The value becomes a chip; **×** removes it. Changing the target drops the values. ++Esc++ goes back, then closes.
 
-Only properties you may see and change are offered – never the title, computed or AI properties or files –, and only records you may read. The server checks every value again with your permissions when saving; what it does not take is named after saving, and the capture is saved anyway. {since=0.12.6}
+Only properties you may see and change are offered – never the title, computed or AI properties or files –, and only records you may read. The server checks every value again with your permissions when saving; what it does not take is named after saving, and the capture is saved anyway. {since=0.13.0}
 
 ## Clipboard and links
 
@@ -158,4 +158,4 @@ People who had the app before and never captured see “New: quick capture with 
 
 ## Requirements
 
-The desktop app after 1.2.0 and a Flowplan server newer than 0.7.0. With an older server the window takes text (and **As a task for today**) into the inbox and says that targets, shorthand, links and attachments need a server update. Voice notes as text need transcription on the server; the AI suggestion needs AI actions switched on, or Apple Intelligence on the Mac. **>** for linked records needs Flowplan 0.12.6, **+ Property** also the desktop app 1.3.20.
+The desktop app after 1.2.0 and a Flowplan server newer than 0.7.0. With an older server the window takes text (and **As a task for today**) into the inbox and says that targets, shorthand, links and attachments need a server update. Voice notes as text need transcription on the server; the AI suggestion needs AI actions switched on, or Apple Intelligence on the Mac. **>** for linked records needs Flowplan 0.13.0, **+ Property** also the desktop app 1.4.0.

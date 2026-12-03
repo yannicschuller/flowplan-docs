@@ -21,7 +21,7 @@ Was daraus wird:
 - **Info-, Tipp-, Hinweis- und Warnungs-Makros** werden zu Hinweisblöcken (Info → Hinweis, Tipp → Tipp, Hinweis → Warnung, Warnung → Achtung), **Code-Makros** zu Codeblöcken, **Aufklappen** zu Aufklappblöcken, **Aufgabenlisten** zu Aufgaben mit ihrem Status.
 - **Bilder** und **Anhänge** werden hochgeladen; Anhänge, die im Text nicht vorkommen, stehen als Links am Ende der Seite. **Links auf andere Seiten** des Bereichs zeigen auf die importierten Seiten. Anker-Links (`Seite.html#Seite-Ueberschrift`, `#…` auf derselben Seite, im XML-Export `ac:anchor`) führen zur Überschrift bzw. zum Anker.
 - Im XML-Export zählt nur die aktuelle Fassung jeder Seite; ältere Versionen und Blogbeiträge werden übersprungen. Erstellungs- und Änderungsdatum werden übernommen.
-- Makros einer Wissensdatenbank behalten ihre Wirkung (siehe Tabelle); {since=0.12.6} Labels werden zu [Tags](/page-tags).
+- Makros einer Wissensdatenbank behalten ihre Wirkung (siehe Tabelle); {since=0.13.0} Labels werden zu [Tags](/page-tags).
 - Makros ohne Entsprechung (etwa Jira-Abfragen) fallen weg; die Vorschau nennt sie, der **Importbericht** listet sie mit den betroffenen Seiten.
 
 | Confluence-Makro | In Flowplan |

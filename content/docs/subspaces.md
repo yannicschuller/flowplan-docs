@@ -8,7 +8,7 @@ Unterbereiche sind Ordner in einem Bereich: mit eigenen Seiten, eigenen Unterber
 
 **Mehr zum Thema:** [Seiten und Bereiche](/pages-and-spaces) · [Arbeitsbereiche und Rechte](/workspaces-and-permissions)
 
-## Unterbereich anlegen {since=0.12.6}
+## Unterbereich anlegen {since=0.13.0}
 
 Am Ende jedes Bereichs in der Seitenleiste steht **Unterbereich hinzufügen** – auch am Ende jedes Unterbereichs und auf seiner Übersichtsseite. Gib einen Namen ein und wähle, wer Zugriff hat:
 
@@ -19,7 +19,7 @@ Unterbereiche gehen höchstens drei Ebenen tief: Bereich → Unterbereich → Un
 
 In der Seitenleiste steht ein Unterbereich als Ordner mit der Zahl seiner Seiten, darunter seine Seiten und Unterbereiche. Ein Schloss zeigt eigene Rechte. Der Pfeil klappt den Ordner auf und zu, ein Klick auf den Namen öffnet die Übersichtsseite. Öffnest du eine Seite in einem Unterbereich, klappen ihre Ordner auf, und der Pfad oben zeigt **Bereich / Unterbereich / Seite**.
 
-## Wer was sieht {since=0.12.6}
+## Wer was sieht {since=0.13.0}
 
 Unter **⋯ → Bereich bearbeiten …** am Unterbereich (oder dem Zahnrad auf seiner Übersichtsseite) steht **Wer hat Zugriff?**:
 
@@ -33,7 +33,7 @@ Die Rechte ändert, wer den Unterbereich verwaltet: Eigentümer des Arbeitsberei
 > [!NOTE]
 > Verschiebst du eine Seite in einen Unterbereich mit eigenen Rechten, sehen sie danach nur noch die Berechtigten; verschiebst du sie hinaus, sehen sie alle, die das Ziel sehen. Verschieben darf, wer in beiden Bereichen bearbeiten darf – wie zwischen Bereichen.
 
-## Die Übersichtsseite {since=0.12.6}
+## Die Übersichtsseite {since=0.13.0}
 
 Ein Klick auf einen Unterbereich öffnet seine Übersicht. Wie sie aussieht, wählst du in den Einstellungen unter **Übersichtsseite**:
 
@@ -44,7 +44,7 @@ Ein Klick auf einen Unterbereich öffnet seine Übersicht. Wie sie aussieht, wä
 
 Mit **Wiki-Startseite**, **Karten** und **Liste** oben auf der Übersicht wechselst du die Ansicht; wer im Unterbereich bearbeiten darf, ändert damit die Übersicht für alle. Seiten heftest du in der Liste oder unter **Weitere Seiten** mit der Stecknadel an.
 
-## Löschen, wiederherstellen, duplizieren {since=0.12.6}
+## Löschen, wiederherstellen, duplizieren {since=0.13.0}
 
 - **Unterbereich löschen** fragt, wohin die Seiten gehen: **Nach „Bereich“ verschieben** (Seiten und Unterbereiche bleiben und bekommen dessen Rechte; nur wer den Unterbereich sieht und im Bereich bearbeiten darf) oder **Mit in den Papierkorb**.
 - Ein Bereich im Papierkorb nimmt seine Unterbereiche mit; **Wiederherstellen** holt alles zurück, was mit ihm ging. Ein Unterbereich, dessen Bereich im Papierkorb liegt, kommt nur mit diesem zurück.

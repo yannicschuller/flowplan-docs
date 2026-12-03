@@ -69,7 +69,7 @@ Month, week and day view by a date field.
 
 ### Sync both ways (CalDAV)
 
-In the same dialog, **Set up access** sets up sync with Apple Calendar, Thunderbird or DAVx⁵ (Android). Events you add, move, rename or delete there land in the database. {since=0.12.6} New events get the values the view's filters require (e.g. the assignee), here and with calendar sync.
+In the same dialog, **Set up access** sets up sync with Apple Calendar, Thunderbird or DAVx⁵ (Android). Events you add, move, rename or delete there land in the database. {since=0.13.0} New events get the values the view's filters require (e.g. the assignee), here and with calendar sync.
 
 - **Credentials**: you get a server, a username and a password that is shown only once.
 - **Apple**: **Set up in Apple Calendar** (in the app, in Safari or on a Mac) downloads a configuration profile with the account – install it under Settings → **Profile Downloaded**. Several calendars at once: **Settings → Calendars & issues → Calendars on iPhone, iPad and Mac**. By hand: Add account → Other → CalDAV account, type “Manual”.
@@ -152,7 +152,7 @@ Collects records through a form, also from people without an account. See [Forms
 
 In a document, `/db` shows a view of an existing database. The embed has its own views, filters and sorting; records and their changes still belong to the source. The source name in the header opens the full database.
 
-**Compact** and **Full width**: see [Blocks](/blocks#linked-databases-compact-and-full-width). {since=0.12.6}
+**Compact** and **Full width**: see [Blocks](/blocks#linked-databases-compact-and-full-width). {since=0.13.0}
 
 Reading it requires access to both the document and the source. The embed grants no additional permissions; **Remove** only deletes the block.
 

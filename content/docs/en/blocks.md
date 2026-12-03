@@ -35,7 +35,7 @@ A click on the handle selects the block and opens the **block menu** (from the b
 - **Compact** and **Full width** for linked databases (see below)
 - **Select several** – the selection mode on touch devices
 
-### Linked databases: compact and full width {since=0.12.6}
+### Linked databases: compact and full width {since=0.13.0}
 
 The block menu of a [linked database](/views#linked-databases) has two switches:
 
@@ -55,7 +55,7 @@ On touch devices **Select several** in the block menu starts the **selection mod
 - <kbd>Tab</kbd> at the start of a paragraph or heading indents it (up to eight levels), ++⇧ Tab++ outdents it. If a [toggle](/documents#toggles) is directly above, <kbd>Tab</kbd> moves the block into it instead, and ++⇧ Tab++ moves it back out. Lines indented before stay as they are.
 - **Without a keyboard** {since=0.9.8}: the [block menu](#block-menu) has **Indent** and **Outdent** – they do the same as <kbd>Tab</kbd> and ++⇧ Tab++ and are greyed out when nothing would move. With [several blocks selected](#selecting-several-blocks) (on touch devices via **Select several**) they all move at once, and one undo brings them all back. In the formatting toolbar they always sit next to **List** and indent the same way there, in text as in lists ([Lists and indenting](/formatting#format-text)). {since=0.12.5}
 - <kbd>Backspace</kbd> at the start of an indented line first removes one level.
-- In lists <kbd>Tab</kbd> nests the item below the previous one. In the first item of a list or task list (also in a list with only one item) <kbd>Tab</kbd> instead indents the whole list from the left edge, up to eight levels like a paragraph; ++⇧ Tab++ in a top-level item of an indented list first moves the list back, only at the edge does an item become a paragraph. The first sub-item of a nested list stays where it is. {since=0.12.6} If none of this applies, nothing happens – <kbd>Tab</kbd> never leaves the text. <kbd>Enter</kbd> in an empty list item moves only that item one level up, one level per <kbd>Enter</kbd>; at the top level it becomes a normal paragraph. <kbd>Enter</kbd> at the end of an item with sub-items starts a new first sub-item. In code blocks <kbd>Tab</kbd> inserts two spaces, in tables it moves to the next cell. With a [block selection](#selecting-several-blocks), <kbd>Tab</kbd> also moves code blocks and tables into a toggle.
+- In lists <kbd>Tab</kbd> nests the item below the previous one. In the first item of a list or task list (also in a list with only one item) <kbd>Tab</kbd> instead indents the whole list from the left edge, up to eight levels like a paragraph; ++⇧ Tab++ in a top-level item of an indented list first moves the list back, only at the edge does an item become a paragraph. The first sub-item of a nested list stays where it is. {since=0.13.0} If none of this applies, nothing happens – <kbd>Tab</kbd> never leaves the text. <kbd>Enter</kbd> in an empty list item moves only that item one level up, one level per <kbd>Enter</kbd>; at the top level it becomes a normal paragraph. <kbd>Enter</kbd> at the end of an item with sub-items starts a new first sub-item. In code blocks <kbd>Tab</kbd> inserts two spaces, in tables it moves to the next cell. With a [block selection](#selecting-several-blocks), <kbd>Tab</kbd> also moves code blocks and tables into a toggle.
 
 ## Tabs {since=0.9.6}
 
@@ -88,7 +88,7 @@ Install the package with your package manager.
 
 If a tab contains code blocks itself, the outer fence gets longer (`` ````tabs ``) – or use `~~~tabs`. A plugin options line such as `top, multi` is ignored on import.
 
-## Table of contents, sub-pages and recently updated {since=0.12.6}
+## Table of contents, sub-pages and recently updated {since=0.13.0}
 
 Three blocks hold a knowledge base together. Insert them with `/`; the gear at the top right of the block opens their settings.
 
@@ -98,7 +98,7 @@ Three blocks hold a knowledge base together. Insert them with `/`; the gear at t
 
 The lists are live: new, renamed or changed pages appear within seconds. Everyone sees only pages they may open; pages in the trash, [archived pages](/archive-and-upkeep), journals behind a PIN and encrypted pages are left out. On [published pages](/publishing) and through share links, sub-pages and recently updated show nothing – the table of contents does. Exports (the Markdown download, Word, PDF, EPUB) hold the lists as they look for you at export time; backups and the Git sync write a note, the Confluence export the matching macros.
 
-## Status badge {since=0.12.6}
+## Status badge {since=0.13.0}
 
 A **status badge** (`/status`) is a short coloured label right in the text, such as “IN PROGRESS” or “APPROVED”. A click on it opens a small window: change the text, pick one of the nine option colours or remove the badge. Markdown writes it as `**[Text]**`, Word and PDF as bold coloured text, the Confluence export as a status macro.
 

@@ -100,9 +100,9 @@ Clients that speak Streamable HTTP and accept their own headers use this configu
 | `save_collection` | Creates a collection or changes its name, query, emoji and sharing | Write |
 | `delete_collection` | Moves a collection to the trash | Write |
 | `set_flashcard_parameters` | Stores your FSRS parameters for a deck, a part of it or all decks, or resets them {since=0.11.0} | Write |
-| `list_features` | The [features](/feature-assistant) with their group, whether each is on for you, where one is off (instance, workspace, you) and whether you may change it {since=0.12.6} | Read |
-| `set_my_features` | Hides or shows features for you only, as **Settings → Features** does {since=0.12.6} | Write |
-| `propose_instance_features` | A proposal for the whole instance as a [setup link](/feature-assistant#pass-it-on-as-a-link) and settings file – changes nothing itself {since=0.12.6} | Read |
+| `list_features` | The [features](/feature-assistant) with their group, whether each is on for you, where one is off (instance, workspace, you) and whether you may change it {since=0.13.0} | Read |
+| `set_my_features` | Hides or shows features for you only, as **Settings → Features** does {since=0.13.0} | Write |
+| `propose_instance_features` | A proposal for the whole instance as a [setup link](/feature-assistant#pass-it-on-as-a-link) and settings file – changes nothing itself {since=0.13.0} | Read |
 
 Properties are named by their name (or ID). Dates are written as `YYYY-MM-DD`, options by their name, people by e-mail address or name, and relations as a list of record IDs. Text properties (except the title) are formatted text: `get_database` marks them with `markdown: true`, and they are read and written as inline Markdown (`**bold**`, `_italic_`, `~~strikethrough~~`, `` `code` ``, `[label](https://…)`, `\n`; see [Formatted text](/database-properties#formatted-text)). `update_record` accepts the `version` from `get_record`: if someone changed the record in the meantime, the change is refused instead of being overwritten.
 
@@ -126,7 +126,7 @@ For [workflows](/workflows) there are `list_workflows`, `get_workflow`, `get_wor
 
 Over MCP, `test_workflow` only runs as a **dry run without outside connections**: no e-mail, no chat message and no HTTP request – not even one the node allows in dry runs. You start a real test run yourself in Flowplan. So an assistant misled by text it read cannot send data out by testing a draft it wrote itself. {since=0.10.0}
 
-### Features {since=0.12.6}
+### Features {since=0.13.0}
 
 `list_features` lists every building block of the [feature assistant](/feature-assistant) with its group and whether it is on for you. If one is off, `offAt` says where: `instance` (switched off for everyone by the administration), `workspace` (by the workspace's owners, only with `workspaceId`) or `person` (hidden by you or by the instance's default); `mayChange` says whether `set_my_features` can change it for you.
 

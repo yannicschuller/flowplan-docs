@@ -18,7 +18,7 @@ Every section has its own address, e.g. `/#settings/instance/storage` or `/#sett
 
 ### Instance at a glance {since=0.11.6}
 
-**Instance at a glance** is a page of its own: **Overview** at the top of the **Instance** group in the settings sidebar, or **To the instance overview** on the card with the instance's state on the settings start page. {since=0.12.6} Every tile is a link into its section:
+**Instance at a glance** is a page of its own: **Overview** at the top of the **Instance** group in the settings sidebar, or **To the instance overview** on the card with the instance's state on the settings start page. {since=0.13.0} Every tile is a link into its section:
 
 - **Accounts & sessions**, with a trend of the people active in the last 24 hours.
 - **Storage & backup**: storage used, the last backup and a bar that shows database and files.
@@ -137,7 +137,7 @@ The **Instance** section sits in the **Operations** group (`/#settings/instance/
 | Settings level for new accounts | Which settings new accounts see: **Beginner** the essentials, **Normal** (default) most of them, **Expert** all ([Settings levels](/settings#settings-levels)). The search in Settings always finds all of them, and everyone can change their level at the top of Settings; you set it per person under [Users](/user-management#users). Accounts that existed before this setting keep seeing everything (Expert). {since=0.9.7} |
 | Default formatting toolbar | The [formatting toolbar](/formatting#format-text) everyone gets who hasn't customized theirs – with the same editor as in your own settings. Their **Reset** goes back to it; here it restores the built-in bar. {since=0.9.7} |
 | Starter content for new accounts | A space whose pages every new account gets in its personal workspace, instead of the built-in examples; see [Starter content for new accounts](/starter-content). {since=0.11.0} |
-| Features of this instance | One card with a switch per building block, in five groups as in your own [settings](/settings#building-blocks-as-cards). {since=0.12.6} Switched off, the feature is off for everyone – on the server as well; see [Features of this instance](/instance-features). {since=0.11.0} Before switching one off, Flowplan asks and names what of it exists on the instance. {since=0.12.6} |
+| Features of this instance | One card with a switch per building block, in five groups as in your own [settings](/settings#building-blocks-as-cards). {since=0.13.0} Switched off, the feature is off for everyone – on the server as well; see [Features of this instance](/instance-features). {since=0.11.0} Before switching one off, Flowplan asks and names what of it exists on the instance. {since=0.13.0} |
 | Features for new accounts | Which [features](/settings#show-and-hide-features) new accounts see, a switch per feature. Hidden only removes the way in; existing pages and permissions stay. Everyone can change it; existing accounts see everything. **Apply to all** puts every existing account on this default after a confirmation; their own choices are lost. {since=0.11.0} |
 
 Everyone sees version, licence and source code under **Settings → About Flowplan**; for our images it also says whether it is a beta or a release (own builds: `--build-arg FLOWPLAN_CHANNEL=beta` or `release`). If you run modified code, name its source with `FLOWPLAN_SOURCE_URL`; `FLOWPLAN_HIDE_SPONSOR=true` hides the link to GitHub Sponsors ([Configuration](/configuration-storage#legal-and-interface)).

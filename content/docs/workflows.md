@@ -73,7 +73,7 @@ Eingebaute Werte: `$heute`, `$jetzt`, `$lauf`, `$workflow`, `$ausführende`, in 
 
 - **Probelauf**: Schreibende Knoten berichten nur, was sie täten („würde Eintrag anlegen …“); E-Mail, Chat und Push gehen nicht raus, Warten wird übersprungen, Freigaben gelten als genehmigt oder abgelehnt (wählbar). KI-Knoten laufen und kosten Tokens. Ein Probelauf prüft dieselben Rechte wie Test- und Live-Läufe: An privaten Einträgen, geschützten Eigenschaften, Journalen mit PIN und verschlüsselten Bereichen scheitert er genauso. {since=0.11.5}
 - **Testlauf**: führt echt aus – als **du**, nicht als die ausführende Person. Bestimmen KI- oder Auslöser-Daten Empfänger oder Ziele, braucht auch ein Testlauf die [Einstellung dafür](#einstellungen-des-workflows); ein Probelauf geht immer. {since=0.10.0}
-- Daten des Auslösers: **Beispiel**, **letztes echtes Ereignis**, ein **Eintrag** oder eine **Seite** zum Auswählen oder **eigene Werte**. Das Beispiel nennt keine echte Seite und keinen echten Eintrag: Schreibt ein Schritt in die Seite oder den Eintrag des Auslösers, sagt der Lauf, dass du dafür eine Seite, einen Eintrag oder das letzte echte Ereignis wählen sollst. {since=0.12.6}
+- Daten des Auslösers: **Beispiel**, **letztes echtes Ereignis**, ein **Eintrag** oder eine **Seite** zum Auswählen oder **eigene Werte**. Das Beispiel nennt keine echte Seite und keinen echten Eintrag: Schreibt ein Schritt in die Seite oder den Eintrag des Auslösers, sagt der Lauf, dass du dafür eine Seite, einen Eintrag oder das letzte echte Ereignis wählen sollst. {since=0.13.0}
 
 Tests nutzen immer den Entwurf. Das Ergebnis steht als Statusring an jedem Knoten; ein Klick zeigt Ein- und Ausgabe.
 

@@ -18,7 +18,7 @@ Jeder Abschnitt hat eine eigene Adresse, z. B. `/#settings/instance/storage` ode
 
 ### Instanz auf einen Blick {since=0.11.6}
 
-**Instanz auf einen Blick** ist eine eigene Seite: **Übersicht** oben in der Gruppe **Instanz** der Seitenleiste der Einstellungen, oder **Zur Instanz-Übersicht** auf der Karte mit dem Zustand der Instanz auf der Startseite der Einstellungen. {since=0.12.6} Jede Kachel ist ein Link in ihren Abschnitt:
+**Instanz auf einen Blick** ist eine eigene Seite: **Übersicht** oben in der Gruppe **Instanz** der Seitenleiste der Einstellungen, oder **Zur Instanz-Übersicht** auf der Karte mit dem Zustand der Instanz auf der Startseite der Einstellungen. {since=0.13.0} Jede Kachel ist ein Link in ihren Abschnitt:
 
 - **Konten & Sitzungen**, mit dem Verlauf der aktiven Personen der letzten 24 Stunden.
 - **Speicher & Sicherung**: belegter Speicher, die letzte Sicherung und ein Balken, der Datenbank und Dateien zeigt.
@@ -122,7 +122,7 @@ Zustand, Nutzung und Ereignisse der Instanz – live: oben fünf Kennzahlen (**A
 
 **Hinweis für alle Personen** – ein Banner für alle, bis du ihn leerst – der **Wartungshinweis** mit Beginn und Ende, der nach dem Ende von selbst verschwindet, und **Banner zum Wegklicken**, die jede Person einmal sieht, bis sie sie schließt – etwa für die Apps oder euren Discord-Server ([Wartung & Hinweise](/monitoring#wartung-hinweise)).
 
-**Feedback geht an** {since=0.12.6}: GitHub (Standard), ein Formular dieser Instanz oder aus – siehe [Hilfe und Feedback](/settings#feedback-geht-an).
+**Feedback geht an** {since=0.13.0}: GitHub (Standard), ein Formular dieser Instanz oder aus – siehe [Hilfe und Feedback](/settings#feedback-geht-an).
 
 ## Instanz
 
@@ -139,7 +139,7 @@ Der Abschnitt **Instanz** steht in der Gruppe **Betrieb** (`/#settings/instance/
 | Einstellungsstufe für neue Konten | Welche Einstellungen neue Konten sehen: **Einsteiger** das Wichtigste, **Normal** (Standard) die meisten, **Experte** alle ([Einstellungsstufen](/settings#einstellungsstufen)). Die Suche in den Einstellungen findet immer alle, und jede Person kann ihre Stufe oben in den Einstellungen ändern; pro Person legst du sie unter [Benutzer](/user-management#benutzer) fest. Konten, die es schon vor dieser Einstellung gab, sehen weiter alles (Experte). {since=0.9.7} |
 | Standard-Formatierungsleiste | Die [Formatierungsleiste](/formatting#text-formatieren), die alle bekommen, die ihre nicht selbst angepasst haben – mit demselben Editor wie in den eigenen Einstellungen. **Zurücksetzen** führt sie dorthin zurück; hier stellt es die eingebaute Leiste wieder her. {since=0.9.7} |
 | Startinhalt für neue Konten | Ein Bereich, dessen Seiten jedes neue Konto in seinem persönlichen Arbeitsbereich bekommt, statt der eingebauten Beispiele; siehe [Startinhalt für neue Konten](/starter-content). {since=0.11.0} |
-| Funktionen dieser Instanz | Je Baustein eine Karte mit Schalter, in fünf Gruppen wie in den eigenen [Einstellungen](/settings#bausteine-als-karten). {since=0.12.6} Ausgeschaltet ist die Funktion für alle aus – auch auf dem Server; siehe [Funktionen dieser Instanz](/instance-features). {since=0.11.0} Vor dem Ausschalten fragt Flowplan nach und nennt, was davon auf der Instanz schon existiert. {since=0.12.6} |
+| Funktionen dieser Instanz | Je Baustein eine Karte mit Schalter, in fünf Gruppen wie in den eigenen [Einstellungen](/settings#bausteine-als-karten). {since=0.13.0} Ausgeschaltet ist die Funktion für alle aus – auch auf dem Server; siehe [Funktionen dieser Instanz](/instance-features). {since=0.11.0} Vor dem Ausschalten fragt Flowplan nach und nennt, was davon auf der Instanz schon existiert. {since=0.13.0} |
 | Funktionen für neue Konten | Welche [Funktionen](/settings#funktionen-ein-und-ausblenden) neue Konten sehen, je Funktion ein Schalter. Ausgeblendet fehlt nur der Einstieg; vorhandene Seiten und Rechte bleiben. Jede Person kann es selbst ändern; bestehende Konten sehen alles. **Allen zuweisen** setzt nach einer Rückfrage alle bestehenden Konten auf diese Vorgabe, eigene Auswahlen gehen dabei verloren. {since=0.11.0} |
 
 Version, Lizenz und Quellcode sehen alle Personen unter **Einstellungen → Über Flowplan**; dort steht bei unseren Images auch, ob es eine Beta oder ein Release ist (eigene Builds: `--build-arg FLOWPLAN_CHANNEL=beta` oder `release`). Wer veränderten Code betreibt, nennt dessen Quellcode mit `FLOWPLAN_SOURCE_URL`; den Link zu GitHub Sponsors blendet `FLOWPLAN_HIDE_SPONSOR=true` aus ([Konfiguration](/configuration-storage#rechtliches-und-oberflaeche)).
