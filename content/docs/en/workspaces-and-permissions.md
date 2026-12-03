@@ -78,7 +78,7 @@ Shelves and books of the [library](/library#permissions-for-shelves-and-books) f
 
 ## How permissions work together
 
-1. The **space** sets the basis: open to all members or private for the people it is shared with.
+1. The **space** sets the basis: open to all members or private for the people it is shared with. A [sub-space](/subspaces) takes its space's access or has its own, which may be narrower. {since=0.12.6}
 2. **Pages** inherit the permissions of their space and parent pages; under **Share**, people or groups are added.
 3. **Records** of a database can be made read-only or private (see [Databases](/databases#permissions-per-record)). A detached occurrence and the next record of a [repeating task](/databases#repeating-tasks) keep the original's creator, record permissions and grants. {since=0.11.5}
 4. **Properties** of a database can be made visible or editable only for editors, owners or selected groups (see [Property visibility](/properties-and-formulas#property-visibility)).

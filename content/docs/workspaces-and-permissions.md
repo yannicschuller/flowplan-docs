@@ -78,7 +78,7 @@ Regale und Bücher der [Bibliothek](/library#rechte-fuer-regale-und-buecher) fol
 
 ## Wie Rechte zusammenwirken
 
-1. Der **Bereich** gibt die Grundlage: öffentlich für alle Mitglieder oder privat für Freigegebene.
+1. Der **Bereich** gibt die Grundlage: öffentlich für alle Mitglieder oder privat für Freigegebene. Ein [Unterbereich](/subspaces) übernimmt die Rechte seines Bereichs oder hat eigene, die auch enger sein dürfen. {since=0.12.6}
 2. **Seiten** erben die Rechte ihres Bereichs und ihrer übergeordneten Seiten; unter **Teilen** kommen Personen oder Gruppen dazu.
 3. **Einträge** einer Datenbank lassen sich schreibgeschützt oder privat stellen (siehe [Datenbanken](/databases#rechte-pro-eintrag)). Eine als eigener Eintrag gelöste Wiederholung und der nächste Eintrag einer [wiederkehrenden Aufgabe](/databases#wiederkehrende-aufgaben) behalten Ersteller, Eintragsrechte und Freigaben des ursprünglichen Eintrags. {since=0.11.5}
 4. **Eigenschaften** einer Datenbank lassen sich nur für Bearbeiter, Eigentümer oder ausgewählte Gruppen sichtbar oder bearbeitbar machen (siehe [Sichtbarkeit von Eigenschaften](/properties-and-formulas#sichtbarkeit-von-eigenschaften)).

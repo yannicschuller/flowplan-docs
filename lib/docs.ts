@@ -57,8 +57,8 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
       },
       {
         title: ["Ordnen und anpassen", "Organising and customising"],
-        intro: ["Tags und Aliasse, Archiv und Inhaltspflege, Tabs und geteilte Ansicht, das Aussehen des Arbeitsbereichs und die Sprache der Oberfläche.", "Tags and aliases, archive and content upkeep, tabs and split view, the workspace's look and the interface language."],
-        pages: ["page-tags", "archive-and-upkeep", "tabs-and-split-view", "workspace-appearance", "languages"],
+        intro: ["Unterbereiche, Tags und Aliasse, Archiv und Inhaltspflege, Tabs und geteilte Ansicht, das Aussehen des Arbeitsbereichs und die Sprache der Oberfläche.", "Sub-spaces, tags and aliases, archive and content upkeep, tabs and split view, the workspace's look and the interface language."],
+        pages: ["subspaces", "page-tags", "archive-and-upkeep", "tabs-and-split-view", "workspace-appearance", "languages"],
       },
       {
         title: ["Dokumente", "Documents"],

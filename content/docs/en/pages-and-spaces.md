@@ -6,7 +6,7 @@ keywords: page tree, sidebar, space, structure, lock page, trash, favorites, mov
 
 Everything in Flowplan is a page in a tree. Spaces structure the tree, workspaces keep teams apart.
 
-**More on this topic:** [Library: spaces as shelves of books](/library) · [Tags, properties and aliases](/page-tags) · [Links, mentions and the graph](/links-and-mentions)
+**More on this topic:** [Sub-spaces](/subspaces) · [Library: spaces as shelves of books](/library) · [Tags, properties and aliases](/page-tags) · [Links, mentions and the graph](/links-and-mentions)
 
 ## Structure
 

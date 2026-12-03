@@ -6,7 +6,7 @@ keywords: Struktur, Seite sperren, Seitenbaum, Seitenleiste, Bereich, Papierkorb
 
 Alles in Flowplan ist eine Seite in einem Baum. Bereiche gliedern den Baum, Arbeitsbereiche trennen Teams voneinander.
 
-**Mehr zum Thema:** [Bibliothek: Bereiche als Regale mit Büchern](/library) · [Tags, Eigenschaften und Aliasse](/page-tags) · [Links, Erwähnungen und Graph](/links-and-mentions)
+**Mehr zum Thema:** [Unterbereiche](/subspaces) · [Bibliothek: Bereiche als Regale mit Büchern](/library) · [Tags, Eigenschaften und Aliasse](/page-tags) · [Links, Erwähnungen und Graph](/links-and-mentions)
 
 ## Aufbau
 
