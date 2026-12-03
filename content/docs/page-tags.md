@@ -63,6 +63,8 @@ Mit vielen Tags und Eigenschaften wird die Leiste lang. Der Pfeil ganz links kla
 | Person | ein Mitglied des Arbeitsbereichs |
 | Erstellt am, Geändert am, Erstellt von, Geändert von | werden automatisch aus der Seite gelesen |
 
+Formeln, Relationen und Rollups sind Eigenschaften von [Datenbanken](/properties-and-formulas), nicht von Seiten. Die Typen bei **Neue Eigenschaft …** lassen sich durchsuchen; wer dort „Formel“, „Relation“ oder „Rollup“ sucht, bekommt diesen Hinweis mit einem Link hierher und – enthält die Seite eine verknüpfte Datenbank – einen Knopf, der deren Eigenschaften öffnet. {since=0.12.6}
+
 **Wer was darf:**
 
 - **Tags und Werte einer Seite** setzt, wer die Seite bearbeiten darf – auch Gäste mit Bearbeitungsrecht auf der Seite.

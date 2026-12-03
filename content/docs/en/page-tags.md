@@ -63,6 +63,8 @@ With many tags and properties the bar gets long. The arrow at its far left colla
 | Person | a member of the workspace |
 | Created at, edited at, created by, edited by | read from the page automatically |
 
+Formulas, relations and rollups are properties of [databases](/properties-and-formulas), not of pages. The types under **New property …** can be searched; searching for “formula”, “relation” or “rollup” there shows this note with a link here and – when the page contains a linked database – a button that opens that database's properties. {since=0.12.6}
+
 **Who may do what:**
 
 - **A page's tags and values** are set by whoever may edit the page – including guests with edit rights on it.

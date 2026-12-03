@@ -32,7 +32,17 @@ Ein Klick auf den Griff wählt den Block aus und öffnet das **Blockmenü** (am 
 - **Block darunter einfügen** und **Block darüber einfügen** – ein leerer Block mit dem Blockmenü mit /, auch auf Touch-Geräten {since=0.9.6}
 - **Kopieren** (++⌘ C++), **Ausschneiden** (++⌘ X++) {since=0.9.6}, **Duplizieren** (++⌘ D++), **Verschieben** (nach oben, nach unten, unter eine Überschrift der Seite, an den Anfang oder ans Ende), **Kommentieren**, **KI fragen**, **Link zum Block kopieren** und **Löschen**
 - **Hinweistyp**, **Symbol** und **Farbe** (Hinweise), **Breite** (Videos und Einbettungen) und **Textrichtung**, wo sie passen
+- **Kompakt** und **Volle Breite** bei verknüpften Datenbanken (siehe unten)
 - **Mehrere auswählen** – der Auswahlmodus auf Touch-Geräten
+
+### Verknüpfte Datenbanken: Kompakt und Volle Breite {since=0.12.6}
+
+Das Blockmenü einer [verknüpften Datenbank](/views#verknuepfte-datenbanken) hat zwei Schalter:
+
+- **Kompakt** blendet den Kopf (*Verknüpfte Datenbank · Quelle ↗ · Entfernen*) und die Leiste der Ansicht aus – Ansichten, Filter, Sortierung, Gruppierung, Eigenschaften, Suche, KI, Export, **Neu** und **⋯**. Alle, die die Seite lesen, sehen nur die Einträge, etwa als saubere Liste zum Einsprechen; Einträge öffnen sich wie bisher. Wer die Seite bearbeitet, erreicht die Optionen über einen kleinen Griff oben rechts im Block – er erscheint beim Darüberfahren und mit <kbd>Tab</kbd>, auf Touch-Geräten immer. Dort und im Blockmenü gibt es **Suchen**, und dort schaltest du **Kompakt** wieder aus. Auf veröffentlichten Seiten fehlen Titelzeile und Suchfeld der Tabelle.
+- **Volle Breite** zieht den Block über die ganze Breite des Fensters, auch wenn die Seite selbst normal breit ist; Kommentare und ein offenes Inhaltsverzeichnis behalten ihren Platz. Auf Telefonen bleibt der Block in der Textspalte.
+
+Beide gehören zum Block: Kopieren, Duplizieren, Seitenkopien, Vorlagen und das Archiv behalten sie.
 
 ## Mehrere Blöcke auswählen
 
