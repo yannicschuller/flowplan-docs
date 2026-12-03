@@ -36,7 +36,7 @@ Unter **Journal einrichten → Tage** legst du fest, wann die heutige Seite ents
 - **Automatisch** (Standard): wie oben beschrieben, sobald der Tag beginnt und das Journal oder die App geöffnet wird.
 - **Beim ersten Schreiben**: **Heute** zeigt zuerst einen **Entwurf** mit der Vorlage und den Aufgaben, die vom letzten Tag übernommen würden. Gespeichert ist noch nichts – oben steht „Entwurf – wird beim ersten Schreiben angelegt“. Erst der erste Tastendruck, eine abgehakte Aufgabe, ein Tracker-Wert, ein Ort oder eine Datei legt die Seite an. Bis dahin bleiben übernommene Aufgaben auf ihrem Tag, und der Entwurf erscheint weder in der Seitenleiste noch in Suche, Graph oder Export.
 
-Der Entwurf ist auf allen Geräten derselbe: Beginnen zwei Geräte gleichzeitig zu schreiben, entsteht trotzdem genau eine Seite, und beide Texte landen darin. Hat sich inzwischen geändert, womit der Tag beginnt (etwa weil gestern auf einem anderen Gerät eine Aufgabe abgehakt wurde), öffnet Flowplan die gespeicherte Seite und sagt das. Offline Getipptes bleibt auf dem Gerät und legt die Seite an, sobald die Verbindung wieder da ist.
+Der Entwurf ist auf allen Geräten derselbe: Beginnen zwei Geräte gleichzeitig zu schreiben, entsteht trotzdem genau eine Seite, und beide Texte landen darin. Hat sich inzwischen geändert, womit der Tag beginnt (etwa weil gestern auf einem anderen Gerät eine Aufgabe abgehakt wurde), öffnet Flowplan die gespeicherte Seite und sagt das.
 
 Ohne Verbindung öffnet **Heute** auch dann, wenn der Entwurf nicht geladen werden konnte: Du schreibst in einen Eintrag auf diesem Gerät, und sein Text kommt in den Tag, sobald er angelegt ist (siehe [Was offline geht](/what-works-offline)). {since=0.10.0}
 
@@ -50,9 +50,9 @@ Jeder Tag merkt sich, aus welcher Fassung der Vorlage er entstanden ist. Ein Tag
 
 **Journal einrichten** (Zahnrad auf der Journalseite) → **Vorlage**: Jeder neue Tag beginnt mit diesem Inhalt, etwa „Dankbar für“, „Fokus heute“ und „Rückblick am Abend“. Zur Wahl stehen fertige Vorlagen (Dankbarkeit & Fokus, 5-Minuten-Journal, Arbeitslog, Tagesrückblick); **Heutigen Tag als Vorlage speichern** {since=0.9.8} macht den Inhalt des aktuellen Tages zur Vorlage für jeden neuen Tag. Aufgaben aus der Vorlage kommen jeden Tag neu und werden nicht zusätzlich übernommen.
 
-**Aus Vorlage wählen …** {since=0.9.8} listet deine gespeicherten [Dokumentvorlagen](/templates#eigene-vorlagen), die im Bereich des Journals gelten: die dieses Bereichs, die des ganzen Arbeitsbereichs und deine privaten. Wählst du eine, wird ihr Inhalt in die Tagesvorlage kopiert. Spätere Änderungen an der gespeicherten Vorlage ändern das Journal nicht – erst, wenn du sie erneut wählst. Datenbankvorlagen und Vorlagen anderer Bereiche stehen nicht zur Wahl. **Entfernen** leert die Tagesvorlage; neue Tage beginnen dann leer.
+**Aus Vorlage wählen …** {since=0.9.8} listet deine gespeicherten [Dokumentvorlagen](/templates#eigene-vorlagen), die im Bereich des Journals gelten: die dieses Bereichs, die des ganzen Arbeitsbereichs und deine privaten. Wählst du eine, wird ihr Inhalt in die Tagesvorlage kopiert. Spätere Änderungen an der gespeicherten Vorlage ändern das Journal nicht – erst, wenn du sie erneut wählst. **Entfernen** leert die Tagesvorlage; neue Tage beginnen dann leer.
 
-**Übernommene Aufgaben** (ebenfalls unter **Vorlage**) legt fest, wo die offenen Aufgaben des Vortags in einem neuen Tag stehen: **Oben** (Voreinstellung, vor der Vorlage), **Nach der Vorlage** oder **Unter der Überschrift …** – zur Wahl stehen die Überschriften der Vorlage. Mit einer Überschrift kommt die Aufgabenliste direkt darunter, vor das, was die Vorlage dort vorsieht. Fehlt die Überschrift später in der Vorlage, stehen die Aufgaben nach der Vorlage. Das gilt auch für den Entwurf bei **Beim ersten Schreiben**.
+**Übernommene Aufgaben** (ebenfalls unter **Vorlage**) legt fest, wo die offenen Aufgaben des Vortags in einem neuen Tag stehen: **Oben** (Voreinstellung, vor der Vorlage), **Nach der Vorlage** oder **Unter der Überschrift …** – zur Wahl stehen die Überschriften der Vorlage. Mit einer Überschrift kommt die Aufgabenliste direkt darunter, vor das, was die Vorlage dort vorsieht. Fehlt die Überschrift später in der Vorlage, stehen die Aufgaben nach der Vorlage.
 
 **Offene Aufgaben** (direkt darunter): **Verschieben** (Voreinstellung) nimmt sie vom Vortag weg; **Kopieren** lässt sie dort zusätzlich stehen, als übernommen markiert – sie zählen dort nicht mehr als offen, abhaken lässt sich nur die Kopie im neuesten Tag. {since=0.11.5}
 
@@ -64,7 +64,9 @@ Das kopierte Original behält sein Kästchen (leer oder halb gefüllt) mit einem
 
 - **Tracker**: Stimmung (😞 bis 😄), Skalen von 1 bis 5, Zahlen mit Einheit (z. B. Schlaf in Stunden) oder Ja/Nein (z. B. Sport). Welche es gibt, legst du unter **Journal einrichten → Tracker** fest.
 - **Ort**: frei eintragen; **Standort** speichert zusätzlich die Koordinaten des Geräts mit einem Link zur Karte.
-- **Termine**: Einträge aller Datenbanken mit Datum, die du sehen darfst, samt Wiederholungen. Unter **Journal einrichten → Kalender** lässt sich zusätzlich ein Kalender per iCal-Link einbinden (Google, Apple, Outlook, Nextcloud …).
+- **Termine**: Einträge aller Datenbanken mit Datum, die du sehen darfst, samt Wiederholungen. Unter **Journal einrichten → Tagesleiste** lässt sich zusätzlich ein Kalender per iCal-Link einbinden (Google, Apple, Outlook, Nextcloud …).
+
+**Termine aus** {since=0.12.6} (ebenda): ein Häkchen je Datenbank mit Datum, die du sehen darfst (samt Bereich), und für den iCal-Kalender. Voreingestellt ist alles an, auch neue Datenbanken. Bei mehreren Datumseigenschaften wählst du, welche zählt.
 
 ### An diesem Tag erledigt
 

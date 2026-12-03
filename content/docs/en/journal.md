@@ -35,7 +35,7 @@ Under **Set up journal → Days** you decide when today's page is created:
 - **Automatically** (default): as described above, as soon as the day starts and the journal or the app is opened.
 - **On the first write**: **Today** first shows a **draft** with the template and the tasks that would be carried over from the last day. Nothing is saved yet – the top bar says "Draft – created when you start writing". Only the first keystroke, a ticked task, a tracker value, a place or a file creates the page. Until then carried-over tasks stay on their day, and the draft appears neither in the sidebar nor in search, graph or export.
 
-The draft is the same on every device: if two devices start writing at the same time, exactly one page is created and both texts end up in it. If what the day starts with changed in the meantime (for example because a task was ticked yesterday on another device), Flowplan opens the stored page and says so. Text typed offline stays on the device and creates the page as soon as the connection is back.
+The draft is the same on every device: if two devices start writing at the same time, exactly one page is created and both texts end up in it. If what the day starts with changed in the meantime (for example because a task was ticked yesterday on another device), Flowplan opens the stored page and says so.
 
 Without a connection, **Today** opens even when the draft could not be loaded: you write into an entry on this device, and its text goes into the day once it is created (see [What works offline](/what-works-offline)). {since=0.10.0}
 
@@ -49,9 +49,9 @@ Every day remembers which version of the template it was created from. A day tha
 
 **Set up journal** (gear on the journal page) → **Template**: every new day starts with this content, such as "Grateful for", "Focus today" and "Evening review". Ready-made templates are available (gratitude & focus, 5-minute journal, work log, daily review); **Save today as template** {since=0.9.8} makes the current day's content the template for every new day. Tasks from the template come back every day and are not carried over in addition.
 
-**Choose from templates …** {since=0.9.8} lists your saved [document templates](/templates#your-own-templates) that apply in the journal's space: those of this space, those of the whole workspace and your private ones. Choosing one copies its content into the daily template. Later changes to the saved template don't change the journal – only when you choose it again. Database templates and templates of other spaces are not offered. **Remove** clears the daily template; new days then start empty.
+**Choose from templates …** {since=0.9.8} lists your saved [document templates](/templates#your-own-templates) that apply in the journal's space: those of this space, those of the whole workspace and your private ones. Choosing one copies its content into the daily template. Later changes to the saved template don't change the journal – only when you choose it again. **Remove** clears the daily template; new days then start empty.
 
-**Carried-over tasks** (also under **Template**) decides where the open tasks of the day before go in a new day: **At the top** (the default, before the template), **After the template** or **Below the heading …** – the template's headings are offered. With a heading, the list goes directly below it, before the template's content there. Without that heading in the template, they go after it. This also applies to the draft with **On the first write**.
+**Carried-over tasks** (also under **Template**) decides where the open tasks of the day before go in a new day: **At the top** (the default, before the template), **After the template** or **Below the heading …** – the template's headings are offered. With a heading, the list goes directly below it, before the template's content there. Without that heading in the template, they go after it.
 
 **Open tasks** (right below): **Move** (the default) or **Copy** – copied tasks also stay on the day before, marked as carried over, and no longer count as open there. {since=0.11.5}
 
@@ -63,9 +63,11 @@ Above every day there is a bar:
 
 - **Trackers**: mood (😞 to 😄), scales from 1 to 5, numbers with a unit (e.g. sleep in hours) or yes/no (e.g. sport). You decide which ones exist under **Set up journal → Trackers**.
 - **Place**: enter freely; **Location** also stores the device's coordinates with a link to the map.
-- **Appointments**: records of all databases with a date that you may see, including recurrences. Under **Set up journal → Calendar** you can also add a calendar via an iCal link (Google, Apple, Outlook, Nextcloud …).
+- **Appointments**: records of all databases with a date that you may see, including recurrences. Under **Set up journal → Day bar** you can also add a calendar via an iCal link (Google, Apple, Outlook, Nextcloud …).
 
-In the settings under **Day bar**, place and appointments can be switched off for the whole journal.
+Under **Day bar**, place and appointments can be switched off for the whole journal.
+
+**Appointments from** {since=0.12.6} (below): a checkbox per database with a date you may see (with its space) and for the iCal calendar. All on by default, new databases too. With several date properties, pick which counts.
 
 ### Completed this day
 
