@@ -90,6 +90,15 @@ Single properties such as "Salary" or "Internal note" can be limited to certain 
 
 Filters and sorting of a view that use a hidden property work on empty values for that person; the condition itself (such as the value compared with) stays stored in the view.
 
+## Properties in calendar events {since=0.12.6}
+
+What events in calendar apps show besides the title – in the [subscription, over CalDAV](/views#subscribe-to-a-calendar) and in the [calendar sync](/views#sync-with-google-calendar-or-outlook) – is set under **Configure view → Events in calendar apps** of a calendar or timeline view:
+
+- **In the event title**: pick properties, order them with the arrows or by dragging and choose a style: `[POST] Title`, `#POST Title` or `Title (POST)`. Several values go together (`[POST, Review]`), empty ones are left out.
+- **In the description**: a line per property (`Status: In progress`), optionally the record's text (shortened; the calendar sync carries it anyway), then the link.
+
+Everyone sees only the properties they may read. When you rename an event in the calendar, the record gets the new title without the added part; the description's lines never reach the document. When a property changes, the event is updated.
+
 ## Relations
 
 ::: steps

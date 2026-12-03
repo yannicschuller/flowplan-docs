@@ -90,6 +90,15 @@ Einzelne Eigenschaften wie „Gehalt“ oder „Interne Notiz“ lassen sich auf
 
 Filter und Sortierungen einer Ansicht, die eine verborgene Eigenschaft nutzen, wirken für diese Person wie auf leere Werte; die Bedingung selbst (etwa der Vergleichswert) bleibt in der Ansicht gespeichert.
 
+## Eigenschaften in Kalender-Terminen {since=0.12.6}
+
+Was Termine in Kalender-Apps neben dem Titel zeigen – im [Abo, über CalDAV](/views#kalender-abonnieren) und im [Kalender-Sync](/views#mit-google-kalender-oder-outlook-synchronisieren) –, legst du unter **Ansicht konfigurieren → Termine in Kalender-Apps** einer Kalender- oder Timeline-Ansicht fest:
+
+- **Im Termin-Titel**: Eigenschaften antippen, mit den Pfeilen oder per Ziehen ordnen und die Darstellung wählen: `[POST] Titel`, `#POST Titel` oder `Titel (POST)`. Mehrere Werte stehen zusammen (`[POST, Review]`), leere fallen weg.
+- **In der Beschreibung**: eine Zeile je Eigenschaft (`Status: In Arbeit`), auf Wunsch der Text des Eintrags (gekürzt; der Kalender-Sync bringt ihn ohnehin), dann der Link.
+
+Jede Person sieht nur Eigenschaften, die sie lesen darf. Benennst du einen Termin im Kalender um, bekommt der Eintrag nur den neuen Titel ohne den Zusatz; die Zeilen der Beschreibung landen nie im Dokument. Ändert sich eine Eigenschaft, wird der Termin aktualisiert.
+
 ## Relationen
 
 ::: steps
