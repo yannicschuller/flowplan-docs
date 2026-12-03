@@ -47,3 +47,13 @@ You'll find ready-made link rules for common services in the [Flowplan Marketpla
 ## Print presets
 
 Under **Settings → Workspace → Print presets** owners create [print presets](/print-and-pdf#print-presets) for everyone in the workspace – named print options such as “Clean for external” – and pick a default preset with the star. Members and guests pick them in the print window but cannot change them.
+
+## Workspace features {since=0.12.6}
+
+Under **Settings → Workspace → Features** owners switch building blocks off for the whole workspace – with the same cards as in your own [settings](/settings#building-blocks-as-cards). Switched off, nobody in this workspace can create anything of it any more:
+
+- **Hidden for every member:** the ways in are gone from **New page**, the "/" menu, **Add view** and everywhere else. In their own settings the card is greyed and locked with **Switched off in this workspace**.
+- **The server refuses it:** new pages, views, properties, comments, public links and the like answer 403 with "… switched off in this workspace" – also through the API and MCP. With **AI**, the AI is off in this workspace.
+- **What exists stays readable and editable:** a whiteboard from before opens as always, with the notice **“Whiteboards” is switched off in this workspace.**
+
+A block another one needs takes it along (**More views** takes **Calendar sync**). If the workspace already has something of it, Flowplan asks first, such as "This workspace has 2 whiteboards – switch “Whiteboards” off anyway?". Members see the cards read-only with who changed them last; everyone can also hide more for themselves. What the administration switched off for the whole instance ([Features of this instance](/instance-features)) is greyed here as well. How the three levels – instance, workspace and you – work together is in [Choosing features](/feature-assistant#three-levels).

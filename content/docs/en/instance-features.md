@@ -8,7 +8,7 @@ Under **Settings → Instance → Name & version → Features of this instance**
 
 ## Switching off and on again {since=0.11.0}
 
-- **Hidden for everyone**, whatever they chose themselves. In their own settings the switch is off, locked and says **Switched off for this instance by the administration**; the same goes for **Features for new accounts**.
+- **Hidden for everyone**, whatever they chose themselves. In their own settings the switch is off, locked and says **Switched off by the administration**; the same goes for **Features for new accounts**.
 - **The server refuses it:** new pages of that kind, its commands, the matching API routes and MCP tools answer 403 with "… switched off on this instance". MCP clients are not even offered the feature's tools.
 - **No background work:** whatever runs in the background for the feature pauses – every round checks the setting again, in cluster mode on every instance.
 - **What exists stays unchanged:** pages of that kind still show in the sidebar, the search and the trash and open read-only, with the notice **Switched off on this instance**. Renaming, moving, deleting, restoring, exports and backups work as always.
@@ -24,9 +24,20 @@ Switch the feature on again and everything is as before: nothing was deleted or 
 | Workflows | No new workflows and no runs. The queue and the schedules do not run, events are not recorded (nothing piles up for later) and webhooks answer 403. What was already queued carries on once switched on; of a missed schedule at most the latest slot runs then, as after a restart. |
 | draw.io | The draw.io editor no longer opens; existing diagrams stay in the pages as pictures. |
 | AI | Like the master switch under **Settings → Instance → AI**: no AI feature, on-device included. AI properties, the queue and the semantic index pause and are worked off once switched on. |
-| More view types | No new views of these types; existing ones stay as they are. |
+| More views | No new views of these types; existing ones stay as they are. |
 | Forms | Every form is closed – public ones too – with a notice that forms are switched off on this instance; the **Form** view shows a notice, answers stay. |
 | Meetings | Nothing is recorded, transcribed or summarised, meeting reminders pause. Kept audio can still be deleted and is still removed once its retention ends. |
+| PDF annotation | No new annotations on PDFs; existing ones stay visible and are exported. {since=0.12.6} |
+| Calendar sync | No calendar subscriptions, no CalDAV and no calendar sync; subscription links and CalDAV answer "not found", the sync pauses. Goes off with **More views**. {since=0.12.6} |
+| Time tracking | No time entries and no time reports; existing times stay in the records. {since=0.12.6} |
+| Publishing & public links | Nothing new is published or shared by link; published pages, protected links and public forms are not reachable until you switch it on again. Internal forms stay. {since=0.12.6} |
+| Marketplace & plugins | No marketplace and no new block extensions; existing extensions are not loaded. {since=0.12.6} |
+
+The instance has the same cards as your own settings ([Building blocks as cards](/settings#building-blocks-as-cards)); if something of a block exists on the instance, the question names how much. {since=0.12.6}
+
+## With the assistant {since=0.12.6}
+
+**Open assistant** above the list asks what the instance is for, who can sign up and how many will use it, and proposes a set – with **Switch off for everyone** it applies here, with **Hide for new accounts only** to the features for new accounts. Protective settings to tick come with it; nothing changes until **Apply** ([Choosing features](/feature-assistant#for-the-whole-instance)).
 
 ## Switching comments off {since=0.12.4}
 

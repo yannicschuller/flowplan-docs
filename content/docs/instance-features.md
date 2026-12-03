@@ -8,7 +8,7 @@ Unter **Einstellungen → Instanz → Name & Version → Funktionen dieser Insta
 
 ## Ausschalten und wieder einschalten {since=0.11.0}
 
-- **Für alle ausgeblendet**, egal was jemand selbst gewählt hat. In den eigenen Einstellungen steht der Schalter auf aus, ist gesperrt und trägt den Hinweis **Von der Administration für diese Instanz ausgeschaltet**; bei **Funktionen für neue Konten** ebenso.
+- **Für alle ausgeblendet**, egal was jemand selbst gewählt hat. In den eigenen Einstellungen steht der Schalter auf aus, ist gesperrt und trägt den Hinweis **Von der Administration ausgeschaltet**; bei **Funktionen für neue Konten** ebenso.
 - **Der Server lehnt sie ab:** Neue Seiten dieser Art, ihre Befehle, die zugehörigen API-Routen und MCP-Werkzeuge antworten mit 403 und „… auf dieser Instanz ausgeschaltet“. MCP-Clients bekommen die Werkzeuge der Funktion gar nicht erst angezeigt.
 - **Keine Hintergrundarbeit:** Was für die Funktion im Hintergrund läuft, pausiert – jede Runde prüft die Einstellung neu, im Cluster-Betrieb auf jeder Instanz.
 - **Vorhandenes bleibt unverändert:** Seiten dieser Art stehen weiter in der Seitenleiste, in der Suche und im Papierkorb und öffnen sich nur zum Lesen, mit dem Hinweis **Auf dieser Instanz ausgeschaltet**. Umbenennen, Verschieben, Löschen, Wiederherstellen, Exporte und Sicherungen funktionieren wie immer.
@@ -27,6 +27,17 @@ Schaltest du die Funktion wieder ein, ist alles wie vorher: Es wurde nichts gel�
 | Weitere Ansichten | Keine neuen Ansichten dieser Arten; vorhandene bleiben, wie sie sind. |
 | Formulare | Alle Formulare sind geschlossen – auch öffentliche – mit dem Hinweis, dass Formulare auf dieser Instanz ausgeschaltet sind; die Ansicht **Formular** zeigt einen Hinweis, Antworten bleiben. |
 | Besprechungen | Nichts wird aufgenommen, transkribiert oder zusammengefasst, Erinnerungen an Besprechungen pausieren. Aufbewahrtes Audio lässt sich weiter löschen und wird nach Ablauf der Aufbewahrung weiter entfernt. |
+| PDF-Anmerkungen | Keine neuen Anmerkungen in PDFs; vorhandene bleiben sichtbar und werden mit exportiert. {since=0.12.6} |
+| Kalender-Abgleich | Keine Kalender-Abos, kein CalDAV und kein Kalender-Sync; Abo-Links und CalDAV antworten mit „nicht gefunden“, der Abgleich pausiert. Geht mit **Weitere Ansichten** aus. {since=0.12.6} |
+| Zeiterfassung | Keine Zeiteinträge und keine Auswertungen; vorhandene Zeiten bleiben in den Einträgen. {since=0.12.6} |
+| Veröffentlichen & öffentliche Links | Nichts Neues wird veröffentlicht oder per Link geteilt; veröffentlichte Seiten, geschützte Links und öffentliche Formulare sind nicht erreichbar, bis du es wieder einschaltest. Interne Formulare bleiben. {since=0.12.6} |
+| Marketplace & Erweiterungen | Kein Marketplace und keine neuen Block-Erweiterungen; vorhandene Erweiterungen werden nicht geladen. {since=0.12.6} |
+
+Die Karten gibt es für die Instanz wie in den eigenen Einstellungen ([Bausteine als Karten](/settings#bausteine-als-karten)); gibt es auf der Instanz schon etwas davon, nennt die Nachfrage die Zahl. {since=0.12.6}
+
+## Mit dem Assistenten {since=0.12.6}
+
+**Assistent öffnen** über der Liste fragt, wofür die Instanz da ist, wer sich registrieren kann und wie viele sie nutzen, und schlägt eine Auswahl vor – mit **Für alle abschalten** gilt sie hier, mit **Nur für neue Konten ausblenden** bei den Funktionen für neue Konten. Dazu kommen Schutz-Einstellungen zum Anhaken; geändert wird erst mit **Übernehmen** ([Funktionen auswählen](/feature-assistant#fuer-die-ganze-instanz)).
 
 ## Kommentare ausschalten {since=0.12.4}
 

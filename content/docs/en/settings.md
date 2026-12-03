@@ -14,13 +14,15 @@ After creating an account, Flowplan walks you through the essentials once. Every
 
 1. **Welcome**: language and appearance (automatic, light or dark).
 2. **Set up the instance** (admins only): a traffic light for address and HTTPS, e-mail delivery, backup, sign-in and AI, each with the way to the matching section under **Settings → Instance** ([Set up the instance](/administration#set-up-the-instance)). {since=0.9.7}
-3. **Where are you coming from?** **Notion**, **AFFiNE**, **Obsidian**, **Evernote**, **Confluence**, **Google Docs / Word**, **BookStack** {since=0.10.0} or **Start fresh**. When you pick a tool, Flowplan shows step by step where its export is and which file you need, and with **Choose file and import** imports it right into your first space – with progress and result ([Moving to Flowplan](/migrate)). {since=0.9.7} For BookStack you enter its address and an API token instead ([From BookStack](/migrate-office#from-bookstack)). {since=0.10.0}
-4. **What it's called here** (only after picking a tool): what you know from the tool and what it is called in Flowplan – the same, similar or without a counterpart ([Terms when moving](/migrate-glossary)). {since=0.9.7}
-5. **What would you like to start with?** Set the workspace's name (as its owner) and say **what you mainly use Flowplan for**: **Personal**, **Team & knowledge**, **Projects & tickets**, **Study & writing** or **Something else**. Flowplan then suggests matching pages – such as a task list, journal, habit tracker and reading list for yourself, or a team wiki, meeting log, decision log and project plan for a team – which you click and create as you go on (for example **Create 2 and continue**). **Create sample space** makes a private space with sample pages (a project, a wiki with a meeting note, a whiteboard); **Remove sample space** takes exactly these pages out again, pages of your own in it stay. If you have no [settings level](#settings-levels) of your own yet, the answer sets one: **Personal** Beginner, team, projects and study Normal; **Something else** keeps the instance's default. {since=0.9.7}
-6. **What Flowplan does**: a short tour of pages and blocks, databases, whiteboards, the journal, collaboration, sharing, search and offline – each with a tip and a link into this documentation.
-7. **Notifications**: e-mail summaries (when the instance sends e-mail) and push on this device.
-8. **Work without a connection too?** offers [offline use](/offline-and-apps#turn-on-offline-use) on this device, with what gets stored for it: **Use offline**, **Later** or **Don't ask again**. Left out where offline cannot work, in the apps (they ask themselves) and when it is on already. {since=0.9.7}
-9. **All set**: the created and imported pages to open and the most important shortcuts.
+3. **What does your instance need?** (admins only): a few questions about the instance, then a proposal of which features it offers – switched off for everyone or hidden for new accounts only – with protective settings to tick ([For the whole instance](/feature-assistant#for-the-whole-instance)). {since=0.12.6}
+4. **Where are you coming from?** **Notion**, **AFFiNE**, **Obsidian**, **Evernote**, **Confluence**, **Google Docs / Word**, **BookStack** {since=0.10.0} or **Start fresh**. When you pick a tool, Flowplan shows step by step where its export is and which file you need, and with **Choose file and import** imports it right into your first space – with progress and result ([Moving to Flowplan](/migrate)). {since=0.9.7} For BookStack you enter its address and an API token instead ([From BookStack](/migrate-office#from-bookstack)). {since=0.10.0}
+5. **What it's called here** (only after picking a tool): what you know from the tool and what it is called in Flowplan – the same, similar or without a counterpart ([Terms when moving](/migrate-glossary)). {since=0.9.7}
+6. **What would you like to start with?** Set the workspace's name (as its owner) and say **what you mainly use Flowplan for**: **Personal**, **Team & knowledge**, **Projects & tickets**, **Study & writing** or **Something else**. Flowplan then suggests matching pages – such as a task list, journal, habit tracker and reading list for yourself, or a team wiki, meeting log, decision log and project plan for a team – which you click and create as you go on (for example **Create 2 and continue**). **Create sample space** makes a private space with sample pages (a project, a wiki with a meeting note, a whiteboard); **Remove sample space** takes exactly these pages out again, pages of your own in it stay. If you have no [settings level](#settings-levels) of your own yet, the answer sets one: **Personal** Beginner, team, projects and study Normal; **Something else** keeps the instance's default. {since=0.9.7}
+7. **What do you need?** (only in a new account's first introduction): six short questions, then the features as cards with the reason for each; **Apply** hides what is off for your account ([Choosing features](/feature-assistant)). {since=0.12.6}
+8. **What Flowplan does**: a short tour of pages and blocks, databases, whiteboards, the journal, collaboration, sharing, search and offline – each with a tip and a link into this documentation.
+9. **Notifications**: e-mail summaries (when the instance sends e-mail) and push on this device.
+10. **Work without a connection too?** offers [offline use](/offline-and-apps#turn-on-offline-use) on this device, with what gets stored for it: **Use offline**, **Later** or **Don't ask again**. Left out where offline cannot work, in the apps (they ask themselves) and when it is on already. {since=0.9.7}
+11. **All set**: the created and imported pages to open and the most important shortcuts.
 
 :::
 
@@ -100,10 +102,28 @@ The settings file holds the choice, not the form.
 
 ## Show and hide features {since=0.11.0}
 
-If you don't need something, hide it under **Settings → Appearance & language → Features** (Normal level). There is a switch per feature: **Flashcards**, **Whiteboards**, **Notebooks**, **Journal**, **Dashboards**, **Workflows**, **draw.io**, **AI**, **More view types** (board, calendar, timeline, gallery, chart, feed and sprints – table and list always stay), **Forms**, **Meetings** and **Comments** – the comments switch also hides comments that exist ([Hide comments](/collaboration#hide-comments)).
+If you don't need something, hide it under **Settings → Features**. There is a switch per feature: **Flashcards**, **Whiteboards**, **Notebooks**, **Journal**, **Dashboards**, **Workflows**, **draw.io**, **AI**, **More views** (board, calendar, timeline, gallery, chart, feed and sprints – table and list always stay), **Forms**, **Meetings** and **Comments** – the comments switch also hides comments that exist ([Hide comments](/collaboration#hide-comments)).
+
+### Building blocks as cards {since=0.12.6}
+
+The features show as 20 cards in five groups ([The building blocks](/feature-assistant#the-building-blocks)). Each card has a picture, one sentence and its switch. **Documents**, **Databases** and **Tasks & reminders** are **always on** and have no switch. New switches:
+
+- **PDF annotation** – **Annotate** in the PDF viewer and the PDF side panel; PDFs that already have annotations stay editable.
+- **Calendar sync** – **Subscribe** and **Calendar sync** of calendar views. Needs **More views**.
+- **Time tracking** – the **Time** property type and **Time report**.
+- **Publishing & public links** – **Publish on the web** and **New link** when sharing.
+- **Marketplace & plugins** – templates from the marketplace and **Block extensions**.
+
+If you already have something of it, Flowplan asks first, such as "You have 3 decks – hide “Flashcards” anyway?". A block that needs the one you hide goes with it; switching a block on brings what it needs.
+
+Open a page of a hidden block – a whiteboard from a link, say – and it says **“Whiteboards” is hidden for you.** with **Turn on**. If the workspace switched a block off ([Workspace features](/workspace-appearance#workspace-features)), its card is greyed and locked with **Switched off in this workspace**.
+
+Hover over a card, or move the focus to it, and a short silent animation plays what the feature does; on phones and tablets, tap the picture, and tap again to stop it. With reduced motion (**Animations** or the system's setting) and in data saver mode, the picture stays still. The pictures show the German or English interface – the English one in other languages. {since=0.12.6}
 
 Hidden means: the feature is left out of **New page**, the "/" menu and the formatting toolbar, the quick search, the sidebar (such as **Study**), the home page widgets and **Add view**. With **AI**, every way into the AI goes. **What exists stays:** pages, records and views of that kind – also other people's – still show and open from links, the sidebar and the search, and permissions do not change. The choice applies to your account on all devices.
 
+**Feature assistant → Open assistant** asks a few questions and proposes a set, each feature with its reason; nothing changes until **Apply**. What off means for you, a workspace and the instance is in [Choosing features](/feature-assistant). {since=0.12.6}
+
 New accounts start with the choice admins set ([Features for new accounts](/administration#instance)); as long as you switch nothing, it says **Instance default** there. Once you have chosen yourself, **Default** goes back to it. Accounts that existed before see everything.
 
-If admins switched a feature off for the whole instance ([Features of this instance](/instance-features)), its switch is off and locked, with the notice **Switched off for this instance by the administration** – it is then not only hidden: existing pages of that kind open read-only. Your own choice is kept and applies again once the feature is switched on.
+If admins switched a feature off for the whole instance ([Features of this instance](/instance-features)), its switch is off and locked, with the notice **Switched off by the administration** – it is then not only hidden: existing pages of that kind open read-only. Your own choice is kept and applies again once the feature is switched on.

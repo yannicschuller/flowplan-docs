@@ -47,3 +47,13 @@ Fertige Link-Regeln für gängige Dienste findest du im [Flowplan Marketplace](h
 ## Druckvorlagen
 
 Unter **Einstellungen → Arbeitsbereich → Druckvorlagen** legen Eigentümerinnen und Eigentümer [Druckvorlagen](/print-and-pdf#druckvorlagen) für alle im Arbeitsbereich an – benannte Druckoptionen wie „Sauber für extern“ – und wählen mit dem Stern eine Standardvorlage. Mitglieder und Gäste wählen sie im Druckfenster, ändern können sie sie nicht.
+
+## Funktionen des Arbeitsbereichs {since=0.12.6}
+
+Unter **Einstellungen → Arbeitsbereich → Funktionen** schalten Eigentümerinnen und Eigentümer Bausteine für den ganzen Arbeitsbereich aus – mit denselben Karten wie in den eigenen [Einstellungen](/settings#bausteine-als-karten). Ausgeschaltet kann niemand in diesem Arbeitsbereich mehr etwas davon anlegen:
+
+- **Für alle Mitglieder ausgeblendet:** Die Einstiege fehlen in **Neue Seite**, im „/“-Menü, bei **Ansicht hinzufügen** und an den übrigen Stellen. In den eigenen Einstellungen ist die Karte ausgegraut und gesperrt, mit **In diesem Arbeitsbereich ausgeschaltet**.
+- **Der Server lehnt es ab:** Neue Seiten, Ansichten, Eigenschaften, Kommentare, öffentliche Links und anderes Neue antworten mit 403 und „… in diesem Arbeitsbereich ausgeschaltet“ – auch über die API und MCP. Bei **KI** ist die KI in diesem Arbeitsbereich aus.
+- **Vorhandenes bleibt lesbar und bearbeitbar:** Ein Whiteboard von vorher öffnet sich wie immer, mit dem Hinweis **„Whiteboards“ ist in diesem Arbeitsbereich ausgeschaltet.**
+
+Braucht ein Baustein einen anderen, geht er mit aus (**Weitere Ansichten** nimmt **Kalender-Abgleich** mit). Gibt es im Arbeitsbereich schon etwas davon, fragt Flowplan vorher nach, etwa „Dieser Arbeitsbereich hat 2 Whiteboards – „Whiteboards“ trotzdem ausschalten?“. Mitglieder sehen die Karten nur zum Lesen und darunter, wer sie zuletzt geändert hat; jede Person kann darüber hinaus für sich selbst ausblenden. Was die Administration für die ganze Instanz ausgeschaltet hat ([Funktionen dieser Instanz](/instance-features)), ist auch hier ausgegraut. Wie die drei Ebenen – Instanz, Arbeitsbereich und du – zusammenspielen, steht in [Funktionen auswählen](/feature-assistant#drei-ebenen).

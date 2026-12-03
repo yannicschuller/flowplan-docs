@@ -21,7 +21,7 @@ Beim ersten Anmelden legt Flowplan einen privaten Arbeitsbereich mit Beispielsei
 
 ## Die Einführung
 
-Nach dem Anlegen eines Kontos führt Flowplan einmal kurz durch das Wichtigste: Sprache und Erscheinungsbild, für Admins die Einrichtung der Instanz, auf Wunsch der Umzug aus deinem bisherigen Werkzeug, erste Seiten, Benachrichtigungen und Offline auf diesem Gerät. Jeder Schritt lässt sich überspringen, und danach hilft die Liste **Erste Schritte** in der Seitenleiste weiter. Die Schritte im Einzelnen stehen unter [Einführung und Einstellungen](/settings#die-einfuehrung). {since=0.9.7}
+Nach dem Anlegen eines Kontos führt Flowplan einmal kurz durch das Wichtigste: Sprache und Erscheinungsbild, für Admins die Einrichtung der Instanz, auf Wunsch der Umzug aus deinem bisherigen Werkzeug, erste Seiten, **Was brauchst du?** – welche Funktionen du siehst ([Funktionen auswählen](/feature-assistant)) {since=0.12.6} –, Benachrichtigungen und Offline auf diesem Gerät. Jeder Schritt lässt sich überspringen, und danach hilft die Liste **Erste Schritte** in der Seitenleiste weiter. Die Schritte im Einzelnen stehen unter [Einführung und Einstellungen](/settings#die-einfuehrung). {since=0.9.7}
 
 > [!TIP]
 > Du ziehst von Notion, AFFiNE, Obsidian, Evernote, Confluence oder Google Docs um? Das geht in der Einführung (Schritt **Woher kommst du?**) und jederzeit unter **Einstellungen → Import & Export**. Was mitkommt und wie du am besten vorgehst, steht unter [Umzug zu Flowplan](/migrate).

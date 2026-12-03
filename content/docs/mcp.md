@@ -100,6 +100,9 @@ Clients, die Streamable HTTP sprechen und eigene Kopfzeilen erlauben, nutzen die
 | `save_collection` | Neue Sammlung anlegen oder Name, Abfrage, Emoji und Teilen ändern | Schreiben |
 | `delete_collection` | Sammlung in den Papierkorb legen | Schreiben |
 | `set_flashcard_parameters` | Speichert deine FSRS-Parameter für einen Stapel, einen Teil davon oder alle Stapel, oder setzt sie zurück {since=0.11.0} | Schreiben |
+| `list_features` | Die [Funktionen](/feature-assistant) mit Gruppe, ob sie für dich an sind, wo eine aus ist (Instanz, Arbeitsbereich, du) und ob du sie ändern darfst {since=0.12.6} | Lesen |
+| `set_my_features` | Blendet Funktionen nur für dich aus oder ein, wie **Einstellungen → Funktionen** {since=0.12.6} | Schreiben |
+| `propose_instance_features` | Ein Vorschlag für die ganze Instanz als [Einrichtungslink](/feature-assistant#als-link-weitergeben) und Einstellungsdatei – ändert selbst nichts {since=0.12.6} | Lesen |
 
 Eigenschaften werden mit ihrem Namen (oder ihrer ID) angegeben. Datumswerte schreibst du als `JJJJ-MM-TT`, Auswahlen mit ihrem Namen, Personen mit E-Mail-Adresse oder Namen und Relationen als Liste von Datensatz-IDs. Text-Eigenschaften (außer dem Titel) sind formatierter Text: `get_database` kennzeichnet sie mit `markdown: true`, gelesen und geschrieben werden sie als Inline-Markdown (`**fett**`, `_kursiv_`, `~~durchgestrichen~~`, `` `Code` ``, `[Text](https://…)`, `\n`; siehe [Formatierter Text](/database-properties#formatierter-text)). `update_record` nimmt die `version` aus `get_record` entgegen: Hat jemand den Datensatz inzwischen geändert, wird die Änderung abgelehnt und nicht überschrieben.
 
@@ -122,6 +125,14 @@ Außerdem ist jede Seite als **Ressource** `flowplan://page/<ID>` abrufbar (dein
 Für [Workflows](/workflows) gibt es `list_workflows`, `get_workflow`, `get_workflow_catalog`, `list_workflow_runs`, `get_workflow_run` (lesen) und mit einem Schreib-Token `save_workflow_draft` (Graph-JSON in den Entwurf, auch als neue Workflow-Seite – mit Prüfergebnis), `test_workflow` (immer ein Probelauf {since=0.10.0}) und `run_workflow` (nur Workflows mit manuellem Auslöser). **Aktivieren und Freigaben entscheiden gibt es über MCP nicht** – das sind Entscheidungen einer Person über Rechte. Ein Assistent baut also Entwürfe, du prüfst und aktivierst sie in Flowplan.
 
 `test_workflow` läuft über MCP nur als **Probelauf ohne Verbindung nach außen**: keine E-Mail, keine Chat-Nachricht und keine HTTP-Anfrage – auch keine, die im Knoten für Probeläufe freigegeben ist. Einen echten Testlauf startest du selbst in Flowplan. So kann ein Assistent, den gelesener Text in die Irre geführt hat, keine Daten hinausschicken, indem er einen selbst geschriebenen Entwurf testet. {since=0.10.0}
+
+### Funktionen {since=0.12.6}
+
+`list_features` nennt jeden Baustein des [Funktionsassistenten](/feature-assistant) mit seiner Gruppe und ob er für dich an ist. Ist einer aus, sagt `offAt`, wo: `instance` (von der Administration für alle ausgeschaltet), `workspace` (von den Eigentümern des Arbeitsbereichs, nur mit `workspaceId`) oder `person` (von dir oder der Voreinstellung der Instanz ausgeblendet); `mayChange` sagt, ob `set_my_features` ihn für dich ändern kann.
+
+`set_my_features` blendet für dich aus (`hide`) oder ein (`show`) – mit denselben Regeln wie unter **Einstellungen → Funktionen**: Ausblenden nimmt mit, was den Baustein braucht, Einblenden bringt mit, was er braucht. Was für die Instanz oder den Arbeitsbereich ausgeschaltet ist, lässt sich nicht einblenden – das wird abgelehnt. Hast du von einem ausgeblendeten Baustein schon etwas, nennt die Antwort es unter `warnings`; es bleibt erhalten. `useDefault` kehrt zur Voreinstellung der Instanz zurück.
+
+`propose_instance_features` ändert nichts an der Instanz – auch nicht mit dem Token einer Admin-Person. Es liefert einen [Einrichtungslink](/feature-assistant#als-link-weitergeben), eine kurze Zusammenfassung und dieselbe Einstellungsdatei: eine Admin-Person öffnet den Link angemeldet im Browser, prüft den Vorschlag und übernimmt ihn dort. Deshalb steht das Werkzeug auch Lese-Tokens zur Verfügung.
 
 ## Rechte
 
