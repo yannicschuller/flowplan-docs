@@ -64,11 +64,24 @@ Was ein Chip übernimmt, verschwindet aus dem Titel. Ein **×** am Chip lässt d
 | Schlagwort | `#kunde` | Option einer Mehrfachauswahl (zuerst „Tags“), wenn es sie gibt |
 | Person | `@anna` | Personen-Eigenschaft (zuerst „Zuständig“) – Vorname, Name ohne Leerzeichen oder E-Mail-Name, wenn genau eine Person passt |
 | Priorität | `!hoch`, `!dringend`, `!niedrig` · `!high`, `!urgent`, `!low` · `!haute`, `!basse` · `!1`–`!4`, `!!!`, `!!` | Option einer Auswahl „Priorität“ (oder mit Prioritäts-Optionen) |
+| Verknüpfter Eintrag | `>094 - Højkant`, `>Højkant`, `>Projekt: 094 - Højkant` | ein Eintrag einer Relation, den du lesen darfst {since=0.12.6} |
 
 - Fällig wird die erste Datums-Eigenschaft (zuerst eine namens „Fällig“, „Due“, „Échéance“ …). Eine Uhrzeit gilt in der Zeitzone deines Computers, auch wenn der Eintrag erst später aus der Warteschlange gesendet wird.
 - `#27` ist eine Nummer, kein Schlagwort; `name@example.org` bleibt eine E-Mail-Adresse; ein Ausrufezeichen am Satzende bleibt eines.
 - Ohne Verbindung zeigt das Fenster keine Chips; die Kürzel werden beim Senden ausgewertet – mit dem Tag und der Zeitzone des Erfassens.
 - Die Kürzel liest der Server (eine Stelle für alle Apps). Ältere Server ohne diese Funktion nehmen nur Text in den Eingang – das Fenster sagt das.
+
+### Einträge verknüpfen mit >
+
+**>** und ein Titel verknüpfen einen Eintrag der Datenbank, auf die eine Relation des Ziels zeigt: „Drehtag morgen >094 - Højkant“ setzt das Projekt „094 - Højkant“. Flowplan nimmt den längsten Titel nach dem **>**, Groß- und Kleinschreibung und Akzente zählen nicht (`>hojkant`); ohne gleichen Titel reicht ein eindeutiger Anfang oder Teil (`>Højkant`). Bei mehreren Relationen nennst du eine mit Doppelpunkt: `>Projekt: 094 - Højkant`. Passt kein Eintrag oder passen mehrere, bleibt der Text stehen. Es zählen nur Einträge, die du lesen darfst. {since=0.12.6}
+
+Passen mehrere, bietet der Chip sie an: Ein Klick nimmt den getippten Text heraus und setzt den Eintrag.
+
+## Jede Eigenschaft setzen
+
+Neben den Chips listet **+ Eigenschaft** die Eigenschaften der Ziel-Datenbank, die du setzen darfst – Relation, Auswahl, Mehrfachauswahl, Person, Datum, Zahl, Kontrollkästchen, Text, Link, E-Mail, Telefon –, jede mit einer kleinen Auswahl: Optionen und Personen tippen und filtern, die Einträge einer Relation nach Titel suchen oder ein Feld ausfüllen und **Übernehmen**. Der Wert wird ein Chip; **×** entfernt ihn. Wechselst du das Ziel, fallen die Werte weg. ++Esc++ geht zurück, dann schließt es.
+
+Angeboten werden nur Eigenschaften, die du sehen und ändern darfst – nie der Titel, berechnete oder KI-Eigenschaften und Dateien –, und nur Einträge, die du lesen darfst. Der Server prüft jeden Wert beim Speichern noch einmal mit deinen Rechten; was er nicht übernimmt, nennt die Meldung nach dem Speichern, gespeichert wird die Erfassung trotzdem. {since=0.12.6}
 
 ## Zwischenablage und Links
 
@@ -144,4 +157,4 @@ Wer die App schon vorher hatte und noch nie erfasst hat, sieht einmal unten link
 
 ## Voraussetzungen
 
-Die Desktop-App nach 1.2.0 und ein Flowplan-Server neuer als 0.7.0. Mit einem älteren Server nimmt das Fenster Text (und **Als Aufgabe für heute**) in den Eingang und sagt, dass Ziele, Kürzel, Links und Anhänge ein Update des Servers brauchen. Sprachnotizen als Text brauchen eine Transkription auf dem Server, der KI-Vorschlag eingeschaltete KI-Aktionen oder Apple Intelligence auf dem Mac.
+Die Desktop-App nach 1.2.0 und ein Flowplan-Server neuer als 0.7.0. Mit einem älteren Server nimmt das Fenster Text (und **Als Aufgabe für heute**) in den Eingang und sagt, dass Ziele, Kürzel, Links und Anhänge ein Update des Servers brauchen. Sprachnotizen als Text brauchen eine Transkription auf dem Server, der KI-Vorschlag eingeschaltete KI-Aktionen oder Apple Intelligence auf dem Mac. **>** für verknüpfte Einträge braucht Flowplan 0.12.6, **+ Eigenschaft** dazu die Desktop-App 1.3.20.
