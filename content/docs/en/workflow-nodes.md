@@ -97,6 +97,9 @@ This list is generated from Flowplan's node catalogue; `GET /api/workflows/catal
 | AI: Classify | `ai.classify` | Puts a text into one of the categories. | out, unclear | `category`, `categories`, `confidence` |
 | AI: Extract fields | `ai.extract` | Reads named values from a text. | out | `fields`, `missing` |
 | AI: Custom prompt | `ai.prompt` | A prompt of your own, answered as text or JSON. | out | `text`, `json` |
+| AI: Generate title | `ai.title` | Gives a page or record of an earlier step a short title from its content. | out | `title`, `changed`, `before` {since=0.12.6} |
+
+**AI: Generate title** names the record or page under **Title for**: the triggering record when **Record** is empty, or a record or page from a placeholder. The title comes from the content – a record's document, or its properties when it has no text (choose them under **Title from**). **Pattern** puts the title into fixed text: `…` is the generated part, `{Category}` the value of a property of the record. **At most characters** limits the whole title (default 80). **Replace the title**: **Only if empty or a default title** (the default) replaces an empty title, “Untitled” or a file name like “IMG_1234” – a real title stays; **Always** replaces any title. It writes as the person the workflow runs as. Example: a **Form answer** trigger and the pattern `[{Category}] …` give every answer a title like “[Question] Invoice address”. {since=0.12.6}
 
 ## HTTP
 

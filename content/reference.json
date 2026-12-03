@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@d3ee411e",
+  "source": "github.com/yannicschuller/flowplan@ab5e41f7",
   "slash": {
     "groups": {
       "recent": [
@@ -2134,6 +2134,18 @@
         "description": [
           "Eine eigene Anweisung, Antwort als Text oder JSON.",
           "A prompt of your own, answered as text or JSON."
+        ]
+      },
+      {
+        "type": "ai.title",
+        "category": "ai",
+        "name": [
+          "KI: Titel erzeugen",
+          "AI: Generate title"
+        ],
+        "description": [
+          "Gibt einer Seite oder einem Eintrag eines vorigen Schritts einen kurzen Titel aus dem Inhalt – auf Wunsch nach einem Muster wie „[{Kategorie}] …“ und nur, wenn der Titel leer oder ein Standardtitel ist.",
+          "Gives a page or record of an earlier step a short title from its content – following a pattern like “[{Category}] …” if you like, and only when the title is empty or a default one."
         ]
       },
       {

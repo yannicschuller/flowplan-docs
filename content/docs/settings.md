@@ -76,6 +76,28 @@ Welche Symbole unten stehen, wählst du selbst: unter **Einstellungen → Darste
 
 Ausgeblendetes bleibt über die [Schnellsuche](/search-and-notifications) erreichbar. Auf dem Telefon fehlt es auch unter **Mehr**, nur **Einstellungen** bleibt dort immer. Blendest du **Einstellungen** aus, steht der Eintrag im Menü des Arbeitsbereichs oben links. Was der Arbeitsbereich für alle ausblendet (Lernen, Graph), bleibt ausgeblendet.
 
+## Hilfe und Feedback {since=0.12.6}
+
+Das **?** unten in der Seitenleiste öffnet das Hilfe-Menü mit **Tastenkürzel**, **Dokumentation** und **Feedback**:
+
+- **Fehler melden** öffnet das Fehlerformular auf GitHub in einem neuen Tab, schon ausgefüllt mit Version, Browser, Betriebssystem und der Art der Seite, auf der du gerade bist (etwa „database (board view)“) – nichts Persönliches, kein Titel, keine Adresse deiner Instanz. Für das Issue brauchst du ein GitHub-Konto.
+- **Idee vorschlagen** öffnet das Formular für Funktionswünsche mit der Version.
+- **Im Discord fragen** führt zum Flowplan-Discord.
+
+Auf dem Telefon stehen die drei unter **Mehr**, in der Schnellsuche (++⌘/Strg K++) als Befehle. Admins können Feedback auf ein [Formular der eigenen Instanz](#feedback-geht-an) umleiten – dann öffnen **Fehler melden** und **Idee vorschlagen** dieses Formular, vorausgefüllt, und der Discord-Eintrag entfällt – oder die Einträge ausschalten. Die Links unter **Über Flowplan** bleiben immer.
+
+Nutzt du flowplan.org und etwas geht gerade nicht? Ob eine Störung oder Wartung läuft, zeigt die [Statusseite](https://status.flowplan.org). {since=0.9.8}
+
+### Feedback geht an
+
+Unter **Administration → Wartung & Hinweise** legen Admins fest, wohin **Fehler melden** und **Idee vorschlagen** führen {since=0.12.6}:
+
+- **Flowplan-Projekt (GitHub)** (Standard): die Formulare auf GitHub und der Discord.
+- **Formular dieser Instanz:** eine Formularansicht einer Datenbank, die du sehen kannst und deren Formular aktiviert ist ([Formulare](/forms)). Text- oder Auswahl-Eigenschaften namens **Version**, **Browser**, **Betriebssystem**/**OS**, **Bereich**/**Area** und **Art**/**Type** (Option „Fehler“ oder „Idee“) werden vorausgefüllt. Wer das Formular nicht ausfüllen darf – bei „Nur für Mitglieder“ alle außerhalb seines Arbeitsbereichs –, bekommt einen Hinweis statt einer Fehlerseite. Verschwindet das Formular (gelöscht, Ansicht entfernt, deaktiviert), sind die Einträge aus, und dieser Abschnitt sagt, warum.
+- **Aus:** keine Feedback-Einträge; die Links unter **Über Flowplan** bleiben.
+
+Die Einstellungsdatei enthält die Wahl, nicht das Formular.
+
 ## Funktionen ein- und ausblenden {since=0.11.0}
 
 Brauchst du etwas nicht, blendest du es unter **Einstellungen → Darstellung & Sprache → Funktionen** aus (Stufe Normal). Je Funktion gibt es einen Schalter: **Lernkarten**, **Whiteboards**, **Notizbücher**, **Journal**, **Dashboards**, **Workflows**, **draw.io**, **KI**, **Weitere Ansichten** (Board, Kalender, Zeitleiste, Galerie, Diagramm, Feed und Sprints – Tabelle und Liste bleiben immer), **Formulare**, **Besprechungen** und **Kommentare** – Kommentare blendet der Schalter auch aus, wo es sie schon gibt ([Kommentare ausblenden](/collaboration#kommentare-ausblenden)).

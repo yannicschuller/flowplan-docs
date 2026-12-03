@@ -122,6 +122,8 @@ Zustand, Nutzung und Ereignisse der Instanz – live: oben fünf Kennzahlen (**A
 
 **Hinweis für alle Personen** – ein Banner für alle, bis du ihn leerst – der **Wartungshinweis** mit Beginn und Ende, der nach dem Ende von selbst verschwindet, und **Banner zum Wegklicken**, die jede Person einmal sieht, bis sie sie schließt – etwa für die Apps oder euren Discord-Server ([Wartung & Hinweise](/monitoring#wartung-hinweise)).
 
+**Feedback geht an** {since=0.12.6}: GitHub (Standard), ein Formular dieser Instanz oder aus – siehe [Hilfe und Feedback](/settings#feedback-geht-an).
+
 ## Instanz
 
 Der Abschnitt **Instanz** steht in der Gruppe **Betrieb** (`/#settings/instance/general`).

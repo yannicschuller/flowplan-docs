@@ -76,6 +76,28 @@ You choose which symbols sit at the bottom: under **Settings → Appearance & la
 
 Hidden places stay reachable through the [quick search](/search-and-notifications). On a phone they are left out under **More** as well; only **Settings** always stays there. If you hide **Settings**, it shows in the workspace menu at the top left. What the workspace hides for everyone (Study, Graph) stays hidden.
 
+## Help and feedback {since=0.12.6}
+
+The **?** at the bottom of the sidebar opens the help menu with **Keyboard shortcuts**, **Documentation** and **Feedback**:
+
+- **Report a bug** opens the bug form on GitHub in a new tab, filled in with the version, browser, operating system and the kind of page you are on (e.g. “database (board view)”) – nothing personal, no title, no address of your instance. Filing the issue needs a GitHub account.
+- **Suggest an idea** opens the feature request form with the version.
+- **Ask in Discord** leads to the Flowplan Discord.
+
+On phones the three are under **More**, in the quick search (++⌘/Ctrl K++) they are commands. Admins can send feedback to a [form of their own instance](#feedback-goes-to) – **Report a bug** and **Suggest an idea** then open that form, prefilled, and the Discord entry is gone – or turn the entries off. The links under **About Flowplan** always stay.
+
+Using flowplan.org and something isn't working right now? The [status page](https://status.flowplan.org) shows whether there is a disruption or maintenance. {since=0.9.8}
+
+### Feedback goes to
+
+Under **Administration → Maintenance & notices** admins decide where **Report a bug** and **Suggest an idea** lead {since=0.12.6}:
+
+- **Flowplan project (GitHub)** (default): the forms on GitHub and the Discord.
+- **A form of this instance:** a form view of a database you can see whose form is enabled ([Forms](/forms)). Text or select properties named **Version**, **Browser**, **Betriebssystem**/**OS**, **Bereich**/**Area** and **Art**/**Type** (option “Bug” or “Idea”) are prefilled. Whoever may not fill in the form – for “Members only”, everyone outside its workspace – gets a notice instead of an error page. If the form disappears (deleted, view removed, disabled), the entries are off and this section says why.
+- **Off:** no Feedback entries; the links under **About Flowplan** stay.
+
+The settings file holds the choice, not the form.
+
 ## Show and hide features {since=0.11.0}
 
 If you don't need something, hide it under **Settings → Appearance & language → Features** (Normal level). There is a switch per feature: **Flashcards**, **Whiteboards**, **Notebooks**, **Journal**, **Dashboards**, **Workflows**, **draw.io**, **AI**, **More view types** (board, calendar, timeline, gallery, chart, feed and sprints – table and list always stay), **Forms**, **Meetings** and **Comments** – the comments switch also hides comments that exist ([Hide comments](/collaboration#hide-comments)).

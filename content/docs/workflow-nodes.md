@@ -97,6 +97,17 @@ Diese Liste wird aus dem Knotenkatalog von Flowplan erzeugt; die Einstellungen j
 | KI: Einordnen | `ai.classify` | Ordnet einen Text einer der Kategorien zu. | out, unclear | `category`, `categories`, `confidence` |
 | KI: Felder auslesen | `ai.extract` | Liest benannte Werte aus einem Text. | out | `fields`, `missing` |
 | KI: Eigene Anweisung | `ai.prompt` | Eine eigene Anweisung, Antwort als Text oder JSON. | out | `text`, `json` |
+| KI: Titel erzeugen | `ai.title` | Gibt einer Seite oder einem Eintrag eines vorigen Schritts einen kurzen Titel aus dem Inhalt. | out | `title`, `changed`, `before` {since=0.12.6} |
+
+**KI: Titel erzeugen** benennt den Eintrag oder die Seite unter **Titel für**: den auslösenden Eintrag, wenn **Eintrag** leer bleibt, oder einen Eintrag oder eine Seite aus einem Platzhalter. Der Titel entsteht aus dem Inhalt – bei einem Eintrag aus seinem Dokument, oder aus seinen Eigenschaften, wenn es keinen Text hat; unter **Titel aus** wählst du Eigenschaften. **Muster** setzt den Titel in festen Text: `…` ist der erzeugte Teil, `{Kategorie}` der Wert einer Eigenschaft des Eintrags – `[{Kategorie}] …` ergibt also „[Bug] Anmeldung schlägt nach dem Update fehl“. **Höchstens Zeichen** begrenzt den ganzen Titel (Standard 80); die Sprache ist die des Inhalts, außer du legst eine fest. **Titel ersetzen**: **Nur wenn leer oder ein Standardtitel** (Standard) ersetzt einen leeren Titel, „Ohne Titel“, den Standardnamen der Datenbank oder einen Dateinamen wie „Scan 2026-12-02.pdf“ oder „IMG_1234“ – ein echter Titel bleibt, und an die KI geht nichts; **Immer** ersetzt jeden Titel. Geschrieben wird mit den Rechten der Person, als die der Workflow läuft; gesperrte Seiten, für die KI gesperrte Seiten und verschlüsselte Bereiche werden abgelehnt. {since=0.12.6}
+
+### Beispiel: Einträge aus einem Formular automatisch benennen
+
+1. **Formularantwort** auf deine Datenbank als Auslöser.
+2. **KI: Titel erzeugen** mit **Titel für: Einen Eintrag** (**Eintrag** leer lassen) und dem Muster `[{Kategorie}] …`.
+3. Auf Wunsch **Wenn** `changed` wahr ist → **Person benachrichtigen** mit `{{…title}}`.
+
+Jede Antwort bekommt dann einen Titel wie „[Frage] Rechnungsadresse für die Bestellung im Oktober“ – außer, die Person hat selbst einen eingetragen. {since=0.12.6}
 
 ## HTTP
 

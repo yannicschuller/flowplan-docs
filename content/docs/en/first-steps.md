@@ -108,8 +108,6 @@ In a document, `/` opens the block menu: type `/h2`, `/todo` or `/table` and pre
 
 Questions, ideas or just saying hello: in the **[Flowplan Discord](https://discord.gg/bCEdB6MPrR)** users and admins help each other. Bugs and feature requests are best filed as [GitHub issues](https://github.com/yannicschuller/flowplan/issues), so nothing gets lost.
 
-Using flowplan.org and something isn't working right now? The [status page](https://status.flowplan.org) shows whether there is a disruption or maintenance. {since=0.9.8}
-
 ### About Flowplan
 
 **Account in the workspace menu:** a click on the workspace name at the top shows who is signed in (name and e-mail), the workspaces to switch to or create, in the app **Switch instance …**, and below them the theme (light/dark), **About Flowplan**, **What's new** and the legal notice and privacy policy if set up; **Sign out** is last. {since=0.12.0}
