@@ -20,7 +20,7 @@ This list is generated from Flowplan's node catalogue; `GET /api/workflows/catal
 | Form answer ⚡ | `trigger.form.submitted` | Someone submits a database's form. | out | `record`, `answers`, `respondent` |
 | Schedule | `trigger.schedule` | Daily, weekly or monthly at a time. | out | `slot` |
 | New page | `trigger.page.created` | A page is created. | out | `page`, `actor` |
-| Page changed | `trigger.page.changed` | A page's title or content changes (2 minutes after the last change). | out | `page`, `actor`, `changes` |
+| Page changed | `trigger.page.changed` | A page's title or content changes (titles after 10 seconds, content 2 minutes after the last change; adjustable). | out | `page`, `actor`, `changes` |
 | Page moved | `trigger.page.moved` | A page gets a new parent or space. | out | `page`, `from`, `to`, `actor` |
 | Tag added | `trigger.page.tagged` | A page gets a tag. | out | `page`, `tag`, `actor` |
 | New comment | `trigger.comment.created` | Someone comments on a page or record. | out | `comment`, `page`, `record`, `actor` |
@@ -29,6 +29,8 @@ This list is generated from Flowplan's node catalogue; `GET /api/workflows/catal
 | Inbound webhook | `trigger.webhook` | Another service calls the workflow’s address. | out | `body`, `query`, `headers`, `receivedAt` |
 | E-mail received | `trigger.mail.received` | An e-mail arrives at an address that goes to this workflow. | out | `mail`, `authenticated` |
 | New journal day | `trigger.journal.day` | A day’s page is created in a journal. | out | `day`, `date`, `journal` |
+
+**When “Page changed” fires**: the trigger waits until nothing has changed for a while and then runs once – not on every keystroke. When only the title changed, that is 10 seconds after the last change; as soon as the content changed too, 2 minutes (typing takes a while). Set it per trigger under **Wait after the last change**: **Right away** (after one quiet second), **10 s**, **1 min**, **2 min** or **5 min**. A trigger that watches titles only is not held back by typing in the text; one that watches both runs once per round of changes, with all of them in `changes`. {since=0.12.6}
 
 ## Logic
 

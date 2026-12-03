@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@4da73f6e",
+  "source": "github.com/yannicschuller/flowplan@aaab8367",
   "slash": {
     "groups": {
       "recent": [
@@ -1736,8 +1736,8 @@
           "Page changed"
         ],
         "description": [
-          "Titel oder Inhalt einer Seite ändert sich (2 Minuten nach der letzten Änderung).",
-          "A page's title or content changes (2 minutes after the last change)."
+          "Titel oder Inhalt einer Seite ändert sich (Titel nach 10 Sekunden, Inhalt 2 Minuten nach der letzten Änderung; einstellbar).",
+          "A page's title or content changes (titles after 10 seconds, content 2 minutes after the last change; adjustable)."
         ]
       },
       {

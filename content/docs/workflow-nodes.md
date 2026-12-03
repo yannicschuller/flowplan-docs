@@ -20,7 +20,7 @@ Diese Liste wird aus dem Knotenkatalog von Flowplan erzeugt; die Einstellungen j
 | Formularantwort ⚡ | `trigger.form.submitted` | Jemand schickt das Formular einer Datenbank ab. | out | `record`, `answers`, `respondent` |
 | Zeitplan | `trigger.schedule` | Täglich, wöchentlich oder monatlich zu einer Uhrzeit. | out | `slot` |
 | Neue Seite | `trigger.page.created` | Eine Seite wird angelegt. | out | `page`, `actor` |
-| Seite geändert | `trigger.page.changed` | Titel oder Inhalt einer Seite ändert sich (2 Minuten nach der letzten Änderung). | out | `page`, `actor`, `changes` |
+| Seite geändert | `trigger.page.changed` | Titel oder Inhalt einer Seite ändert sich (Titel nach 10 Sekunden, Inhalt 2 Minuten nach der letzten Änderung; einstellbar). | out | `page`, `actor`, `changes` |
 | Seite verschoben | `trigger.page.moved` | Eine Seite bekommt eine neue Elternseite oder einen neuen Bereich. | out | `page`, `from`, `to`, `actor` |
 | Tag hinzugefügt | `trigger.page.tagged` | Eine Seite bekommt einen Tag. | out | `page`, `tag`, `actor` |
 | Neuer Kommentar | `trigger.comment.created` | Jemand kommentiert eine Seite oder einen Eintrag. | out | `comment`, `page`, `record`, `actor` |
@@ -29,6 +29,8 @@ Diese Liste wird aus dem Knotenkatalog von Flowplan erzeugt; die Einstellungen j
 | Eingehender Webhook | `trigger.webhook` | Ein anderer Dienst ruft die Adresse des Workflows auf. | out | `body`, `query`, `headers`, `receivedAt` |
 | E-Mail empfangen | `trigger.mail.received` | Eine E-Mail kommt an einer Adresse an, die an diesen Workflow geht. | out | `mail`, `authenticated` |
 | Neuer Journaltag | `trigger.journal.day` | Die Seite eines Tages wird im Journal angelegt. | out | `day`, `date`, `journal` |
+
+**Wann „Seite geändert“ auslöst**: Der Auslöser wartet, bis eine Weile nichts mehr geändert wird, und läuft dann einmal – nicht bei jedem Tastendruck. Ändert sich nur der Titel, sind es 10 Sekunden nach der letzten Änderung; sobald auch der Inhalt geändert wurde, 2 Minuten (Tippen dauert). Unter **Warten nach der letzten Änderung** stellst du das je Auslöser ein: **Sofort** (nach einer Sekunde Ruhe), **10 Sek.**, **1 Min.**, **2 Min.** oder **5 Min.** Ein Auslöser, der nur auf Titel achtet, wird durch Tippen im Text nicht aufgehalten; einer, der auf beides achtet, läuft je Änderungsrunde nur einmal, mit allen Änderungen in `changes`. {since=0.12.6}
 
 ## Logik
 
