@@ -69,7 +69,7 @@ Month, week and day view by a date field.
 
 ### Sync both ways (CalDAV)
 
-In the same dialog, **Set up access** sets up sync with Apple Calendar, Thunderbird or DAVx⁵ (Android). Events you add, move, rename or delete there land in the database.
+In the same dialog, **Set up access** sets up sync with Apple Calendar, Thunderbird or DAVx⁵ (Android). Events you add, move, rename or delete there land in the database. {since=0.12.6} New events get the values the view's filters require (e.g. the assignee), here and with calendar sync.
 
 - **Credentials**: you get a server, a username and a password that is shown only once.
 - **Apple**: **Set up in Apple Calendar** (in the app, in Safari or on a Mac) downloads a configuration profile with the account – install it under Settings → **Profile Downloaded**. Several calendars at once: **Settings → Calendars & issues → Calendars on iPhone, iPad and Mac**. By hand: Add account → Other → CalDAV account, type “Manual”.
@@ -81,7 +81,7 @@ Google Calendar does not support CalDAV accounts; use the calendar sync with Goo
 
 ### Contacts as an address book (CardDAV)
 
-Contacts databases can be subscribed to like calendars – as an address book in Apple Contacts, Thunderbird or DAVx⁵, read-only, with the same kind of access (password shown only once) and a configuration profile for iPhone, iPad and Mac. See [Subscribe as an address book](/contacts#subscribe-as-an-address-book-carddav).
+Contacts databases can be subscribed to as a read-only address book in the same way – see [Subscribe as an address book](/contacts#subscribe-as-an-address-book-carddav).
 
 ### Sync with Google Calendar or Outlook
 
