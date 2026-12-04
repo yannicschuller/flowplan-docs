@@ -1,5 +1,5 @@
 ---
-keywords: Unterbereich, Unterbereiche, Ordner, Bereich im Bereich, Wiki, Wiki-Startseite, Übersichtsseite, angeheftet, eigene Rechte, Zugriff, Gruppen, Abteilung, Handbuch
+keywords: Unterbereich, Unterbereiche, Ordner, Bereich im Bereich, Wiki, Wiki-Startseite, Übersichtsseite, angeheftet, eigene Rechte, Zugriff, Gruppen, Abteilung, Handbuch, Karten, Cover, Symbol, Eigenschaften auf Karten
 ---
 
 # Unterbereiche
@@ -19,6 +19,11 @@ Unterbereiche gehen höchstens drei Ebenen tief: Bereich → Unterbereich → Un
 
 In der Seitenleiste steht ein Unterbereich als Ordner mit der Zahl seiner Seiten, darunter seine Seiten und Unterbereiche. Ein Schloss zeigt eigene Rechte. Der Pfeil klappt den Ordner auf und zu, ein Klick auf den Namen öffnet die Übersichtsseite. Öffnest du eine Seite in einem Unterbereich, klappen ihre Ordner auf, und der Pfad oben zeigt **Bereich / Unterbereich / Seite**.
 
+Gibst du einem Unterbereich unter **⋯ → Bereich bearbeiten …** ein Symbol oder eine Farbe, steht es überall statt des Ordners: in der Seitenleiste, im Tab, im Kopf seiner Übersichtsseite und auf den Karten, in der Liste und in der Wiki-Startseite des Bereichs darüber. {since=0.13.2}
+
+> [!TIP]
+> Ein Unterbereich in einem Unterbereich öffnet sich mit einem Klick auf seinen Namen als eigene Übersichtsseite. Wie einen Ordner auf- und zuklappen kannst du ihn in der Seitenleiste mit dem Pfeil davor – dann stehen seine Seiten und Unterbereiche direkt darunter.
+
 ## Wer was sieht {since=0.13.0}
 
 Unter **⋯ → Bereich bearbeiten …** am Unterbereich (oder dem Zahnrad auf seiner Übersichtsseite) steht **Wer hat Zugriff?**:
@@ -37,12 +42,22 @@ Die Rechte ändert, wer den Unterbereich verwaltet: Eigentümer des Arbeitsberei
 
 Ein Klick auf einen Unterbereich öffnet seine Übersicht. Wie sie aussieht, wählst du in den Einstellungen unter **Übersichtsseite**:
 
-- **Wiki-Startseite** (Standard): oben Name und Beschreibung, darunter die **angehefteten** Seiten, die Unterbereiche als Karten mit ihren ersten Seiten und „N Seiten →“, rechts **Zuletzt geändert** (auch aus Unterbereichen) und **Weitere Seiten**.
-- **Karten**: alle Seiten und Unterbereiche als Karten, gefiltert nach Dokumenten, Ordnern oder Datenbanken.
+- **Wiki-Startseite** (Standard): oben Name und Beschreibung, darunter die **angehefteten** Seiten, unter **Seiten** alle übrigen Seiten des Unterbereichs (mit angehefteten Seiten heißt der Abschnitt **Weitere Seiten**) {since=0.13.2}, unter **Unterbereiche** die Unterbereiche als Karten mit ihren ersten Seiten und „N Seiten →“, rechts **Zuletzt geändert** (auch aus Unterbereichen). Eine zuletzt geänderte Seite steht in beiden Listen. {since=0.13.2}
+- **Karten**: alle Seiten und Unterbereiche als Karten, gefiltert nach Dokumenten, Ordnern oder Datenbanken. Hat eine Seite ein Cover, zeigt ihre Karte es oben als Vorschaubild. {since=0.13.2}
 - **Liste**: eine Tabelle mit Titel, Art, Änderung, Erstellung und Unterseiten; ein Klick auf eine Spalte sortiert.
 - **Eigene Seite**: Eine Seite des Unterbereichs ist die Übersicht und öffnet sich direkt.
 
-Mit **Wiki-Startseite**, **Karten** und **Liste** oben auf der Übersicht wechselst du die Ansicht; wer im Unterbereich bearbeiten darf, ändert damit die Übersicht für alle. Seiten heftest du in der Liste oder unter **Weitere Seiten** mit der Stecknadel an.
+Mit **Wiki-Startseite**, **Karten** und **Liste** oben auf der Übersicht wechselst du die Ansicht; wer im Unterbereich bearbeiten darf, ändert damit die Übersicht für alle. Seiten heftest du in der Liste oder unter **Seiten** mit der Stecknadel an.
+
+## Was die Karten zeigen {since=0.13.2}
+
+In der Ansicht **Karten** wählst du unter **Auf den Karten**, was jede Karte auf einen Blick zeigt:
+
+- **Tags**: die [Tags](/page-tags) der Seite als farbige Chips (Standard: an).
+- **Datum**: **Zuletzt geändert** (Standard), **Erstellt** oder **Kein Datum**.
+- **Eigenschaften**: bis zu zwei [Eigenschaften](/page-tags) der Seiten. Eine Text-Eigenschaft steht als kurze Beschreibung unter dem Titel (höchstens zwei Zeilen), andere – etwa ein Datum oder eine Auswahl – als Zeile mit ihrem Namen.
+
+Die Wahl gilt für den Unterbereich und alle, die ihn sehen; ändern darf sie, wer im Unterbereich bearbeiten darf. Die Karten zeigen nur Werte von Seiten, die du lesen darfst.
 
 ## Löschen, wiederherstellen, duplizieren {since=0.13.0}
 
@@ -51,4 +66,4 @@ Mit **Wiki-Startseite**, **Karten** und **Liste** oben auf der Übersicht wechse
 - **Bereich duplizieren** kopiert die Unterbereiche mit, die du sehen darfst. Eigene Rechte werden nicht kopiert: Die Kopie eines Unterbereichs mit eigenen Rechten sieht zunächst nur du.
 
 > [!NOTE]
-> Über die API ist ein Unterbereich ein Bereich mit `parent_id`: `space.create` mit `parentId`, `space.move` verschiebt ihn, `space.overview` ändert Beschreibung, Übersicht und angeheftete Seiten. Tags und Eigenschaften eines Bereichs gelten nicht in seinen Unterbereichen – lege sie für den ganzen Arbeitsbereich an, wenn sie überall gebraucht werden.
+> Über die API ist ein Unterbereich ein Bereich mit `parent_id`: `space.create` mit `parentId`, `space.move` verschiebt ihn, `space.overview` ändert Beschreibung, Übersicht, angeheftete Seiten und mit `cards` {since=0.13.2}, was die Karten zeigen; `GET /api/space-cards` liefert die Werte der gewählten Eigenschaften. Tags und Eigenschaften eines Bereichs gelten nicht in seinen Unterbereichen – lege sie für den ganzen Arbeitsbereich an, wenn sie überall gebraucht werden.
