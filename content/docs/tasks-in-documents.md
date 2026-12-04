@@ -16,6 +16,8 @@ Eine Aufgabe (`/todo` oder `[]` + Leerzeichen) mit einer Erwähnung wie `@Anna` 
 
 **In der Liste verschieben:** {since=0.13.2} Auch in der **Liste** ziehst du eine Aufgabe oder einen Eintrag mit der Maus in eine andere Gruppe – an der Zeile oder am Griff `⋮⋮`, der beim Darüberfahren erscheint. Gerade leere Gruppen erscheinen beim Ziehen. Das Datum folgt den Regeln des Boards; innerhalb einer Gruppe ändert sich nichts (sie ist nach Datum sortiert), **Überfällig** und **Erledigt** nehmen nichts an. Mit der Tastatur und auf dem Handy nimmst du **Verschieben nach …** am Ende der Zeile.
 
+**Menü einer Aufgabe:** {since=0.13.2} Ein Rechtsklick auf eine Aufgabe in Liste oder Board (++Umschalt+F10++ mit der Tastatur, auf dem Handy lange drücken): Eine Aufgabe aus einem Dokument bietet die [Status](#status-einer-aufgabe) des Editors, ein Eintrag seine Status-Optionen. Dazu **Verschieben nach …**, **Öffnen** und **Aufgabe löschen** (samt Unteraufgaben) bzw. **In den Papierkorb** – beides mit **Rückgängig**. Mit Leserechten steht nur **Öffnen** da.
+
 **Suchen:** {since=0.13.2} **Suchen …** neben **Filter** zeigt in Liste und Board nur, was alle eingegebenen Wörter im Titel oder im Namen der Seite oder Datenbank hat – ohne Rücksicht auf Groß- und Kleinschreibung und Akzente („cafe“ findet „Café“). `/` springt ins Feld, `Esc` leert es; auf dem Handy öffnet es die Lupe. Die Suche gilt, solange Meine Aufgaben offen ist.
 
 **Schon offen?** {since=0.13.2} Beim Tippen in **Aufgabe hinzufügen …** zeigt eine Liste darunter bis zu fünf ähnliche offene Aufgaben. Ein Klick – oder `↓` und `Enter` – zeigt eine davon in der Liste; `Enter` ohne `↓` legt wie immer die neue an.
