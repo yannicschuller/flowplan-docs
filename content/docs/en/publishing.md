@@ -80,7 +80,7 @@ In the **Web** tab, **Appearance** folds open below the options. There you set t
 
 ## Custom domain
 
-When the administration switched it on (**Custom domains for publications**), a publication can also be shown under your domain, such as `docs.example.org`:
+When it is switched on under **Settings → Instance → Extensions & domains** (**Custom domains for publications**), a publication can also be shown under your domain, such as `docs.example.org`:
 
 ::: steps
 
