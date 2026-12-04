@@ -63,6 +63,6 @@ Many dependencies quickly tangle a plan. In the **timeline settings** you choose
 - **Summary bars:** a parent record shows a thin dark bar with points at both ends. It runs from the earliest start to the latest end of all records below it and follows them when they move – the record's own dates do not count for it. With **Show own dates as a baseline**, they show as a faint line below it when they differ.
 - **Expanding and collapsing** is briefly animated: sub-records slide out from under their record, the rows below move along, the arrows follow. For collapsed records, the arrows of their sub-records attach to the summary bar. If "reduce motion" is set on your system, it happens at once.
 - **Group by** sorts the records into groups by a property (select, checkbox, text, number …), each with its own summary bar – the lighter option for databases without a hierarchy. Groups can be collapsed as well.
-- **Colour by** fills the bars in the colour of an option of a select property (say level or status), legible in the light and the dark theme.
+- **Colour by** fills the bars in the colour of an option of a select property (say level or status), legible in the light and the dark theme. The bars take the same colour as the chips in the table and the board ([option colours](/database-properties#option-colours)), for a tag property the tag's colour. {since=0.13.2}
 
 The shared timeline shows arrows, hierarchy, groups and colours just the same – read-only. Readers can expand and collapse records; nothing is saved.
