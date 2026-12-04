@@ -54,9 +54,19 @@ For clients A, B and C you work on alone: one workspace, one private space "Clie
 
 ### Invite links for several people {since=0.9.8}
 
-**Settings → Members → Create invite link** makes one link for several people: choose the role (**Edit** or **View**, optionally **Join as a guest** – never owner), how long it is valid (**24 hours**, **7 days** or **30 days**) and, if you like, **At most this many joins**. Only owners create links. Whoever opens the link signs in or creates an account – even if sign-ups are otherwise closed – and joins the workspace with the link's role. Opening it again as a member changes nothing and counts no join.
+**Settings → Members → Create invite link** makes one link for several people: choose the role (**Edit** or **View**, optionally **Join as a guest** – never owner), how long it is valid (**24 hours**, **7 days** or **30 days**) and, if you like, **At most this many joins**. Only owners create links. Whoever opens the link signs in or creates an account – even if sign-ups are otherwise closed – and joins the workspace with the link's role. Opening it again as a member leaves the role as it is and counts no join.
 
 Under **Invite links**, the open links show with their joins (“1 of 5 joins”), expiry and creator; **Copy** copies a link again, **Revoke** ends it at once – people who already joined stay members. An expired, revoked or used-up link says so when opened. Anyone who has the link can join while it is valid, so share it only where it belongs. Administrators can switch invite links off for the whole instance ([Sign-up & access](/user-management#sign-in-sso)).
+
+### Invitations with groups {since=0.13.2}
+
+In **Create invite link** and **Invite member** you can pick one or more [groups](#groups) of the workspace under **Groups**. Whoever joins through the link or takes the invitation gets the role and is also added to these groups – with every permission the groups have. Someone who is a member already is added to the groups as well (for a link, while it is valid; no join is counted), and keeps their role.
+
+- The field shows only when the workspace has groups. Like the groups themselves, only owners choose them. Groups from SSO, SCIM or LDAP are not offered.
+- The lists under **Pending invitations** and **Invite links** show the groups (“Groups: Design, Support”).
+- A link's groups cannot be changed later – revoke it and create a new one. Inviting the same address by e-mail again replaces role and groups.
+- A group deleted meanwhile is left out quietly; the others still apply.
+- An owner never joins a group through an invitation where it would open private content they cannot see – the same as adding them by hand.
 
 Existing members can be turned into guests with **Make guest** and back with **Make member**.
 

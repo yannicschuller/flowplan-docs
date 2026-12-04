@@ -54,9 +54,19 @@ Für die Kunden A, B und C, an denen du allein arbeitest: ein Arbeitsbereich, ei
 
 ### Einladungslinks für mehrere Personen {since=0.9.8}
 
-**Einstellungen → Mitglieder → Einladungslink erstellen** macht einen Link für mehrere Personen: Du wählst die Rolle (**Bearbeiten** oder **Ansehen**, auf Wunsch **Als Gast beitreten** – nie Eigentümer), wie lange er gilt (**24 Stunden**, **7 Tage** oder **30 Tage**) und auf Wunsch **Höchstens so viele Beitritte**. Links erstellen nur Eigentümer. Wer den Link öffnet, meldet sich an oder legt ein Konto an – auch wenn die Registrierung sonst geschlossen ist – und tritt mit der Rolle des Links bei. Öffnet ein Mitglied ihn noch einmal, ändert sich nichts und es zählt kein Beitritt.
+**Einstellungen → Mitglieder → Einladungslink erstellen** macht einen Link für mehrere Personen: Du wählst die Rolle (**Bearbeiten** oder **Ansehen**, auf Wunsch **Als Gast beitreten** – nie Eigentümer), wie lange er gilt (**24 Stunden**, **7 Tage** oder **30 Tage**) und auf Wunsch **Höchstens so viele Beitritte**. Links erstellen nur Eigentümer. Wer den Link öffnet, meldet sich an oder legt ein Konto an – auch wenn die Registrierung sonst geschlossen ist – und tritt mit der Rolle des Links bei. Öffnet ein Mitglied ihn noch einmal, ändert sich an der Rolle nichts und es zählt kein Beitritt.
 
 Unter **Einladungslinks** stehen die offenen Links mit ihren Beitritten („1 von 5 Beitritten“), Ablauf und wer sie erstellt hat; **Kopieren** kopiert einen Link erneut, **Zurückziehen** beendet ihn sofort – wer schon beigetreten ist, bleibt Mitglied. Ein abgelaufener, zurückgezogener oder ausgeschöpfter Link sagt das beim Öffnen. Wer den Link hat, kann beitreten, solange er gilt – teile ihn also nur dort, wo er hingehört. Die Administration kann Einladungslinks für die ganze Instanz ausschalten ([Registrierung & Zugang](/user-management#anmeldung-sso)).
+
+### Einladungen mit Gruppen {since=0.13.2}
+
+Beim **Einladungslink erstellen** und beim **Mitglied einladen** wählst du unter **Gruppen** auf Wunsch eine oder mehrere [Gruppen](#gruppen) des Arbeitsbereichs. Wer über den Link beitritt oder die Einladung annimmt, bekommt die Rolle und kommt zusätzlich in diese Gruppen – mit allen Rechten, die die Gruppen haben. Ist die Person schon Mitglied, kommt sie ebenfalls in die Gruppen (beim Link, solange er gilt; es zählt kein Beitritt), ihre Rolle bleibt.
+
+- Das Feld erscheint nur, wenn der Arbeitsbereich Gruppen hat. Gruppen wählen können wie die Gruppen selbst nur Eigentümer. Gruppen aus SSO, SCIM oder LDAP stehen nicht zur Wahl.
+- Die Listen unter **Ausstehende Einladungen** und **Einladungslinks** zeigen die Gruppen („Gruppen: Design, Support“).
+- Die Gruppen eines Links lassen sich später nicht ändern – zieh ihn zurück und erstelle einen neuen. Eine Einladung per E-Mail an dieselbe Adresse ersetzt Rolle und Gruppen.
+- Wird eine Gruppe inzwischen gelöscht, fällt sie still weg; die anderen gelten weiter.
+- Ein Eigentümer kommt über eine Einladung nie in eine Gruppe, die ihm private Inhalte öffnen würde, die er nicht sieht – wie beim Hinzufügen von Hand.
 
 Bestehende Mitglieder lassen sich **Zum Gast machen** und umgekehrt **Zum Mitglied machen**.
 
