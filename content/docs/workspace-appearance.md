@@ -23,6 +23,8 @@ Hell oder dunkel wählt weiterhin jede Person selbst. Unter **Einstellungen → 
 
 **Eigene Schrift:** Unter **Einstellungen → Darstellung & Sprache → Schriftart** wählst du für dich eine andere Schrift für Menüs, Texte und Seiten – die Systemschrift oder eine der mitgelieferten Schriften, serifenlos oder mit Serifen. Große Überschriften, Code und Seiten in Serif oder Mono behalten ihre Schrift. **Standard** ist die Schrift des Arbeitsbereichs oder Flowplans eigene. Die Wahl gilt nur für dich, auf allen Geräten und in den Apps; andere, veröffentlichte Seiten und Formulare sehen weiter die Schrift des Arbeitsbereichs. {since=0.11.5}
 
+**Textgröße:** Unter **Einstellungen → Darstellung & Sprache → Textgröße** wählst du, wie groß du den Text von Seiten, Einträgen und Kommentaren liest: **Klein**, **Normal** (Standard), **Groß** oder **Sehr groß**. Überschriften, Code und Bildunterschriften wachsen mit, der Zeilenabstand passt sich an; Menüs, Seitenleiste und Symbolleisten bleiben, wie sie sind. Die Wahl gilt nur für dich, auf allen Geräten und in den Apps – Seiten, die du teilst oder veröffentlichst, sehen andere unverändert, und gedruckt wird in normaler Größe. {since=0.13.2}
+
 Eigenes CSS ist bewusst nicht möglich: Mit CSS ließen sich Inhalte unbemerkt nach außen schicken, und es würde bei Updates der App brechen.
 
 Das Aussehen und die hochgeladenen Schriften stecken im [Inhaltsarchiv](/import-export-versions#inhaltsarchiv) des Arbeitsbereichs. Beim Import übernimmt es ein Eigentümer in einen Arbeitsbereich, der noch Flowplans eigenes Aussehen hat; ein schon gewähltes Aussehen bleibt.
