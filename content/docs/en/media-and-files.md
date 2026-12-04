@@ -52,7 +52,7 @@ If you may edit the page a PDF belongs to, the PDF viewer shows **Annotate** (no
 - **Favourite pens**: the three pens next to the tools remember colour and width; change them while one is chosen and the favourite changes with it. They apply on this device.
 - **Shapes**: hold the pen still for a moment at the end of a stroke – a drawn line becomes straight, a rectangle, circle, triangle or diamond becomes the clean shape. Switch this off in the **Pen settings** (gear).
 - **Lasso**: draw around strokes and text to move them, resize them with the handle at the bottom right, recolour, copy (++⌘ C++, paste with ++⌘ V++ – also on another page), duplicate or delete them.
-- **Text** is placed with a tap on the page; a tap on existing text changes it. On the iPad, Scribble writes into it with the pen.
+- **Text** is placed with a tap on the page; a tap on existing text changes it. Drag the handle on its left to move the text box; the bottom right corner changes the text size (also with ++Tab++ and the arrow keys) – as in [notebooks](/notebook-tools#tools-favourite-pens-and-eraser). {since=0.13.1} On the iPad, Scribble writes into it with the pen.
 - **Draw with the pen only**: once you have written with the pen on a device, only the pen writes – fingers scroll and zoom, a resting hand leaves no marks. PDFs, whiteboards and images share the setting; switch it off in the **Pen settings**, then a finger writes too, and two fingers scroll and zoom.
 - **Apple Pencil**: the eraser end of a pen erases. In the iPad app, double-tap or squeeze switches to the eraser and back – as set in the iPad settings, or in the **Pen settings** always to the eraser, the last tool or nothing.
 
