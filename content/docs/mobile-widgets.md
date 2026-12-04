@@ -97,8 +97,8 @@ In den Einstellungen jedes Widgets:
 
 ### Akzentfarbe, „Nur Widgets“ und sofortige Aktualisierung {since=0.11.0}
 
-- **Akzentfarbe:** Die Instanz liefert zu jedem Widget die Akzentfarbe seines Arbeitsbereichs (*Einstellungen → Arbeitsbereich → Aussehen*), für hell und dunkel auf Lesbarkeit geprüft wie in der Web-App. Arbeitsbereiche ohne eigene Farbe und Personen, die Flowplans eigenes Aussehen gewählt haben, bekommen Flowplans Farben. Ältere Server liefern keine Akzentfarbe; die Widgets zeigen dann Flowplans Farben.
-- **„Nur Widgets“:** Unter *Einstellungen → Konto → Angemeldete Geräte* steht ein Profil, das in der App gerade nicht aktiv ist, als *Nur Widgets*; die Testbenachrichtigung schickt ihm nichts.
+- **Akzentfarbe:** Die Instanz liefert zu jedem Widget die Akzentfarbe seines Arbeitsbereichs (*Einstellungen → Arbeitsbereich → Erscheinungsbild*), für hell und dunkel auf Lesbarkeit geprüft wie in der Web-App. Arbeitsbereiche ohne eigene Farbe und Personen, die Flowplans eigenes Aussehen gewählt haben, bekommen Flowplans Farben. Ältere Server liefern keine Akzentfarbe; die Widgets zeigen dann Flowplans Farben.
+- **„Nur Widgets“:** Unter *Einstellungen → Konto & Sicherheit → Angemeldete Geräte* steht ein Profil, das in der App gerade nicht aktiv ist, als *Nur Widgets*; die Testbenachrichtigung schickt ihm nichts.
 
 #### Sofort aktuell auf dem iPhone
 

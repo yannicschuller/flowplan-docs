@@ -26,7 +26,7 @@ The import writes into properties; it does not fill a side that comes from the r
 
 ## Import from Anki {since=0.10.0}
 
-**Import from Anki** at the top of the [Study](/flashcards#all-decks-study) page – or under **Settings → Import & Export → Import** with the source **Anki (flashcards)** – turns Anki decks into flashcard databases:
+**Import from Anki** at the top of the [Study](/flashcards#all-decks-study) page – or under **Settings → Import & export → Import** with the source **Anki (flashcards)** – turns Anki decks into flashcard databases:
 
 1. In Anki, export an **Anki Deck Package (.apkg)** via **File → Export …**, or the whole collection (**.colpkg**). Flowplan reads the old and the new format (Anki 2.1.50 and later), with or without “Support older Anki versions”.
 2. Choose the file and the target space. The preview shows the decks with their sub-decks, the number of notes, cards and media files, and notes on what changes. {since=0.11.0} If the package has sub-decks, choose under **Sub-decks** what they become: **Into the property “Deck”** (the default) or **As databases of their own**.

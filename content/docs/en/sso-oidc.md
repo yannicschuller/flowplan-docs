@@ -91,7 +91,7 @@ Good to know:
 
 - A connected account with e-mail and password keeps its name, picture and admin right; SSO group mappings still do not change its memberships.
 - With `OIDC_LINKED_SSO_ONLY=true`, connected accounts sign in through SSO only – a password or passkey sign-in then gets a clear note to choose "Sign in with SSO". Passkeys and the app stay for confirming steps.
-- Connecting, disconnecting, refused connections, removing the password and merges are recorded in the security log (**Settings → Instance → Security**).
+- Connecting, disconnecting, refused connections, removing the password and merges are recorded in the security log (**Settings → Instance → Threats & incidents**).
 - LDAP accounts stay linked by their DN; they can connect SSO the same way (proof with the directory password). The LDAP link itself cannot be disconnected.
 - When connecting, Flowplan asks the provider with `prompt=login`, so an account still signed in there is not connected by accident.
 - With `OIDC_ALLOWED_GROUP`, only SSO identities in that group can be connected – as for signing in.
@@ -134,7 +134,7 @@ If a portal in front of Flowplan already signs people in – YunoHost's SSO (SSO
 - **Sign-in page:** `AUTH_PROXY_LOGIN_URL` adds a button such as **Sign in with YunoHost** (name from `AUTH_PROXY_NAME`). `AUTH_PROXY_ONLY=true` hides password, passkeys and sign-up; `FLOWPLAN_LOCAL_LOGIN=false` also turns password sign-in off on the server.
 - **Admins and groups:** with `AUTH_PROXY_GROUPS_HEADER`, `OIDC_ADMIN_GROUP` and the [SSO group mappings](#map-sso-groups-to-workspaces) work as with OIDC; without groups (YunoHost), `AUTH_PROXY_ADMIN_USERS` names the admins. The second factor is the portal's business, as with SSO.
 
-**Settings → Instance → Sign-in & SSO** shows the settings read-only; trusted proxies beyond this machine are warned about there and under **Settings → Instance → Security**.
+**Settings → Instance → Sign-in & SSO** shows the settings read-only; trusted proxies beyond this machine are warned about there and under **Settings → Instance → Threats & incidents**.
 
 ### Variables
 

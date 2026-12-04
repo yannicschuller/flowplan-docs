@@ -91,7 +91,7 @@ Gut zu wissen:
 
 - Ein verbundenes Konto mit E-Mail und Passwort behält seinen Namen, sein Bild und sein Admin-Recht; SSO-Gruppenzuordnungen ändern seine Mitgliedschaften wie bisher nicht.
 - Mit `OIDC_LINKED_SSO_ONLY=true` melden sich verbundene Konten nur noch über SSO an – mit Passwort oder Passkey kommt dann ein klarer Hinweis, „Mit SSO anmelden“ zu wählen. Passkeys und die App bleiben zum Bestätigen.
-- Verbinden, Trennen, abgelehnte Verbindungen, das Entfernen des Passworts und Zusammenführungen stehen im Sicherheitsprotokoll (**Einstellungen → Instanz → Sicherheit**).
+- Verbinden, Trennen, abgelehnte Verbindungen, das Entfernen des Passworts und Zusammenführungen stehen im Sicherheitsprotokoll (**Einstellungen → Instanz → Angriffe & Vorfälle**).
 - LDAP-Konten bleiben über ihren DN verknüpft; sie können SSO genauso verbinden (Nachweis mit dem Verzeichnispasswort). Das LDAP-Konto selbst lässt sich nicht trennen.
 - Beim Verbinden fragt Flowplan den Anbieter mit `prompt=login`, damit nicht versehentlich ein anderes, dort noch angemeldetes Konto verbunden wird.
 - Mit `OIDC_ALLOWED_GROUP` lassen sich nur SSO-Konten dieser Gruppe verbinden – wie bei der Anmeldung.
@@ -134,7 +134,7 @@ Meldet schon ein Portal vor Flowplan die Personen an – das SSO von YunoHost (S
 - **Anmeldeseite:** `AUTH_PROXY_LOGIN_URL` ergänzt einen Knopf wie **Mit YunoHost anmelden** (Name aus `AUTH_PROXY_NAME`). `AUTH_PROXY_ONLY=true` blendet Passwort, Passkeys und Registrieren aus; `FLOWPLAN_LOCAL_LOGIN=false` schaltet die Anmeldung mit Passwort auch auf dem Server ab.
 - **Admins und Gruppen:** Mit `AUTH_PROXY_GROUPS_HEADER` wirken `OIDC_ADMIN_GROUP` und die [SSO-Gruppen-Zuordnungen](#sso-gruppen-arbeitsbereichen-zuordnen) wie bei OIDC; ohne Gruppen (YunoHost) nennt `AUTH_PROXY_ADMIN_USERS` die Admins. Den zweiten Faktor fragt das Portal ab, wie bei SSO.
 
-Unter **Einstellungen → Instanz → Anmeldung & SSO** siehst du die Einstellungen nur zum Lesen; vertraut Flowplan Proxys außerhalb dieses Rechners, warnen sie und **Einstellungen → Instanz → Sicherheit**.
+Unter **Einstellungen → Instanz → Anmeldung & SSO** siehst du die Einstellungen nur zum Lesen; vertraut Flowplan Proxys außerhalb dieses Rechners, warnen sie und **Einstellungen → Instanz → Angriffe & Vorfälle**.
 
 ### Variablen
 

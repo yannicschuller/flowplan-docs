@@ -98,7 +98,7 @@ In the settings of every widget:
 ### Accent colour, "Widgets only" and instant updates {since=0.11.0}
 
 - **Accent colour:** the instance sends every widget the accent colour of its workspace (*Settings → Workspace → Appearance*), checked for legibility in light and dark mode like the web app. Workspaces without their own colour, and people who chose Flowplan's own look, get Flowplan's colours. Older servers send no accent colour; the widgets then use Flowplan's colours.
-- **"Widgets only":** under *Settings → Account → Signed-in devices*, a profile that is not active in the app right now shows as *Widgets only*; the test notification sends it nothing.
+- **"Widgets only":** under *Settings → Account & security → Signed-in devices*, a profile that is not active in the app right now shows as *Widgets only*; the test notification sends it nothing.
 
 #### Instant updates on iPhone
 
