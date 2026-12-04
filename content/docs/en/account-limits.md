@@ -99,6 +99,7 @@ Each entry under `plans` is a [directory group](#limits-per-group) named by `gro
 - `aiActions` – the same limit in actions per period, as in older files, converted into the quotas' unit: `tokensPerAction` (default 5,000 tokens) or `costPerAction` (default 0.02 in the prices' currency). With both, `aiTokens` applies for tokens and `aiActions` for cost – **Check** says so. `aiAfter` – "Afterwards": `"off"` (AI off), `"haiku"`, `"sonnet"`, `"opus"` (the instance's model of that family) or a model ID of the instance. `aiAfterTokens` – how many tokens per period may go with that model afterwards ([at most … for afterwards](/ai-quotas)); `null` = unlimited, only with `"unit": "tokens"`. {since=0.11.3} Add-ons only get an AI rule with `aiTokens` or `aiActions` above 0.
 - `aiModels` – the group's [AI model](/ai-quotas): `"haiku"` or `"sonnet"` (the model of that family), `"all"` (the most capable – Opus, else Sonnet, else Haiku; from 0.11.6 “Up to Opus – your choice”: members may also pick the smaller ones); or exactly one model with `aiModel`. If the instance knows none, that is an error listing the allowed models.
 - `aiDefault` – only beside `"aiModels": "all"`: what members start with until they choose themselves – `"smallest"` or `"largest"`. Left out, the current setting stays (new rules: `"largest"`). {since=0.11.6}
+- `transcribeMinutes`, `transcribeMaxMinutes`, `transcribeLive` – the group's [transcription minutes](#transcription-minutes): minutes per calendar month (0 = unlimited), the longest recording in minutes (0 = unlimited; above 120 it is capped at 120 with a note) and live transcription (`true`/`false`, also as the strings `"true"`/`"false"` the billing service writes). `publicMinAgeDays` and `publicDaily` – the [public-sharing](#public-sharing) limits (days of waiting, 0 = none; new public links per day, 0 = unlimited). Add-ons get them only when they give them. {since=0.13.1}
 
 Under `flowplan`: `defaults` (storage per person, largest file, own workspaces), `moreLimitsUrl` (the [link for more storage or AI](#storage-as-an-add-on)), `aiQuota` with `period` (`day`, `week`, `month` – the default –, `year`), `unit` (`tokens` or `cost`; another unit clears the numbers of the other rules), `defaultTokens` or `defaultActions` (like `aiTokens` and `aiActions`) and `defaultAfter` with `defaultAfterTokens` (the default per person) and the whole instance's ceiling: `instanceCapUsd` (cost in USD), `instanceCap` (cost in the prices' currency) or `instanceCapTokens`. `groups` lists further groups with the same fields – also a workspace group as `"workspaceGroup": { "workspace": "…", "group": "…" }`.
 
@@ -113,7 +114,10 @@ Under `flowplan`: `defaults` (storage per person, largest file, own workspaces),
       "uploadMb": 1024,
       "aiTokens": 5000000,
       "aiModels": "sonnet",
-      "aiAfter": "haiku"
+      "aiAfter": "haiku",
+      "transcribeMinutes": 600,
+      "transcribeMaxMinutes": 120,
+      "transcribeLive": true
     },
     {
       "group": "Flowplan Pro",
@@ -124,7 +128,10 @@ Under `flowplan`: `defaults` (storage per person, largest file, own workspaces),
       "aiTokens": 25000000,
       "aiModels": "all",
       "aiAfter": "haiku",
-      "aiAfterTokens": 20000000
+      "aiAfterTokens": 20000000,
+      "transcribeMinutes": 1800,
+      "transcribeMaxMinutes": 120,
+      "transcribeLive": true
     },
     {
       "group": "Flowplan +50 GB",

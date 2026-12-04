@@ -99,6 +99,7 @@ Jeder Eintrag unter `plans` ist eine [Verzeichnisgruppe](#grenzen-pro-gruppe) mi
 - `aiActions` – dieselbe Grenze in Aktionen je Zeitraum, wie in älteren Dateien, umgerechnet in die Einheit der Kontingente: `tokensPerAction` (Standard 5.000 Tokens) oder `costPerAction` (Standard 0,02 in der Währung der Preise). Stehen beide da, gilt bei Tokens `aiTokens` und bei Kosten `aiActions` – **Prüfen** nennt das. `aiAfter` – „Danach“: `"off"` (KI aus), `"haiku"`, `"sonnet"`, `"opus"` (das Modell dieser Familie, das die Instanz kennt) oder eine Modell-ID der Instanz. `aiAfterTokens` – wie viele Tokens je Zeitraum danach mit diesem Modell gehen ([höchstens … für danach](/ai-quotas)); `null` = unbegrenzt, nur mit `"unit": "tokens"`. {since=0.11.3} Add-ons bekommen nur mit `aiTokens` oder `aiActions` über 0 eine KI-Regel.
 - `aiModels` – das [KI-Modell](/ai-quotas) der Gruppe: `"haiku"` oder `"sonnet"` (das Modell dieser Familie), `"all"` (das leistungsfähigste – Opus, sonst Sonnet, sonst Haiku; ab 0.11.6 „Bis Opus – frei wählbar“: die Mitglieder können auch die kleineren wählen); oder genau ein Modell mit `aiModel`. Kennt die Instanz keins, ist das ein Fehler mit der Liste der erlaubten Modelle.
 - `aiDefault` – nur neben `"aiModels": "all"`: womit die Mitglieder starten, bis sie selbst wählen – `"smallest"` oder `"largest"`. Fehlt es, bleibt die bisherige Einstellung (neu: `"largest"`). {since=0.11.6}
+- `transcribeMinutes`, `transcribeMaxMinutes`, `transcribeLive` – die [Transkriptionsminuten](#transkriptionsminuten) der Gruppe: Minuten je Kalendermonat (0 = unbegrenzt), die längste Aufnahme in Minuten (0 = unbegrenzt; über 120 wird mit Hinweis auf 120 begrenzt) und Live-Transkription (`true`/`false`, auch als Text `"true"`/`"false"`, wie ihn der Abrechnungsdienst schreibt). `publicMinAgeDays` und `publicDaily` – die Grenzen fürs [öffentliche Teilen](#oeffentlich-teilen) (Tage Wartezeit, 0 = keine; neue öffentliche Links je Tag, 0 = unbegrenzt). Add-ons bekommen sie nur, wenn sie sie angeben. {since=0.13.1}
 
 Unter `flowplan`: `defaults` (Speicher je Person, größte Datei, eigene Arbeitsbereiche), `moreLimitsUrl` (der [Link für mehr Speicher oder KI](#speicher-als-add-on)), `aiQuota` mit `period` (`day`, `week`, `month` – Standard –, `year`), `unit` (`tokens` oder `cost`; eine andere Einheit leert die Zahlen der übrigen Regeln), `defaultTokens` oder `defaultActions` (wie `aiTokens` und `aiActions`) und `defaultAfter` mit `defaultAfterTokens` (der Standard je Person) und der Grenze der ganzen Instanz: `instanceCapUsd` (Kosten in USD), `instanceCap` (Kosten in der Währung der Preise) oder `instanceCapTokens`. Unter `groups` stehen weitere Gruppen mit denselben Feldern – auch eine Gruppe eines Arbeitsbereichs als `"workspaceGroup": { "workspace": "…", "group": "…" }`.
 
@@ -113,7 +114,10 @@ Unter `flowplan`: `defaults` (Speicher je Person, größte Datei, eigene Arbeits
       "uploadMb": 1024,
       "aiTokens": 5000000,
       "aiModels": "sonnet",
-      "aiAfter": "haiku"
+      "aiAfter": "haiku",
+      "transcribeMinutes": 600,
+      "transcribeMaxMinutes": 120,
+      "transcribeLive": true
     },
     {
       "group": "Flowplan Pro",
@@ -124,7 +128,10 @@ Unter `flowplan`: `defaults` (Speicher je Person, größte Datei, eigene Arbeits
       "aiTokens": 25000000,
       "aiModels": "all",
       "aiAfter": "haiku",
-      "aiAfterTokens": 20000000
+      "aiAfterTokens": 20000000,
+      "transcribeMinutes": 1800,
+      "transcribeMaxMinutes": 120,
+      "transcribeLive": true
     },
     {
       "group": "Flowplan +50 GB",
