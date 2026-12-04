@@ -14,7 +14,7 @@ Sur une instance toute neuve, vous créez le premier compte – il administre l�
 
 Lors de votre première connexion, Flowplan crée un espace de travail privé avec des pages d’exemple. Avec l’authentification unique (SSO), votre nom, votre adresse e-mail et – si elle existe – votre photo de profil viennent du fournisseur de connexion.
 
-**Langue :** Flowplan suit la langue de votre navigateur. Sous **Paramètres → Apparence et langue → Langue**, vous choisissez l’allemand, l’anglais, l’anglais (US), le français, le chinois ou le russe – le choix vaut alors sur tous vos appareils, y compris pour les e-mails et les notifications push. L’interface de Flowplan est entièrement traduite en français ; la documentation, elle, est pour l’instant en anglais, à part cette page.
+**Langue :** Flowplan suit la langue de votre navigateur. Sous **Paramètres → Apparence et langue → Langue**, vous choisissez l’allemand, l’anglais, l’anglais (US), le français, le polonais, le portugais, le chinois ou le russe – le choix vaut alors sur tous vos appareils, y compris pour les e-mails et les notifications push. L’interface de Flowplan est entièrement traduite en français ; la documentation, elle, est pour l’instant en anglais, à part cette page.
 
 ## L’introduction
 
