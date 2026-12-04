@@ -19,6 +19,8 @@ It lists every endpoint an API token may call: workspace and pages, search, file
 
 Uploaded images have a placeholder: the answer of `POST /api/upload` names, under `placeholder`, the size the image is shown in (`w`, `h`) and a [ThumbHash](https://evanw.github.io/thumbhash/) (`hash`, base64) – a blurred preview in about 25 bytes. `GET /api/files/placeholders?ids=…` returns the same for up to 100 files and profile pictures (`avatar:<user ID>`), but only for files you may download; anything else is left out of the answer. For older files the placeholder is computed on the first request. Files of encrypted spaces never have one – the server cannot see their content.
 
+Files too large for one request behind a proxy's body limit (Cloudflare: 100 MB) go in parts {since=0.13.2}: `POST /api/uploads` with name, size and the target (`purpose: "upload"` with the form fields of `POST /api/upload`, or `purpose: "import"`) checks the limits before anything is sent and answers with an id and the part size (50 MB). Each part follows with `PUT /api/uploads/{id}?offset=…` as the raw body; `GET /api/uploads/{id}` says how much has arrived, to resume after a dropped connection; `POST /api/uploads/{id}/complete` answers like `POST /api/upload` (for an import: an `upload` id for `/api/import/source` or `/api/import/zip`). Unfinished uploads are removed after 6 hours, `DELETE` cancels one; at most three are open per person.
+
 The document is built from the code: where the server validates input with `zod` (properties and views of a database, the actions, export options), the same schemas are used; the rest is described from the routes in `lib/openapi.ts`. A test keeps them together – every route under `app/api`, every action of `command()` and the SDKs.
 
 ## Clients
