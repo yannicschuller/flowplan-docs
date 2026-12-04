@@ -82,6 +82,18 @@ Your own document templates can contain [placeholders](#placeholders) too – li
 
 The same rules as for record templates apply: values appear as plain text, empty properties give empty text, unknown placeholders stay as written. The values are only filled in on creation – if a property changes later, the text stays as it is.
 
+### Property values when creating {since=0.13.2}
+
+If the chosen template carries [properties](/page-tags#tags-and-properties), the **New page** dialog shows a **Property values** section below the template: every property of the template in its order, with the field that fits – text, number, date, select and multi-select (with their options), checkbox, URL, email, phone and person (the members). This works too when you switch templates with **tap to choose another one**.
+
+- Each field already holds the template's value. Leave it as it is and the page gets that value; empty it and the property stays empty. All fields are optional.
+- What you enter becomes the new page's property value – before the placeholders are filled, so `{{Customer}}` in the text becomes the customer you enter here.
+- Automatic properties (created/edited at, by) are not listed; Flowplan sets them itself.
+- An invalid value (say text in a number) is refused, and no page is created.
+- With many properties (more than about eight) the section scrolls inside the dialog. Encrypted spaces don't have it – their pages have no properties.
+
+Through the [API](/openapi), `page.create` takes the values in the `properties` field (by property ID or name), and `template.properties` lists a template's properties. Without `properties` everything stays as before.
+
 **Page templates and record templates:** page templates (documents, databases) create whole pages – saved with **Page actions → Save as template**, used from **New page**. Record templates belong to a database and fill new records (see below); you change them with **Edit** in the database.
 
 ## Record templates

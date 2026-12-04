@@ -82,6 +82,18 @@ Auch eine eigene Dokumentvorlage kann [Platzhalter](#platzhalter) enthalten – 
 
 Es gelten dieselben Regeln wie bei Datensatzvorlagen: Werte erscheinen als reiner Text, leere Eigenschaften ergeben leeren Text, unbekannte Platzhalter bleiben stehen. Die Werte werden nur beim Erstellen eingesetzt – ändert sich später eine Eigenschaft, bleibt der Text, wie er ist.
 
+### Eigenschaftswerte beim Erstellen {since=0.13.2}
+
+Bringt die gewählte Vorlage [Eigenschaften](/page-tags#tags-und-eigenschaften) mit, zeigt der Dialog **Neue Seite** unter der Vorlage den Abschnitt **Eigenschaftswerte**: jede Eigenschaft der Vorlage in ihrer Reihenfolge, mit dem passenden Feld – Text, Zahl, Datum, Auswahl und Mehrfachauswahl (mit ihren Optionen), Kontrollkästchen, URL, E-Mail, Telefon und Person (die Mitglieder). Das gilt auch, wenn du die Vorlage über **tippe, um eine andere zu wählen** wechselst.
+
+- In jedem Feld steht schon der Wert der Vorlage. Lässt du es, wie es ist, bekommt die Seite diesen Wert; leerst du es, bleibt die Eigenschaft leer. Alle Felder sind freiwillig.
+- Was du einträgst, wird der Eigenschaftswert der neuen Seite – und zwar bevor die Platzhalter eingesetzt werden: `{{Kunde}}` im Text wird also zu dem Kunden, den du hier eingibst.
+- Automatische Eigenschaften (erstellt/bearbeitet am, von) sind nicht dabei; sie setzt Flowplan selbst.
+- Ein ungültiger Wert (etwa Text in einer Zahl) wird abgelehnt, und es entsteht keine Seite.
+- Bei vielen Eigenschaften (mehr als etwa acht) scrollt der Abschnitt im Dialog. In verschlüsselten Bereichen gibt es ihn nicht – deren Seiten haben keine Eigenschaften.
+
+Über die [API](/openapi) nimmt `page.create` die Werte im Feld `properties` (nach Eigenschafts-ID oder Name), `template.properties` nennt die Eigenschaften einer Vorlage. Ohne `properties` bleibt alles wie bisher.
+
 **Seitenvorlagen und Datensatzvorlagen:** Seitenvorlagen (Dokumente, Datenbanken) erstellen ganze Seiten – gespeichert über **Seitenaktionen → Als Vorlage speichern**, verwendet bei **Neue Seite**. Datensatzvorlagen gehören zu einer Datenbank und füllen neue Einträge (siehe unten); geändert werden sie mit **Bearbeiten** in der Datenbank.
 
 ## Datensatzvorlagen
