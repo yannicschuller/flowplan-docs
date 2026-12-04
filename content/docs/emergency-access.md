@@ -16,7 +16,7 @@ Unter **Einstellungen → Konto & Sicherheit → Notfallzugriff** trägst du bis
 - **Nicht enthalten:** Teambereiche, Inhalte, die du nur über einen Arbeitsbereich siehst (dafür braucht die Person eine eigene Mitgliedschaft), mit dir geteilte private Bereiche anderer und Journale mit PIN.
 - **Verschlüsselte Bereiche** sind enthalten, wenn die Person die Verschlüsselung eingerichtet hat: Dein Browser gibt die Schlüssel beim nächsten Entsperren für sie frei, der Server sieht sie nie im Klartext. Endet der Zugriff, bekommen diese Bereiche beim nächsten Besuch einen neuen Schlüssel.
 - Du beendest einen Zugriff oder entfernst eine Vertrauensperson jederzeit; jeder Schritt steht im Aktivitätsprotokoll und bei den Sicherheitsereignissen, ein Export meldet sich zusätzlich bei dir.
-- Admins schalten die Funktion unter **Einstellungen → Instanz → Anmeldung & SSO → Notfallzugriff** aus (oder mit `FLOWPLAN_EMERGENCY_ACCESS=off`); freigegebene Zugriffe ruhen dann.
+- Admins schalten die Funktion unter **Einstellungen → Instanz → Anmeldung & SSO → Notfallzugriff erlauben** aus (oder mit `FLOWPLAN_EMERGENCY_ACCESS=off`); freigegebene Zugriffe ruhen dann.
 
 ## Nachricht bei Inaktivität {since=0.9.6}
 

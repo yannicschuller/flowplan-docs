@@ -28,7 +28,7 @@ Soll eine Datei nicht in eine bestehende Seite, sondern für sich in einen Berei
 - **In den Medien** fragt **Hochladen …** nach dem Bereich und, wenn du willst, nach der Seite, unter der die neuen Seiten liegen sollen.
 - **Mehrere Dateien** laden nacheinander hoch. Unten links zeigt ein kleines Fenster jede Datei mit Fortschritt und **×** zum Abbrechen; ist eine Seite angelegt, öffnet das Pfeil-Symbol daneben sie. Lehnt der Server eine Datei ab (zu groß, Speicherplatz voll), steht der Grund dort, und die übrigen laden weiter.
 
-Es gelten dieselben Grenzen wie bei jedem Hochladen: die maximale Dateigröße, der Speicherplatz und deine Rechte – Seiten anlegen kann, wer im Bereich bearbeiten darf. Das Hochladen als Seiten braucht eine Verbindung zum Server. In [verschlüsselten Bereichen](/encrypted-spaces) gibt es es nicht; dort ziehst du Dateien in eine Seite. Aus den Apps für iPhone, iPad und Android geht es über das Teilen, siehe [Teilen aus anderen Apps](/mobile-capture#teilen-aus-anderen-apps).
+Es gelten dieselben Grenzen wie bei jedem Hochladen: die maximale Dateigröße, der Speicherplatz und deine Rechte – Seiten anlegen kann, wer im Bereich bearbeiten darf. Das Hochladen als Seiten braucht eine Verbindung zum Server. In [verschlüsselten Bereichen](/encrypted-spaces) gibt es das nicht; dort ziehst du Dateien in eine Seite. Aus den Apps für iPhone, iPad und Android geht es über das Teilen, siehe [Teilen aus anderen Apps](/mobile-capture#teilen-aus-anderen-apps).
 
 ### Medien löschen
 

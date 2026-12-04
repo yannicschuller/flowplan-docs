@@ -16,7 +16,7 @@ Under **Settings → Account & security → Emergency access** you name up to fi
 - **Not included:** team spaces, content you only see through a workspace (the person needs their own membership for that), other people's private spaces shared with you, and journals with a PIN.
 - **Encrypted spaces** are included once the person has set up encryption: your browser seals the keys for them the next time you unlock, and the server never sees them in plaintext. When the access ends, those spaces get a new key at your next visit.
 - You can end an access or remove a trusted contact at any time; every step is in the activity log and the security events, and an export also notifies you.
-- Admins switch the feature off under **Settings → Instance → Sign-in & SSO → Emergency access** (or with `FLOWPLAN_EMERGENCY_ACCESS=off`); granted access is suspended then.
+- Admins switch the feature off under **Settings → Instance → Sign-in & SSO → Allow emergency access** (or with `FLOWPLAN_EMERGENCY_ACCESS=off`); granted access is suspended then.
 
 ## Inactivity message {since=0.9.6}
 
