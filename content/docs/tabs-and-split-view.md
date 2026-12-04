@@ -1,10 +1,10 @@
 ---
-keywords: Tabs, geteilte Ansicht, nebeneinander, Verlauf, mittlere Maustaste, Split View
+keywords: Tabs, geteilte Ansicht, nebeneinander, Verlauf, mittlere Maustaste, Split View, in der Mitte öffnen, daneben öffnen, ganz öffnen
 ---
 
 # Tabs und geteilte Ansicht
 
-Mehrere Seiten offen halten: in Tabs über der Seite und in zwei Ansichten nebeneinander.
+Mehrere Seiten offen halten: in Tabs über der Seite, in zwei Ansichten nebeneinander und in einem Fenster in der Mitte.
 
 ## Tabs {since=0.9.6}
 
@@ -37,6 +37,18 @@ Die **Trennlinie** zwischen beiden Hälften lässt sich mit der Maus ziehen; mit
 Eine Seite aus dem Seitenbaum in ein Dokument der anderen Hälfte zu ziehen, fügt dort einen **Link** auf sie ein; markierter Text und Blöcke lassen sich zwischen den beiden Dokumenten ziehen (dabei wird kopiert).
 
 Die aktive Seite der rechten Ansicht steht in der Adresse (`?split=…`): Neu laden und Lesezeichen behalten die geteilte Ansicht. In Fenstern bis 1024 Pixel Breite und auf dem Smartphone gibt es sie nicht – dort öffnen dieselben Wege die Seite ganz normal.
+
+## In der Mitte öffnen {since=0.13.2}
+
+Um schnell etwas nachzulesen oder zu ändern und danach zur Seite zurückzukehren, an der du arbeitest, öffnest du eine Seite **in der Mitte**: Sie erscheint als großes Fenster über der aktuellen Seite. Rechtsklick auf eine Seite in der Übersicht eines Unterbereichs (Wiki, Karten oder Liste) → **In der Mitte öffnen**; im selben Menü stehen **Daneben öffnen** (die geteilte Ansicht) und **Ganz öffnen**. Auch das Kontextmenü im Seitenbaum hat **In der Mitte öffnen**, und das Menü eines Datenbankeintrags bietet alle drei Wege an (daneben heißt dort die [Seitenleiste](/databases)).
+
+- Bearbeite wie gewohnt – Änderungen werden gespeichert wie auf der Seite selbst.
+- **Ganz öffnen** (die Pfeile oben rechts) wechselt zur Seite; **Daneben öffnen** holt sie in die geteilte Ansicht.
+- <kbd>Esc</kbd>, **×** oder ein Klick neben das Fenster schließt es; der Fokus kehrt dorthin zurück, wo du warst.
+- Die Adresse behält das Fenster (`?center=…`), nach dem Neuladen ist es wieder da. Ein Link, dem du darin folgst, öffnet ganz.
+- Auf dem Handy füllt das Fenster den Bildschirm.
+
+**Einstellungen → Darstellung & Sprache → Seiten öffnen** legt fest, wie ein einfacher Klick in Übersichten, Datenbankansichten und Suchergebnissen öffnet: **Ganz** (die Voreinstellung), **In der Mitte** oder **Daneben**. Bei **Ganz** öffnen Einträge so, wie ihre Ansicht es festlegt; bei **In der Mitte** oder **Daneben** gilt deine Wahl für jede Datenbank. Der Seitenbaum in der Seitenleiste öffnet Seiten immer ganz, und <kbd>⌘</kbd>/<kbd>Strg</kbd>-Klick öffnet weiter einen neuen Tab. Deine Wahl gilt auf allen deinen Geräten.
 
 > [!NOTE]
 > <kbd>⌘</kbd>/<kbd>Strg</kbd>-Klick öffnet jetzt einen neuen Tab statt der geteilten Ansicht; für die geteilte Ansicht nimm <kbd>⌘</kbd> <kbd>⇧</kbd>-Klick. {since=0.9.6} Eine Mehrfachauswahl im Seitenbaum beginnt mit <kbd>⇧</kbd>-Klick oder dem Häkchen-Symbol am Bereich; danach fügt auch <kbd>⌘</kbd>/<kbd>Strg</kbd>-Klick weitere Seiten hinzu.

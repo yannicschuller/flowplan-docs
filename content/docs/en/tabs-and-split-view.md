@@ -1,10 +1,10 @@
 ---
-keywords: tabs, split view, side by side, history, middle mouse button
+keywords: tabs, split view, side by side, history, middle mouse button, open centred, open beside, open full, peek
 ---
 
 # Tabs and split view
 
-Keep several pages open: in tabs above the page and in two views side by side.
+Keep several pages open: in tabs above the page, in two views side by side and in a window in the middle.
 
 ## Tabs {since=0.9.6}
 
@@ -37,6 +37,18 @@ Drag the **divider** between the halves with the mouse; with the keyboard, tab t
 Dragging a page from the page tree into a document in the other half inserts a **link** to it there; selected text and blocks can be dragged between the two documents (they are copied).
 
 The active page of the right view is part of the address (`?split=…`): reloading and bookmarks keep the split view. Windows up to 1024 pixels wide and phones do not have it – there, the same ways open the page as usual.
+
+## Open in the middle {since=0.13.2}
+
+To read or change something quickly and then go back to the page you are working on, open a page **in the middle**: it appears as a large window over the current page. Right-click a page in a sub-space's overview (wiki, cards or list) → **Open centred**; the same menu has **Open beside** (the split view) and **Open full**. The right-click menu of the page tree has **Open centred** too, and a database record's menu offers all three ways (beside means the [side peek](/databases)).
+
+- Edit as usual – changes save as on the page itself.
+- **Open full** (the arrows at the top right) goes to the page; **Open beside** moves it into the split view.
+- <kbd>Esc</kbd>, **×** or a click beside the window closes it; the focus goes back to where you were.
+- The address keeps it (`?center=…`), so a reload shows it again. A link you follow inside it opens full.
+- On phones the window fills the screen.
+
+**Settings → Appearance & language → Open pages** chooses how a plain click in overviews, database views and search results opens: **Full** (the default), **Centred** or **Beside**. With **Full**, records open as their view says; with **Centred** or **Beside** your choice applies to every database. The page tree in the sidebar always opens pages full, and <kbd>⌘</kbd>/<kbd>Ctrl</kbd>-click still opens a new tab. Your choice applies on all your devices.
 
 > [!NOTE]
 > <kbd>⌘</kbd>/<kbd>Ctrl</kbd>-click now opens a new tab instead of the split view; use <kbd>⌘</kbd> <kbd>⇧</kbd>-click for the split view. {since=0.9.6} A multiple selection in the page tree starts with <kbd>⇧</kbd>-click or the tick icon of the space; after that, <kbd>⌘</kbd>/<kbd>Ctrl</kbd>-click adds more pages too.
