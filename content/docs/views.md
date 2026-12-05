@@ -45,6 +45,7 @@ Die Kanban-Ansicht gruppiert Karten in Spalten, etwa nach Status, Auswahl, Perso
 - **Neu** am Fuß einer Spalte legt einen Eintrag direkt in dieser Gruppe an.
 - Spalten umsortieren, ausblenden oder einklappen; „Ohne Gruppe“ sammelt Einträge ohne Wert und erscheint nur, wenn es solche gibt – oder während du eine Karte ziehst, damit du sie dort ablegen und so die Gruppe entfernen kannst. {since=0.11.6}
 - **Gruppe hinzufügen** rechts neben den Spalten legt einen eigenen Status an, etwa „Warten auf Kunde“: Er wird als neue Option der gruppierenden Auswahl-Eigenschaft gespeichert und erscheint sofort als eigene Spalte.
+- Ohne Auswahl-Eigenschaft legt **Gruppe hinzufügen** eine Eigenschaft „Status“ mit deiner Gruppe als erster Option an und gruppiert das Board danach; die Einträge bleiben in „Ohne Gruppe“. Ein Hinweis über dem Board öffnet **Gruppieren nach**. {since=0.13.3}
 - **Spalten und Swimlanes:** Der Chip **Gruppieren** in der Werkzeugleiste öffnet **Gruppieren nach**: **Automatisch** – die Voreinstellung – nimmt die erste Auswahl-Eigenschaft, oder du wählst eine beliebige Eigenschaft. Ist eine Eigenschaft gewählt, teilt **Swimlanes nach** das Board nach einer zweiten in Zeilen (**Keine Swimlanes** entfernt sie); darunter folgen **Leere Gruppen ausblenden** und **Gruppen sortieren**.
 - Karten zeigen jede unter **Ansicht → Eigenschaften und Spalten** angehakte Eigenschaft, die einen Wert hat, in dieser Reihenfolge; leere Eigenschaften fallen weg, das Datum steht unten auf der Karte. Mit mehr Eigenschaften wird die Karte höher.
 - Bei Mehrfachauswahl und Relationen kann eine Karte in mehreren Spalten erscheinen; Verschieben ersetzt nur die jeweilige Zuordnung.
@@ -130,6 +131,8 @@ Karten mit Vorschaubild und allen angehakten Eigenschaften, die einen Wert haben
 ## Liste
 
 Kompakte Zeilen mit Titel und bis zu drei ausgefüllten Eigenschaften, gut für lange Sammlungen.
+
+Ziehe den rechten Rand der Titel, um ihre Breite festzulegen: Die Eigenschaften folgen dann direkt dahinter statt am rechten Rand. Die Breite gilt für die Ansicht; ein Doppelklick auf den Rand stellt wieder automatisch ein. Auf dem Handy bleiben Titel und Eigenschaften untereinander. {since=0.13.3}
 
 ## Feed
 

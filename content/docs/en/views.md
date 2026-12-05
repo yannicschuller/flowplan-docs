@@ -45,6 +45,7 @@ The kanban view groups cards into columns, for example by status, select, person
 - **New** at the foot of a column creates a record right in that group.
 - Reorder, hide or collapse columns; "No group" collects records without a value and only appears when there are such records – or while you drag a card, so you can drop it there to clear its group. {since=0.11.6}
 - **Add group** to the right of the columns creates your own status, such as "Waiting for customer": it is saved as a new option of the grouping select property and appears right away as a column of its own.
+- Without a select property, **Add group** creates a "Status" property with your group as its option and groups the board by it; records stay in "No group". {since=0.13.3}
 - **Columns and swimlanes:** the **Group** chip in the toolbar opens **Group by**: **Automatic** – the default – takes the first select property, or pick any property. Once a property is picked, **Swimlanes by** splits the board into rows by a second one (**No swimlanes** removes them); **Hide empty groups** and **Sort groups** follow below.
 - Cards show every property ticked under **View → Properties and columns** that has a value, in that order; empty properties are left out, and the date sits at the bottom of the card. With more properties the card grows taller.
 - With multi-select and relations, a card can appear in several columns; moving it only replaces the respective assignment.
@@ -130,6 +131,8 @@ Cards with a preview image and every ticked property that has a value (as on the
 ## List
 
 Compact rows with the title and up to three filled-in properties, good for long collections.
+
+Drag the titles' right edge to set their width, so the properties follow right after them; double-click it for automatic. {since=0.13.3}
 
 ## Feed
 
