@@ -108,7 +108,7 @@ export function SiteHeader({ locale, prefix, marketplace, search }: { locale: Lo
         <HeaderMenus />
         <nav className={s.siteNav} aria-label={t("Flowplan-Website", "Flowplan website")}>
           <Menu label={t("Produkt", "Product")} items={product} />
-          <a href={`${web}#self-host`}>{t("Selbst hosten", "Self-hosting")}</a>
+          <a href={`${web}#self-host`}>{t("Selbst hosten", "Self-host")}</a>
           <Menu
             label={t("Ressourcen", "Resources")}
             items={resources}
