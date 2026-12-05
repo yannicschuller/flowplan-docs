@@ -1,10 +1,10 @@
 ---
-keywords: Tabs, geteilte Ansicht, nebeneinander, Verlauf, mittlere Maustaste, Split View, in der Mitte öffnen, daneben öffnen, ganz öffnen
+keywords: Tabs, geteilte Ansicht, nebeneinander, untereinander, horizontal teilen, Verlauf, mittlere Maustaste, Split View, in der Mitte öffnen, daneben öffnen, ganz öffnen
 ---
 
 # Tabs und geteilte Ansicht
 
-Mehrere Seiten offen halten: in Tabs über der Seite, in zwei Ansichten nebeneinander und in einem Fenster in der Mitte.
+Mehrere Seiten offen halten: in Tabs über der Seite, in zwei Ansichten nebeneinander oder untereinander und in einem Fenster in der Mitte.
 
 ## Tabs {since=0.9.6}
 
@@ -16,27 +16,35 @@ Am Computer und Tablet öffnest du Seiten in **Tabs** – wie in einem Code-Edit
 - **Anheften** {since=0.11.3}: Rechtsklick auf einen Tab → **Anheften**. Angeheftete Tabs stehen links, zeigen nur ihr Symbol und lassen sich nicht versehentlich schließen: ++⌥ W++, ++⌘ W++, die mittlere Maustaste und **Andere Tabs schließen** lassen sie stehen. Schließen geht über **Tab schließen** im Menü, **Lösen** macht sie wieder normal. Ein angehefteter Tab behält seine Seite {since=0.11.5}: Klickst du darin auf einen Link, legst mit `/Seite` eine Unterseite an, öffnest eine Seite über Suche, Seitenbaum oder einen Eintrag oder gehst zurück/vor, öffnet sich das Ziel in einem neuen Tab rechts neben den angehefteten.
 - **Tab-Gruppen** {since=0.11.3}: Rechtsklick auf einen Tab → **Zu neuer Gruppe hinzufügen** (Namen gleich eintippen), **Zu Gruppe hinzufügen** oder **Aus Gruppe entfernen**. Die Gruppe erscheint als farbiges Etikett vor ihren Tabs; ein Klick klappt sie ein oder aus (eingeklappt mit der Anzahl der Tabs, der aktive Tab bleibt sichtbar). Rechtsklick auf das Etikett: Umbenennen (auch <kbd>F2</kbd>), Farbe, Ein-/Ausklappen, Gruppe nach links/rechts verschieben, Gruppierung aufheben, Gruppe schließen. Ziehst du einen Tab zwischen zwei Tabs einer Gruppe, kommt er hinein; ziehst du ihn heraus, verlässt er sie. Gruppen gelten je Ansicht; angeheftete Tabs gehören zu keiner Gruppe.
 - **Wechseln:** Klick oder ++⌘ ⌥ Bild↓++/++⌘ ⌥ Bild↑++; in der Desktop-App auch ++⌃ Tab++ und ++⌘ 1++ … ++⌘ 9++. Alle Kürzel stehen unter [Tastenkürzel](/keyboard-shortcuts#tabs).
-- **Rechtsklick auf einen Tab:** in die andere Ansicht verschieben, dort noch einmal öffnen, Tab schließen, andere Tabs schließen, Ansicht schließen.
+- **Rechtsklick auf einen Tab:** in die andere Ansicht verschieben, dort noch einmal öffnen, Tab schließen, andere Tabs schließen, die Ansichten untereinander oder nebeneinander anzeigen {since=0.13.2}, Ansicht schließen.
 - **Verlauf:** Jeder Tab hat seinen eigenen Verlauf. Die Pfeile oben links und ++⌘ [++/++⌘ ]++ gehen durch den Verlauf des aktiven Tabs der Ansicht, in der du gerade bist; Zurück und Vorwärts des Browsers durch den der linken Ansicht. Die Adresse zeigt den aktiven Tab der linken Ansicht.
 - **Merken:** Dein Gerät merkt sich Tabs und Ansichten pro Arbeitsbereich und stellt sie nach dem Neuladen wieder her; ein neues Fenster mit der Startadresse übernimmt sie, ein Link auf eine bestimmte Seite beginnt mit einem Tab. Seiten, die inzwischen im Papierkorb liegen oder für dich nicht mehr lesbar sind, fallen weg.
 - Auf dem Smartphone gibt es keine Tabs – dort bleibt alles wie gewohnt.
 
 ## Geteilte Ansicht
 
-Zwei Ansichten nebeneinander – etwa Notizen links und die Aufgaben-Datenbank rechts –, jede mit eigenen [Tabs](#tabs). Eine Seite öffnet sich in der anderen Ansicht mit:
+Zwei Ansichten nebeneinander – etwa Notizen links und die Aufgaben-Datenbank rechts – oder untereinander {since=0.13.2}, jede mit eigenen [Tabs](#tabs). Eine Seite öffnet sich in der anderen Ansicht mit:
 
 - **In geteilter Ansicht öffnen** im Rechtsklick-Menü einer Seite im Seitenbaum,
 - <kbd>⌘</kbd> <kbd>⇧</kbd>-Klick (Windows/Linux: <kbd>Strg</kbd> <kbd>⇧</kbd>-Klick) auf eine Seite im Seitenbaum, unter Favoriten oder auf einen Seitenlink im Text {since=0.9.6},
-- Ziehen einer Seite aus dem Seitenbaum oder eines Tabs an den **rechten Fensterrand** (dort erscheint eine Ablagefläche),
+- Ziehen einer Seite aus dem Seitenbaum oder eines Tabs an den **rechten Fensterrand** (dort erscheint eine Ablagefläche) – oder an den **unteren Rand**, dann öffnet sie sich darunter {since=0.13.2},
 - ++⌘ ⌥ S++ oder **Seite daneben öffnen …** im Menü `…`: Die Schnellsuche öffnet die gewählte Seite rechts.
 
-Jede Ansicht hat ihre eigene Tableiste. Tabs lassen sich zwischen den Ansichten ziehen; schließt du den letzten Tab einer Ansicht, schließt sich die Ansicht. Dieselbe Seite darf in beiden Ansichten offen sein. Startseite, Posteingang, Meine Aufgaben, Einstellungen und ähnliche Bereiche zeigt nur die linke Ansicht – rechts erscheint dafür **In der linken Ansicht öffnen**. {since=0.9.6} Dokumente lassen sich in beiden Hälften bearbeiten, Datenbanken, Whiteboards und Dashboards funktionieren wie gewohnt.
+Jede Ansicht hat ihre eigene Tableiste. Tabs lassen sich zwischen den Ansichten ziehen; schließt du den letzten Tab einer Ansicht, schließt sich die Ansicht. Dieselbe Seite darf in beiden Ansichten offen sein. Startseite, Posteingang, Meine Aufgaben, Einstellungen und ähnliche Bereiche zeigt nur die linke Ansicht – rechts erscheint dafür **In der linken Ansicht öffnen** (untereinander unten: **In der oberen Ansicht öffnen**). {since=0.9.6} Dokumente lassen sich in beiden Hälften bearbeiten, Datenbanken, Whiteboards und Dashboards funktionieren wie gewohnt.
 
-Die **Trennlinie** zwischen beiden Hälften lässt sich mit der Maus ziehen; mit der Tastatur: Tab bis zur Linie, dann <kbd>←</kbd> / <kbd>→</kbd> (mit <kbd>⇧</kbd> in großen Schritten), <kbd>Pos1</kbd> / <kbd>Ende</kbd> für die schmalste und breiteste Stellung, <kbd>Enter</kbd> oder Doppelklick für halbe-halbe. Die Breite merkt sich das Gerät.
+Die **Trennlinie** zwischen beiden Hälften lässt sich mit der Maus ziehen; mit der Tastatur: Tab bis zur Linie, dann <kbd>←</kbd> / <kbd>→</kbd> – untereinander <kbd>↑</kbd> / <kbd>↓</kbd> {since=0.13.2} – (mit <kbd>⇧</kbd> in großen Schritten), <kbd>Pos1</kbd> / <kbd>Ende</kbd> für die kleinste und größte Stellung der ersten Ansicht, <kbd>Enter</kbd> oder Doppelklick für halbe-halbe. Die Aufteilung merkt sich das Gerät, nebeneinander und untereinander getrennt. {since=0.13.2}
 
 Eine Seite aus dem Seitenbaum in ein Dokument der anderen Hälfte zu ziehen, fügt dort einen **Link** auf sie ein; markierter Text und Blöcke lassen sich zwischen den beiden Dokumenten ziehen (dabei wird kopiert).
 
 Die aktive Seite der rechten Ansicht steht in der Adresse (`?split=…`): Neu laden und Lesezeichen behalten die geteilte Ansicht. In Fenstern bis 1024 Pixel Breite und auf dem Smartphone gibt es sie nicht – dort öffnen dieselben Wege die Seite ganz normal.
+
+### Untereinander {since=0.13.2}
+
+Rechtsklick auf einen Tab einer der beiden Ansichten → **Untereinander anzeigen**: Die erste Ansicht steht oben, die zweite darunter, beide in voller Breite – praktisch auf breiten, hohen Bildschirmen oder für eine lange Tabelle über deinen Notizen. **Nebeneinander anzeigen** im selben Menü stellt sie wieder nebeneinander. Mit der Tastatur öffnet ++⇧ F10++ (oder die Kontextmenü-Taste) auf einem fokussierten Tab dasselbe Menü.
+
+- Jede Ansicht scrollt für sich; Whiteboards und Notizbücher passen ihre Höhe an die Ansicht an.
+- Untereinander braucht ein Fenster von mindestens 600 Pixel Höhe. In einem niedrigeren Fenster stehen die Ansichten nebeneinander, bis wieder Platz ist – deine Wahl bleibt.
+- Das Gerät merkt sich die Richtung, auch nach dem Neuladen.
 
 ## In der Mitte öffnen {since=0.13.2}
 

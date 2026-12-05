@@ -151,6 +151,7 @@ In a browser, ++⌘ W++, ++⌃ Tab++ and ++⌘ 1++ … ++⌘ 9++ belong to the b
 | --- | --- |
 | <kbd>⌘</kbd> <kbd>⇧</kbd>-click | Open a page in the page tree or a page link in the other view {since=0.9.6} |
 | <kbd>←</kbd> / <kbd>→</kbd> (divider focused) | Change the width, with <kbd>⇧</kbd> in large steps |
+| <kbd>↑</kbd> / <kbd>↓</kbd> (divider focused, stacked) | Change the height, with <kbd>⇧</kbd> in large steps {since=0.13.2} |
 | <kbd>Enter</kbd> (divider focused) | Half and half |
 
 ## Whiteboard

@@ -151,6 +151,7 @@ Im Browser gehören ++⌘ W++, ++⌃ Tab++ und ++⌘ 1++ … ++⌘ 9++ den Tabs 
 | --- | --- |
 | <kbd>⌘</kbd> <kbd>⇧</kbd>-Klick | Seite im Seitenbaum oder Seitenlink in der anderen Ansicht öffnen {since=0.9.6} |
 | <kbd>←</kbd> / <kbd>→</kbd> (Trennlinie fokussiert) | Breite ändern, mit <kbd>⇧</kbd> in großen Schritten |
+| <kbd>↑</kbd> / <kbd>↓</kbd> (Trennlinie fokussiert, untereinander) | Höhe ändern, mit <kbd>⇧</kbd> in großen Schritten {since=0.13.2} |
 | <kbd>Enter</kbd> (Trennlinie fokussiert) | Halbe-halbe |
 
 ## Whiteboard
