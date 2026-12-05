@@ -31,8 +31,8 @@ Darunter stehen **Deine Vorlagen**: gespeicherte Datenbank-Vorlagen, etwa eine e
 - Ein Klick auf den Titel öffnet den Eintrag als Seite: oben der Titel zum direkten Bearbeiten, darunter die Eigenschaften, darunter ein vollständiges Dokument mit demselben Editor wie jede andere Seite – samt Kommentaren, Versionsverlauf und gemeinsamer Bearbeitung.
 - **Einträge öffnen als** (Regler oben im Eintrag → Layout, für alle Einträge der Datenbank; eine Ansicht kann es unter **Ansicht konfigurieren** anders festlegen): **Seitenleiste** rechts neben der Ansicht, **Mittig** als Dialog über der Ansicht (die Voreinstellung) oder **Ganze Seite** – dann füllt der Eintrag den Inhaltsbereich neben der Seitenleiste wie jede Seite, ohne Datenbank dahinter.
 - **Seitenleiste daneben** {since=0.11.0}: In einer Timeline legt sie sich neben die Ansicht, die schmaler wird und anklickbar bleibt – ein anderer Balken wechselt den Eintrag, <kbd>↑</kbd>/<kbd>↓</kbd> blättern durch die Ansicht, <kbd>Esc</kbd> schließt. Die Breite ziehst du am linken Rand (das Gerät merkt sie sich). Tabellen, Boards und Listen stellst du unter **Ansicht konfigurieren → Seitenleiste** auf **Daneben** oder **Darüber**. Unter 1000 Pixel Breite öffnet sich der Eintrag als Seite.
-- **Reihenfolge der Eigenschaften** {since=0.9.8}: Wer die Struktur der Datenbank ändern darf, sortiert die Eigenschaften im geöffneten Eintrag um – am Griff (`⋮⋮`) ziehen, oder den Griff antippen bzw. anklicken für **An den Anfang**, **Nach oben**, **Nach unten** und **Ans Ende** (mit der Tastatur auch ++⌥ ↑/↓++ auf dem Griff). Die Reihenfolge gilt für alle Einträge der Datenbank und alle, die sie sehen – auch als ganze Seite, in geteilten Einträgen, im Druck und im Export eines Eintrags. Tabellen, Boards und andere Ansichten behalten ihre eigene Spaltenreihenfolge; neue Eigenschaften kommen ans Ende.
-- **Als Seite öffnen** (Pfeile oben im Eintrag) zeigt einen Eintrag einmalig als ganze Seite, mit ++⌘/Strg++-Klick oder mittlerer Maustaste in einem neuen Tab. Zurück geht es über den Pfad in der Kopfzeile, die Zurück-Taste oder die Pfeile oben im Eintrag (zurück zur Seitenleiste oder zum Dialog).
+- **Reihenfolge der Eigenschaften** {since=0.9.8}: Wer die Struktur der Datenbank ändern darf, sortiert die Eigenschaften im geöffneten Eintrag um – am Griff (`⋮⋮`) ziehen, oder den Griff antippen bzw. anklicken für **An den Anfang**, **Nach oben**, **Nach unten** und **Ans Ende** (mit der Tastatur auch ++⌥ ↑/↓++ auf dem Griff). Die Reihenfolge gilt für alle Einträge und alle, auch geteilt, gedruckt und exportiert. Ansichten behalten ihre eigene Spaltenreihenfolge; neue Eigenschaften kommen ans Ende.
+- **Als Seite öffnen** (Pfeile oben im Eintrag) zeigt einen Eintrag einmalig als ganze Seite, mit ++⌘/Strg++-Klick oder mittlerer Maustaste in einem neuen Tab. Zurück führen der Pfad in der Kopfzeile, die Zurück-Taste oder die Pfeile.
 - Oben rechts im Eintrag außerdem: der Stern für die Favoriten (in der Seitenleiste öffnet ein Favorit den Eintrag als ganze Seite), **Link kopieren** für die Adresse des Eintrags, **Teilen** für Links und die Veröffentlichung nur dieses Eintrags ([Einzelne Einträge teilen](/sharing#einzelne-eintraege-teilen)), das Schloss für die Rechte des Eintrags und die Regler für das Layout aller Einträge. **Symbol** (Emoji, Symbolbibliothek in zehn Farben {since=0.12.4} oder Bild) und **Cover** erscheinen, wenn der Mauszeiger über dem Titel steht.
 - **Lesemodus** (Buch-Symbol oben im Eintrag oder ++⌘ ⌥ E++) öffnet den Text eines Eintrags nur zum Lesen, wie bei Seiten; das Gerät merkt es sich pro Eintrag. Als ganze Seite geöffnet, nutzt **Volle Breite** den ganzen Bildschirm – die Eigenschaften bleiben lesbar schmal, der Text bekommt die Breite.
 - Ein geöffneter Eintrag hat seine eigene Adresse (`/#page=<Datenbank>&row=<Eintrag>`, als ganze Seite mit `&full=1`). Sie lässt sich teilen, als Lesezeichen speichern oder per `@` in Texten verlinken; Zurück und Vorwärts im Browser führen zwischen Datenbank, Dialog und ganzer Seite hin und her. Unter den Eigenschaften zeigt **Verknüpft von**, welche Einträge per Relation und welche Seiten und Einträge per Link im Text auf ihn verweisen.
@@ -50,19 +50,22 @@ Ein Eintrag kann eigene Seiten enthalten – etwa Gesprächsnotizen, eine Spezif
 - In der **Seitenleiste** erscheinen unter der aufgeklappten Datenbank die Einträge, die Unterseiten haben, mit ihren Unterseiten; die übrigen Einträge bleiben in der Datenbank. Der Pfad in der Kopfzeile zeigt Datenbank → Eintrag → Unterseite.
 - Unterseiten folgen den **Rechten des Eintrags**: Wer einen privaten Eintrag nicht sieht, sieht auch seine Unterseiten nicht; ein schreibgeschützter Eintrag macht sie für Bearbeitende schreibgeschützt. Anlegen und Hineinverschieben braucht Bearbeitungsrechte am Eintrag.
 - **Löschen** des Eintrags verschiebt seine Unterseiten mit in den Papierkorb; **Wiederherstellen** holt sie zurück, endgültiges Löschen entfernt sie. **Verschieben nach …** in eine andere Datenbank nimmt sie mit; **In Seite umwandeln** macht sie zu Unterseiten der neuen Seite. **Duplizieren** und **Kopieren nach …** kopieren nur den Eintrag selbst; eine Kopie der ganzen Datenbank enthält die Unterseiten.
-- Ersatzseiten aus einer früheren Notion-Übernahme (eine gleichnamige Seite mit den Unterseiten) löst du auf, indem du ihre Unterseiten unter den Eintrag verschiebst und die leere Seite löschst.
+- Ersatzseiten aus einer früheren Notion-Übernahme: ihre Unterseiten unter den Eintrag verschieben, dann die Seite löschen.
 
 ### Seite in eine Datenbank verschieben
 
-**Seitenaktionen → In Datenbank verschieben …** macht aus einer Dokumentseite einen Eintrag einer Datenbank, in die du schreiben darfst – etwa um gewachsene Dokumentation in eine Notizen-Datenbank zu holen:
+**Seitenaktionen → In Datenbank verschieben …** macht aus einer Seite einen Eintrag einer Datenbank, in die du schreiben darfst. Ziehst du eine Seite aus der Seitenleiste auf eine Datenbankansicht (Tabelle, Board, Liste, Galerie) oder auf die Datenbank in der Seitenleiste, öffnet sich derselbe Dialog mit dieser Datenbank. {since=0.13.2} Verschoben wird erst nach deiner Bestätigung; der Dialog nennt vorher, was sich ändert.
 
-- Titel, Symbol und Cover werden zu Titel, Symbol und Cover des Eintrags, der Inhalt zu seinem Dokument; Dateien und Bilder bleiben dieselben (sie gehören dann zur Datenbank).
-- Die Tags der Seite kommen in die (erste) Mehrfachauswahl der Datenbank mit den [Tags des Arbeitsbereichs](/database-properties#mehrfachauswahl-mit-den-tags-des-arbeitsbereichs), sofern es eine gibt und du sie ändern darfst.
-- Kommentare, Textkommentare, Aufgaben und Versionen ziehen mit; Favoriten werden Eintrags-Favoriten.
-- Links auf die Seite in allen Seiten und Einträgen des Arbeitsbereichs zeigen danach auf den Eintrag.
-- Unterseiten bleiben Seiten und werden [Unterseiten des Eintrags](#unterseiten-eines-eintrags); liegt die Datenbank in einem anderen Bereich, rücken sie eine Ebene nach oben. Rechte für Personen, die auf der Seite gesetzt waren, gelten für sie weiter.
-- Freigaben nur dieser Seite (Rechte für Personen, Freigabelinks, Veröffentlichung) enden – der Dialog nennt sie vorher; der Eintrag folgt den Rechten der Datenbank. Die Standardvorlage der Datenbank wird übernommen.
-- Die Seite selbst kommt in den Papierkorb.
+- **Dokumente:** Titel, Symbol und Cover werden die des Eintrags, der Inhalt sein Dokument; Dateien und Bilder bleiben dieselben (sie gehören dann zur Datenbank).
+- **Dateiseiten** (ein Bild, PDF oder eine andere Datei, als Seite hochgeladen) {since=0.13.2}: Die Datei kommt in eine Eigenschaft **Dateien** der Datenbank und behält ihre Kennung und ihren Inhalt. Gibt es mehrere Dateien-Eigenschaften, wählst du eine; gibt es keine, legt **Dateien-Eigenschaft anlegen** eine an, sofern du die Eigenschaften der Datenbank ändern darfst.
+- **Whiteboards, Notizbücher, Journale, Dashboards und Workflows** {since=0.13.2} bleiben Seiten: Ein neuer Eintrag mit demselben Titel und Symbol bekommt sie als [Unterseiten](#unterseiten-eines-eintrags), im Bereich der Datenbank. Eine Datenbank lässt sich nicht in eine Datenbank verschieben.
+- Die Tags der Seite kommen in die (erste) Mehrfachauswahl der Datenbank mit den [Tags des Arbeitsbereichs](/database-properties#mehrfachauswahl-mit-den-tags-des-arbeitsbereichs), sofern du sie ändern darfst. Kommentare, Textkommentare, Aufgaben und Versionen ziehen mit, Favoriten werden Eintrags-Favoriten, und Links auf die Seite zeigen danach auf den Eintrag.
+- Unterseiten werden [Unterseiten des Eintrags](#unterseiten-eines-eintrags); liegt die Datenbank in einem anderen Bereich, rücken sie eine Ebene nach oben und behalten die Rechte für Personen, die auf der Seite gesetzt waren.
+- Freigaben nur dieser Seite (Rechte für Personen, Freigabelinks, Veröffentlichung) enden; der Eintrag folgt den Rechten der Datenbank und bekommt ihre Standardvorlage. Dokumente und Dateiseiten kommen in den Papierkorb.
+
+### Dateien auf eine Datenbank ziehen {since=0.13.2}
+
+Zieh Dateien von deinem Computer auf die freie Fläche einer Datenbankansicht: Jede Datei wird ein Eintrag mit dem Dateinamen (ohne Endung) als Titel, der Datei in der Dateien-Eigenschaft und der Standardvorlage. Gibt es mehrere Dateien-Eigenschaften oder keine, fragt Flowplan vorher wie oben. Unten zeigt ein Feld den Fortschritt, **Rückgängig** entfernt alle neuen Einträge wieder. Auf einen Eintrag, eine Zelle oder einen Text fallen gelassen, bleibt alles wie bisher; Ordner werden abgelehnt, Pakete wie Pages-Dokumente gezippt. Du brauchst das Recht, Einträge anzulegen; das geht am Computer, nicht auf dem Telefon.
 
 ### Eintrag in eine Seite umwandeln
 
@@ -80,7 +83,7 @@ Umgekehrt macht **In Seite umwandeln …** aus einem Eintrag wieder eine Dokumen
 
 Ein **Rechtsklick** auf einen Eintrag – in Tabelle, Board, Liste, Galerie, Kalender oder Zeitleiste – öffnet sein Menü: **Öffnen**, **Duplizieren**, **Kopieren nach …**, **Verschieben nach …**, **In Seite umwandeln …** und **Löschen**. Sind mehrere Einträge ausgewählt, gilt das Menü für alle; in der Leiste der Auswahl steht dafür auch **Verschieben / kopieren nach …**.
 
-**Einträge kopieren:** Sind in der Tabellenansicht Einträge ausgewählt, kopiert **Kopieren** in der Leiste der Auswahl (oder ++⌘/Strg C++, solange kein Text markiert ist) sie in die Zwischenablage – mit den sichtbaren Spalten der Ansicht als Kopfzeile, in der Reihenfolge der Tabelle. In Excel, Numbers oder Google Sheets eingefügt, landet jeder Wert in einer eigenen Zelle; in einem Dokument entsteht eine Tabelle. Werte stehen so drin, wie die Tabelle sie zeigt: Zahlen im Format der Spalte, Auswahl- und Personenspalten mit Namen, Verknüpfungen mit dem Titel des Eintrags, Checkboxen als Ja/Nein.
+**Einträge kopieren:** Wähle Einträge in der Tabelle aus und dann **Kopieren** in der Leiste der Auswahl (oder ++⌘/Strg C++, solange kein Text markiert ist). Sie kommen mit den sichtbaren Spalten als Kopfzeile und den Werten, wie die Tabelle sie zeigt, in die Zwischenablage: in Excel, Numbers oder Google Sheets eine Zelle je Wert, in einem Dokument eine Tabelle.
 
 Im Dialog wählst du die Ziel-Datenbank desselben Arbeitsbereichs:
 
@@ -93,17 +96,17 @@ Schneller geht es per Ziehen: Einträge am Griff (mit der Maus auch an der Karte
 
 ## Große Datenbanken
 
-Tabellen, Listen und Galerien zeigen zuerst 100 Einträge; beim Scrollen folgen die nächsten 100, Gruppen und Board-Spalten haben **Weitere anzeigen**. Suche, Filter, Sortierung und Spaltenberechnungen gelten trotzdem immer für alle Einträge. So öffnen sich auch Datenbanken mit Tausenden Einträgen in Sekundenbruchteilen.
+Tabellen, Listen und Galerien zeigen zuerst 100 Einträge; beim Scrollen folgen die nächsten 100, Gruppen und Board-Spalten haben **Weitere anzeigen**. Suche, Filter, Sortierung und Spaltenberechnungen gelten trotzdem für alle Einträge, und auch Tausende Einträge öffnen sich in Sekundenbruchteilen.
 
 ## Filtern, sortieren, gruppieren
 
 Jede Ansicht hat eigene Einstellungen:
 
 - **Filter** mit UND/ODER-Gruppen, für Datumsfelder auch relative Zeiträume („diese Woche“, „letzte 30 Tage“), die sich täglich selbst aktualisieren.
-- **Datum und Zeitzone:** Bei **Erstellt am**, **Bearbeitet am** und Datumsfeldern mit Uhrzeit zählen *ist*, *ist nicht*, *vor*, *nach*, *am oder vor*, *am oder nach* und *liegt zwischen* den Tag, auf den der Zeitpunkt in der Zeitzone des Filters fällt – ein Eintrag von 23:30 Uhr gehört also zu diesem Tag, nicht zum nächsten. Voreingestellt ist die Zeitzone deines Browsers; sie steht im Filter und lässt sich dort ändern wie bei relativen Zeiträumen. Datumswerte ohne Uhrzeit bleiben Kalendertage. Ältere Filter rechnen weiter mit dem Tag in UTC, bis du sie bearbeitest. Dasselbe gilt für Bedingungen in Automationen.
+- **Datum und Zeitzone:** Bei **Erstellt am**, **Bearbeitet am** und Datumsfeldern mit Uhrzeit vergleichen Filter den Tag in der Zeitzone des Filters (voreingestellt die deines Browsers, im Filter änderbar). Datumswerte ohne Uhrzeit bleiben Kalendertage. Bedingungen in Automationen rechnen genauso.
 - **Sortierung** nach mehreren Eigenschaften. Personen, **Erstellt von**, **Bearbeitet von** und Sprints sortieren nach dem Namen, Relationen nach dem Titel des verknüpften Eintrags – so, wie die Tabelle sie zeigt.
-- **Gruppierung** nach fast jeder Eigenschaft (außer Dateien und Checklisten), mit bis zu fünf Ebenen in Tabellen und Listen; Boards zeigen die zweite Ebene als Zeilen (Swimlanes).
-- **Suche** innerhalb der Datenbank, auch im Text der Eintragsdokumente.
+- **Gruppierung** nach fast jeder Eigenschaft (nicht Dateien oder Checklisten), bis zu fünf Ebenen in Tabellen und Listen; Boards zeigen die zweite als Zeilen (Swimlanes).
+- **Suche** innerhalb der Datenbank, auch in den Texten der Einträge.
 - **Spaltenberechnungen** unter Tabellenspalten: Summe, Durchschnitt, Median, Minimum, Maximum, Anteile, früheste und späteste Daten und mehr.
 
 ## Wiederkehrende Einträge
@@ -123,7 +126,7 @@ Neue Einträge zu festen Zeiten – unabhängig davon, ob der letzte erledigt is
 
 ## Datums-Erinnerungen
 
-Im Eintrag kann jede Person für jedes gefüllte Datumsfeld eine persönliche Erinnerung setzen – bei Uhrzeiten zum Termin oder 5 Minuten bis 1 Woche vorher, bei ganztägigen Daten am Tag oder 1, 2 bzw. 7 Tage vorher um 09:00. Erinnerungen erscheinen im Posteingang und als Push-Nachricht und ändern den Eintrag nicht.
+Im Eintrag kann jede Person für jedes gefüllte Datumsfeld eine persönliche Erinnerung setzen – bei Uhrzeiten zum Termin oder 5 Minuten bis 1 Woche vorher, bei ganztägigen Daten am Tag oder 1, 2 bzw. 7 Tage vorher um 09:00. Erinnerungen kommen in den Posteingang und als Push-Nachricht; der Eintrag bleibt unverändert.
 
 ## Rechte pro Eintrag
 

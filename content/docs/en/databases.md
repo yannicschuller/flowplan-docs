@@ -30,15 +30,15 @@ Below are **Your templates**: saved database templates, such as your own "Notes 
 - **Dates in the table** open in a popover beside the cell. <kbd>Enter</kbd> or a click elsewhere saves, <kbd>Esc</kbd> discards, <kbd>Tab</kbd> saves and moves on. {since=0.12.1}
 - A click on the title opens the record as a page: the title at the top to edit directly, the properties below it, and below them a full document with the same editor as every other page – including comments, version history and editing together.
 - **Open records as** (sliders at the top of the record → layout, for all records of the database; a view can choose differently under **Configure view**): **Side peek** to the right of the view, **Centred** as a dialog over the view (the default) or **Full page** – the record then fills the content area next to the sidebar like any page, with no database behind it.
-- **Side peek beside the view** {since=0.11.0}: in a timeline it docks beside the view, which narrows and stays clickable – another bar switches the record, <kbd>↑</kbd>/<kbd>↓</kbd> step through the view, <kbd>Esc</kbd> closes. Drag the left edge for its width (kept per device). Tables, boards and lists choose **Beside** or **Over** under **Configure view → Side peek**. Below 1000 pixels the record opens as a page.
-- **Order of properties** {since=0.9.8}: whoever may change the database's structure reorders the properties in an open record – drag the handle (`⋮⋮`), or tap or click it for **To the top**, **Move up**, **Move down** and **To the end** (with the keyboard also ++⌥ ↑/↓++ on the handle). The order applies to all records of the database and everyone who sees them – also as a full page, in shared records, in print and in a record's export. Tables, boards and other views keep their own column order; new properties go to the end.
-- **Open as page** (arrows at the top of the record) shows a record once as a full page, in a new tab with ++⌘/Ctrl++-click or the middle mouse button. Get back through the path in the top bar, the back button or the arrows at the top of the record (back to the side peek or the dialog).
-- Also at the top right: the star for favourites (in the sidebar it opens as a full page), **Copy link**, **Share** for links and publishing only this record ([Share a single record](/sharing#share-a-single-record)), the lock for its permissions and the sliders for the layout of all records. **Icon** (emoji, icon library in ten colours {since=0.12.4} or image) and **Cover** appear on hovering the title.
-- **Reading mode** (book icon at the top of the record or ++⌘ ⌥ E++) opens a record's text for reading only, as for pages; the device remembers it per record. Opened as a full page, **Full width** uses the whole screen – the properties keep a readable width, the text gets the space.
-- An open record has its own address (`/#page=<database>&row=<record>`, as a full page with `&full=1`). It can be shared, bookmarked or linked in texts with `@`; the browser's back and forward move between database, dialog and full page. Below the properties, **Linked from** shows which records refer to it through a relation and which pages and records link to it in their text.
+- **Side peek beside the view** {since=0.11.0}: in a timeline it docks beside the view, which stays clickable; <kbd>↑</kbd>/<kbd>↓</kbd> step through the view, <kbd>Esc</kbd> closes, the left edge sets its width. Tables, boards and lists choose **Beside** or **Over** under **Configure view → Side peek**. Below 1000 pixels the record opens as a page.
+- **Order of properties** {since=0.9.8}: whoever may change the database's structure reorders the properties in an open record – drag the handle (`⋮⋮`), or tap or click it for **To the top**, **Move up**, **Move down** and **To the end** (with the keyboard also ++⌥ ↑/↓++ on the handle). The order applies to all records and everyone, also when shared, printed or exported. Views keep their own column order; new properties go to the end.
+- **Open as page** (arrows at the top of the record) shows a record once as a full page, in a new tab with ++⌘/Ctrl++-click or the middle mouse button. The path in the top bar, the back button or the arrows lead back.
+- Also at the top right: the star for favourites, **Copy link**, **Share** for only this record ([Share a single record](/sharing#share-a-single-record)), the lock for its permissions and the sliders for the layout of all records. **Icon** (emoji, icon library in ten colours {since=0.12.4} or image) and **Cover** appear on hovering the title.
+- **Reading mode** (book icon at the top of the record or ++⌘ ⌥ E++) opens a record's text for reading only, remembered per record on the device. As a full page, **Full width** gives the text the whole screen.
+- An open record has its own address (`/#page=<database>&row=<record>`, as a full page with `&full=1`). It can be shared, bookmarked or linked with `@`; back and forward move between database, dialog and full page. Below the properties, **Linked from** shows the records and pages that refer or link to it.
 - **Record templates** give new records properties and content. One template can be the default for new records.
-- Select several records (checkboxes on the left) and edit, duplicate or delete them together – up to 500 at once. Flowplan saves a state beforehand that can be restored from the version history.
-- Deleted records sit in the database's trash and can be brought back – with their versions, the comments visitors left through a share link and the reactions on comments. This also works when a record linked two-way has been deleted meanwhile; only that link is dropped. Right after deleting it is quicker: **Undo** in the notice at the bottom (or ++⌘ Z++ while it shows). A bulk edit of several records, a record dragged into another column, a removed date and a deleted property can be taken back the same way.
+- Select several records (checkboxes on the left) to edit, duplicate or delete up to 500 at once; the version history keeps the state before.
+- Deleted records sit in the database's trash and can be brought back with their versions, visitor comments and reactions, even when a record linked two-way is gone meanwhile (only that link is dropped). Right after deleting it is quicker: **Undo** in the notice at the bottom (or ++⌘ Z++ while it shows). A bulk edit of several records, a record dragged into another column, a removed date and a deleted property can be taken back the same way.
 
 ### Sub-pages of a record
 
@@ -50,19 +50,22 @@ A record can hold pages of its own – call notes, a specification and flowchart
 - In the **sidebar**, an expanded database lists the records with sub-pages and their sub-pages. The top bar shows database → record → sub-page.
 - Sub-pages follow the **record's permissions**: whoever does not see a private record does not see its sub-pages either; a read-only record makes them read-only for editors. Adding or moving pages there needs edit rights on the record.
 - **Deleting** the record moves its sub-pages to the trash with it; **restoring** brings them back, deleting for good removes them. **Move to …** another database takes them along; **Convert to page** makes them sub-pages of the new page. **Duplicate** and **Copy to …** copy the record alone; a copy of the whole database includes the sub-pages.
-- Stand-in pages from an earlier Notion migration (a same-named page with the sub-pages): move the sub-pages below the record, then delete it.
+- Stand-in pages from an earlier Notion migration: move their sub-pages below the record, then delete them.
 
 ### Move a page into a database
 
-**Page actions → Move into database …** turns a document page into a record of a database you may write to – for example to bring grown documentation into a notes database:
+**Page actions → Move into database …** turns a page into a record of a database you may write to. Dragging a page from the sidebar onto a database view (table, board, list, gallery) or onto the database in the sidebar opens the same dialog with that database chosen. {since=0.13.2} The dialog lists what changes before anything moves.
 
-- Title, icon and cover become the record's title, icon and cover, the content its document; files and images stay the same files (they then belong to the database).
-- The page's tags go into the database's (first) multi-select with the [workspace's tags](/database-properties#multi-select-with-the-workspace-tags), if there is one and you may change it.
-- Comments, text comments, tasks and versions come along; favourites become record favourites.
-- Links to the page in all pages and records of the workspace then point to the record.
-- Sub-pages stay pages and become [sub-pages of the record](#sub-pages-of-a-record); with a database in another space they move up one level. Permissions for people set on the page keep applying to them.
-- Sharing of only this page (permissions for people, share links, publication) ends – the dialog lists it first; the record follows the database's permissions. The database's default record template applies.
-- The page itself goes to the trash.
+- **Documents:** title, icon and cover become the record's, the content its document; files and images stay the same files (they then belong to the database).
+- **File pages** (a picture, PDF or other file uploaded as a page) {since=0.13.2}: the file goes into a **Files** property of the database and keeps its ID and bytes. With several Files properties you choose one; with none, **Add a Files property** creates one if you may change the database's properties.
+- **Whiteboards, notebooks, journals, dashboards and workflows** {since=0.13.2} stay pages, as [sub-pages](#sub-pages-of-a-record) of a new record with the same title and icon. Databases cannot be moved.
+- The page's tags go into the database's (first) multi-select with the [workspace's tags](/database-properties#multi-select-with-the-workspace-tags), if you may change it. Comments, text comments, tasks and versions come along, favourites become record favourites, and links to the page then point to the record.
+- Sub-pages become [sub-pages of the record](#sub-pages-of-a-record); with a database in another space they move up one level and keep the permissions for people set on the page.
+- Sharing of only this page (permissions for people, share links, publication) ends; the record follows the database's permissions and gets its default record template. Documents and file pages go to the trash.
+
+### Drop files onto a database {since=0.13.2}
+
+Drag files from your computer onto the empty area of a database view: each file becomes a record titled with the file name (without its extension), with the file in the Files property and the default record template. With several Files properties or none, Flowplan asks first, as above. A panel at the bottom shows the progress; **Undo** removes all new records again. Drops onto a record, a cell or a text work as before; folders are refused, packages such as Pages documents are zipped. It needs the right to create records (computers only).
 
 ### Turn a record into a page
 
@@ -80,7 +83,7 @@ The other way round, **Turn into page …** makes a record a document page again
 
 A **right-click** on a record – in a table, board, list, gallery, calendar or timeline – opens its menu: **Open**, **Duplicate**, **Copy to …**, **Move to …**, **Turn into page …** and **Delete**. When several records are selected, the menu applies to all of them; the selection bar also has **Move / copy to …**.
 
-**Copying records:** with records selected in the table view, **Copy** in the selection bar (or ++⌘/Ctrl C++ while no text is selected) puts them on the clipboard – with the view's visible columns as the header row, in the table's order. Pasted into Excel, Numbers or Google Sheets, every value lands in its own cell; in a document it becomes a table. Values come out as the table shows them: numbers in the column's format, select and person columns by name, relations by the record's title, checkboxes as Yes/No.
+**Copying records:** select records in the table and choose **Copy** in the selection bar (or ++⌘/Ctrl C++ with no text selected). They go to the clipboard with the visible columns as the header row and the values as the table shows them, one cell each in Excel, Numbers or Google Sheets, a table in a document.
 
 In the dialog you choose the target database in the same workspace:
 
@@ -93,17 +96,17 @@ Dragging is quicker: **drag records by their handle (with the mouse also by the 
 
 ## Large databases
 
-Tables, lists and galleries first show 100 records; the next 100 follow as you scroll, and groups and board columns have **Show more**. Search, filters, sorting and column calculations still always apply to all records. This way even databases with thousands of records open in a fraction of a second.
+Tables, lists and galleries first show 100 records; the next 100 follow as you scroll, and groups and board columns have **Show more**. Search, filters, sorting and column calculations still apply to all records, so even thousands of records open in a fraction of a second.
 
 ## Filter, sort, group
 
 Every view has its own settings:
 
 - **Filters** with AND/OR groups; for date fields also relative periods ("this week", "last 30 days") that update themselves every day.
-- **Dates and time zone:** on **Created at**, **Edited at** and dates with a time, the date comparisons count the day the moment falls on in the filter's time zone – a record from 11:30 pm belongs to that day. The default is your browser's time zone, changeable in the filter. Dates without a time stay calendar days; older filters keep the UTC day until edited. Automation conditions work the same.
+- **Dates and time zone:** on **Created at**, **Edited at** and dates with a time, date comparisons count the day in the filter's time zone (your browser's by default, changeable in the filter). Dates without a time stay calendar days. Automation conditions work the same.
 - **Sorting** by several properties. People, **Created by**, **Edited by** and sprints sort by name, relations by the title of the linked record – the way the table shows them.
-- **Grouping** by almost any property (except files and checklists), with up to five levels in tables and lists; boards show the second level as rows (swimlanes).
-- **Search** within the database, also in the text of the record documents.
+- **Grouping** by almost any property (not files or checklists), up to five levels in tables and lists; boards show the second as rows (swimlanes).
+- **Search** within the database, record texts included.
 - **Column calculations** below table columns: sum, average, median, minimum, maximum, percentages, earliest and latest dates and more.
 
 ## Recurring records
@@ -112,7 +115,7 @@ Date fields can repeat daily, weekly, monthly or yearly. Calendar and timeline s
 
 ### Repeating tasks
 
-For tasks that are ticked off one by one each time (“monthly closing”, “server updates”), set a rhythm in the record under **Repeating task**: daily, weekly (optionally on certain weekdays, e.g. Mo, We, Fr), monthly or yearly, each every N days, weeks, months or years. The setting reads as one sentence, e.g. “Weekly · every 1 weeks · Mo · counted from Due”. **Counted from** only appears when there are several date properties and sets which date the next record counts on from; below it, a hint says when it follows. {since=0.9.8}
+For tasks ticked off one by one (“monthly closing”, “server updates”), set a rhythm in the record under **Repeating task**: daily, weekly (optionally on certain weekdays), monthly or yearly, every N days, weeks, months or years, shown as one sentence such as “Weekly · every 1 weeks · Mo · counted from Due”. With several date properties, **Counted from** sets which date the next record counts from; a hint says when it follows. {since=0.9.8}
 
 As soon as the record is done (status or checkbox, see [When is a record done?](/projects-and-tickets#when-is-a-record-done)), Flowplan creates the next record: a copy with the status it had before, the chosen date on the next occurrence and every other date field moved by as many days. The rhythm moves to the new record; reopening and completing the old one again creates nothing more.
 
@@ -123,7 +126,7 @@ New records at fixed times – whether or not the last one is done – come from
 
 ## Date reminders
 
-In a record, everyone can set a personal reminder for every filled date field – for times at the appointment or 5 minutes to 1 week before, for all-day dates on the day or 1, 2 or 7 days before at 09:00. Reminders appear in the inbox and as a push notification and do not change the record.
+In a record, everyone can set a personal reminder for every filled date field – for times at the appointment or 5 minutes to 1 week before, for all-day dates on the day or 1, 2 or 7 days before at 09:00. Reminders arrive in the inbox and as push notifications; the record stays unchanged.
 
 ## Permissions per record
 
