@@ -131,7 +131,7 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
       {
         title: ["KI-Assistenten", "AI assistants"],
         intro: ["Deinen KI-Assistenten über MCP anbinden, die Doku in deiner KI und Frag Flo.", "Connect your AI assistant over MCP, these docs in your AI, and Ask Flo."],
-        pages: ["mcp", "mcp-tools", "docs-in-your-ai", "flo"],
+        pages: ["mcp", "mcp-tools", "mcp-blocks", "docs-in-your-ai", "flo"],
       },
     ],
   },

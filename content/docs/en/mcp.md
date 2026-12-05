@@ -82,13 +82,15 @@ Clients that speak Streamable HTTP and accept their own headers use this configu
 | `search` | Full-text search across pages, records, comments and file contents; also understands #tag, OR, NOT, created_by:, created:, type:, in:, title: | Read |
 | `list_collections` | A workspace's collections (your own and shared ones) with their query | Read |
 | `run_collection` | The pages and records that match a collection now, with your permissions | Read |
-| `read_page` | A page as Markdown; databases with their records, whiteboards with their racks, devices, ports and cables | Read |
+| `read_page` | A page as Markdown; databases with their records, whiteboards with their racks, devices, ports and cables; mentions, badges, link cards, columns and embeds as [directives](/mcp-blocks) {since=0.13.3} | Read |
+| `read_whiteboard` | A [whiteboard's elements](/mcp-blocks#whiteboards) with their IDs {since=0.13.3} | Read |
 | `query_database` | Records with properties by name, property definitions, views; text filter, a saved view, paging | Read |
 | `get_record` | One record with all properties and its record document | Read |
 | `my_tasks` | Your tasks from documents and records, with due dates | Read |
 | `get_diagnostics` | Version, channel, build and build date of the instance with a line for a [bug report](/troubleshooting#what-to-put-in-a-bug-report); with a token always without the admin details {since=0.12.2} | Read |
 | `optimize_flashcard_parameters` | Fits the FSRS parameters of a [flashcard deck](/flashcards-optimize) (or a part of it) to your ratings and recommends a retention with the workload per retention; stores nothing {since=0.11.0} | Read |
-| `create_page` | New document, database or whiteboard; documents can start with Markdown content, databases with their own properties {since=0.13.2} | Write |
+| `create_page` | New document, database or whiteboard; documents can start with Markdown content, databases with their own properties {since=0.13.2}, whiteboards from Mermaid or a JSON Canvas {since=0.13.3} | Write |
+| `add_whiteboard_items`, `update_whiteboard_items`, `remove_whiteboard_items` | Add, change and remove sticky notes, text, shapes, connectors, frames and link cards on a [whiteboard](/mcp-blocks#whiteboards) {since=0.13.3} | Write |
 | `append_to_page` | Appends Markdown to the end of a document | Write |
 | `update_page` | Changes a document's title and emoji, replaces its text or one section, or appends to it {since=0.9.8} | Write |
 | `move_page` | Moves a page below another page or record, to the top of a space or next to a page {since=0.9.8} | Write |
@@ -137,7 +139,8 @@ How the tools change pages, databases, spaces, files, workflows and features is 
 - Transport: **Streamable HTTP** (`POST /api/mcp`, JSON answers, no session). Protocol versions 2025-06-18, 2025-03-26 and 2024-11-05.
 - Sign-in: personal API tokens as `Authorization: Bearer fp_…`. **OAuth** sign-in (for clients that only support OAuth) is not available yet.
 - Pages can be updated, moved and moved to the trash, records moved to the trash. {since=0.9.8}
-- Not included: deleting content permanently, administration, whiteboard contents.
+- Flowplan's own blocks in Markdown and whiteboard contents: see [MCP: blocks and whiteboards](/mcp-blocks). {since=0.13.3}
+- Not included: deleting content permanently, administration.
 
 ## Examples
 
