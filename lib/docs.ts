@@ -125,8 +125,13 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
     groups: [
       {
         title: ["API und Integrationen", "API and integrations"],
-        intro: ["API, Webhooks, SDKs, E-Mail-Eingang, Chat, MCP, die Doku in deiner KI, Frag Flo und Block-Erweiterungen.", "API, webhooks, SDKs, inbound e-mail, chat, MCP, these docs in your AI, Ask Flo and block extensions."],
-        pages: ["api-and-webhooks", "openapi", "inbound-email", "chat-notifications", "mcp", "docs-in-your-ai", "flo", "plugins"],
+        intro: ["API, Webhooks, SDKs, E-Mail-Eingang, Chat und Block-Erweiterungen.", "API, webhooks, SDKs, inbound e-mail, chat and block extensions."],
+        pages: ["api-and-webhooks", "openapi", "inbound-email", "chat-notifications", "plugins"],
+      },
+      {
+        title: ["KI-Assistenten", "AI assistants"],
+        intro: ["Deinen KI-Assistenten über MCP anbinden, die Doku in deiner KI und Frag Flo.", "Connect your AI assistant over MCP, these docs in your AI, and Ask Flo."],
+        pages: ["mcp", "mcp-tools", "docs-in-your-ai", "flo"],
       },
     ],
   },

@@ -113,7 +113,7 @@ Nach dem Öffnen verschwindet der Link aus der Adresszeile, damit er nicht verse
 
 ## Mit KI-Assistenten (MCP) {since=0.13.0}
 
-Über [MCP](/mcp#funktionen) liest und ändert ein KI-Assistent deine eigenen Funktionen, nie die der Instanz:
+Über [MCP](/mcp-tools#funktionen) liest und ändert ein KI-Assistent deine eigenen Funktionen, nie die der Instanz:
 
 - `list_features` listet die Bausteine und wo einer aus ist (Instanz, Arbeitsbereich oder du).
 - `set_my_features` blendet Bausteine für dich aus oder ein, mit denselben Regeln wie **Einstellungen → Funktionen**.

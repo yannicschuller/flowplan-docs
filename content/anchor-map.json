@@ -258,4 +258,11 @@
 ["eigene-domain","custom-domain","publishing","eigene-domain","custom-domain"]],"monitoring":[
 ["administration-ueberwachung","administration-monitoring","monitoring","einstellungen-instanz-ueberwachung","settings-instance-monitoring"]],"security-monitoring":[
 ["administration-angriffe-vorfaelle","administration-threats-incidents","security-monitoring","einstellungen-instanz-angriffe-vorfaelle","settings-instance-threats-incidents"]],"cluster":[
-["administration-ueberwachung-system","administration-monitoring-system","cluster","einstellungen-instanz-ueberwachung-system","settings-instance-monitoring-system"]]}
+["administration-ueberwachung-system","administration-monitoring-system","cluster","einstellungen-instanz-ueberwachung-system","settings-instance-monitoring-system"]],"mcp":[
+["seiten-aendern","change-pages","mcp-tools","seiten-aendern","change-pages"],
+["datenbank-eigenschaften","database-properties","mcp-tools","datenbank-eigenschaften","database-properties"],
+["datenbank-ansichten","database-views","mcp-tools","datenbank-ansichten","database-views"],
+["bereiche","spaces","mcp-tools","bereiche","spaces"],
+["dateien-hochladen","upload-files","mcp-tools","dateien-hochladen","upload-files"],
+["workflows","workflows","mcp-tools","workflows","workflows"],
+["funktionen","features","mcp-tools","funktionen","features"]]}

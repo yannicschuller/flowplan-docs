@@ -113,7 +113,7 @@ After opening, the link leaves the address bar, so it is not bookmarked or passe
 
 ## With AI assistants (MCP) {since=0.13.0}
 
-Through [MCP](/mcp#features), an AI assistant can read and change your own features, never the instance's:
+Through [MCP](/mcp-tools#features), an AI assistant can read and change your own features, never the instance's:
 
 - `list_features` lists the building blocks and where one is off (instance, workspace or you).
 - `set_my_features` hides or shows blocks for you, with the same rules as **Settings → Features**.

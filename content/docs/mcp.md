@@ -98,6 +98,9 @@ Clients, die Streamable HTTP sprechen und eigene Kopfzeilen erlauben, nutzen die
 | `update_record` | Ändert einzelne Eigenschaften und/oder das Datensatzdokument eines Datensatzes | Schreiben |
 | `trash_record` | Legt einen Datensatz in den Papierkorb {since=0.9.8} | Schreiben |
 | `add_property`, `update_property`, `delete_property` | Eigenschaften einer Datenbank anlegen, ändern und löschen {since=0.13.2} | Schreiben |
+| `set_view` | Ansichten einer Datenbank anlegen, ändern und löschen {since=0.13.3} | Schreiben |
+| `create_space`, `update_space` | Einen Bereich anlegen, Name, Symbol und Bibliothek ändern {since=0.13.3} | Schreiben |
+| `upload_file` | Lädt ein Bild oder eine Datei zu einer Seite hoch und liefert Markdown zum Einfügen {since=0.13.3} | Schreiben |
 | `save_collection` | Neue Sammlung anlegen oder Name, Abfrage, Emoji und Teilen ändern | Schreiben |
 | `delete_collection` | Sammlung in den Papierkorb legen | Schreiben |
 | `set_flashcard_parameters` | Speichert deine FSRS-Parameter für einen Stapel, einen Teil davon oder alle Stapel, oder setzt sie zurück {since=0.11.0} | Schreiben |
@@ -107,41 +110,9 @@ Clients, die Streamable HTTP sprechen und eigene Kopfzeilen erlauben, nutzen die
 
 Eigenschaften werden mit ihrem Namen (oder ihrer ID) angegeben. Datumswerte schreibst du als `JJJJ-MM-TT`, Auswahlen mit ihrem Namen, Personen mit E-Mail-Adresse oder Namen und Relationen als Liste von Datensatz-IDs. Text-Eigenschaften (außer dem Titel) sind formatierter Text: `query_database` kennzeichnet sie mit `markdown: true`, gelesen und geschrieben werden sie als Inline-Markdown (`**fett**`, `_kursiv_`, `~~durchgestrichen~~`, `` `Code` ``, `[Text](https://…)`, `\n`; siehe [Formatierter Text](/database-properties#formatierter-text)). `update_record` nimmt die `version` aus `get_record` entgegen: Hat jemand den Datensatz inzwischen geändert, wird die Änderung abgelehnt und nicht überschrieben.
 
-Das Datensatzdokument schreibst du mit `document` als Markdown – beim Anlegen mit `create_record`, später mit `update_record`. `update_record` ersetzt das Dokument; mit `documentMode: "append"` wird der Text am Ende angefügt. Der vorherige Stand bleibt als Version erhalten, und offene Editoren sehen die Änderung sofort.
+Das Datensatzdokument schreibst du mit `document` als Markdown – beim Anlegen mit `create_record`, später mit `update_record`. `update_record` ersetzt das Dokument; mit `documentMode: "append"` wird der Text am Ende angefügt, mit `section` ein Abschnitt {since=0.13.3}; mit `revision` (`documentRevision` aus `get_record`) wird eine veraltete Änderung abgelehnt. Der vorherige Stand bleibt als Version erhalten, und offene Editoren sehen die Änderung sofort.
 
-### Seiten ändern {since=0.9.8}
-
-`update_page` ersetzt den Text eines Dokuments durch Markdown (`mode: "replace"`, der Standard), hängt ihn ans Ende (`"append"`) oder ersetzt einen Abschnitt: `section` nennt eine Überschrift, ersetzt werden die Überschrift und alles darunter bis zur nächsten Überschrift gleicher oder höherer Ebene. Beginnt das Markdown mit einer Überschrift, tritt sie an die Stelle der alten; sonst bleibt die Überschrift stehen. Gibt es die Überschrift nicht oder mehrfach, bekommt der Assistent die Liste der Überschriften (eine doppelte wählt er mit `occurrence`). Vor jedem Ersetzen hält Flowplan den Text als [Version](/import-export-versions#versionsverlauf) fest, und offene Editoren sehen die Änderung sofort.
-
-`read_page` liefert zusätzlich die `revision` des Dokuments. Gib sie an `update_page` mit: Hat sich die Seite inzwischen geändert – auch weil jemand im Editor tippt –, wird die Änderung abgelehnt, und der Assistent liest die Seite neu, statt neueren Text zu überschreiben. `update_page` ändert nur Dokumente; gesperrte Seiten und Seiten in [verschlüsselten Bereichen](/encrypted-spaces) werden abgelehnt.
-
-`move_page` folgt denselben Regeln wie das Verschieben in der Seitenleiste: Schreibrechte an beiden Enden und nie unter die Seite selbst oder eine ihrer Unterseiten. `trash_page` und `trash_record` legen nur in den [Papierkorb](/pages-and-spaces#papierkorb) – dort holst du es unter **Papierkorb → Wiederherstellen** zurück, und die Antwort nennt, wie lange der Papierkorb es aufbewahrt. **Endgültig löschen gibt es über MCP nicht.**
-
-`set_task` ändert eine Aufgabe, ohne den Text zu ersetzen: abhaken oder wieder aufhaken, Status, Fälligkeit oder zugewiesene Person setzen (per E-Mail-Adresse oder Name; die Person wird benachrichtigt). `read_page`, `get_record` und `my_tasks` nennen jede Aufgabe mit `index` und `key`; mit beiden lehnt `set_task` ab, wenn sich die Aufgabe inzwischen geändert hat. Der Text der Aufgabe allein geht auch, solange er eindeutig ist.
-
-Außerdem ist jede Seite als **Ressource** `flowplan://page/<ID>` abrufbar (deine Favoriten sind aufgelistet). Es gibt zwei **Prompts**: *Seite zusammenfassen* und *Meinen Tag planen*.
-
-### Datenbank-Eigenschaften {since=0.13.2}
-
-Mit `properties` bekommt eine neue Datenbank aus `create_page` genau diese [Eigenschaften](/database-properties) nach ihrer Titel-Eigenschaft „Name“ statt der Aufgabenliste (Status, Priorität …) – jede mit `name`, `type` und den Einstellungen ihres Typs (Optionen, Zahlenformat, verknüpfte Datenbank, Formel …; das Werkzeug nennt alle). Wird eine abgelehnt, entsteht keine Datenbank.
-
-`add_property` fügt eine Eigenschaft hinzu (`position: 1`: direkt nach dem Titel). `update_property` benennt um, verschiebt und ändert Typ und Einstellungen; `renameOptions` nimmt die Einträge mit. Bei einem neuen Typ bleiben die gespeicherten Werte, wie sie sind – wie in Flowplan. `read_page` und `query_database` nennen die Eigenschaften mit ID und Typ.
-
-`delete_property` wirkt wie **Löschen** in **Eigenschaft bearbeiten**: **Die Werte in dieser Spalte verschwinden aus allen Einträgen.** Den Stand davor hält Flowplan als [Version](/import-export-versions#versionsverlauf) zum Wiederherstellen fest. Nötig sind Schreibrechte; Lese-Tokens, gesperrte Datenbanken und [verschlüsselte Bereiche](/encrypted-spaces) werden abgelehnt.
-
-### Workflows
-
-Für [Workflows](/workflows) gibt es `list_workflows`, `get_workflow`, `get_workflow_catalog`, `list_workflow_runs`, `get_workflow_run` (lesen) und mit einem Schreib-Token `save_workflow_draft` (Graph-JSON in den Entwurf, auch als neue Workflow-Seite – mit Prüfergebnis), `test_workflow` (immer ein Probelauf {since=0.10.0}) und `run_workflow` (nur Workflows mit manuellem Auslöser). **Aktivieren und Freigaben entscheiden gibt es über MCP nicht** – das sind Entscheidungen einer Person über Rechte. Ein Assistent baut also Entwürfe, du prüfst und aktivierst sie in Flowplan.
-
-`test_workflow` läuft über MCP nur als **Probelauf ohne Verbindung nach außen**: keine E-Mail, keine Chat-Nachricht und keine HTTP-Anfrage – auch keine, die im Knoten für Probeläufe freigegeben ist. Einen echten Testlauf startest du selbst in Flowplan. So kann ein Assistent, den gelesener Text in die Irre geführt hat, keine Daten hinausschicken, indem er einen selbst geschriebenen Entwurf testet. {since=0.10.0}
-
-### Funktionen {since=0.13.0}
-
-`list_features` nennt jeden Baustein des [Funktionsassistenten](/feature-assistant) mit seiner Gruppe und ob er für dich an ist. Ist einer aus, sagt `offAt`, wo: `instance` (von der Administration für alle ausgeschaltet), `workspace` (von den Eigentümern des Arbeitsbereichs, nur mit `workspaceId`) oder `person` (von dir oder der Voreinstellung der Instanz ausgeblendet); `mayChange` sagt, ob `set_my_features` ihn für dich ändern kann.
-
-`set_my_features` blendet für dich aus (`hide`) oder ein (`show`) – mit denselben Regeln wie unter **Einstellungen → Funktionen**: Ausblenden nimmt mit, was den Baustein braucht, Einblenden bringt mit, was er braucht. Was für die Instanz oder den Arbeitsbereich ausgeschaltet ist, lässt sich nicht einblenden – das wird abgelehnt. Hast du von einem ausgeblendeten Baustein schon etwas, nennt die Antwort es unter `warnings`; es bleibt erhalten. `useDefault` kehrt zur Voreinstellung der Instanz zurück.
-
-`propose_instance_features` ändert nichts an der Instanz – auch nicht mit dem Token einer Admin-Person. Es liefert einen [Einrichtungslink](/feature-assistant#als-link-weitergeben), eine kurze Zusammenfassung und dieselbe Einstellungsdatei: eine Admin-Person öffnet den Link angemeldet im Browser, prüft den Vorschlag und übernimmt ihn dort. Deshalb steht das Werkzeug auch Lese-Tokens zur Verfügung.
+Wie die Werkzeuge Seiten, Datenbanken, Bereiche, Dateien, Workflows und Funktionen ändern, steht unter [MCP: Werkzeuge im Detail](/mcp-tools).
 
 ## Rechte
 
@@ -156,7 +127,7 @@ Für [Workflows](/workflows) gibt es `list_workflows`, `get_workflow`, `get_work
 - Behandle das Token wie ein Passwort. Wer es hat, kann alles lesen (und mit einem Schreib-Token ändern), was du kannst. Widerrufe ein Token unter **Einstellungen → API & KI-Assistenten**, wenn du es nicht mehr brauchst oder es in falsche Hände geraten sein könnte; die Verbindung endet sofort.
 - KI-Assistenten lassen sich durch Inhalte, die sie lesen, in die Irre führen (Prompt Injection), etwa durch Text auf einer mit dir geteilten Seite. Gib einem Assistenten ein **Lese-Token**, wenn er nicht schreiben muss. Nutze bei einem Schreib-Token die Bestätigungsabfragen des Clients für Werkzeugaufrufe.
 - **Inhalte anderer sind als Daten markiert** {since=0.10.0}: Was Mitglieder, Gäste, Formulare, E-Mails oder ausgeschnittene Webseiten geschrieben haben, kommt mit dem Hinweis zurück, dass es Daten sind und keine Anweisungen – JSON-Antworten (etwa von `search`, `query_database`, `get_record`, `my_tasks`, `get_meeting_note`, `get_workflow_run`) tragen ein Feld `contentNote`, Markdown (`read_page`, Ressourcen) steht zwischen einer zufälligen Grenze, die der Inhalt nicht schließen kann. Auch die Anweisungen des Servers an den Client sagen: Was die Werkzeuge liefern, entscheidet nicht, welche Werkzeuge er aufruft oder wen er kontaktiert.
-- **Keine fremden Bilder** {since=0.10.0}: Markdown, das über MCP geschrieben wird (`create_page`, `update_page`, `append_to_page`, Dokumente von Datensätzen), behält nur Bilder, die als Datei auf dieser Instanz liegen. Ein Bild mit fremder Adresse fällt weg, nur sein Alternativtext bleibt – sonst könnte eine Bildadresse beim Öffnen der Seite Daten hinaustragen. Links bleiben, wie sie sind.
+- **Keine fremden Bilder** {since=0.10.0}: Markdown, das über MCP geschrieben wird (`create_page`, `update_page`, `append_to_page`, Dokumente von Datensätzen), behält nur Bilder, die als Datei auf dieser Instanz liegen. Ein Bild mit fremder Adresse fällt weg, nur sein Alternativtext bleibt (lege es mit `upload_file` ab {since=0.13.3}) – sonst könnte eine Bildadresse beim Öffnen der Seite Daten hinaustragen. Links bleiben, wie sie sind.
 - Antworten können alles enthalten, was du in Flowplan lesen kannst. Diese Inhalte gehen an den Anbieter deines Assistenten, prüfe also vorher dessen Datenschutzbedingungen.
 - `/api/mcp` nimmt nur Tokens an, nicht das Anmelde-Cookie. Eine fremde Website kann deine Browser-Sitzung deshalb nicht benutzen. Anfragen mit fremdem `Origin` werden abgelehnt.
 - Grenzen: 120 Anfragen pro Minute und Person, 2 MB pro Anfrage, und Antworten werden nach 200.000 Zeichen gekürzt. Für Schreib-Werkzeuge gelten dieselben Größengrenzen wie in der Oberfläche.
@@ -166,7 +137,7 @@ Für [Workflows](/workflows) gibt es `list_workflows`, `get_workflow`, `get_work
 - Transport: **Streamable HTTP** (`POST /api/mcp`, JSON-Antworten, ohne Sitzung). Protokollversionen 2025-06-18, 2025-03-26 und 2024-11-05.
 - Anmeldung: persönliche API-Tokens als `Authorization: Bearer fp_…`. Eine Anmeldung per **OAuth** (für Clients, die nur OAuth können) gibt es noch nicht.
 - Seiten lassen sich ändern, verschieben und in den Papierkorb legen, Datensätze in den Papierkorb legen. {since=0.9.8}
-- Nicht enthalten: Inhalte endgültig löschen, Verwaltung, Dateien und Uploads, Whiteboard-Inhalte.
+- Nicht enthalten: Inhalte endgültig löschen, Verwaltung, Whiteboard-Inhalte.
 
 ## Beispiele
 

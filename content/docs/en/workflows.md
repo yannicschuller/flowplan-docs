@@ -175,7 +175,7 @@ Content archives and the [instance move](/move-instance) take workflows along wi
 
 ## API, MCP and SDKs
 
-Workflows can be created, checked, tested, **activated** (with a write token) and started through the [REST API](/api-and-webhooks#workflows); the SDKs come with ready methods. Through [MCP](/mcp#workflows), an AI assistant reads workflows and runs, saves drafts, tests and starts them – it cannot activate them or decide approvals. Tests over MCP are always dry runs that reach nothing outside Flowplan. {since=0.10.0}
+Workflows can be created, checked, tested, **activated** (with a write token) and started through the [REST API](/api-and-webhooks#workflows); the SDKs come with ready methods. Through [MCP](/mcp-tools#workflows), an AI assistant reads workflows and runs, saves drafts, tests and starts them – it cannot activate them or decide approvals. Tests over MCP are always dry runs that reach nothing outside Flowplan. {since=0.10.0}
 
 ## Frequently asked questions
 
