@@ -107,10 +107,10 @@ This list is generated from Flowplan's node catalogue; `GET /api/workflows/catal
 | --- | --- | --- | --- | --- |
 | HTTP request | `http.request` | Calls an HTTPS address (fixed host). | out | `status`, `headers`, `body`, `json` |
 
-**Hosts and redirects**: the host is fixed text in the node; placeholders only go into the path, query, headers and body. A run calls only the hosts written as fixed text in the HTTP nodes of its activated version (a test: those of the draft). When a service redirects with 307 or 308 to another origin, the body does not go along, and the node's own headers – an API key typed in, say – go to its own origin only; 303, and 301 or 302 after a POST, still become a GET. The check reports an AI answer in the path or query as a note. {since=0.10.0}
+**Hosts and redirects**: the host is fixed text in the node; placeholders only go into the path, query, headers and body. A run calls only the hosts written as fixed text in the HTTP nodes of its activated version (a test: those of the draft). On a redirect to another origin (307/308) the body and the node's own headers, such as an API key, stay behind; 303, and 301/302 after a POST, become a GET. The check reports an AI answer in the path or query as a note. {since=0.10.0}
 
 ⚡ – can run in the immediate part: right when a record is saved, in the same change. The immediate part does not write a record the person the workflow runs as may only view. {since=0.11.5}
 
 Every node can **On error** retry (up to 5 times), end the run, continue through the `error` port or skip the error.
 
-A skipped error goes on through `out` – or, for nodes without one, through the port where nothing was chosen or done: **If** through `false`, **Switch** through `default`, **For each** through `done` (without its items) and **Approval** through `rejected`. {since=0.13.2}
+A skipped error continues via `out`; without one: **If** `false`, **Switch** `default`, **For each** `done`, **Approval** `rejected`. {since=0.13.2}
