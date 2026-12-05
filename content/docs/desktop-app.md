@@ -70,7 +70,7 @@ Die Desktop-App speichert ihre Daten – Offline-Kopien, Anmeldungen, Profile un
 
 1. **Einstellungen …** → **Speicherort der App-Daten** zeigt den aktuellen Ordner.
 2. **Anderen Ordner wählen …** und einen leeren Ordner wählen, etwa `D:\Flowplan` (nicht das Hauptverzeichnis eines Laufwerks).
-3. Die App zeigt, wie viel Platz nötig und dort frei ist. **Neu starten** kopiert die Daten beim nächsten Start, prüft die Kopie und nutzt dann den neuen Ordner; bei vielen Daten dauert das eine Weile.
+3. Die App zeigt, wie viel Platz nötig und dort frei ist. **Neu starten** kopiert die Daten beim nächsten Start, prüft die Kopie und nutzt dann den neuen Ordner. Ein Fenster zeigt den Fortschritt; **Abbrechen** lässt alles im alten Ordner.
 
 Du bleibst angemeldet, die Offline-Kopien ziehen mit um. Den alten Ordner löscht die App erst nach einem erfolgreichen Start aus dem neuen; scheitert das Kopieren, bleibt sie beim alten Ordner und sagt dir, warum. **Standardordner** holt die Daten zurück. Einen Ordner, der schon Daten der App enthält (etwa nach einer Neuinstallation von Windows), kannst du direkt verwenden.
 

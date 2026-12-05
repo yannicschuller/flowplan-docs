@@ -70,7 +70,7 @@ The desktop app keeps its data – offline copies, sign-ins, profiles and settin
 
 1. **Settings…** → **Where the app keeps its data** shows the current folder.
 2. **Choose Another Folder…** and pick an empty folder, e.g. `D:\Flowplan` (not the top of a drive).
-3. The app shows the space needed and free there. **Restart** copies the data at the next start, checks the copy and then uses the new folder; with a lot of data this takes a while.
+3. The app shows the space needed and free there. **Restart** copies the data at the next start, checks the copy and then uses the new folder. A window shows the progress; **Cancel** keeps everything in the old folder.
 
 You stay signed in and keep your offline copies. The old folder is deleted only after a successful start from the new one; if copying fails, the app keeps the old folder and tells you why. **Default Folder** moves the data back. A folder that already holds the app's data (e.g. after reinstalling Windows) can be used as it is.
 
