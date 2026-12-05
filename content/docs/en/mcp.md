@@ -88,7 +88,7 @@ Clients that speak Streamable HTTP and accept their own headers use this configu
 | `my_tasks` | Your tasks from documents and records, with due dates | Read |
 | `get_diagnostics` | Version, channel, build and build date of the instance with a line for a [bug report](/troubleshooting#what-to-put-in-a-bug-report); with a token always without the admin details {since=0.12.2} | Read |
 | `optimize_flashcard_parameters` | Fits the FSRS parameters of a [flashcard deck](/flashcards-optimize) (or a part of it) to your ratings and recommends a retention with the workload per retention; stores nothing {since=0.11.0} | Read |
-| `create_page` | New document, database or whiteboard; documents can start with Markdown content | Write |
+| `create_page` | New document, database or whiteboard; documents can start with Markdown content, databases with their own properties {since=0.13.2} | Write |
 | `append_to_page` | Appends Markdown to the end of a document | Write |
 | `update_page` | Changes a document's title and emoji, replaces its text or one section, or appends to it {since=0.9.8} | Write |
 | `move_page` | Moves a page below another page or record, to the top of a space or next to a page {since=0.9.8} | Write |
@@ -97,6 +97,7 @@ Clients that speak Streamable HTTP and accept their own headers use this configu
 | `create_record` | New record; properties by name, optionally with its record document (`document`, Markdown) | Write |
 | `update_record` | Changes individual properties and/or the record document of a record | Write |
 | `trash_record` | Moves a record to the trash {since=0.9.8} | Write |
+| `add_property`, `update_property`, `delete_property` | Create, change and delete a database's properties {since=0.13.2} | Write |
 | `save_collection` | Creates a collection or changes its name, query, emoji and sharing | Write |
 | `delete_collection` | Moves a collection to the trash | Write |
 | `set_flashcard_parameters` | Stores your FSRS parameters for a deck, a part of it or all decks, or resets them {since=0.11.0} | Write |
@@ -119,6 +120,14 @@ Write the record document with `document` as Markdown – when creating with `cr
 `set_task` changes one task without replacing the text: check or uncheck it, set its state, its due date or its assignee (by e-mail address or name; the person is notified). `read_page`, `get_record` and `my_tasks` name each task by `index` and `key`; with both, `set_task` refuses if the task changed in the meantime. The task's text alone works too, as long as it is unique.
 
 In addition, each page is available as a **resource** `flowplan://page/<ID>` (your favourites are listed). There are two **prompts**: *Summarize a page* and *Plan my day*.
+
+### Database properties {since=0.13.2}
+
+With `properties`, a new database from `create_page` gets exactly these [properties](/database-properties) after its title property "Name" instead of the task list (Status, Priority …) – each with `name`, `type` and the settings of its type (options, number format, linked database, formula …; the tool lists them all). If one is refused, no database is created.
+
+`add_property` adds a property (`position: 1`: right after the title). `update_property` renames, moves and changes type and settings; `renameOptions` takes the records along. A new type keeps the stored values as they are – as in Flowplan. `read_page` and `query_database` list the properties with ID and type.
+
+`delete_property` works like **Delete** in **Edit property**: **the values in that column disappear from every record.** Flowplan keeps the state before as a [version](/import-export-versions#version-history) to restore. Edit rights are needed; read tokens, locked databases and [encrypted spaces](/encrypted-spaces) are refused.
 
 ### Workflows
 

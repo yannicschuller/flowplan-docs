@@ -88,7 +88,7 @@ Clients, die Streamable HTTP sprechen und eigene Kopfzeilen erlauben, nutzen die
 | `my_tasks` | Deine Aufgaben aus Dokumenten und Datensätzen, mit Fälligkeit | Lesen |
 | `get_diagnostics` | Version, Kanal, Build und Build-Datum der Instanz mit einer Zeile für einen [Fehlerbericht](/troubleshooting#was-in-einen-fehlerbericht-gehoert); mit einem Token immer ohne die Admin-Angaben {since=0.12.2} | Lesen |
 | `optimize_flashcard_parameters` | Passt die FSRS-Parameter eines [Lernkarten-Stapels](/flashcards-optimize) (oder eines Teils davon) an deine Wertungen an und empfiehlt eine Behaltensrate mit der Arbeit je Rate; speichert nichts {since=0.11.0} | Lesen |
-| `create_page` | Neues Dokument, neue Datenbank oder neues Whiteboard; Dokumente können mit Markdown-Inhalt beginnen | Schreiben |
+| `create_page` | Neues Dokument, neue Datenbank oder neues Whiteboard; Dokumente können mit Markdown-Inhalt beginnen, Datenbanken mit eigenen Eigenschaften {since=0.13.2} | Schreiben |
 | `append_to_page` | Hängt Markdown ans Ende eines Dokuments an | Schreiben |
 | `update_page` | Ändert Titel und Emoji eines Dokuments, ersetzt seinen Text oder einen Abschnitt oder hängt an {since=0.9.8} | Schreiben |
 | `move_page` | Verschiebt eine Seite unter eine andere Seite oder einen Datensatz, an den Anfang eines Bereichs oder neben eine Seite {since=0.9.8} | Schreiben |
@@ -97,6 +97,7 @@ Clients, die Streamable HTTP sprechen und eigene Kopfzeilen erlauben, nutzen die
 | `create_record` | Neuer Datensatz; Eigenschaften nach Namen, optional mit Datensatzdokument (`document`, Markdown) | Schreiben |
 | `update_record` | Ändert einzelne Eigenschaften und/oder das Datensatzdokument eines Datensatzes | Schreiben |
 | `trash_record` | Legt einen Datensatz in den Papierkorb {since=0.9.8} | Schreiben |
+| `add_property`, `update_property`, `delete_property` | Eigenschaften einer Datenbank anlegen, ändern und löschen {since=0.13.2} | Schreiben |
 | `save_collection` | Neue Sammlung anlegen oder Name, Abfrage, Emoji und Teilen ändern | Schreiben |
 | `delete_collection` | Sammlung in den Papierkorb legen | Schreiben |
 | `set_flashcard_parameters` | Speichert deine FSRS-Parameter für einen Stapel, einen Teil davon oder alle Stapel, oder setzt sie zurück {since=0.11.0} | Schreiben |
@@ -119,6 +120,14 @@ Das Datensatzdokument schreibst du mit `document` als Markdown – beim Anlegen 
 `set_task` ändert eine Aufgabe, ohne den Text zu ersetzen: abhaken oder wieder aufhaken, Status, Fälligkeit oder zugewiesene Person setzen (per E-Mail-Adresse oder Name; die Person wird benachrichtigt). `read_page`, `get_record` und `my_tasks` nennen jede Aufgabe mit `index` und `key`; mit beiden lehnt `set_task` ab, wenn sich die Aufgabe inzwischen geändert hat. Der Text der Aufgabe allein geht auch, solange er eindeutig ist.
 
 Außerdem ist jede Seite als **Ressource** `flowplan://page/<ID>` abrufbar (deine Favoriten sind aufgelistet). Es gibt zwei **Prompts**: *Seite zusammenfassen* und *Meinen Tag planen*.
+
+### Datenbank-Eigenschaften {since=0.13.2}
+
+Mit `properties` bekommt eine neue Datenbank aus `create_page` genau diese [Eigenschaften](/database-properties) nach ihrer Titel-Eigenschaft „Name“ statt der Aufgabenliste (Status, Priorität …) – jede mit `name`, `type` und den Einstellungen ihres Typs (Optionen, Zahlenformat, verknüpfte Datenbank, Formel …; das Werkzeug nennt alle). Wird eine abgelehnt, entsteht keine Datenbank.
+
+`add_property` fügt eine Eigenschaft hinzu (`position: 1`: direkt nach dem Titel). `update_property` benennt um, verschiebt und ändert Typ und Einstellungen; `renameOptions` nimmt die Einträge mit. Bei einem neuen Typ bleiben die gespeicherten Werte, wie sie sind – wie in Flowplan. `read_page` und `query_database` nennen die Eigenschaften mit ID und Typ.
+
+`delete_property` wirkt wie **Löschen** in **Eigenschaft bearbeiten**: **Die Werte in dieser Spalte verschwinden aus allen Einträgen.** Den Stand davor hält Flowplan als [Version](/import-export-versions#versionsverlauf) zum Wiederherstellen fest. Nötig sind Schreibrechte; Lese-Tokens, gesperrte Datenbanken und [verschlüsselte Bereiche](/encrypted-spaces) werden abgelehnt.
 
 ### Workflows
 
