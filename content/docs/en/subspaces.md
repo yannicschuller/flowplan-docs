@@ -24,6 +24,19 @@ Give a sub-space an icon or a colour under **⋯ → Edit space …** and it sho
 > [!TIP]
 > A sub-space inside a sub-space opens as an overview page of its own when you click its name. To expand and collapse it like a folder, use the arrow in front of it in the sidebar – its pages and sub-spaces then show right below.
 
+## Order and menu {since=0.13.2}
+
+The sub-spaces of a space stand in the sidebar in an order everyone sees – on the overview page above as well. Drag a sub-space with the mouse above or below another in the same space; a line shows where it lands. Or use **Move up** or **Move down** in the sub-space's menu. Anyone who may edit in the parent space can reorder – as with pages. Dragging never moves it into another space; that is done in the sub-space's settings.
+
+Open the menu by right-clicking the sub-space, with **⋯** on its row, with the context menu key or, on a phone, with a long press. It shows only what you may do:
+
+- **Open** and **Settings…** (like the gear on the overview page)
+- **New page** and **Add sub-space** in this sub-space
+- **Move up** / **Move down**
+- **Expand all** / **Collapse all**: its pages and the sub-spaces below
+- **Copy link**, [Keep offline](/what-works-offline#keep-offline) and **Export as Markdown…**
+- **Delete** (for whoever manages it), with the same question as below
+
 ## Who sees what {since=0.13.0}
 
 Under **⋯ → Edit space …** on the sub-space (or the gear on its overview page) you find **Who has access?**:
@@ -66,4 +79,4 @@ The choice applies to the sub-space and everyone who sees it; whoever may edit i
 - **Duplicate space** copies the sub-spaces you may see. Own access is not copied: the copy of a sub-space with own access is visible only to you at first.
 
 > [!NOTE]
-> In the API a sub-space is a space with `parent_id`: `space.create` with `parentId`, `space.move` moves it, `space.overview` changes the description, overview, pinned pages and, with `cards` {since=0.13.2}, what the cards show; `GET /api/space-cards` returns the values of the chosen properties. Tags and properties of a space do not apply in its sub-spaces – create them for the whole workspace when they are needed everywhere.
+> In the API a sub-space is a space with `parent_id`: `space.create` with `parentId`, `space.move` moves it, `space.reorderChildren` with `parentId` and `order` changes the order of a space's sub-spaces {since=0.13.2}, `space.overview` changes the description, overview, pinned pages and, with `cards` {since=0.13.2}, what the cards show; `GET /api/space-cards` returns the values of the chosen properties. Tags and properties of a space do not apply in its sub-spaces – create them for the whole workspace when they are needed everywhere.

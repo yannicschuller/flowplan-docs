@@ -24,6 +24,19 @@ Gibst du einem Unterbereich unter **⋯ → Bereich bearbeiten …** ein Symbol 
 > [!TIP]
 > Ein Unterbereich in einem Unterbereich öffnet sich mit einem Klick auf seinen Namen als eigene Übersichtsseite. Wie einen Ordner auf- und zuklappen kannst du ihn in der Seitenleiste mit dem Pfeil davor – dann stehen seine Seiten und Unterbereiche direkt darunter.
 
+## Reihenfolge und Menü {since=0.13.2}
+
+Die Unterbereiche eines Bereichs stehen in der Seitenleiste in einer Reihenfolge, die alle sehen – auf der Übersichtsseite darüber ebenso. Zieh einen Unterbereich mit der Maus über oder unter einen anderen im selben Bereich; eine Linie zeigt, wo er landet. Oder nimm im Menü des Unterbereichs **Nach oben** oder **Nach unten**. Umsortieren darf, wer im übergeordneten Bereich bearbeiten darf – wie bei Seiten. In einen anderen Bereich verschiebt das Ziehen nicht; das geht in den Einstellungen des Unterbereichs.
+
+Das Menü öffnest du mit einem Rechtsklick auf den Unterbereich, mit **⋯** an seiner Zeile, mit der Kontextmenü-Taste oder auf dem Handy durch langes Drücken. Es zeigt nur, was du darfst:
+
+- **Öffnen** und **Einstellungen …** (wie das Zahnrad auf der Übersichtsseite)
+- **Neue Seite** und **Unterbereich hinzufügen** in diesem Unterbereich
+- **Nach oben** / **Nach unten**
+- **Alle aufklappen** / **Alle zuklappen**: seine Seiten und Unterbereiche darunter
+- **Link kopieren**, [Offline behalten](/what-works-offline#offline-behalten) und **Als Markdown exportieren …**
+- **Löschen** (für alle, die ihn verwalten), mit derselben Rückfrage wie unten
+
 ## Wer was sieht {since=0.13.0}
 
 Unter **⋯ → Bereich bearbeiten …** am Unterbereich (oder dem Zahnrad auf seiner Übersichtsseite) steht **Wer hat Zugriff?**:
@@ -66,4 +79,4 @@ Die Wahl gilt für den Unterbereich und alle, die ihn sehen; ändern darf sie, w
 - **Bereich duplizieren** kopiert die Unterbereiche mit, die du sehen darfst. Eigene Rechte werden nicht kopiert: Die Kopie eines Unterbereichs mit eigenen Rechten sieht zunächst nur du.
 
 > [!NOTE]
-> Über die API ist ein Unterbereich ein Bereich mit `parent_id`: `space.create` mit `parentId`, `space.move` verschiebt ihn, `space.overview` ändert Beschreibung, Übersicht, angeheftete Seiten und mit `cards` {since=0.13.2}, was die Karten zeigen; `GET /api/space-cards` liefert die Werte der gewählten Eigenschaften. Tags und Eigenschaften eines Bereichs gelten nicht in seinen Unterbereichen – lege sie für den ganzen Arbeitsbereich an, wenn sie überall gebraucht werden.
+> Über die API ist ein Unterbereich ein Bereich mit `parent_id`: `space.create` mit `parentId`, `space.move` verschiebt ihn, `space.reorderChildren` mit `parentId` und `order` ändert die Reihenfolge der Unterbereiche eines Bereichs {since=0.13.2}, `space.overview` ändert Beschreibung, Übersicht, angeheftete Seiten und mit `cards` {since=0.13.2}, was die Karten zeigen; `GET /api/space-cards` liefert die Werte der gewählten Eigenschaften. Tags und Eigenschaften eines Bereichs gelten nicht in seinen Unterbereichen – lege sie für den ganzen Arbeitsbereich an, wenn sie überall gebraucht werden.
