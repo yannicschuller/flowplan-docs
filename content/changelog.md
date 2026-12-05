@@ -1,6 +1,3181 @@
 # Changelog
 
-All releases of Flowplan, newest first. Generated from the commits by the release workflow.
+All releases of Flowplan, newest first. Written by the release workflow: the curated notes of release-notes/ where a release has them, and its commits.
+
+## v0.13.2 – 2026-12-05
+
+### Improved
+
+- Text size: under Settings → Appearance & language, read pages, records and comments small, normal, large or extra large – on all devices. Menus, the sidebar and toolbars stay as they are; shared and published pages look unchanged to others ([#857](https://github.com/yannicschuller/flowplan/issues/857)).
+- Sub-spaces, “Cards” view: pages with a cover show it at the top of their card as a thumbnail instead of a blank area ([#858](https://github.com/yannicschuller/flowplan/issues/858)).
+- Sub-spaces, “Cards” view: under “On the cards” you choose per sub-space what the cards show – tags, the date changed or created and up to two page properties, such as a text property as a description. Everyone with access sees your choice ([#858](https://github.com/yannicschuller/flowplan/issues/858)).
+- Open pages centred: right-click a page in an overview or a database record for “Open centred”, “Open beside” and “Open full” – a large window over your page, read quickly and closed again. Choose the default for clicks under Appearance → “Open pages” ([#859](https://github.com/yannicschuller/flowplan/issues/859)).
+- Invitations with groups: when you create an invite link or invite someone by e-mail under Members, you can pick groups of the workspace – whoever joins through it is added to those groups along with the role. The list of links and invitations shows them ([#861](https://github.com/yannicschuller/flowplan/issues/861)).
+- My tasks, list: drag tasks and records with the mouse into another group – “Today”, “Next 7 days”, “Later” or “No date” – as on the board, and they get its date. From the keyboard and on phones, use “Move to …” at the end of each row ([#864](https://github.com/yannicschuller/flowplan/issues/864)).
+- My tasks, search: “Search …” next to “Filters” narrows the list and the board to titles and pages with every word you type, ignoring accents; “/” jumps into it. While you type in “Add a task …”, similar open tasks appear – Enter still adds the new one ([#865](https://github.com/yannicschuller/flowplan/issues/865)).
+- Option colours: every new select option gets a colour its property does not use yet when it is created, existing ones without a colour get one once (“Done” stays green, “High” red). So table, board and the timeline’s “Colour by” show the same colours – for tags the tag’s colour ([#868](https://github.com/yannicschuller/flowplan/issues/868)).
+- Timeline: schedule records without dates with the mouse – drag the title on the left onto the day you want, or draw the period in its empty row; a click there sets one day. A ghost bar shows where it lands. Phones keep the dialog ([#869](https://github.com/yannicschuller/flowplan/issues/869)).
+- Templates with properties: choose one of your templates under “New page” and “Property values” lists its properties with the template’s values. What you enter there goes to the new page – and fills its placeholders such as {{Customer}} ([#653](https://github.com/yannicschuller/flowplan/issues/653)).
+- My tasks: right-click a task – Shift+F10 from the keyboard, long-press on phones – for its menu: the editor’s states (In progress, Cancelled, Deferred …), a record’s status options, plus “Move to …”, “Open” and “Delete task” or “Move to trash”, with Undo ([#882](https://github.com/yannicschuller/flowplan/issues/882)).
+- Date with time: “Now” next to the date fills in today's date and the current time in your time zone with one click – in tables, records, page properties and the calendar. The value stays editable afterwards ([#904](https://github.com/yannicschuller/flowplan/issues/904)).
+- Move into database: pages of every kind now go. For pictures, PDFs and other file pages the file goes into a Files property; whiteboards and notebooks become sub-pages of a new record. Drag a page from the sidebar onto a database for it, or files from your computer: each one becomes a record ([#905](https://github.com/yannicschuller/flowplan/issues/905)).
+- Sub-spaces in the sidebar: drag a sub-space above or below another or use “Move up”/“Move down” – everyone sees the new order. Right-click, “…” or a long press opens its menu, with Settings, New page, Copy link and Delete among others ([#909](https://github.com/yannicschuller/flowplan/issues/909)).
+- Split view stacked: drag a page or a tab to the bottom edge and the second view opens below. In a tab’s menu, switch with “Stack top and bottom” and “Show side by side”; move the divider with the mouse or ↑/↓. Each device remembers the direction ([#910](https://github.com/yannicschuller/flowplan/issues/910)).
+- AI assistants (MCP) set up databases themselves: a new database can get its own properties instead of Status, Priority and the rest, and properties can be added, renamed, changed in type and options and deleted – with the same rights and rules as in Flowplan ([#912](https://github.com/yannicschuller/flowplan/issues/912)).
+
+### Bug fixes
+
+- Sub-spaces: the icon set in a sub-space’s settings now shows everywhere – in the sidebar, in the tab, at the top of its overview and on the cards, in the list and on the wiki home of the space above – instead of always the folder ([#858](https://github.com/yannicschuller/flowplan/issues/858)).
+- Sub-spaces, wiki home: every page of the sub-space is now listed under “Pages” – including the recently changed ones, which only appeared under “Recently changed” as soon as it contained a sub-space ([#858](https://github.com/yannicschuller/flowplan/issues/858)).
+- Large files and imports: files and imports over 100 MB failed behind Cloudflare and other proxies with a size limit (error 413). Flowplan now sends files over 64 MB in parts of 50 MB; if the connection drops, the upload resumes where it stopped instead of starting over ([#862](https://github.com/yannicschuller/flowplan/issues/862), [#855](https://github.com/yannicschuller/flowplan/issues/855)).
+- Quick capture: when the due date is the end of a calendar range, “today 15:00 for 30m” now fills the start and the end instead of only the deadline ([#866](https://github.com/yannicschuller/flowplan/issues/866)).
+- Quick capture: the desktop app's property list now learns whether a date property shows times in 12 hours ([#867](https://github.com/yannicschuller/flowplan/issues/867)).
+- Tables: with classic scrollbars (Windows, Linux), a searched or filtered table no longer jumps when you move the mouse over its records – the page now always keeps the room of its scrollbar ([#870](https://github.com/yannicschuller/flowplan/issues/870)).
+- Calendar sync with CalDAV (such as Strato): a date changed later in Flowplan – on the timeline or in the record – now reaches the calendar. Servers that name another version when read blocked this silently; if the calendar keeps refusing changes, the settings now say so ([#881](https://github.com/yannicschuller/flowplan/issues/881)).
+- Calendar sync: a one-day all-day event from the calendar cleared the record's end date (such as “Deadline” when Start and Deadline are the same). The record now keeps it – also when the event is moved in the calendar ([#881](https://github.com/yannicschuller/flowplan/issues/881)).
+- Comments on images: after resizing – especially in columns – or a new paragraph below the image, the image lost its comment's border, number and margin card, and “Go to passage” led nowhere. The comment now stays on the image, and existing ones find it again ([#883](https://github.com/yannicschuller/flowplan/issues/883)).
+- Mark up image: text, arrows, rectangles, circles and strokes can be selected and moved after saving too, and text and shapes resized – with the mouse, a finger, a pen or the arrow keys. Double-click a text to edit it; its colour and size stay ([#856](https://github.com/yannicschuller/flowplan/issues/856)).
+- Matrix: rooms of room version 12 (Element's default) can be connected – their ids no longer end in “:server” ([#884](https://github.com/yannicschuller/flowplan/issues/884)).
+- Database templates: applying a template keeps the people in person properties with “Several people” – only those who aren't members of the workspace are dropped. Until now these fields were emptied ([#886](https://github.com/yannicschuller/flowplan/issues/886)).
+- Database filters: “is between” on formulas and rollups that result in a date finds the matching records again – until now the list stayed empty ([#888](https://github.com/yannicschuller/flowplan/issues/888)).
+- Database board: when the board is grouped by an aliases property, cards can be dragged into another column or to “No group” again – until now this showed an error ([#889](https://github.com/yannicschuller/flowplan/issues/889)).
+- Meetings: when the database has an “Attendees” person property with “Several people”, a finished meeting fills in every attendee who is a member – until now only the first one ([#895](https://github.com/yannicschuller/flowplan/issues/895)).
+- Encrypted spaces: an end-to-end encrypted document in split view or opened centred shows “Open in the main view” instead of an empty text that cannot be saved ([#885](https://github.com/yannicschuller/flowplan/issues/885)).
+- Whiteboards: Enter opens a text only where a double-click does too – locked elements and images, pen strokes, tables and the like stay closed ([#891](https://github.com/yannicschuller/flowplan/issues/891)).
+- Whiteboards, voting: votes on elements inside collapsed frames count too – nobody can cast more votes than allowed, and “You have … left” is right ([#892](https://github.com/yannicschuller/flowplan/issues/892)).
+- Browser extension: when the API token is invalid, expired or revoked, the popup opens the setup again – also when Flowplan answers in French, Russian or Chinese ([#903](https://github.com/yannicschuller/flowplan/issues/903)).
+- Word export: links to uploaded files – such as PDFs, attachments, audio and video – stay clickable when you may read the file, instead of showing “(not available)” ([#901](https://github.com/yannicschuller/flowplan/issues/901)).
+- Word export: meeting blocks keep their title, the Summary, Notes and Transcript headings and the whole transcript text with its times and speakers ([#900](https://github.com/yannicschuller/flowplan/issues/900)).
+- Shared and published whiteboards: thumbnails and site icons of link cards and of links in tables show up instead of failing to load ([#898](https://github.com/yannicschuller/flowplan/issues/898)).
+- Shared and published databases, “Feed” view: entries show handwriting, extension blocks, previews and short links as on the record's own page; extensions not allowed on published pages keep only their text ([#899](https://github.com/yannicschuller/flowplan/issues/899)).
+- Workflows: an If, Switch, For each or Approval set to skip errors now goes on through “no”, “otherwise”, “done” or “rejected” instead of silently ending the run there ([#893](https://github.com/yannicschuller/flowplan/issues/893)).
+- Meetings: the hourly clean-up of expired recordings now runs on one instance only in a cluster or with several processes, and pauses while the instance is read-only for a move or restore ([#896](https://github.com/yannicschuller/flowplan/issues/896)).
+- Telegram bot: in a cluster or with several processes, only the leading instance asks Telegram for new connection codes – and only while it leads. Telegram no longer reports a “conflict” because two instances poll at once ([#897](https://github.com/yannicschuller/flowplan/issues/897)).
+- PostgreSQL, restore: the loaded backup no longer stays behind as flowplan.sqlite in the data folder. Every later restore now really saves the database's current state first instead of that old file ([#902](https://github.com/yannicschuller/flowplan/issues/902)).
+- Pages documents that are a folder on the Mac can now be dropped in the desktop app and in Chrome too: Flowplan zips them as “….pages.zip”, like Safari. Other folders and files that can't be read now say exactly that instead of “No connection” ([#799](https://github.com/yannicschuller/flowplan/issues/799)).
+- Media: a file you can't delete now shows a lock with the reason (page locked or read-only access) instead of the trash simply missing ([#911](https://github.com/yannicschuller/flowplan/issues/911)).
+- Browser extension: long articles such as large Wikipedia pages can now be saved as a whole page instead of failing with “Invalid input.”; beyond 500,000 characters they are shortened, with a note. Refused clips name the reason ([#913](https://github.com/yannicschuller/flowplan/issues/913)).
+- Browser extension: saving and highlighting show a message right on the page, errors too. The same passage is not highlighted twice, highlights get the tags from the popup, and right-clicking the page offers “Save page to Flowplan” ([#913](https://github.com/yannicschuller/flowplan/issues/913)).
+- Obsidian import: the notes in the preview (comments, Dataview queries, missing embedded files, Bases) now appear in English and the other languages too ([#906](https://github.com/yannicschuller/flowplan/issues/906)).
+- Uploads: a file above the size limit is refused right away instead of after about a minute, and the message says who can raise the limit ([#907](https://github.com/yannicschuller/flowplan/issues/907)).
+- Offline: when a file can't be stored offline (for example on a full drive), it still opens, instead of a large PDF not showing, for example ([#908](https://github.com/yannicschuller/flowplan/issues/908)).
+
+<details>
+<summary>All commits</summary>
+
+- Release notes 0.13.2: #906, #907, #908 ([b66c480](https://github.com/yannicschuller/flowplan/commit/b66c480f94969395d548753b80111352531f5662))
+- CI after #909/#910: portable trash date, lazy split view, per-space write rights ([264a653](https://github.com/yannicschuller/flowplan/commit/264a65368c99b43a67f0a708bd52da0cae8da6ac))
+- Administration, reports: filters and empty state inside the card's padding, search icon in the field ([ad2ccfb](https://github.com/yannicschuller/flowplan/commit/ad2ccfb6217463c8157d2916ae71218b67dbc34d))
+- Help docs: browser extension (#913) ([0551730](https://github.com/yannicschuller/flowplan/commit/0551730adf7ae6e82de6e659364b33246758b30f))
+- Browser extension: long articles, messages in the page, highlights (#913) ([08ef0d6](https://github.com/yannicschuller/flowplan/commit/08ef0d63239570a2fe7713433bcf4ed19df26c7c))
+- Help docs: MCP database properties (#912), desktop data move progress ([218dc3d](https://github.com/yannicschuller/flowplan/commit/218dc3d7af2be3b03cdd2ef93b30edfc366edd5e))
+- MCP: create, change and delete database properties (#912) ([fd79a25](https://github.com/yannicschuller/flowplan/commit/fd79a25729c4ea077e168c510ff3085ca7a0055c))
+- Help docs: where the desktop app keeps its data (flowplan-desktop#7) ([51d450a](https://github.com/yannicschuller/flowplan/commit/51d450a04a89b1d070146f613053e32ba6d7c065))
+- Media: a file that can't be deleted says why instead of losing its trash (#911) ([ccdcdfd](https://github.com/yannicschuller/flowplan/commit/ccdcdfd7ac38fa7b60092cfbac81a3e602418009))
+- Help docs: sub-space order and menu (#909), stacked split view (#910) ([494a5fe](https://github.com/yannicschuller/flowplan/commit/494a5fe4dd49cf26e64c928fb4885acb036e2950))
+- Split view: stack the two frames top and bottom (#910) ([e8bff70](https://github.com/yannicschuller/flowplan/commit/e8bff70947ffd02400ce22361278cdf22bc7dc81))
+- Sub-spaces: reorder them in the sidebar and give their rows a menu (#909) ([fb6d2eb](https://github.com/yannicschuller/flowplan/commit/fb6d2eb46b2221dec1669349b0b8ef014c118c13))
+- CI: load the database dialogs of #905 on demand; specs independent of the shared demo account ([73b3329](https://github.com/yannicschuller/flowplan/commit/73b33298b6e889594ed5805bff8dc8c79373739a))
+- Offline: a copy the browser refuses to keep no longer fails the answer (#908) ([b36e31c](https://github.com/yannicschuller/flowplan/commit/b36e31caebcbe0e1618087d4c9000fba09c2c3c4))
+- Uploads: a file above the limit is refused at once, with who can raise it ([7848770](https://github.com/yannicschuller/flowplan/commit/7848770a168504127805af5c8a4b372d3b3100a5))
+- Help docs: pages of every kind and dropped files into a database (#905) ([add621b](https://github.com/yannicschuller/flowplan/commit/add621b60ceee88c2dd5bcec606200c4194b9ba0))
+- Databases: move pages of every kind into a database, by menu or drag, and drop files to create records (#905) ([2af27ac](https://github.com/yannicschuller/flowplan/commit/2af27ac60cb67f8ec0924686a2c0be597c07539a))
+- CI: JS budgets for the drop handling of #799 (document, workflow) ([25015d8](https://github.com/yannicschuller/flowplan/commit/25015d89ed41dd9b20bba62a7aefb20405c37ff7))
+- Import: translate the Obsidian notes in the preview (#906) ([bb20526](https://github.com/yannicschuller/flowplan/commit/bb20526e2c67cfb6eddf1683f97bcdf58be7c4fb))
+- Skills: no dashes as punctuation in replies and announcements ([a166883](https://github.com/yannicschuller/flowplan/commit/a166883580ad09a29a0e2acf13c25f045d41778e))
+- Uploads: a Pages package dropped as a folder goes up zipped; unreadable files are named (#799) ([28d4a94](https://github.com/yannicschuller/flowplan/commit/28d4a94701eee8109d5e0530c3b6e618fa48d9a5))
+- Help docs: Now next to a date with time (#904) ([8117ab3](https://github.com/yannicschuller/flowplan/commit/8117ab3dbb38059439f3126a8dcb4f2b7cdb41ab))
+- Dates: "Jetzt"/"Now" fills in today and the current time (#904) ([68c44d3](https://github.com/yannicschuller/flowplan/commit/68c44d3b04e17ad85fc5f285f619cc74878cb790))
+- Gallery: seeding waits for the server's database lock ([309f71f](https://github.com/yannicschuller/flowplan/commit/309f71ff678b76496e7a6115721d5fd3ca743272))
+- Help docs: workflow nodes and skipped errors (#893) ([50508cc](https://github.com/yannicschuller/flowplan/commit/50508ccfb113ea37e8120411c032065ec8bb8d4e))
+- Help docs: skipped workflow errors take a branch port (#893) ([371a527](https://github.com/yannicschuller/flowplan/commit/371a5279ee79b830da66f7a7a69dac5812b29b6f))
+- PostgreSQL restore: remove the loaded SQLite file, always snapshot Postgres (#902) ([f329539](https://github.com/yannicschuller/flowplan/commit/f32953919c59795b3e342ae7f3a007a038d3e5e7))
+- Telegram: poll for link codes on the leader only, holding the duty (#897) ([7a1b2e3](https://github.com/yannicschuller/flowplan/commit/7a1b2e3557ded91e939d7abcb43f09542adf1496))
+- Meetings: sweep expired audio as a leader duty, paused while read-only (#896) ([e94397f](https://github.com/yannicschuller/flowplan/commit/e94397fe28fa2aad5ea4528130659eb8eca8f7db))
+- Public Feed view: render entries like record pages (#899) ([419435b](https://github.com/yannicschuller/flowplan/commit/419435b31a2170fa17cc5c55d46d2504930a244d))
+- Fill every attendee into a multi-person property (#895) ([5a02068](https://github.com/yannicschuller/flowplan/commit/5a0206825cba55ae40a77a8c9deae2dd42f63a38))
+- Browser extension: back to the setup by status, not by message (#903) ([406f6d5](https://github.com/yannicschuller/flowplan/commit/406f6d5cdaf26293d6deced6c65d5925639cd58e))
+- Workflows: regression test for Find records and hidden properties (#894) ([9c1777f](https://github.com/yannicschuller/flowplan/commit/9c1777f47423d384707117aab2387f4b2da16c4a))
+- Move board cards between alias columns (#889) ([d37f99d](https://github.com/yannicschuller/flowplan/commit/d37f99de9ccf8b2fccadf4c86ca6cc2349e5b752))
+- Shared boards: serve and show link card and table preview pictures (#898) ([0821d7f](https://github.com/yannicschuller/flowplan/commit/0821d7f491bd5c1bf519eac3430c5fe0c3f97c65))
+- Whiteboard voting: count my votes over every element (#892) ([149bc4b](https://github.com/yannicschuller/flowplan/commit/149bc4bb5c97f6af1d925535e03b15fefa0e3314))
+- Compare dates in "between" on formulas and rollups (#888) ([276d8ff](https://github.com/yannicschuller/flowplan/commit/276d8ffefbb21e29828303c84b99049f150887f7))
+- Workflows: skipped branches, loops and approvals go on through their own port (#893) ([17cb3f1](https://github.com/yannicschuller/flowplan/commit/17cb3f1c8f6d87bd6f0a87dcae144d7606de6324))
+- Whiteboard: Enter opens a text only where a double click does (#891) ([f66238d](https://github.com/yannicschuller/flowplan/commit/f66238dda68e9ada4eb786de07f3580c84466b9d))
+- Split view / center peek: open E2EE documents in the main view (#885) ([121068c](https://github.com/yannicschuller/flowplan/commit/121068c4c77a298408d7bf1186e25482ab771918))
+- Word export: keep meeting title, part labels and transcript (#900) ([45225bd](https://github.com/yannicschuller/flowplan/commit/45225bd6b452974dade33144f91ca6990a060d3c))
+- Keep several people when applying a database template (#886) ([e5ea96d](https://github.com/yannicschuller/flowplan/commit/e5ea96d950f78cb9f9371039ed51583c24935d19))
+- Word export: keep links to readable uploaded files (#901) ([c88cada](https://github.com/yannicschuller/flowplan/commit/c88cada583451bcf32e0ad82c8006d4479bcbca0))
+- Help docs: a task's menu in My tasks (#882) ([4268db7](https://github.com/yannicschuller/flowplan/commit/4268db7cbb3e9c85dd02fac39c3b3f471909d090))
+- My tasks: a task's menu – states, move, open, delete (#882) ([2c461d5](https://github.com/yannicschuller/flowplan/commit/2c461d5c8f8411cfc465400a6d99f4e88814164e))
+- Matrix: accept room ids of room version 12 without a server name (#884) ([70b550e](https://github.com/yannicschuller/flowplan/commit/70b550e18d7326508176709c16d0077c52ab7af4))
+- Help docs: change image markings (#856) ([8c5a712](https://github.com/yannicschuller/flowplan/commit/8c5a712020ddd3c04628244558af860ea9619004))
+- Image markup: marks can be selected, moved, resized and edited after saving (#856) ([8c5da42](https://github.com/yannicschuller/flowplan/commit/8c5da42ddaa72cb8772be976c18c199dba353173))
+- Image comments stay on their image after resizing and in columns (#883) ([183efb3](https://github.com/yannicschuller/flowplan/commit/183efb31717a57fda42c7a0149e023bed93528c4))
+- Help docs: template property values (#653) ([34f456c](https://github.com/yannicschuller/flowplan/commit/34f456c3b2ce2196af29bc8d1a3eae8bcad5d620))
+- New page: a template's property values, filled in before its placeholders (#653) ([1d25433](https://github.com/yannicschuller/flowplan/commit/1d254331bd3c718aec7a3fb3fc33e0492b088506))
+- Browser specs: option colours since #868, timeline-colors locator, steady forward-swipe ([98c2ef5](https://github.com/yannicschuller/flowplan/commit/98c2ef507a3f732989777c547934ecdafa5f2b0c))
+- Calendar sync: a one-day all-day event keeps the record's end date (#881) ([e1215c0](https://github.com/yannicschuller/flowplan/commit/e1215c0e7008d7ceba41629fe6d4ab7ca58cce98))
+- Calendar sync: CalDAV date changes reach servers with other GET etags (#881) ([61cee85](https://github.com/yannicschuller/flowplan/commit/61cee85a7d1523afb8cf339fda0490c07f789fe4))
+- Help docs: scheduling on the timeline by dragging (#869) ([f9dbc1a](https://github.com/yannicschuller/flowplan/commit/f9dbc1a9d9167b7a468ef48abaf9b77049bed954))
+- Tables: no jumping under the pointer with classic scrollbars (#870) ([3b5fee7](https://github.com/yannicschuller/flowplan/commit/3b5fee70879802ded535f870dbd47fc3b8230f7c))
+- Help docs: option colours (#868) ([a2c2afa](https://github.com/yannicschuller/flowplan/commit/a2c2afa1210607504fff150fa52693c380564277))
+- Option colours: other words leave the fixed words' colours free (#868) ([c778bb0](https://github.com/yannicschuller/flowplan/commit/c778bb0b72723c4ad953f118bbf12d254dd9308b))
+- Option colours: skip colours a property already shows (#868) ([161762b](https://github.com/yannicschuller/flowplan/commit/161762b3a6e4d90eb2b190a1eaa5edffb5bb8402))
+- Timeline: schedule records without dates by dragging (#869) ([507f9a2](https://github.com/yannicschuller/flowplan/commit/507f9a2f582fb7e2c08dc861bfcef08d95668e3a))
+- Option colours when created; timeline bars like the chips, also for tags (#868) ([3b15317](https://github.com/yannicschuller/flowplan/commit/3b153174fa91f52af6e0f50e683dd8f1227069b9))
+- Dependencies: nodemailer 10.6.2, y-tiptap 3.3.1, @babel/parser 8.1.3, @types/react 19.3.3, axe-core 4.14.1 ([2176504](https://github.com/yannicschuller/flowplan/commit/2176504aeebba3921b7c02e318bbd5384a334e56))
+- Dependencies: TipTap 3.35.1 together, sanitize-html 2.18.2, Go 1.27.4, Trivy 0.77.0 ([9a2d7c7](https://github.com/yannicschuller/flowplan/commit/9a2d7c756bf032b0c10328ee42c6ff320198822d))
+- Help docs: My tasks moving and search (#864, #865) ([546ff72](https://github.com/yannicschuller/flowplan/commit/546ff729c49fb7f16bffa3bc6d053e0186c24904))
+- My tasks: search, and similar open tasks while adding one (#865) ([e87a2f3](https://github.com/yannicschuller/flowplan/commit/e87a2f3b222155653e57c87d3ae858e95bc28701))
+- Bump sharp from 0.35.5 to 0.35.6 ([74af0e5](https://github.com/yannicschuller/flowplan/commit/74af0e57ef3c74786cf9b10eeae4a19bfade0e6b))
+- Bump @types/node from 26.6.5 to 26.6.11 ([69752c3](https://github.com/yannicschuller/flowplan/commit/69752c3d62e8f9e88754c93f6bdd6d4560ba4d01))
+- My tasks: drag tasks between the list's due groups (#864) ([0ef56c4](https://github.com/yannicschuller/flowplan/commit/0ef56c4116c433c806b51323d580344146e3fabd))
+- Capture fields: say when a date property shows 12 hours (#867) ([862b744](https://github.com/yannicschuller/flowplan/commit/862b74429a271b293490978e2444cad1a0324762))
+- Quick capture: fill a range's start when the due date is its end (#866) ([ed1c09e](https://github.com/yannicschuller/flowplan/commit/ed1c09e0c9e60a6155f4069c15ece657d27c5521))
+- My tasks: the due date pill opens the calendar on any click (#863) ([84042af](https://github.com/yannicschuller/flowplan/commit/84042af00d97d79910fdd7b80d11e17f4bd3884c))
+- Help docs: uploads in parts (#862), proxy page ([407430a](https://github.com/yannicschuller/flowplan/commit/407430a027895b39027df6a8d2ebce7d3f1ae3ca))
+- Help docs: uploads in parts (#862) ([6a139bc](https://github.com/yannicschuller/flowplan/commit/6a139bcb21dc2c365fbaaa40b360efdd28d96f52))
+- Uploads in parts: large files and imports pass proxy body limits (#862) ([ba6c805](https://github.com/yannicschuller/flowplan/commit/ba6c8059f102eef7ba9a943ec146cfa24f1702c8))
+- Help docs: invitations with groups (#861) ([de3d77f](https://github.com/yannicschuller/flowplan/commit/de3d77ff130e911defa489e155089e521b097586))
+- Invitations with groups: invite links and e-mail invitations add whoever joins to chosen workspace groups (#861) ([2698715](https://github.com/yannicschuller/flowplan/commit/26987158cc66164ef9266f8986436815e1aeefb1))
+- Help docs: app headers behind proxies (#860), docs housekeeping ([3edf8ea](https://github.com/yannicschuller/flowplan/commit/3edf8ea4277c3298ea26d567ba913f191462f6d5))
+- Record in the middle: no "Daneben öffnen" on a phone (#859) ([9ad3eb1](https://github.com/yannicschuller/flowplan/commit/9ad3eb1ee4f6d134014cf2c9e6dd5f15199eb583))
+- CI after #857–#859: --text-scale on the runtime list, safe area through --safe-top, a portable column check, a gallery scene for the centred page, JS budgets ([4803e23](https://github.com/yannicschuller/flowplan/commit/4803e238318215e085b3197209a0d8ab6f965d64))
+- Browser spec centred page: its own sub-space name; help docs for #858 and #859 ([2d63a0b](https://github.com/yannicschuller/flowplan/commit/2d63a0b806a59760f510f68e7a4dbbc667badc31))
+- Centred page: full screen on phones, one-row head, focus back to the entry (#859) ([1519383](https://github.com/yannicschuller/flowplan/commit/151938303b432e277c0b729a5247682287e45333))
+- Open pages centred, beside or full (#859) ([43469d9](https://github.com/yannicschuller/flowplan/commit/43469d9a40d67f47611908d6878d32ad16ab78ee))
+- Help docs: text size (#857) ([b04c4be](https://github.com/yannicschuller/flowplan/commit/b04c4be14632884691a3592c770cc3e810e13f81))
+- Text size per person for pages, records and comments (#857) ([15df125](https://github.com/yannicschuller/flowplan/commit/15df125f50190d465b6c149038b66386253eaaf9))
+- Sub-spaces: own icons, every page on the wiki home, covers and chosen properties on the cards (#858) ([a6bcbf5](https://github.com/yannicschuller/flowplan/commit/a6bcbf51ea7b396a3687101a90e3c758d565fef5))
+
+</details>
+
+## v0.13.1 – 2026-12-04
+
+### Improved
+
+- Transcription limits in the limits file (Limits & retention → Export / Import): set the minutes a month, the longest recording and live transcription – and the public-sharing limits – per plan and group in one go; “Check” lists every change ([#817](https://github.com/yannicschuller/flowplan/issues/817)).
+- Notebooks and PDF annotations: text boxes can be moved and resized – tap a text box with the text tool and drag it by the handle on its left; the bottom right corner makes the text larger or smaller; the arrow keys work too ([#856](https://github.com/yannicschuller/flowplan/issues/856)).
+
+### Bug fixes
+
+- Meetings: answers to questions about the transcript are formatted – bold, lists and paragraphs instead of asterisks and dashes; the time stamps stay clickable.
+- Import: your limit is shown by the file buttons; a file that is too large is refused at once, with the limit and a way out (split the export, leave out attachments) – instead of a bare “413” after uploading or a stop at 1 %. An import keeps running when you open another settings section ([#855](https://github.com/yannicschuller/flowplan/issues/855)).
+- Notebooks: leaving a notebook and opening it again right away shows the text written last, in its font, size and colour – no longer an older state ([#856](https://github.com/yannicschuller/flowplan/issues/856)).
+- Notebooks and drawings: your own earlier save no longer counts as “wrote at the same time” – both are merged quietly; the notice only appears when someone else really wrote in between ([#856](https://github.com/yannicschuller/flowplan/issues/856)).
+
+<details>
+<summary>All commits</summary>
+
+- Help docs: text boxes (#856) ([60b9127](https://github.com/yannicschuller/flowplan/commit/60b9127ba88b5719e583d7ee31531d01f3fb6b8a))
+- Notebooks: text boxes move and resize, reopening shows the latest ink, no conflict with oneself (#856) ([d94af79](https://github.com/yannicschuller/flowplan/commit/d94af79d1206d0b5f707a92a68c8b01d2b0eb5c4))
+- French: the new import-limit texts use "vous" (#855) ([9c284cf](https://github.com/yannicschuller/flowplan/commit/9c284cfdbafeff7582a6e7e5cae02b04def0067d))
+- Help docs: import limit before uploading (#855) ([5b7f392](https://github.com/yannicschuller/flowplan/commit/5b7f3924e0198e3160b0e23c53c05ec17b1ebf53))
+- Import: check the size before uploading, explain a bare 413, keep running across settings sections (#855) ([6f9b2e0](https://github.com/yannicschuller/flowplan/commit/6f9b2e029c54d537a2d9cc3e6b3cb5a3232057ef))
+- Browser spec block selection: retry Esc and the mark together with the click ([01eaee1](https://github.com/yannicschuller/flowplan/commit/01eaee160f312b56b027c28c5b5aae7aee360627))
+- Limits file: transcription and public-sharing limits per plan and group (#817) ([d7cdaed](https://github.com/yannicschuller/flowplan/commit/d7cdaed7618df9fea23d53237dcf20b6989253b4))
+- Update dompurify to 3.5.1; its result may be typed null ([f695d88](https://github.com/yannicschuller/flowplan/commit/f695d888960088e2edee8208a6ce7ec5143ea288))
+- Meetings: render answers to transcript questions as Markdown ([11633f2](https://github.com/yannicschuller/flowplan/commit/11633f27eb14910bfcbb61d4a3f25df762f0da73))
+
+</details>
+
+## v0.13.0 – 2026-12-04
+
+### New
+
+- Crop and rotate pictures: in the image tools you crop a picture freely or to 1:1, 4:3 or 16:9, turn it by 90° or flip it – a page's cover too. The file stays as it is, “Reset” brings the original back, and exports show the cropped picture ([#804](https://github.com/yannicschuller/flowplan/issues/804)).
+- Archive pages: they leave the sidebar, the search and the AI with their sub-pages but stay readable; every space has an archive. Content upkeep lists stale pages, pages without an owner and overdue reviews. When the owner confirms a review, everyone sees “Verified until …” ([#806](https://github.com/yannicschuller/flowplan/issues/806)).
+- Suggest a title with AI: in the page menu and on records, the AI proposes short, neutral titles from the content – PDFs and scans too; you pick, edit and apply one. Next to file names like “Scan 2026-12-02.pdf” a hint offers it, and nothing is sent until you tap it ([#805](https://github.com/yannicschuller/flowplan/issues/805)).
+- Flashcards like in Anki: in focus mode and the new card list you can bury, suspend, flag, reset and reschedule cards and see their info and history. Learning steps, maximum interval, siblings and leeches are set per deck – for everyone or just for you ([#811](https://github.com/yannicschuller/flowplan/issues/811)).
+- Rename and delete groups: before deleting you see where the group is used – spaces, shares, SSO mappings, AI rules. In “Manage space”, “Who has access” lists the groups and people with permissions, and you add, change or remove them right there ([#816](https://github.com/yannicschuller/flowplan/issues/816)).
+- Recurring tasks in documents: in a task's date pick daily, weekdays, weekly on days, monthly or yearly – or type “every monday” when adding one. Tick it off and the next one follows. And “Remind me …” in the page menu reminds you of a page at the time you choose ([#810](https://github.com/yannicschuller/flowplan/issues/810)).
+- Query block: “/Query” shows the pages and records of a collection or filter live in a document – as a list, table or cards, sorted, grouped and limited. The task query lists open tasks by due date, tag or person, ticked off right there. Everyone sees only what they may read ([#808](https://github.com/yannicschuller/flowplan/issues/808)).
+- Links and contents in PDFs: internal links in imported PDFs – digital planners, textbooks – jump to their page, in a notebook to the sheet of that page; external links open after asking. The PDF's outline shows in the PDF viewer and in the notebook's “Contents” ([#813](https://github.com/yannicschuller/flowplan/issues/813)).
+- Knowledge-base blocks: a table of contents, sub-pages (up to 3 levels) and “Recently updated” stay live and show only what you may open, plus coloured status badges in the text. The Confluence import now keeps tables of contents, children, status, excerpts and page properties ([#807](https://github.com/yannicschuller/flowplan/issues/807)).
+- Embed pages: “/Embed page” or ![[Title#Heading]] shows another page or one of its sections live and read-only in a document – “Open” takes you there to edit it. Everyone sees only what they may read, and the Obsidian import turns ![[…]] into live embeds ([#809](https://github.com/yannicschuller/flowplan/issues/809)).
+- Handwritten flashcards: records can now hold drawing blocks in their document, so a card's front or back can be handwriting, shown as a picture in focus mode. Plus a scratchpad over the card (S): write with a pen or finger – Kanji, maths – and it is blank again with the next card ([#812](https://github.com/yannicschuller/flowplan/issues/812)).
+- Custom study: review forgotten cards, review ahead, preview new cards or cram – preview and cram never change your learning state. The card list searches by learning state (is:due, prop:lapses>2, tag:…) and sorts by stability and more. New in notebooks: tape to cover parts, tap to reveal ([#814](https://github.com/yannicschuller/flowplan/issues/814)).
+- Notebooks and study: paper in A5, B5, square, 16:9 or a custom size and in cream, grey, blue or green; ballpoint and brush pens; scratch out strokes to erase them. Flashcards read aloud and play their sound; reviews can be balanced across days, with easy days ([#815](https://github.com/yannicschuller/flowplan/issues/815)).
+- Transcription minutes per account and group: minutes per month, the longest recording and live transcription are set with the other limits, and everyone sees what is left. Plus a queue for the service, Mistral as a provider and splitting long recordings for OpenAI ([#817](https://github.com/yannicschuller/flowplan/issues/817)).
+- Safer public pages: admins set the account age (with a confirmed e-mail) and how many public links or publications a day people may create – per group too. Links to other sites ask before opening, and public pages can get an address of their own ([#819](https://github.com/yannicschuller/flowplan/issues/819)).
+- Sub-spaces: folders inside a space, up to three levels deep, with the space's access or their own for people and groups – narrower too. Their overview shows a wiki home with pinned and recently changed pages, cards, a list or a page of your choice ([#818](https://github.com/yannicschuller/flowplan/issues/818)).
+- Set any property in quick capture: “>Højkant” or “>Project: 094 - Højkant” links the record with that title, and in the desktop app “+ Property” sets relations, selects, people, dates, numbers or text – a relation by searching. You only see records you may read ([#821](https://github.com/yannicschuller/flowplan/issues/821)).
+- My tasks shows the properties of records from databases the way the database's board cards do – a type, tags or the linked project, in the list and on the board. Under “Properties” you choose per database which ones appear ([#820](https://github.com/yannicschuller/flowplan/issues/820)).
+- One-day records as bars: in the timeline settings (formerly “Only the milestone property makes milestones”) you show records of a single day as bars instead of diamonds and drag their end out to a period right away – now also when the view has dependencies ([#823](https://github.com/yannicschuller/flowplan/issues/823)).
+- Appointments from chosen sources: under “Set up journal → Day bar” you pick which databases with a date and whether the iCal calendar bring appointments – and which date counts when there are several. Everything stays on, and new databases count automatically ([#830](https://github.com/yannicschuller/flowplan/issues/830)).
+- End times and durations in quick capture: “tomorrow 15:00-15:30”, “from 3pm to 4pm”, “15:00 for 30m” or “pendant 1h” set the end next to the start – in the end date of the calendar or timeline view. Time-block a calendar synced to the database without opening Flowplan ([#834](https://github.com/yannicschuller/flowplan/issues/834)).
+- Photos as covers: the new “Image library” tab of the cover dialog searches photos on Pexels, or “Random” picks one matching the title – for pages and records. The photo is stored in the workspace and its photographer shows small on the cover. Administrators enter an API key for it ([#831](https://github.com/yannicschuller/flowplan/issues/831)).
+- Features as building blocks: Settings → Features shows 20 blocks as cards with a picture and a short animation; owners switch them off per workspace. The assistant “What do you need?” proposes a set after six questions or with AI – for you or the instance, shareable as a setup link and via MCP ([#836](https://github.com/yannicschuller/flowplan/issues/836), [#837](https://github.com/yannicschuller/flowplan/issues/837), [#838](https://github.com/yannicschuller/flowplan/issues/838), [#839](https://github.com/yannicschuller/flowplan/issues/839)).
+- Properties in calendar events: in a calendar or timeline view's settings you pick properties for the event title – “[POST] Title”, “#POST Title” or “Title (POST)” – and for the description. For the subscription, CalDAV and the calendar sync; titles renamed there come back without them ([#844](https://github.com/yannicschuller/flowplan/issues/844)).
+- AI titles in workflows: the node “AI: Generate title” names records and pages of an earlier step from their content – form answers, for example. With a pattern like “[{Category}] …”, a length and a language; it replaces only empty or default titles like “Untitled” or “Scan.pdf”, or always ([#845](https://github.com/yannicschuller/flowplan/issues/845)).
+- Feedback in the help menu: the “?” at the bottom of the sidebar, “More” on phones and the quick search offer “Report a bug” (with version, browser, system and kind of page – nothing personal), “Suggest an idea” and “Ask in Discord”. Admins send feedback to a form of their own or turn it off ([#846](https://github.com/yannicschuller/flowplan/issues/846)).
+- Linked databases compact and at full width: in the block menu, “Compact” hides the header and the bar with views, filters and search for everyone reading the page – editors reach the options through a small handle. “Full width” spans the block across the window ([#852](https://github.com/yannicschuller/flowplan/issues/852)).
+
+### Improved
+
+- Settings on wide screens: the overview, charts and admin tables use the width up to 1760 px right next to the sidebar, while forms keep a readable width. “Expand all” is an icon right of “Overview”, and the scrollbar no longer covers the list's rounded corner ([#824](https://github.com/yannicschuller/flowplan/issues/824), [#825](https://github.com/yannicschuller/flowplan/issues/825), [#826](https://github.com/yannicschuller/flowplan/issues/826)).
+- A calmer sidebar: page icons line up under their space's icon with the fold arrow close in front, icon and title sit as close as a space's, and the first page follows its space at the same rhythm as the rest – for pages, journals, records and sub-spaces ([#827](https://github.com/yannicschuller/flowplan/issues/827)).
+- The “Page changed” workflow trigger is quicker: changed titles fire 10 seconds after the last change instead of 2 minutes, content still after 2 minutes. Under “Wait after the last change” you pick right away, 10 s, 1, 2 or 5 min per trigger ([#829](https://github.com/yannicschuller/flowplan/issues/829)).
+- A settings overview for everyone: “Account & security” shows your address and account kind with ways to sign-in and the security check, “Workspace at a glance” your role, members, spaces and import & export. Admins see the instance’s state compactly, the dashboard under Instance › Overview ([#832](https://github.com/yannicschuller/flowplan/issues/832)).
+- Spam protection for anonymous forms: the browser quietly solves a small computing task, a hidden field and a minimum time keep bots out, and limits per person and per hour apply, adjustable per form. “Share form” shows how many answers were blocked ([#847](https://github.com/yannicschuller/flowplan/issues/847)).
+- The Flowplan logo now shows that something is loading: while the workspace first loads, while you sign in and when sharing to Flowplan, its two layers light up one after the other. With “Animations: Reduced/Off” or the system's “Reduce motion” it stays still ([#851](https://github.com/yannicschuller/flowplan/issues/851)).
+- Finding formulas: searching a page's “+ Property” types for formula, relation or rollup explains that these are properties of databases – with a link to the docs and a button to the linked database. In databases, “⋯ → Add property …” adds one in every view ([#853](https://github.com/yannicschuller/flowplan/issues/853)).
+
+### Bug fixes
+
+- Lists and task lists can now move in from the left edge: Tab or Indent in the first item indents the whole list, Shift+Tab or Outdent moves it back. Further items still nest under the item before.
+- Pages documents that Safari zips on upload as “….pages.zip” (older Pages packages) now get the document card with preview too and are searchable ([#799](https://github.com/yannicschuller/flowplan/issues/799)).
+- My tasks, board: a moved card no longer stays faded until the page is reloaded ([#822](https://github.com/yannicschuller/flowplan/issues/822)).
+- Filtered views: an event created over CalDAV or the calendar sync, and “+ New”, take the filters' values, such as “Assignee is Anna” – the new record no longer vanishes from the calendar or the view ([#828](https://github.com/yannicschuller/flowplan/issues/828)).
+- Forms now store only a keyed hash to tell senders apart instead of a plain hash of the address. Old values are cleared on update, except in surveys with “one answer per person” ([#848](https://github.com/yannicschuller/flowplan/issues/848)).
+- Workflows: errors of runs and dry runs show in the interface's language, in the run history too. When the trigger's example data names no real page or record, the dry run says what to choose under “Data of the trigger” instead of “Page not found” ([#849](https://github.com/yannicschuller/flowplan/issues/849)).
+- Dashboards: chart tiles no longer offer “Configure chart” – a tile is set up with “Edit” and its tile menu – and people who may only read a database no longer see it there either. “Results as CSV” stays, like the view's CSV export, and holds only what you may read ([#850](https://github.com/yannicschuller/flowplan/issues/850)).
+
+<details>
+<summary>All commits</summary>
+
+- Test: insertion order of audit rows on both databases (#838) ([02a2534](https://github.com/yannicschuller/flowplan/commit/02a253442e7e63acd68073f4786947fee416322d))
+- Visual baselines from ubuntu-latest ([9619df7](https://github.com/yannicschuller/flowplan/commit/9619df79c2eed240974f9b9d1cbe9f5e98cad267))
+- Release notes and catalogue for 0.13.0; help docs ([3368413](https://github.com/yannicschuller/flowplan/commit/3368413b60e0ebff0bca58cadc1c3d8ba11a2e8b))
+- Feature assistant: keep the cards and the assistant out of every page's JavaScript ([5f3a538](https://github.com/yannicschuller/flowplan/commit/5f3a53820c46efa0c108a903ee010d9ee1e9322b))
+- Feature assistant: French "par ex."; gallery scene for a damaged setup link ([5283ebf](https://github.com/yannicschuller/flowplan/commit/5283ebfb393d5b8a8f5a733a70e789abf7aabe99))
+- Setup link and MCP feature tools (#839) ([4700a0a](https://github.com/yannicschuller/flowplan/commit/4700a0a9ad3f3e5abeaeb2e184f6d7c35894f67c))
+- Help docs: linked databases, formulas hint ([55a7e07](https://github.com/yannicschuller/flowplan/commit/55a7e07e7d8de4276ccb014e4e427c67f8a754b0))
+- Feature assistant in the introduction, settings and admin setup (#838) ([ebfdcec](https://github.com/yannicschuller/flowplan/commit/ebfdcec7bac7189b58f7cd94f544e6fa0c5d8c82))
+- Page properties: point to databases for formulas, relations and rollups (#853) ([290762d](https://github.com/yannicschuller/flowplan/commit/290762d63745c917b4568f886eabf0d342c62a17))
+- Linked databases: compact display and full width as block options (#852) ([efc1b6b](https://github.com/yannicschuller/flowplan/commit/efc1b6b1476a35a1228902837b98319685e20eef))
+- Help docs: workflow example data, chart settings ([7691ab2](https://github.com/yannicschuller/flowplan/commit/7691ab2d37494fe490666b76af0445ff802f8dd5))
+- The Flowplan mark as a loading animation (#851) ([2576818](https://github.com/yannicschuller/flowplan/commit/25768187fe6c59de2f688501d83cc676b3a4ab2b))
+- Charts: no "Configure chart" without edit rights; dashboard tiles keep the readable CSV (#850) ([9318952](https://github.com/yannicschuller/flowplan/commit/9318952c855d4293cca9a12ee5def825ec596d3b))
+- Workflows: run and dry-run errors in the reader's language; example data names no real page (#849) ([eca6201](https://github.com/yannicschuller/flowplan/commit/eca620184c3389c81fba452ae308b55749f838f7))
+- Feature cards show the demos: still, loop on hover, focus or tap (#837) ([4a48f8c](https://github.com/yannicschuller/flowplan/commit/4a48f8c0631ee66753b0269a7d6f84e6c4eec4d6))
+- Feature media: a still and a short loop per building block (#837) ([bb13900](https://github.com/yannicschuller/flowplan/commit/bb13900891d0a17c60eb28f48cecfdc5da5e2a03))
+- Tests: the instance bootstrap carries the feedback target (#846); schema check of #847 on both databases ([0c2fc73](https://github.com/yannicschuller/flowplan/commit/0c2fc7360d2a5eb6f43952cca3afec72e16daf68))
+- Forms: keyed fingerprints instead of a plain hash of the address (#848) ([4f13e07](https://github.com/yannicschuller/flowplan/commit/4f13e07470c2e42f2c991607f778de208771c247))
+- Help docs: spam protection for anonymous forms ([53504b5](https://github.com/yannicschuller/flowplan/commit/53504b51789790dd9a277095f21d2667f2421c8b))
+- Raise JS budgets for #844/#845/#846 ([2a374e9](https://github.com/yannicschuller/flowplan/commit/2a374e9752ded2e26c792fa80490a5d1f962d6b9))
+- Spam protection for anonymous forms (#847) ([008b16e](https://github.com/yannicschuller/flowplan/commit/008b16efe6eb5be77811a5326456e7723e2fee4b))
+- Help docs: AI title node, feedback ([ca64546](https://github.com/yannicschuller/flowplan/commit/ca64546f930aeab98e6bbd46c32b22f1de761b8f))
+- Feedback in the help menu and "Feedback geht an" (#846) ([b248ad4](https://github.com/yannicschuller/flowplan/commit/b248ad4293bec1d514248822bf50ab951c1983b3))
+- Gallery scene for switching a block off; specs wait for the counts (#836) ([12c8b12](https://github.com/yannicschuller/flowplan/commit/12c8b12ba6cca7e3192191d2ebf07ec938b2fcfd))
+- Workflows: node "KI: Titel erzeugen" names pages and records from their content (#845) ([49f26ff](https://github.com/yannicschuller/flowplan/commit/49f26ffc8faf467391bc73e3459c189732d55911))
+- Browser spec, release note and instance confirmation for blocks (#836) ([095c2e5](https://github.com/yannicschuller/flowplan/commit/095c2e54f4ba71afcce984249ad856974bad8e8a))
+- Help docs: properties in calendar events ([763e2e9](https://github.com/yannicschuller/flowplan/commit/763e2e9b8217d03d3537f2b3cb4f303ed84421d9))
+- Tests for building blocks, levels, assistant and workspace switches (#836) ([b3ade39](https://github.com/yannicschuller/flowplan/commit/b3ade395bda51fea9797f91a9df75904fe457ef8))
+- Calendar events: chosen properties in title and description (#844) ([a483edd](https://github.com/yannicschuller/flowplan/commit/a483edd2f697c9616bdf5bc838b1a53e15658284))
+- Feature assistant rules, catalogue and hidden-feature hints (#836) ([098f101](https://github.com/yannicschuller/flowplan/commit/098f10149de8ae0db3008497341ccaca1db5ecb0))
+- Feature blocks: catalogue, workspace level and cards (#836) ([b21fedb](https://github.com/yannicschuller/flowplan/commit/b21fedbfe8bbb804621882265ffc4e389b11baee))
+- Skill /changes: what is new since the last release and how to test it ([8b67508](https://github.com/yannicschuller/flowplan/commit/8b675085e48a75578428db81373602c0c1cfff0a))
+- Account merge: file_credits.author is a photographer's name, not an account (#831) ([c256c2d](https://github.com/yannicschuller/flowplan/commit/c256c2db8374149ef1f571aa32e41f27f7ea78cd))
+- Browser specs: the settings start page has two setup cards and workspace tiles now (#832) ([dfa16e8](https://github.com/yannicschuller/flowplan/commit/dfa16e81bfeb71e280d76a393c9d6a340ef1f81b))
+- Visual baselines from ubuntu-latest ([457e854](https://github.com/yannicschuller/flowplan/commit/457e85405f3807ec9c48378d39e8bc389f742d4e))
+- Raise JS budgets for #831/#832/#834; no link inside the settings preview link ([dd0a351](https://github.com/yannicschuller/flowplan/commit/dd0a3518f80b84d7b077eba7664b05db0b590898))
+- Help docs: quick capture end times, image library, settings overview ([d3ee411](https://github.com/yannicschuller/flowplan/commit/d3ee411ef6a77f1b3af13cafceab36142d12a030))
+- #832 settings overview for everyone, instance overview of its own ([296aada](https://github.com/yannicschuller/flowplan/commit/296aada98452fd7cbd0e449c4345cfa54ba228b4))
+- #831 Image library for covers: Pexels photos, stored like an upload ([244cc89](https://github.com/yannicschuller/flowplan/commit/244cc896459da3784b5b301bf94c199b6a9144df))
+- #834 quick capture: end times and durations ([41c3032](https://github.com/yannicschuller/flowplan/commit/41c30325590df11eb97850bda7c482afe5583275))
+- #829 test: allow the few ms between start and the event's creation ([9c790fa](https://github.com/yannicschuller/flowplan/commit/9c790fa292ec262cf7e051f4aabe22a9b15c3a44))
+- #829 test: create the page before the workflows ([73fe4a9](https://github.com/yannicschuller/flowplan/commit/73fe4a99d030844b0128d5db05eebb3fbfef7cfb))
+- JS budgets of the settings pages after #824–#830 ([38f16cc](https://github.com/yannicschuller/flowplan/commit/38f16cc6f55d691cf221c4f6c55fae3b2540e1f9))
+- Help docs ([5438c5c](https://github.com/yannicschuller/flowplan/commit/5438c5c3b101bf55d186c2da8b9dea89bf93811a))
+- Journal: choose which databases and calendars count as appointments (#830) ([48d80f8](https://github.com/yannicschuller/flowplan/commit/48d80f81f57ce4f0d2b1397198119a171232d89e))
+- Help docs ([4ac8c29](https://github.com/yannicschuller/flowplan/commit/4ac8c29b605ced20e1c12ecd70f8cb21e4a43ed0))
+- Workflows: "Page changed" fires 10 s after a title change, wait per trigger (#829) ([44372a8](https://github.com/yannicschuller/flowplan/commit/44372a82c9c3407b00e49ae6a10d90ccebf64aec))
+- Visual baselines from ubuntu-latest ([0e62fa9](https://github.com/yannicschuller/flowplan/commit/0e62fa9bebbbe4d73ed0fa92c677f1688482b6ae))
+- Sidebar: page icons under the space icon, even gaps and rhythm (#827) ([988a903](https://github.com/yannicschuller/flowplan/commit/988a903474dd1d20549cafd1809b2f2b5169252f))
+- Settings: wider screen on wide monitors, icon fold-all button, scrollbar off the sidebar's corner (#824, #825, #826) ([3fe90ff](https://github.com/yannicschuller/flowplan/commit/3fe90ffb3881ac4be866d72736acb98cab710eef))
+- Help docs ([0ee27d6](https://github.com/yannicschuller/flowplan/commit/0ee27d68bb44160fb367e0ce61082fb59bb312a0))
+- Records created through a filtered view take its filter values (#828) ([1ab2f9a](https://github.com/yannicschuller/flowplan/commit/1ab2f9a4bb13785fdef15eb72ef763a9169e14b3))
+- JS budgets after #820, #821, #823 ([8db950b](https://github.com/yannicschuller/flowplan/commit/8db950bca07bc67dc051289e54bcf4e52f5f78dd))
+- Help docs ([2d62d30](https://github.com/yannicschuller/flowplan/commit/2d62d30ae5379d50365a123c2b31d5a3933c06be))
+- My tasks: a property box in "Eigenschaften" changes at once, not after the reload (#820) ([b6e97e8](https://github.com/yannicschuller/flowplan/commit/b6e97e8f3550d398d651db4f15076b26042a7ee5))
+- Timeline: "One-day records as bars" whose end drags them out to a period (#823) ([ed9666e](https://github.com/yannicschuller/flowplan/commit/ed9666eecc753b1e62eb245c687db15858d4e1ae))
+- My tasks: records show their board's properties, chosen per database (#820) ([30fae5d](https://github.com/yannicschuller/flowplan/commit/30fae5d6bdf90ab0677c4d04d69dbfe86b226077))
+- Quick capture: any property – ">Title" links records, "+ Property" API (#821) ([10fc45c](https://github.com/yannicschuller/flowplan/commit/10fc45c8b1c3ce80a9b8566623f424e55f16d3ac))
+- My tasks board: end the drag on drop, so a moved card is not left faded (#822) ([e128c2d](https://github.com/yannicschuller/flowplan/commit/e128c2d46f2a64412d7794696e4eaf0c91a763ad))
+- Specs: a second move in place so Chromium fires dragover; exact view buttons on the sub-space overview ([bccf4cc](https://github.com/yannicschuller/flowplan/commit/bccf4ccf61d3827f19983868a1bdfe078becc9de))
+- Sidebar: one "Unterbereich hinzufügen" row per space, aligned like the pages; no box behind a fold arrow ([3151990](https://github.com/yannicschuller/flowplan/commit/3151990867e24c4be72067adfbb7629ecd081c1a))
+- Visual baselines from ubuntu-latest ([322ec19](https://github.com/yannicschuller/flowplan/commit/322ec19ba0bb4e8d4d59ea6f71e59538bd268af4))
+- Specs after #818/#819; the add-sub-space row is 44 px on touch screens ([23fb69b](https://github.com/yannicschuller/flowplan/commit/23fb69b62b1a7d8d123294eaedeceb35279f8143))
+- Help docs ([82d55f6](https://github.com/yannicschuller/flowplan/commit/82d55f6d01dd5d56469bea5303bc512552641814))
+- Sub-spaces: the add row is a tree item; JS budgets after #818/#819 ([9de480d](https://github.com/yannicschuller/flowplan/commit/9de480dfb7557f65ff31b1f13d57df4d394fa45c))
+- Help docs ([b2ebefc](https://github.com/yannicschuller/flowplan/commit/b2ebefc44b91c0e06028eaaf4656c458121b5729))
+- share-request spec: wait for the decline notice, more time for three browsers ([b363d4e](https://github.com/yannicschuller/flowplan/commit/b363d4e348334027b1911840578f149a15679db4))
+- Sub-spaces: folders inside a space with own access and an overview (#818) ([d10e6bc](https://github.com/yannicschuller/flowplan/commit/d10e6bc215946f9da2dc7152b2f05a22f4e6679b))
+- Public pages: who may publish, link question, operator note, own address (#819) ([f68ef81](https://github.com/yannicschuller/flowplan/commit/f68ef815610e4de57b9df7fece49b10fe54ab760))
+- Gallery coverage: list the custom-study and tape-card dialogs (#814) ([8cf0014](https://github.com/yannicschuller/flowplan/commit/8cf00146707f2fd5aabf10afd6a4cba72a43c467))
+- Browser specs on 8 runners instead of 4 ([af473b9](https://github.com/yannicschuller/flowplan/commit/af473b9212143de99f3cff049876b11bc303fffb))
+- Fix three red browser specs after the feature wave ([045dc85](https://github.com/yannicschuller/flowplan/commit/045dc859feef4352215ffca006abae838042b6db))
+- Help docs ([612cefd](https://github.com/yannicschuller/flowplan/commit/612cefd67c7a597144df092d063b9389dfb074ba))
+- Transcription quotas, a queue, Mistral and splitting for cloud APIs (#817) ([25d830f](https://github.com/yannicschuller/flowplan/commit/25d830f29df2deb61e584f6a0d17c42fa2f964ce))
+- Settings → Meetings: languages as a grid of selectable cards ([19ad650](https://github.com/yannicschuller/flowplan/commit/19ad6505e36af202ae0cf1c3d36c97b3b005fb5b))
+- SDKs and help docs after #815 ([e007e5e](https://github.com/yannicschuller/flowplan/commit/e007e5ed15ccccc3a811d0c1e845cfd1a4f10eaa))
+- Help docs ([6dd5573](https://github.com/yannicschuller/flowplan/commit/6dd5573071d83ca260dad3a2423ca49971627a66))
+- Notebooks and study polish: paper sizes and colours, pen types, scratch-out, read aloud, load balancing (#815) ([068a311](https://github.com/yannicschuller/flowplan/commit/068a3118a225e31f6100e100685f0b80270bf9ef))
+- Keep block ids on query, metric and page-list blocks ([7a5c36a](https://github.com/yannicschuller/flowplan/commit/7a5c36a309cab9501d133016b01d46d77c196f48))
+- Flashcards: custom study, search by learning state, notebook tape (#814) ([8704a03](https://github.com/yannicschuller/flowplan/commit/8704a03fad6ac2c9f4a6c9315d35c8143955a614))
+- Handwritten flashcards and a scratchpad in focus mode (#812) ([98ab3cc](https://github.com/yannicschuller/flowplan/commit/98ab3cc5c73826ca72bdf238df9d58c232385bd2))
+- Live embeds of pages and sections (#809) ([030d386](https://github.com/yannicschuller/flowplan/commit/030d386dee8a855c7d104b4b8ee9185501799f0f))
+- Raise the document page's JS budget for the knowledge-base blocks (#807); help docs ([cf06caa](https://github.com/yannicschuller/flowplan/commit/cf06caa729f4fd6396248813caad3248dbd2b158))
+- Confluence import keeps knowledge-base macros; new blocks: table of contents, sub-pages, recently updated, status badge (#807) ([a97788f](https://github.com/yannicschuller/flowplan/commit/a97788f3bbf19e412ec0dd4521a7100716aabd7b))
+- Help docs: regenerate for #813 ([6399f22](https://github.com/yannicschuller/flowplan/commit/6399f22d9a0e490e8721352ec914eda7bfb635ff))
+- PDF links (#813): type the new tests for the build's type check ([768dc66](https://github.com/yannicschuller/flowplan/commit/768dc66a58a79a1c286306aec8250282275389ce))
+- Help docs: regenerate for #808 ([9f79860](https://github.com/yannicschuller/flowplan/commit/9f798601b4adec2c8a826fe9e31ee58a8ca1deeb))
+- Pages: a package zipped by Safari (Name.pages.zip) is a Pages document (#799) ([04cd84d](https://github.com/yannicschuller/flowplan/commit/04cd84dd12ea498f215a79dd498db21d36c1e9b2))
+- Query block: live results of a collection, a filter or tasks in documents (#808) ([c9cf61c](https://github.com/yannicschuller/flowplan/commit/c9cf61c69f08259a2edc7de3e665d6807f0c402e))
+- PDF links (#813): keep the PDF's order in the contents, browser spec, release note ([e067b28](https://github.com/yannicschuller/flowplan/commit/e067b28410f94560cfcbf496b91ec7519648059f))
+- Clickable links and the outline of imported PDFs (#813) ([f3fdc39](https://github.com/yannicschuller/flowplan/commit/f3fdc39e940dd307848eab963e8aba5c783f26b6))
+- Help docs: regenerate for #810 ([12c9a0f](https://github.com/yannicschuller/flowplan/commit/12c9a0f25ab71a7fdc65c9c248720ea4ce28f834))
+- Recurring tasks in documents and page reminders (#810) ([880c0ab](https://github.com/yannicschuller/flowplan/commit/880c0ab1833672317c16155539d411d158af9823))
+- Help docs: regenerate for #816 ([abc9542](https://github.com/yannicschuller/flowplan/commit/abc9542e7c94e5a8a1566c2c3203dc668d4d7319))
+- i18n reference: keep the German source texts the merge of #816 had changed ([5fff75b](https://github.com/yannicschuller/flowplan/commit/5fff75b4bca4411546e16c9f78ac41722a728648))
+- Rename and delete groups; "Who has access" in the space dialog (#816) ([d3e4961](https://github.com/yannicschuller/flowplan/commit/d3e496171700b996cdb9e0f5b86037b6250a84c7))
+- css-tokens: register the custom properties #804 sets from script ([9890914](https://github.com/yannicschuller/flowplan/commit/98909143f8dbaac8814858d3019b74597b27c7ce))
+- Help docs: regenerate after the cover row edit ([863dc9e](https://github.com/yannicschuller/flowplan/commit/863dc9e8f1d9f141e6088b40faaa787bb8a4d124))
+- Help docs: regenerate for #804 ([4e0b79d](https://github.com/yannicschuller/flowplan/commit/4e0b79da0d63f5a6ca5b971629a4d9fc8417d7b4))
+- Quality: JS budgets for the 0.12.6 features ([f82a79c](https://github.com/yannicschuller/flowplan/commit/f82a79c27234ecd85077a3bd0ac2883b98331682))
+- Account merge: archived_by and verified_by (#806); import snapshot after list indents ([b02154b](https://github.com/yannicschuller/flowplan/commit/b02154ba3158bf03d6f9eb841b500fdd38bfba65))
+- Image bar: crop and rotate move into "…" on narrow images (#804) ([fcac268](https://github.com/yannicschuller/flowplan/commit/fcac268f7d18cf75be2ed6fa113d92005dbd1612))
+- Help docs: regenerate for #811 ([0d490da](https://github.com/yannicschuller/flowplan/commit/0d490da16e07af2b6c12102237a152b4cdc9c0f3))
+- Help docs: regenerate for #806 and #805 ([3843334](https://github.com/yannicschuller/flowplan/commit/38433343a11a4c52d724d46c38f8e0df45d85916))
+- Flashcards: card actions and deck options in the UI (#811) ([30bfacc](https://github.com/yannicschuller/flowplan/commit/30bfaccf047f08eb59b3b29af0a94417c6eb521d))
+- Help docs: regenerate for indenting lists ([190d516](https://github.com/yannicschuller/flowplan/commit/190d5169fe199c6f78f980195b2731738d63d738))
+- AI: suggest neutral, search-friendly page titles (#805) ([24f885c](https://github.com/yannicschuller/flowplan/commit/24f885cac946cf70527ff7cffd3873c247a5b2a3))
+- Knowledge base: archive pages, content upkeep and verified pages (#806) ([3ec80d8](https://github.com/yannicschuller/flowplan/commit/3ec80d8b3f0fa16632b17e010c68dbeb9135bf82))
+- Editor: Tab / Indent on the first list or task item indents the whole list ([8f89c84](https://github.com/yannicschuller/flowplan/commit/8f89c84f854fe8902278ce517b1736f1bf984b47))
+- Crop, rotate and flip pictures and covers (#804) ([aef2a75](https://github.com/yannicschuller/flowplan/commit/aef2a7565ef989337edca7c7660a44ef9659a97a))
+- Browser specs: two mobile flakes made robust ([63b5265](https://github.com/yannicschuller/flowplan/commit/63b5265c7f488378a343cd56d57b4bd992e6b106))
+- Help docs: regenerate for the desktop capture task choice ([7159a66](https://github.com/yannicschuller/flowplan/commit/7159a668588a376bc23c8f7018f90a65c340e693))
+- Tests: quick capture into today's journal as a task ([f838f55](https://github.com/yannicschuller/flowplan/commit/f838f5523ba74e1844eb1a8f915b6362c97917c7))
+
+</details>
+
+## v0.12.5 – 2026-12-02
+
+### New
+
+- Apple Pages documents (.pages) now work like Word: the preview in a document, the Microsoft Word import and search. Paragraphs, headings, lists and pictures come along – not the layout and no tables ([#799](https://github.com/yannicschuller/flowplan/issues/799)).
+- Request access for someone: people who may only read a page ask under Share → People for someone else to be able to view it – with an optional message. Those who may share the page approve or decline right in the inbox or the Share dialog; approving adds the person with “View” as usual ([#528](https://github.com/yannicschuller/flowplan/issues/528)).
+- My tasks: “Add a task …” can now write straight into today's day of a journal – choose it in the field's target chip (“Journal · today”). A missing day is made as opening the journal makes it. If the journal is locked or read-only, the task goes to your page “Tasks” ([#803](https://github.com/yannicschuller/flowplan/issues/803)).
+
+### Improved
+
+- Indent and Outdent now always sit next to “List” in the formatting toolbar and do what Tab and Shift+Tab do there: nest in lists, indent the paragraph elsewhere. Where nothing would move they are greyed out – the toolbar no longer jumps ([#785](https://github.com/yannicschuller/flowplan/issues/785)).
+- Writing together now takes about half as many requests: when you type while others are in the document, your cursor goes along with the save instead of in a request of its own next to it – for guests on edit links too. The others see it as quickly as before ([#418](https://github.com/yannicschuller/flowplan/issues/418)).
+
+### Bug fixes
+
+- Empty journal days now go away even when nobody opens the journal: once a day the server moves the empty days of the last week to the trash – by the same rules as when opening it. Today and yesterday stay, and so do days someone restored ([#547](https://github.com/yannicschuller/flowplan/issues/547)).
+- Formatting toolbar: the text style button's caret sits centred on the right again like the list's and alignment's, and the colour button shows a caret as the menu it is ([#798](https://github.com/yannicschuller/flowplan/issues/798)).
+- iPhone and iPad: tapping a page or a favourite in the sidebar now only dims that row briefly – it and the other rows no longer slip down a little ([#801](https://github.com/yannicschuller/flowplan/issues/801)).
+- Desktop app quick capture: what you capture into your “Tasks” page becomes a real task with a checkbox again and shows up under My tasks – even without “As a task for today”.
+- Timeline: people beside a bar's title show by name instead of as an id; created by, dates, numbers and checkboxes read as on cards. A person title reads as a name in the timeline, calendar, board and gallery too.
+- Timeline: dragging a bar's start or end down to a single day now sticks – by mouse, finger and keyboard. Until now the drag broke off there and you had to change the end date in the menu. Dragging past the other edge stops the bar at one day.
+
+<details>
+<summary>All commits</summary>
+
+- Release notes 0.12.5: the #803 line within 300 characters in German too ([fad7bdf](https://github.com/yannicschuller/flowplan/commit/fad7bdfe8fc75cf878b0eab6dbc2fb2c13d68c63))
+- Release notes 0.12.5: shorten the #803 line to the 300-character limit ([b5b4180](https://github.com/yannicschuller/flowplan/commit/b5b41806fa28458e09a1967aab4186f9b1ce63d0))
+- Help docs: regenerate for #803 ([213502e](https://github.com/yannicschuller/flowplan/commit/213502e9291e24f72974189de15d1db5cf817b1c))
+- My tasks: add a task straight into today's journal day (#803) ([1f40615](https://github.com/yannicschuller/flowplan/commit/1f40615e6f8eab16932d4e7dff0ed909acbb7164))
+- Timeline: an edge dragged onto the other one leaves a one-day bar ([f35678a](https://github.com/yannicschuller/flowplan/commit/f35678af03337738810b21057c0a78fa43c06b41))
+- Quick capture into the own task page is a task again; timeline labels show people by name ([3498e29](https://github.com/yannicschuller/flowplan/commit/3498e295e2da616606e42a096a29d60eff865586))
+- Help docs: regenerate for #802 ([9334da6](https://github.com/yannicschuller/flowplan/commit/9334da6cb0096ce52fc721712644dac07beefb4f))
+- Meeting notes: a clear notice when Linux has no sound server for system audio (#802) ([0926c7f](https://github.com/yannicschuller/flowplan/commit/0926c7fcd887459c90eb0f2398eb31b8faaa8cc4))
+- Sidebar: a tapped row only dims, no row shifts under a tap (#801) ([6216354](https://github.com/yannicschuller/flowplan/commit/62163547c2ecafd91b8b96a088590b2f33446ecc))
+- Help docs: regenerate for #528 ([4859300](https://github.com/yannicschuller/flowplan/commit/48593005320a13e7e01eb41128590e138029ad62))
+- Request access for someone from the Share dialog (#528) ([4a8328f](https://github.com/yannicschuller/flowplan/commit/4a8328f0871edea49effc0f935e6dc990f96f81c))
+- Editor: carry the cursor inside document.sync while typing with others (#418) ([3d6362a](https://github.com/yannicschuller/flowplan/commit/3d6362a0a8788bc58f16091baa9fdca1e4582de6))
+- Tests: check the hidden salary as a value, not as digits anywhere in the prompt ([352a372](https://github.com/yannicschuller/flowplan/commit/352a37278a0995d3b6466a620de35f24301695e8))
+- Build(deps): Bump ws from 8.22.0 to 8.23.1 ([901a157](https://github.com/yannicschuller/flowplan/commit/901a157c3589b0a89f0be453d587750860240c1b))
+- UI gallery: a 40-minute limit on the Gallery step ([cb0a4f5](https://github.com/yannicschuller/flowplan/commit/cb0a4f5dae46953b1ab2c39626faed19bf80b71a))
+- UI gallery: bound every step of a scene and restart a crashed browser ([ab61cab](https://github.com/yannicschuller/flowplan/commit/ab61cabe30dd4db1a65aad8b75b1f73526549679))
+- Help docs: regenerate for #799 ([3a8eef2](https://github.com/yannicschuller/flowplan/commit/3a8eef21e340e2933e99e2b7bd056ebf7be76198))
+- Office preview and Word import: Apple Pages documents (#799) ([4efd445](https://github.com/yannicschuller/flowplan/commit/4efd445f697c37a36d014410bc77cddcd3f6cb23))
+- Help docs: regenerate for #547 ([3e46940](https://github.com/yannicschuller/flowplan/commit/3e469409db28b1cc2416262acf41299341ff386e))
+- Journal: tidy empty days once a day, also when nobody opens the journal (#547) ([b788e02](https://github.com/yannicschuller/flowplan/commit/b788e02ba5590bf36b3a70c1a42a89897185a660))
+- Help docs: regenerate for #785 ([da86acd](https://github.com/yannicschuller/flowplan/commit/da86acdb7fa38e57794c0200b7ae28008b11e942))
+- Toolbar: indent and outdent always next to List, as Tab / Shift+Tab (#785) ([67c020c](https://github.com/yannicschuller/flowplan/commit/67c020c88ab1b3580ef9b7448770ec305b2bd893))
+- Toolbar: the text style's caret centred on the right, a caret on the colour menu (#798) ([01dabe8](https://github.com/yannicschuller/flowplan/commit/01dabe81e066b36c1e5f6fd2b2fd4da2987c357b))
+- Bump golang from 1.26.11-trixie to 1.27.3-trixie ([35b806b](https://github.com/yannicschuller/flowplan/commit/35b806bdac880d49f196543d7f5f692b30d573a1))
+
+</details>
+
+## v0.12.4 – 2026-12-01
+
+### New
+
+- Meetings are now also summarised in Spanish, Italian, Dutch, Czech, Turkish and Japanese. In Settings → Meetings you choose your workspace's languages: with one, summaries are always in that language; with several, only those are detected ([#778](https://github.com/yannicschuller/flowplan/issues/778)).
+- Excel sheets become databases: in the spreadsheet preview, As database makes a new database next to the page from the shown sheet, and a database's import now takes .xlsx files too, letting you pick the sheet when there are several. The file itself stays unchanged ([#779](https://github.com/yannicschuller/flowplan/issues/779)).
+- Lists in the formatting toolbar: one List button offers bulleted, numbered and task lists and shows which list you are in. Inside a list, Indent and Outdent appear next to it – on phones without a Tab key ([#785](https://github.com/yannicschuller/flowplan/issues/785)).
+- Excel and CSV files in a document become tables: in the file card's block menu, Convert to table turns a sheet into an embedded table, kept as a sub-page of the document. The file stays above it or is replaced – it is never deleted ([#790](https://github.com/yannicschuller/flowplan/issues/790)).
+- The 3D viewer has a view cube: click a face, edge or corner to turn the model there, back, left and bottom included; from the keyboard via View or 1–6. Dimensions draws width, depth and height as dimension lines with their values on the model ([#791](https://github.com/yannicschuller/flowplan/issues/791)).
+- Admins see in Settings when a new Flowplan version is out: with release notes, a command to copy and a badge for security updates. Later hides that version. The server asks GitHub once a day without any details of the instance; it can be switched off.
+- Report content: visitors without an account can report content under published and shared pages and public forms. Admins decide under Settings → Instance → Reports – end the publication, suspend the account or dismiss; everyone involved gets a statement automatically.
+- Comments can be switched off: administrators turn them off for the whole instance, and anyone can hide them for themselves under Settings → Features. Then the comment bar, the buttons and record comments are gone. Existing comments stay stored and come back when switched on again ([#794](https://github.com/yannicschuller/flowplan/issues/794)).
+- Dormant accounts: after a long time without signing in, just sign in and confirm the link we e-mail you – the account is active again. The e-mails before a deletion have a Keep account link; accounts locked by admins stay locked.
+- Your own colours: under Appearance & language, choose your own accent colour and background – they replace every workspace's look just for you, readable in light and dark ([#796](https://github.com/yannicschuller/flowplan/issues/796)).
+- Right-click or long-press a table column's header to edit the property, sort, hide the column or fit its width to the content (also by double-clicking its edge). Spreadsheet files in documents and files in Media get a menu too, with Convert to table and As database ([#796](https://github.com/yannicschuller/flowplan/issues/796)).
+
+### Improved
+
+- Dragging on phones is smoother: rows, cards, blocks in a document and home page widgets follow the finger without stutter, also in long tables. At the edge the home page keeps scrolling while the finger rests there. In the app the phone ticks at each new target and on the drop ([#777](https://github.com/yannicschuller/flowplan/issues/777)).
+- Dragging pages in the sidebar feels smoother: only the rows under the finger are redrawn, the before, into and after hint glides softly from row to row, and in the app the phone ticks on each new target and confirms the drop ([#777](https://github.com/yannicschuller/flowplan/issues/777)).
+- On iPhone and iPad every tap now answers at once: buttons give a little under the finger, and rows such as sidebar pages, menu items and records dim briefly – without moving sideways. In the app, ticking off a task gives a light tap ([#777](https://github.com/yannicschuller/flowplan/issues/777)).
+- Smoother on phones: sheets follow the finger without stutter when dragged down, the bottom bar slides away while typing instead of vanishing, a new page fades in where view transitions are missing, and in Safari content no longer jumps with the toolbar. Swipe-to-close ticks in the app ([#777](https://github.com/yannicschuller/flowplan/issues/777)).
+- Importing a CSV or Excel file into a database now lets you choose the property for each column – columns without one become new properties. In New page, Database with Upload file… turns a CSV or Excel file straight into a database ([#779](https://github.com/yannicschuller/flowplan/issues/779)).
+- Icons now live in one place: pages and database records share the tabs Emoji, Icons and Image in their icon dialog, so records get the icon library in ten colours too. The icons below the emojis are gone; ones you already chose stay as they are ([#788](https://github.com/yannicschuller/flowplan/issues/788)).
+- Apple Numbers files (.numbers) now work wherever Excel does: the preview in a document, As database, Convert to table, the import into a database and Upload file… in New page with Database. Search finds their content too ([#790](https://github.com/yannicschuller/flowplan/issues/790)).
+
+### Bug fixes
+
+- The emoji picker now only shows emojis your device can display: on iPhones with iOS 18 the newest emojis appeared as empty boxes. The same goes for the suggestions after a colon. Icons you already chose stay as they are ([#786](https://github.com/yannicschuller/flowplan/issues/786)).
+- A page's icon can now be removed: the Page icon dialog has Remove icon for it, as records in a database already do. The page then shows its usual icon again, for documents, databases, whiteboards and notebooks ([#787](https://github.com/yannicschuller/flowplan/issues/787)).
+- On phones the formatting toolbar scrolls again when your finger starts on Colour, Alignment or Text style: their menu now opens on a tap, not as soon as you touch the button ([#784](https://github.com/yannicschuller/flowplan/issues/784)).
+- On iPhones the sidebar and back buttons at the top left sometimes stopped reacting: the closed sidebar still took the taps while out of sight. Closed, it now lets them through.
+- Typing a new heading on iPhone, iPad and other touch screens no longer makes the page jump away with every letter: the heading stays in view above the keyboard while you type, as normal text already did ([#789](https://github.com/yannicschuller/flowplan/issues/789)).
+- LDAP sign-in: filters with nested Active Directory groups (memberOf:1.2.840.113556.1.4.1941:=…) now work. An invalid filter or a rejected search account no longer shows as unreachable or a wrong password; Test connection names the cause. The test e-mail explains SMTP login errors ([#793](https://github.com/yannicschuller/flowplan/issues/793)).
+
+<details>
+<summary>All commits</summary>
+
+- Help docs: regenerate for #796 ([6c8424d](https://github.com/yannicschuller/flowplan/commit/6c8424db25f4046bf06a17c42a3426d28d81a4bf))
+- Column header menu in tables, right-click menus on file cards and media (#796) ([02f5ef7](https://github.com/yannicschuller/flowplan/commit/02f5ef7a5c3c26c2288cb802c19afd114a555247))
+- Help docs: regenerate for the personal look (#796) ([bfcf5fd](https://github.com/yannicschuller/flowplan/commit/bfcf5fdc99e5f32c06c648f313a6d59d24098158))
+- Personal look: own accent colour and background in every workspace (#796) ([3e84e7a](https://github.com/yannicschuller/flowplan/commit/3e84e7a654726fe7fca5341ea8639b63c4597343))
+- Browser specs: fix the five failures of the full run on 7c16354d ([7da9dda](https://github.com/yannicschuller/flowplan/commit/7da9ddae7a3f93046b407d689bd44ee56863058b))
+- Help docs: regenerate for dormant accounts ([7c16354](https://github.com/yannicschuller/flowplan/commit/7c16354dba7adbbdc120fd0f6cd301f1662704cd))
+- Dormant accounts: tell them apart from locked ones, reactivate by sign-in and e-mail link ([255cf0c](https://github.com/yannicschuller/flowplan/commit/255cf0cf5b037de854f8ad745b03dfe4e806acb7))
+- Quality: raise the database and workflow JS budgets by 3 KB ([c709d73](https://github.com/yannicschuller/flowplan/commit/c709d73d4f29c64179ce5ed88843a4644e0bf893))
+- Help docs: regenerate for #794 ([bc327b9](https://github.com/yannicschuller/flowplan/commit/bc327b966ebe6100b25ac88ccffdc2a5c4fd4006))
+- Comments as a feature module: switch them off for the instance or hide them (#794) ([607fe67](https://github.com/yannicschuller/flowplan/commit/607fe675d7c751a17ff1426695cbee59daa349d7))
+- Help docs: regenerate for report content and the hosted page ([6a90a71](https://github.com/yannicschuller/flowplan/commit/6a90a71f5a5d669737380fa1102366b4c6f726ad))
+- Tests: keep the AI quota and time report tests independent of the current month ([13a6ecc](https://github.com/yannicschuller/flowplan/commit/13a6eccf3e571931ecb9249c120941e9af3eee6a))
+- Report content on public pages: notice and action (DSA Art. 16/17) ([3dc9a21](https://github.com/yannicschuller/flowplan/commit/3dc9a218b09a483c1766ec4e51f464c1c3440eba))
+- Help docs: regenerate for #793 ([4e0dc9d](https://github.com/yannicschuller/flowplan/commit/4e0dc9d006bdabf33ce8d771c40f0aa4bc229c13))
+- Help docs: regenerate for the docs gaps from the assistant's questions ([9cb1452](https://github.com/yannicschuller/flowplan/commit/9cb14520f3f7d44f3f1b9d97379d8dbbcf0cd54a))
+- LDAP: nested AD groups in the sign-in filter, clear configuration errors (#793) ([977fc3a](https://github.com/yannicschuller/flowplan/commit/977fc3a9815ae85d19f291b13191f8a385ad3a69))
+- README: the update check is turned off with FLOWPLAN_UPDATE_CHECK=off ([f9ead2f](https://github.com/yannicschuller/flowplan/commit/f9ead2f4f734675d283b6de016be80c1c26a062c))
+- Help docs: regenerate for the update notice ([1a08066](https://github.com/yannicschuller/flowplan/commit/1a08066f9f591cd459a0949289ebcf7c7375915d))
+- Locales: the search keywords of "Check for new versions" in every language ([51c7002](https://github.com/yannicschuller/flowplan/commit/51c700251e777685537470373b0a60aa708b8ff1))
+- Administration: hint on a new Flowplan release (stage 1) ([c82004c](https://github.com/yannicschuller/flowplan/commit/c82004c1bb7174deff616fd3f0077eb5795f7efa))
+- Help docs: regenerate after the 0.12.4 docs audit and the updates page ([85474d7](https://github.com/yannicschuller/flowplan/commit/85474d791e7ceec7a7a88c9cdce48327f7e7f998))
+- Ticking off a task: the drawn line is grey from the start ([0fed593](https://github.com/yannicschuller/flowplan/commit/0fed59384f54bb93c57cc5b6b632302d51042888))
+- Selection menu: "Lernkarten" on one line ([5693a66](https://github.com/yannicschuller/flowplan/commit/5693a6600ea8e8921fb8d94c443012809735a203))
+- Help docs: regenerate for Apple Numbers (#790) ([8baf63f](https://github.com/yannicschuller/flowplan/commit/8baf63f4d39a1584311d2f1300f2201698bad747))
+- Spreadsheets: Apple Numbers files wherever .xlsx works (#790) ([28482c4](https://github.com/yannicschuller/flowplan/commit/28482c4ee979060eff761c7e99de1e02707fdf10))
+- Help docs: regenerate for #791 ([cdb6ff1](https://github.com/yannicschuller/flowplan/commit/cdb6ff12dc0fc3aa25f3a41e6ba4081ded3a55c4))
+- Phones: the closed drawer lets taps through instead of being hidden ([c60b947](https://github.com/yannicschuller/flowplan/commit/c60b94739e18db096580c1f87d605b896cb2a419))
+- 3D viewer: view cube and dimension lines (#791) ([3537006](https://github.com/yannicschuller/flowplan/commit/35370064692f9c6450c4d72003c8eed262d55f9f))
+- Help docs: regenerate for #790 ([ee7e107](https://github.com/yannicschuller/flowplan/commit/ee7e107551249dd29882c753ec11a19b85eaad36))
+- Phones: the closed sidebar drawer takes no taps ([68aa026](https://github.com/yannicschuller/flowplan/commit/68aa02608845077535081b4ae0877008db8d99dc))
+- Editor: typing a new heading on a phone no longer scrolls the page away (#789) ([1576924](https://github.com/yannicschuller/flowplan/commit/15769249ed35e6c7a200154cad2717ceb36a39b2))
+- Spreadsheet cards: "Convert to table" – an embedded table from a .csv or .xlsx (#790) ([3f064e6](https://github.com/yannicschuller/flowplan/commit/3f064e620b699ca93b892ca8fbbfa54df48e2a29))
+- Revert the #debug-taps diagnostic ([8351932](https://github.com/yannicschuller/flowplan/commit/8351932d0d04d0ebf14af367aa210c7b10293d3b))
+- Diagnostics: #debug-taps shows what a tap really hits ([077b2f7](https://github.com/yannicschuller/flowplan/commit/077b2f79ae30f4f590c65e8719353b958b2479ae))
+- Help docs: regenerate for #788 ([324bb5d](https://github.com/yannicschuller/flowplan/commit/324bb5d90679e01e8ccf0f510d16a2b5d1d4cdd1))
+- Icons: one way to choose a symbol – Emoji · Symbole · Bild for pages and records (#788) ([b1b9e39](https://github.com/yannicschuller/flowplan/commit/b1b9e39065ff4264d458f299a4275db582eb62f9))
+- Help docs: regenerate for #784 and #785 ([97985dd](https://github.com/yannicschuller/flowplan/commit/97985dd8896a59ec7fc4b83495c32d6f5720654d))
+- Toolbar: menus open on a tap, not a swipe (#784); a list menu with indent and outdent (#785) ([05d660a](https://github.com/yannicschuller/flowplan/commit/05d660a3db3e6bd4c19de734e4bd9e4e9d69bf9f))
+- Help docs: regenerate for #787 ([2a04298](https://github.com/yannicschuller/flowplan/commit/2a042985b0d9a9be9dfcb5bb73fa72f20b69c870))
+- Emoji picker: only emojis the device can draw; page icon dialog: "Symbol entfernen" (#786, #787) ([4ea48c8](https://github.com/yannicschuller/flowplan/commit/4ea48c8fda558b88ddbddc36aa4e18ff1816fa61))
+- Locales: the duplicate property message in every language (#779) ([d408755](https://github.com/yannicschuller/flowplan/commit/d4087552cb8723476a77cd3bd352dfcff7aa6d52))
+- Spreadsheet import: an English version of the duplicate property message, formal French in the mapping texts (#779) ([08266f7](https://github.com/yannicschuller/flowplan/commit/08266f789fd0d6c3ec7f08291d2bbf9b7a3371bf))
+- Help docs: regenerate for the #779 follow-up ([5c4479a](https://github.com/yannicschuller/flowplan/commit/5c4479aa77960ca8be8b977e3deabc0fd0eb3c5f))
+- Spreadsheets as databases: from New page, and a column mapping for the import (#779) ([1314075](https://github.com/yannicschuller/flowplan/commit/131407536e446e2c65d4b5a731fe631dcebfdaec))
+- Help docs: regenerate for #780 and #781 ([71b595d](https://github.com/yannicschuller/flowplan/commit/71b595d33a9fe54e34b65fd80f8e4792cd16c62e))
+- Tests: retry a test schema's drop when Postgres picks it as a deadlock victim ([93b1e5d](https://github.com/yannicschuller/flowplan/commit/93b1e5dab06541a2afc0051791d09aeb49c1b098))
+- Add the Flowplan docs MCP server for Claude Code ([2d72ed1](https://github.com/yannicschuller/flowplan/commit/2d72ed1e274a174669e2c304515c377b867054f5))
+- Columns spec: wait for the PDF previews to be drawn before dragging ([104cdde](https://github.com/yannicschuller/flowplan/commit/104cddef4e8b8abf50a452189a0740ec982b611d))
+- Gallery scene for the Excel sheet picker; robust recurrence and drawn-size specs ([02b21b7](https://github.com/yannicschuller/flowplan/commit/02b21b7ee1c35a6f13498a06543f3664d95c375c))
+- Browser specs: wait for the offline refresh to settle a released space ([7cf8d03](https://github.com/yannicschuller/flowplan/commit/7cf8d03a532bcd46a012c6d09accc0604559fd11))
+- Help docs: regenerate for #779 ([e962fce](https://github.com/yannicschuller/flowplan/commit/e962fce829e0da49741f6042ee099872241eefba))
+- Spreadsheets as databases: Excel import and "As database" in the viewer (#779) ([c1eb66a](https://github.com/yannicschuller/flowplan/commit/c1eb66a55023893ec49553edc6771cb2266b2cc2))
+- Browser specs: robust recurrence and minimap checks ([2787d70](https://github.com/yannicschuller/flowplan/commit/2787d7047f4dc4baba0d1a82404cfea8da424253))
+- Quality budgets: document page +4 KB for the meeting languages (#778) ([3ea55ab](https://github.com/yannicschuller/flowplan/commit/3ea55abe68f079af7f05b03177b12b23d7549b75))
+- Help docs: regenerate for #778 ([1f063e4](https://github.com/yannicschuller/flowplan/commit/1f063e45d06928046cd5f0f3795cc76bf6e19d3a))
+- Meetings: leave WHISPER_LANGUAGE unset in .env.example so a workspace's meeting language applies (#778) ([06d477e](https://github.com/yannicschuller/flowplan/commit/06d477e7b93aae16d4ac1ef4d37f73a01cee58bc))
+- Meeting summaries in es, it, nl, cs, tr, ja and per-workspace meeting languages (#778) ([51d3054](https://github.com/yannicschuller/flowplan/commit/51d30540805b3565c946c1795a1b4fbee0beb8d0))
+- A quick tap's press flash only dims, so the tapped box stays put (#777) ([cd0121a](https://github.com/yannicschuller/flowplan/commit/cd0121ad8ce40ba304c284f93f3a536604236f73))
+- Test: the phone shell height may come from Safari's visual viewport (#777) ([69c4071](https://github.com/yannicschuller/flowplan/commit/69c4071489807113268d98671b641080443be749))
+- Touch press feedback, cheaper sheet drag and smoother mobile shell (#777, part C) ([b63b715](https://github.com/yannicschuller/flowplan/commit/b63b715fec07fced7f4fe33120fed34ae94fbab2))
+- Sidebar tree drag: memoized rows, gliding drop hints, haptics (#777) ([888369a](https://github.com/yannicschuller/flowplan/commit/888369a244327f9939916354b0e74cc69e4c9f2b))
+- Drags do their per-move work once per frame (#777, part A) ([9647f3f](https://github.com/yannicschuller/flowplan/commit/9647f3f72cb01749b15d1ea2637b46910276f005))
+
+</details>
+
+## v0.12.3 – 2026-11-29
+
+### New
+
+- “Wrap cells” under a table’s “Configure view” shows the whole content of every cell: text and chips wrap, and each row grows to its longest cell (at most ten lines). It is set per view and applies to everyone, also in linked databases and published tables ([#638](https://github.com/yannicschuller/flowplan/issues/638)).
+- Columns: /columns puts two or three columns with any blocks side by side – two PDFs, say. Drag the gap between them to change their width. Dropping a block at another block’s edge and “Side by side” in the block menu make columns too. On a phone they are stacked.
+- Calculus for functions such as f(x) = (x + 3)·eˣ: the text menu works out f′ and f″, extreme and inflection points, monotonicity, antiderivative, integrals, tangents, intersections, limits and asymptotes, exactly where possible. The graph can show f′, f″, the points and a hatched area.
+- Back and forward on phones: a long press on ← at the top left (right click, context menu key) shows “Recently visited” with pages, records and settings. In the app, with “Swipe from the left edge: Back”, a swipe from the right edge goes forward (Android: app 1.1.11) ([#647](https://github.com/yannicschuller/flowplan/issues/647)).
+- Placeholders in page templates: {{Customer}}, {{Title}}, {{Today}} or {{Space}} in a saved template are filled in once when a page is created from it – from its title and properties, as in record templates ([#653](https://github.com/yannicschuller/flowplan/issues/653)).
+- Linked database in a record’s content: the filter “Relation = This record” shows only the records related to it, such as a project’s tasks. “New” relates the new record right away. In a record template, every new record made from it shows its own ([#649](https://github.com/yannicschuller/flowplan/issues/649)).
+- Sections in records: with many properties, add named sections under “Adjust layout”, then drag properties in or pick “Move to section”. Everyone folds sections for themselves; deleting one moves its properties back to the top. Forms and views stay as they are ([#646](https://github.com/yannicschuller/flowplan/issues/646)).
+- The Obsidian import brings canvas files (.canvas) along as whiteboards in their folder: texts become sticky notes, notes of the vault cards, plus images, links, groups as frames and connections with label and colour. [[Map.canvas]] leads to the whiteboard ([#667](https://github.com/yannicschuller/flowplan/issues/667)).
+- Links to issues, pull and merge requests on GitHub, GitLab and Codeberg show their status in documents: a small icon at the link and, on hover, a card with title, number, author, the start of the text and labels. Private repositories through an issue sync connection ([#654](https://github.com/yannicschuller/flowplan/issues/654)).
+- Obsidian import: daily notes whose name matches the vault’s date format go into the journal as days; the templates folder becomes saved templates, with {{title}}, {{date}} and {{time}} turned into {{Title}}, {{Today}} and {{Now}}. Both can be switched off in the preview ([#668](https://github.com/yannicschuller/flowplan/issues/668)).
+- Obsidian import: on request, “Insert embedded notes as content” in the preview inserts ![[Note]], ![[Note#Heading]] and ![[Note#^block]] as a copy with a link to the source – at most three levels deep; loops and too much content stay links ([#672](https://github.com/yannicschuller/flowplan/issues/672)).
+
+### Improved
+
+- On phones, text is now at least 14 px with its hierarchy kept, and the navigation rows are 16 px. Desktop and tablet stay unchanged ([#639](https://github.com/yannicschuller/flowplan/issues/639)).
+- Flashcards are now scheduled with ts-fsrs 6, still on the FSRS-6 model. Stored due dates stay; from a card’s next review on, longer intervals are spread slightly differently. Installing Flowplan without Docker now needs Node.js 24 or newer ([#636](https://github.com/yannicschuller/flowplan/issues/636)).
+- Markdown import: “[ ]”, “[x]” and Obsidian states such as “[/]” in a table cell become real tasks in the cell, several lines of them in one cell too. Markdown export and Git sync write them into the cell as “- [x] …”, so they survive the next import ([#658](https://github.com/yannicschuller/flowplan/issues/658)).
+- When importing, embedded PDFs, audio and video files, such as Obsidian’s “![[file.pdf]]”, become the PDF preview and the player instead of a link. Other files stay download links; their size counts as for any attachment ([#664](https://github.com/yannicschuller/flowplan/issues/664)).
+- Markdown import: a callout’s title (“> [!tip] Title”, also foldable with + or -) keeps bold, italics, code and links instead of stopping at the first formatting and pushing the rest into the text ([#666](https://github.com/yannicschuller/flowplan/issues/666)).
+- Obsidian import: highlights (==text==) are carried over, comments (%%…%%) are left out and counted in the import report. Colour codes such as #ff00aa in the text no longer become tags ([#661](https://github.com/yannicschuller/flowplan/issues/661), [#665](https://github.com/yannicschuller/flowplan/issues/665)).
+- Obsidian import: created and modified dates, icon (an emoji) and cover image from the frontmatter become the page’s. When importing as a database, the other properties become columns of the type the whole vault shows ([#669](https://github.com/yannicschuller/flowplan/issues/669), [#670](https://github.com/yannicschuller/flowplan/issues/670)).
+- Obsidian import: the import report now lists Dataview queries (kept as code, not run) and Obsidian Bases (.base) that are not carried over ([#671](https://github.com/yannicschuller/flowplan/issues/671)).
+- Exporting a space is now in the “…” menu next to its name in the sidebar instead of an icon of its own. The remaining icons fit next to the name even in a narrow sidebar and wrap to a second row less often ([#674](https://github.com/yannicschuller/flowplan/issues/674)).
+- The groups in the settings sidebar are now clearly separated: a line above each group and a more prominent heading. On phones each group stays a block of its own ([#656](https://github.com/yannicschuller/flowplan/issues/656)).
+- Obsidian and Confluence ZIPs may now be larger than 100 MB, up to the import limit. Flowplan reads them from disk: notes at once, pictures, PDFs and other attachments only when they are saved, so memory stays low. Unpacked at most 2 GB or twice the ZIP file ([#673](https://github.com/yannicschuller/flowplan/issues/673)).
+- Deleting, removing, discarding or ending something now asks in a dialog in Flowplan’s look instead of the browser’s window: the focus starts on “Cancel”, Escape cancels (also right after it opens, instead of the dialog below asking again), and the action is named on its red button ([#696](https://github.com/yannicschuller/flowplan/issues/696)).
+- The Docker image limits the C library's memory arenas to two, so freed memory fragments less: after large imports or uploads the processes give it back more readily instead of holding on to more memory for good.
+- Markdown and Notion ZIPs may now be larger than 100 MB, up to the import limit. Flowplan saves the upload to disk and reads it from there, also the part ZIPs of a large Notion export: text at once, pictures and attachments only when they are saved, so memory stays low.
+- Monitoring → Server with several processes: a table shows each process with its RSS, heap and native memory. The container counts once, with its file cache apart, and “Flowplan uses …” says it is all processes together. The details used to describe only the one process that answered.
+- Password reset, welcome link, new e-mail address, connecting an account, the app’s passkey, the required second factor and the demo now look like the sign-in – with the instance’s name, the language switch, legal notice, privacy and the source code link ([#737](https://github.com/yannicschuller/flowplan/issues/737)).
+- Whiteboard: the frames panel, shape library, racks and estimation at the right edge no longer cover each other – opening one closes the others. A running estimation steps aside and comes back once nothing else is open ([#722](https://github.com/yannicschuller/flowplan/issues/722)).
+- Journal: in the calendar view, clicking a past day without an entry creates one – as in a day page’s month picker ([#743](https://github.com/yannicschuller/flowplan/issues/743)).
+- Administration: workspaces page like the users do – with page numbers and 25, 50 or 100 per page, on phones too ([#738](https://github.com/yannicschuller/flowplan/issues/738)).
+- Notebook: the lasso, selection frame and handles take the accent colour as on whiteboards, a workspace’s own one too. The selection bar stays dark on purpose ([#729](https://github.com/yannicschuller/flowplan/issues/729)).
+- Empty database views show a single notice instead of two, and “Add your first record” is a button that creates a record ([#717](https://github.com/yannicschuller/flowplan/issues/717)).
+- My tasks: records’ status chips take their option’s colour as in the table, and the due date and WIP lock show the app’s icons instead of emoji ([#719](https://github.com/yannicschuller/flowplan/issues/719)).
+- The groups in the settings sidebar collapse and expand with a click on their heading, all at once with “Expand all” or “Collapse all”. Your device remembers the choice; the instance’s groups start collapsed ([#744](https://github.com/yannicschuller/flowplan/issues/744)).
+- Settings: the role choice in encrypted spaces uses the usual select, the note after connecting a calendar sits in a proper note row, loading lines are announced to screen readers, and “Manage” of two-factor sign-in no longer points to a missing element ([#749](https://github.com/yannicschuller/flowplan/issues/749)).
+- Page activity: “Seen by” says below the first 20 people how many more have seen the page ([#756](https://github.com/yannicschuller/flowplan/issues/756)).
+- Marketplace import: the workspace choice lists only workspaces you may create things in ([#767](https://github.com/yannicschuller/flowplan/issues/767)).
+- Storage limits: messages such as “Your storage is full” show their numbers in your language’s notation – in English 1,234.5 MB instead of 1.234,5 MB ([#769](https://github.com/yannicschuller/flowplan/issues/769)).
+- The voice note counts time like the meeting (00:07, 1:02:05), a meeting’s recording hint sits on a line of its own, the keyboard shortcut overview lists the presentation’s ↵, ↓, ↑ and Backspace, and AI actions sum up their results in a quiet status line ([#766](https://github.com/yannicschuller/flowplan/issues/766), [#757](https://github.com/yannicschuller/flowplan/issues/757), [#754](https://github.com/yannicschuller/flowplan/issues/754)).
+- Library: when the search fails (server, expired sign-in, offline), it says so, with “Try again” – instead of “Nothing found.” ([#735](https://github.com/yannicschuller/flowplan/issues/735))
+- Quick capture: when a record is refused, the dialog now shows an error instead of a neutral note – it stays open and keeps your text. Thanks to pr4j3sh ([#751](https://github.com/yannicschuller/flowplan/issues/751)).
+- Forms check answers like surveys, with messages at the question instead of browser bubbles: the question is marked invalid, the message belongs to it, the focus moves to the first missing answer, and an invalid date is never sent. After the welcome screen the title heads the page ([#716](https://github.com/yannicschuller/flowplan/issues/716)).
+- Instance recommendations: “Slow endpoints” no longer lists AI requests – their time is the model’s and mostly streamed; the separate “AI answers slowly” recommendation covers them.
+
+### Bug fixes
+
+- On a phone or tablet, a page you drag by its handle in the sidebar now follows your finger smoothly. A plain line shows where it lands and a light tint when it becomes a sub-page; the top or bottom part of a row is enough to reorder ([#637](https://github.com/yannicschuller/flowplan/issues/637)).
+- On the iPhone, a select’s list (“Change Status”) now stays below the search field and fully visible while the keyboard is open, instead of jumping up off the screen. Tapping ✕ with the list open now only closes the sheet and no longer opens another field ([#625](https://github.com/yannicschuller/flowplan/issues/625)).
+- “Copy for bug report” now starts with “Flowplan <version>” instead of “Backend:”. Otherwise iOS took the text for an address and pasted it in lower case with %20 for spaces ([#642](https://github.com/yannicschuller/flowplan/issues/642)).
+- A hidden sidebar now stays hidden when you restart Flowplan offline, for example in the iPad app. Its dragged width and the width and pinning of “Ask AI” also stay as you set them offline ([#641](https://github.com/yannicschuller/flowplan/issues/641)).
+- On phones and tablets, the images in a record or page no longer all look selected: the blue handles for resizing now appear only on the image you tap ([#642](https://github.com/yannicschuller/flowplan/issues/642)).
+- On phones, the formatting toolbar in a database record’s content now sits at the bottom of the screen like in documents, and above the keyboard while you type, instead of between “Content” and the text. It moves along when you drag the sheet down ([#648](https://github.com/yannicschuller/flowplan/issues/648)).
+- In the iPad app, a page’s title now keeps its size whether the sidebar is shown or hidden – it used to shrink to body text size without the sidebar. A long title now wraps instead of being cut off at the right ([#643](https://github.com/yannicschuller/flowplan/issues/643)).
+- On a phone, a page now has the same margin on the left and right instead of a wide strip on the left. The handle of the block with the cursor fits into the left margin ([#645](https://github.com/yannicschuller/flowplan/issues/645)).
+- In split view, a page on the right now looks just like it does on the left: the same title, tags and properties, related pages, sub-pages and exactly the same spacing. When the server cannot be reached, the right half also shows the offline copy instead of “Page not available” ([#652](https://github.com/yannicschuller/flowplan/issues/652)).
+- In “Offline & devices”, how far the offline copy’s sync has got now shows at the top under “Offline copy” and stays visible while you scroll. What only works afterwards, such as “Keep offline”, is greyed out until then and says why ([#644](https://github.com/yannicschuller/flowplan/issues/644)).
+- In a database’s search field, the text and the placeholder now sit in the middle of the field instead of above it – on the iPhone, in the app and in the browser on phones and tablets. On phones the text there is 16 px, so iOS does not zoom in when you tap it ([#650](https://github.com/yannicschuller/flowplan/issues/650)).
+- Obsidian import: a link such as [[Note.md]] now shows the page’s title without .md, and aliased links in tables ([[Page\|text]]) become links instead of text ([#657](https://github.com/yannicschuller/flowplan/issues/657), [#659](https://github.com/yannicschuller/flowplan/issues/659)).
+- Obsidian import: embedded files missing from the vault (![[image.png]]) are now listed in the warnings and the import report, like missing images ([#660](https://github.com/yannicschuller/flowplan/issues/660)).
+- Obsidian import: folder notes are now recognised in any letter case and as .markdown. When several notes share a name, a link leads to the closest one, the same folder first ([#662](https://github.com/yannicschuller/flowplan/issues/662), [#663](https://github.com/yannicschuller/flowplan/issues/663)).
+- Moving, duplicating or trashing more than 100 selected pages now works – up to 1000 at once, and much faster. Above that the actions are disabled and say “At most 1000 pages at a time.” instead of “Invalid input.”, as they do from 501 records or files ([#675](https://github.com/yannicschuller/flowplan/issues/675)).
+- Checkboxes now sit exactly where they belong: “Select all” in a table’s header above the rows’ boxes, boxes with an explanation and in “My tasks” centred on the first line. On phones, a multi-select’s chips stay as compact as on desktop ([#676](https://github.com/yannicschuller/flowplan/issues/676), [#677](https://github.com/yannicschuller/flowplan/issues/677)).
+- Messages such as “Undo” or errors now also show during a presentation and above the image and PDF viewers, and can be clicked. The notice of a scheduled maintenance is a bar above the top bar instead of covering it and open dialogs ([#683](https://github.com/yannicschuller/flowplan/issues/683)).
+- A database’s filter panel is now 640 px wide where the window has room, and with many conditions it scrolls within itself instead of reaching past the edge of the screen. The same goes for sorting, grouping and the filters in “My tasks” ([#694](https://github.com/yannicschuller/flowplan/issues/694)).
+- The label of a page break and the titles of callouts (Note, Tip, Important …) now appear in every interface language, including Polish, Portuguese, Russian and Chinese, also when printing ([#695](https://github.com/yannicschuller/flowplan/issues/695)).
+- The bar of the browser and of the installed app now takes the colour of the appearance chosen in Flowplan (light or dark, with the workspace’s background), no longer the device’s ([#691](https://github.com/yannicschuller/flowplan/issues/691)).
+- In windows just under 768 px wide (zoom, display scaling), the side panel and “Ask AI” open as a bottom sheet again like the rest of the phone layout, instead of docking beside the page. On phones, views such as the calendar no longer flash their desktop layout as they open ([#680](https://github.com/yannicschuller/flowplan/issues/680), [#686](https://github.com/yannicschuller/flowplan/issues/686)).
+- The bottom bar of the phone layout no longer disappears when a narrow window on a computer is made lower – only for the on-screen keyboard. A second quick swipe on the navigation follows your finger, and “reduce motion” now also applies to the dimming beside it ([#682](https://github.com/yannicschuller/flowplan/issues/682), [#687](https://github.com/yannicschuller/flowplan/issues/687), [#701](https://github.com/yannicschuller/flowplan/issues/701)).
+- Delete buttons and error messages are now red instead of orange and easy to read, in light and dark mode. Filter errors, the required asterisk in forms and some notices were not red at all, and often too pale in dark mode; the library’s title field has its background back ([#678](https://github.com/yannicschuller/flowplan/issues/678)).
+- Dark mode: the focus ring of fields and selected table cells are clearly visible, avatar circles without a picture no longer glare, and the selected option in notebooks matches the other colours. Full storage and quota meters are red everywhere ([#679](https://github.com/yannicschuller/flowplan/issues/679)).
+- Hovering the primary button now darkens the same blue instead of switching to another one, and on touch screens it no longer stays in the hover colour after a tap. Page tags and table tags with the same colour name now have exactly the same colour, in light and dark mode ([#692](https://github.com/yannicschuller/flowplan/issues/692), [#700](https://github.com/yannicschuller/flowplan/issues/700)).
+- On phones, the offline copy’s saving status no longer hides under the bottom bar. In focus mode, notices and the focus bar stay above the home indicator, and notices sit above the focus bar. Comments end without an empty strip at the bottom ([#684](https://github.com/yannicschuller/flowplan/issues/684), [#688](https://github.com/yannicschuller/flowplan/issues/688), [#689](https://github.com/yannicschuller/flowplan/issues/689)).
+- iPhone and iPad no longer zoom into the search of “My tasks” or into properties in a dialog. “New page” no longer scrolls sideways between 601 and 767 px, and a published Sankey chart scrolls within its box on phones instead of the whole page ([#690](https://github.com/yannicschuller/flowplan/issues/690), [#693](https://github.com/yannicschuller/flowplan/issues/693), [#685](https://github.com/yannicschuller/flowplan/issues/685)).
+- On iPads and on phones in landscape, small buttons can now be hit within at least 44 px where there is room, otherwise up to their neighbour – invisibly: the sizes and density of the interface stay as with a mouse ([#681](https://github.com/yannicschuller/flowplan/issues/681)).
+- A notification’s ⋯ menu in the inbox (on touch devices) now works with the keyboard – arrow keys, Home/End, Escape back to ⋯, Tab closes it – and sits above the rows below like the other menus. Back from an incident returns to the inbox ([#697](https://github.com/yannicschuller/flowplan/issues/697), [#775](https://github.com/yannicschuller/flowplan/issues/775)).
+- Sidebar: the hide button is clearly visible again in the light theme, screen readers announce the selected symbol of the tool row, and the handles that change widths show a focus ring with the keyboard instead of only the hover line ([#698](https://github.com/yannicschuller/flowplan/issues/698), [#699](https://github.com/yannicschuller/flowplan/issues/699)).
+- A large import (ZIP, Obsidian, Confluence, AFFiNE …) no longer blocks the database: it writes in short steps and other requests get in between instead of failing after seconds with “database is locked”. If the import fails, everything it imported so far is removed again.
+- Public forms and surveys: “Choose files” is a real button you reach with Tab and open with Enter or Space; the chosen files are announced to screen readers ([#712](https://github.com/yannicschuller/flowplan/issues/712)).
+- The rectangle for choosing blocks now also shows inside an open database record. The text menu’s submenus keep clear of the notch and the home indicator on iPhones ([#705](https://github.com/yannicschuller/flowplan/issues/705), [#708](https://github.com/yannicschuller/flowplan/issues/708)).
+- Find on page: the bar sits below the top bar also under a banner (demo, announcement, offline) instead of on its buttons, and the matches are easy to read in the dark theme ([#706](https://github.com/yannicschuller/flowplan/issues/706)).
+- Focus mode: Escape that closes a menu or the / command no longer ends focus mode, and the progress towards the word goal is announced in every language ([#709](https://github.com/yannicschuller/flowplan/issues/709)).
+- Password reset, welcome link and confirming a new e-mail address: after a connection error the button works again, and the page says whether you are offline or the server is not answering ([#733](https://github.com/yannicschuller/flowplan/issues/733)).
+- Published pages with their own accent colour: buttons and links stay readable in the light and dark theme, also with very dark or light colours – the colour is adjusted for both like a workspace’s look ([#732](https://github.com/yannicschuller/flowplan/issues/732)).
+- Dark theme: a highlighted yellow comment is readable again, ticks, table handles and the block picker on the accent use its ink instead of white, and links, mentions and focus rings in comments, formulas and code blocks follow the accent ([#702](https://github.com/yannicschuller/flowplan/issues/702), [#703](https://github.com/yannicschuller/flowplan/issues/703), [#704](https://github.com/yannicschuller/flowplan/issues/704)).
+- Code blocks, formulas and code in comments use the app’s monospace font, “Show all lines” has its font size back, and chart axes stand out from their grid again ([#703](https://github.com/yannicschuller/flowplan/issues/703), [#707](https://github.com/yannicschuller/flowplan/issues/707), [#713](https://github.com/yannicschuller/flowplan/issues/713)).
+- Error and success colours are the same everywhere, light and dark – also in focus mode, when restoring a backup and in notebooks. Storage parts in the admin area, calendar events and pressed toggles read well in the dark theme ([#709](https://github.com/yannicschuller/flowplan/issues/709), [#713](https://github.com/yannicschuller/flowplan/issues/713), [#714](https://github.com/yannicschuller/flowplan/issues/714), [#724](https://github.com/yannicschuller/flowplan/issues/724), [#736](https://github.com/yannicschuller/flowplan/issues/736), [#739](https://github.com/yannicschuller/flowplan/issues/739)).
+- Surveys keep their colour when the mouse is over the button, radio buttons in public forms are no longer as wide as the row, and the calendar’s period dialog has its buttons on the right ([#715](https://github.com/yannicschuller/flowplan/issues/715), [#714](https://github.com/yannicschuller/flowplan/issues/714)).
+- Notebook: the eraser kinds are listed one below the other and no longer cut off; paper and Pencil double-tap use the usual select list; presenting no longer ends when the browser refuses full screen or grants it late ([#730](https://github.com/yannicschuller/flowplan/issues/730)).
+- Published charts and calendars in the visitor’s language: “Number of records” and “Move …” appear translated. The calendar marks today and shows an icon instead of ⇄ for moving ([#734](https://github.com/yannicschuller/flowplan/issues/734), [#740](https://github.com/yannicschuller/flowplan/issues/740)).
+- Home: the note also saves text typed right before switching views or closing. A tick in “Getting started” that could not be saved goes away again, with an error ([#741](https://github.com/yannicschuller/flowplan/issues/741)).
+- Emergency access: the open page is highlighted and announced to screen readers. Journal: the “All / Only mine” filter is no longer part of the name of the “Completed this day” heading ([#743](https://github.com/yannicschuller/flowplan/issues/743)).
+- File viewers (PDF, office, spreadsheet, HTML, 3D, 2D) show their frame with a spinner while they load; if one cannot load (offline, say), its message with “Try again” and a close button is on screen. Their bars keep clear of the notch and the home indicator ([#725](https://github.com/yannicschuller/flowplan/issues/725), [#721](https://github.com/yannicschuller/flowplan/issues/721)).
+- The PDF, 3D and 2D viewers take keyboard focus when they open and give it back when they close. Escape closes the HTML preview after a click into it too, the spreadsheet preview’s toolbar no longer jumps between sheets, and the image view keeps to the safe areas ([#727](https://github.com/yannicschuller/flowplan/issues/727), [#731](https://github.com/yannicschuller/flowplan/issues/731)).
+- PDF viewer: ⌘/Ctrl+S saves only unsaved annotations – no more empty versions or error message when just reading. Pages fit the width also once the scrollbar appears, and jumping to a page lands on the right one ([#723](https://github.com/yannicschuller/flowplan/issues/723), [#728](https://github.com/yannicschuller/flowplan/issues/728)).
+- Databases: the title property can no longer be hidden in a view – it is how you open a record. Views where it was already hidden show it again. Grouped tables: group headers and “New row” stay visible while the table scrolls sideways ([#710](https://github.com/yannicschuller/flowplan/issues/710), [#718](https://github.com/yannicschuller/flowplan/issues/718)).
+- Tables: an opened cell has the focus at once, Escape drops what you typed, and leaving it without a change closes it. A changed time is saved even when you tap elsewhere right away, and on a phone a select still opens without the keyboard ([#711](https://github.com/yannicschuller/flowplan/issues/711)).
+- File properties in tables and records: “Upload file” is now a real button and reachable with the keyboard ([#712](https://github.com/yannicschuller/flowplan/issues/712)).
+- Calendar: times follow the 12-hour format of the date property, event labels are translated into English too, and the week marks today like the month does ([#714](https://github.com/yannicschuller/flowplan/issues/714)).
+- Databases: time added by hand lands on today in your time zone instead of the UTC day, the WIP limit field shows the saved value after a refused or remotely changed number, and “Empty” as a new database’s kind is no longer overridden ([#720](https://github.com/yannicschuller/flowplan/issues/720)).
+- No more German left in the English interface: guest comments on shares, “Move page”, saved templates, a chart’s CSV file and the AI’s reading lines. The sample diagrams of the whiteboard import and the BibTeX placeholder are in English in every language but German ([#750](https://github.com/yannicschuller/flowplan/issues/750), [#755](https://github.com/yannicschuller/flowplan/issues/755), [#762](https://github.com/yannicschuller/flowplan/issues/762), [#765](https://github.com/yannicschuller/flowplan/issues/765), [#768](https://github.com/yannicschuller/flowplan/issues/768), [#774](https://github.com/yannicschuller/flowplan/issues/774)).
+- Copying shows whether it worked: a code block’s button briefly says “Copied” and a failure shows a message; “Copy” in the text menu reports success and failure. In settings (Git, issues, calendar subscription), a refused clipboard, as without HTTPS, selects the text to copy yourself ([#707](https://github.com/yannicschuller/flowplan/issues/707), [#747](https://github.com/yannicschuller/flowplan/issues/747)).
+- Members: after cancelling “Remove”, the select shows the role again. Meetings: when saving a setting fails, the saved value is back. Trash: “Your trash is empty.” no longer flashes up before deleted records and files have loaded ([#745](https://github.com/yannicschuller/flowplan/issues/745), [#746](https://github.com/yannicschuller/flowplan/issues/746), [#764](https://github.com/yannicschuller/flowplan/issues/764)).
+- Journal: empty days go away by themselves again, also ones never opened or made by a workflow – by the same rule as “Find empty days”. A day with only “Completed this day” counts as empty unless the new setting “Keep days with completed tasks” is on ([#547](https://github.com/yannicschuller/flowplan/issues/547)).
+- Voice note: closing the dialog while recording discards the recording instead of offering it on the next opening. Marketplace: preview pictures stay visible when you add or remove one. Graph: the mouse wheel only zooms and no longer scrolls the page ([#759](https://github.com/yannicschuller/flowplan/issues/759), [#760](https://github.com/yannicschuller/flowplan/issues/760), [#761](https://github.com/yannicschuller/flowplan/issues/761)).
+- Display: hint lines are small again, error messages red and readable in dark mode, “New record” on shared pages is a card, keyboard focus shows in record titles, flashcards and the AI writer, the presentation bar clears the gesture bar, almost full bars have their own colour ([#748](https://github.com/yannicschuller/flowplan/issues/748), [#753](https://github.com/yannicschuller/flowplan/issues/753), [#763](https://github.com/yannicschuller/flowplan/issues/763), [#758](https://github.com/yannicschuller/flowplan/issues/758), [#772](https://github.com/yannicschuller/flowplan/issues/772), [#757](https://github.com/yannicschuller/flowplan/issues/757), [#739](https://github.com/yannicschuller/flowplan/issues/739)).
+- The emoji picker under comments closes on a click elsewhere and on Escape. Whiteboard menus and the images for page icons work with the arrow keys, Home and End. Screen readers announce unread items, the lock of encrypted pages, flashcard gaps and the severity of security events ([#752](https://github.com/yannicschuller/flowplan/issues/752), [#770](https://github.com/yannicschuller/flowplan/issues/770), [#771](https://github.com/yannicschuller/flowplan/issues/771), [#773](https://github.com/yannicschuller/flowplan/issues/773)).
+
+<details>
+<summary>All commits</summary>
+
+- Confirm question takes Escape at once; emergency spec waits for transitions and a fresh load ([f1ab164](https://github.com/yannicschuller/flowplan/commit/f1ab1640f06132d9aad2351029f2d2800eb94ee8))
+- Touch screens from 768 px: collections, favourites and recently visited pills reach 44 px to hit (#681) ([d9ebf9a](https://github.com/yannicschuller/flowplan/commit/d9ebf9afb807276021bcb3d95a744bb37501a4d9))
+- Recommendations: slow endpoints leave AI requests to the AI latency rule ([fabf6a4](https://github.com/yannicschuller/flowplan/commit/fabf6a4ff5a32aa269b0f2ba804665f6f4b804d5))
+- Touch screens from 768 px: the start page's recently visited pills reach 44 px to hit (#681) ([16dd057](https://github.com/yannicschuller/flowplan/commit/16dd05792d79ebbdbe3406297e51deb1b5ec1750))
+- Test: the ZIP import's memory check measures live memory, not uncollected garbage ([86db76c](https://github.com/yannicschuller/flowplan/commit/86db76c59ac5bf4c2e08afed9075c8a18316e300))
+- Split view: same spacing and the offline copy in the right frame (#652) ([dc8daaf](https://github.com/yannicschuller/flowplan/commit/dc8daaf881262b7af37deca59516cb191505e4fd))
+- Private mode: own changes go out right away, not only with the beat or on pagehide ([4d2b426](https://github.com/yannicschuller/flowplan/commit/4d2b42600f0f2d22651f0d7f3e1969eedaa91545))
+- Release notes: one entry each for #711 and #716 after the merges ([1618bb4](https://github.com/yannicschuller/flowplan/commit/1618bb40d55adc1addcd32d735b31cf6fa2d989a))
+- Forms never send a stale date; a date cell's edit survives a missed blur ([36531d2](https://github.com/yannicschuller/flowplan/commit/36531d217db644a2393373fbac8f8156cc03e1bb))
+- Browser specs: phone favourites, touch text selection, trash in a dirty data dir ([1c05408](https://github.com/yannicschuller/flowplan/commit/1c05408f8e2e841474541fa2ca0cbfe3a2883147))
+- Table cells: option search on phones opens without the keyboard again; design-batch spec follows #612 ([a93fa60](https://github.com/yannicschuller/flowplan/commit/a93fa6042435baa9ab6f1177d916cf99d019d0b2))
+- Release notes: quick capture errors (#751, thanks pr4j3sh) ([c285a09](https://github.com/yannicschuller/flowplan/commit/c285a09fbccfaba06224ffc643e80b3cc4502098))
+- Fix quick capture browser test for dialog error alert ([b793bf1](https://github.com/yannicschuller/flowplan/commit/b793bf1dc6209e494671ff936b0a2d09e9cdbb81))
+- Quality check: budgets for the menu keys, clipboard helper, settings back target and journal rule ([e105d76](https://github.com/yannicschuller/flowplan/commit/e105d760b84a3fc32222f52b8bb6d3c21b9c1eaa))
+- Back from a settings section opened elsewhere returns there (#775) ([ac2d380](https://github.com/yannicschuller/flowplan/commit/ac2d380c1542e37e2cd8aa9bad4b754afc20f0eb))
+- Browser spec: the trash test blocks the service worker so its bootstrap filter applies (#764) ([ddebe27](https://github.com/yannicschuller/flowplan/commit/ddebe27ac087055cf347aea0db42c867e94626f6))
+- Quick capture: show save failures as error toasts (#751) ([bc775ce](https://github.com/yannicschuller/flowplan/commit/bc775ceaf600004cdeac930940e879718f03320e))
+- Shortcut cards and help docs regenerated (presentation keys, journal docs) ([7175e15](https://github.com/yannicschuller/flowplan/commit/7175e15c0f6d6b03cc354429712d7f324e402bd3))
+- Journal: setting "Tage mit erledigten Aufgaben behalten" (#547) ([12ea517](https://github.com/yannicschuller/flowplan/commit/12ea517e7b251a7183a46fc897bc53605515e47e))
+- i18n: storage messages in French and Chinese no longer repeat the unit (the amount already carries MB) ([7e2d735](https://github.com/yannicschuller/flowplan/commit/7e2d735e9f34a0f1ac5af11951087f36b876cb47))
+- Release notes: drop entries the merges brought back; forms and library search count as improvements ([080782f](https://github.com/yannicschuller/flowplan/commit/080782f2536aa2c56efb36a123361e7a7bb820c4))
+- Keyboard and screen reader fixes: reactions, whiteboard menus, icon picker, state labels ([4f26549](https://github.com/yannicschuller/flowplan/commit/4f2654981443eebc3813ed5931c64959a3208835))
+- Hint size, error colours, focus rings, presentation keys and a --warn token (#748 #753 #754 #757 #758 #763 #766 #772, #739) ([b1ff9e7](https://github.com/yannicschuller/flowplan/commit/b1ff9e78c1addca38a611e3a8d52f80144d4423a))
+- Fix discarded voice note reappearing, revoked publish thumbnails and graph wheel scrolling the page ([13652c1](https://github.com/yannicschuller/flowplan/commit/13652c156aebfd14f56fc9717a2987f1fe49e7ab))
+- Release notes: drop entries the merge brought back next to their joined versions ([c06b0a4](https://github.com/yannicschuller/flowplan/commit/c06b0a4af03bee4e9cc09efca946b0d45a1e354d))
+- Journal: one rule for empty days, automatic and "Find empty days" (#547) ([756797c](https://github.com/yannicschuller/flowplan/commit/756797cade05033091fcc33dd62a20d0d354ffc4))
+- Fix settings state, copy, trash, readers and storage-number issues ([2603f45](https://github.com/yannicschuller/flowplan/commit/2603f45af51ed64819998b33bbfe5c13b3dcec11))
+- Translate German leftovers in the English interface (#750, #755, #762, #765, #768, #774) ([5a9b3a0](https://github.com/yannicschuller/flowplan/commit/5a9b3a045fb8663ed2f5e82752643fc1b1702fb3))
+- Quality check: budgets for the pre-login layout, confirm dialog, viewer frame and folding settings groups ([e10736d](https://github.com/yannicschuller/flowplan/commit/e10736d08280ff8836b1c7014b02b7cf3b7ff42f))
+- Visual baselines from ubuntu-latest ([26c08de](https://github.com/yannicschuller/flowplan/commit/26c08de4547139cf2a746293c5c419a05301f0e6))
+- Browser spec: reload before checking the address an admin changed (the page was already on #settings/account) ([8e770fd](https://github.com/yannicschuller/flowplan/commit/8e770fde16acaac4118943a9095901a2e527f213))
+- Help docs: regenerated from the docs ([ba2dde5](https://github.com/yannicschuller/flowplan/commit/ba2dde5993c7b7f4c8276e904a5b1f5cf40ab297))
+- Settings: collapsible groups in the sidebar (#744) ([af64a00](https://github.com/yannicschuller/flowplan/commit/af64a00e4a13b17eee1148d1f6af50b6ea1b6111))
+- Test: --table-scroll-width is set at runtime for grouped tables (#718) ([1a0079a](https://github.com/yannicschuller/flowplan/commit/1a0079a5c4be566bd615f4251dd8e3bdd16ee06e))
+- Databases: title can't be hidden, cell editors focus and close, keyboard file upload, calendar 12h and today, one empty state, sticky group headers, coloured status chips (#710 #711 #712 #714 #717 #718 #719 #720) ([d7f8b10](https://github.com/yannicschuller/flowplan/commit/d7f8b10c36653d3072957b2ccf31db625b99ae42))
+- Gallery coverage: list the viewers' loading frame (#725) ([9332fc0](https://github.com/yannicschuller/flowplan/commit/9332fc0b24b8b07acd8884c148392c9efba6d426))
+- File viewers: loading and unavailable frame, focus in and back, safe areas, PDF save key and widths (#721 #723 #725 #726 #727 #728 #731) ([ea7c5bd](https://github.com/yannicschuller/flowplan/commit/ea7c5bd2f0595097c1b57836f7f30df417ef1007))
+- Gallery coverage: list the focus bar, which now checks for open menus (#709) ([9640f26](https://github.com/yannicschuller/flowplan/commit/9640f2691bf23e457106857ee9e06de257693b47))
+- Test: --topbar-bottom is set at runtime by the find bar ([e2895de](https://github.com/yannicschuller/flowplan/commit/e2895de0f205ef14b559bb759a9015aaba0038ab))
+- Tokens: defined custom properties, --ok, themed status colours and segments (#702 #703 #704 #707 #709 #713 #714 #715 #724 #736 #739) ([03fb8b4](https://github.com/yannicschuller/flowplan/commit/03fb8b4a3e376b0682b751700b52cf16263fa4ec))
+- Auth screens: one layout for every page before signing in; forms recover from network errors; publication accent derived for light and dark (#737 #733 #742 #732) ([10afb30](https://github.com/yannicschuller/flowplan/commit/10afb30744578f5b73ade34ed71634c1ea6ad909))
+- UI sweep: docked whiteboard panels, ink accent, notebook controls, public labels, library search errors, home saves, journal and admin pager (#722 #729 #730 #734 #735 #738 #740 #741 #743) ([2dd8ad7](https://github.com/yannicschuller/flowplan/commit/2dd8ad703b308a9a12d8785eebab3df46a49a1e0))
+- Accessibility: keyboard file upload and inline errors in forms; marquee in records, find bar under banners, copy feedback, text menu safe areas, Escape in focus mode (#705 #706 #707 #708 #709 #712 #716) ([118e413](https://github.com/yannicschuller/flowplan/commit/118e4130969b6976e3b1acc707b1c5fdc42e0d5e))
+- Settings: the Notion/Markdown ZIP import follows the import limit, not 100 MB ([355f33d](https://github.com/yannicschuller/flowplan/commit/355f33d18e04c9569fa0605230a3e320a5c0a828))
+- Imports: ZIP from disk and short transactions instead of one long lock ([0705ee9](https://github.com/yannicschuller/flowplan/commit/0705ee90f159f185e31a5465864f1ee92d1a9928))
+- Monitoring: every process with its memory, the container counted once per host ([989948c](https://github.com/yannicschuller/flowplan/commit/989948c4d7e6e5a9280885a6572529c1149d8253))
+- Docker image: MALLOC_ARENA_MAX=2, so freed native memory goes back instead of staying fragmented per process ([8af91d1](https://github.com/yannicschuller/flowplan/commit/8af91d198803afd0aac959eb17384cbd805a099d))
+- Gallery: list the themed confirm dialog (#696) as not yet shown ([518c00e](https://github.com/yannicschuller/flowplan/commit/518c00ee1a01e913d4ad152c50424f7cc425090d))
+- Accessibility: themed confirm for destructive actions, keyboard inbox menu, sidebar contrast and focus rings (#696 #697 #698 #699) ([03407b7](https://github.com/yannicschuller/flowplan/commit/03407b7bec7a211826a266c27ddeadcc00cbe6b6))
+- Tests: drawn sizes may round 1 px apart (#681); the new-page sheet may scroll a little above a 200 px keyboard since the phone type scale (#639) ([acb2d54](https://github.com/yannicschuller/flowplan/commit/acb2d541599f5de44e2e412cefc591dee9bbb82b))
+- Tests: the phone top bar has back beside the menu (#647) ([84fc2d7](https://github.com/yannicschuller/flowplan/commit/84fc2d76fe97bf88044df48b985379aa3a786970))
+- Touch and phone edges: hit areas on iPads, bottom insets, 16 px fields (#681 #684 #685 #688 #689 #690 #693) ([da3a5bf](https://github.com/yannicschuller/flowplan/commit/da3a5bf615f72d92413c95bba0a9b801580c2efd))
+- Colours: danger token, dark-mode gaps, primary hover, one chip palette (#678 #679 #692 #700) ([6059546](https://github.com/yannicschuller/flowplan/commit/605954695a9100ab99b6cf583b386ca506bf4882))
+- Phone shell: one phone breakpoint, useMedia on first render, tab bar and drawer fixes (#680 #686 #687 #682 #701) ([841e525](https://github.com/yannicschuller/flowplan/commit/841e52519a2180c48d3de7a9ebca5bd144460452))
+- Layers, filter panel, content labels and theme-color (#683 #694 #695 #691) ([3ccd9ab](https://github.com/yannicschuller/flowplan/commit/3ccd9ab9cdc764014fb0a9f8b5072936a5076311))
+- Tests: compare import file bytes, not their in-memory shape (#673); more room for 1000-page bulk actions on PostgreSQL (#675) ([f107295](https://github.com/yannicschuller/flowplan/commit/f1072953a258e5ddb5bc0dd91a5f87edd4112361))
+- Visual baselines from ubuntu-latest ([5d70bbf](https://github.com/yannicschuller/flowplan/commit/5d70bbf9cd2516e5f48a5c56d3a5ca6d54404078))
+- Help docs and SDKs: regenerate for the Obsidian, import, link preview and bulk changes ([165f560](https://github.com/yannicschuller/flowplan/commit/165f560688aad59e49e7b6dd7a93f2eca3d0c2c9))
+- Phone top bar: back and the navigation button get full 44 px hit areas without overlapping (#647) ([c0e4659](https://github.com/yannicschuller/flowplan/commit/c0e46597e79e02893f8fe40c0f87dcaffd076b06))
+- Quality budgets: about 4 KB more for #644/#647/#652/#654 in the shared start chunk ([7b09371](https://github.com/yannicschuller/flowplan/commit/7b09371c6a2fef5c84dfb0e859b971ed1b370baa))
+- Checkboxes and chips: aligned header, first-line boxes, flat chips on phones (#676, #677) ([13ad053](https://github.com/yannicschuller/flowplan/commit/13ad053f717b0bbe5319881dfa0fd0d89665018e))
+- Translations: Obsidian canvas texts (pl, pt, ru) and the space export menu item ([6a87349](https://github.com/yannicschuller/flowplan/commit/6a873496fb51725ff9d83bb56d3625e2f5ea5221))
+- Bulk page actions: up to 1000 pages at once, specific limit messages (#675) ([49c6f8b](https://github.com/yannicschuller/flowplan/commit/49c6f8b367703a5a17239d113f8eef3d3efefa4e))
+- Imports: read Obsidian and Confluence ZIPs from disk, beyond 100 MB (#673) ([f1cf172](https://github.com/yannicschuller/flowplan/commit/f1cf1725619fc8e8f700e9fb756205c22197a221))
+- Sidebar: space export in the … menu; settings groups set apart (#674, #656) ([6d76eca](https://github.com/yannicschuller/flowplan/commit/6d76eca9d206dea19b26f40a65df9d9a51139121))
+- Obsidian import: daily notes into the journal, templates folder as templates, embedded notes as content (#668, #672) ([f68dc37](https://github.com/yannicschuller/flowplan/commit/f68dc373d8ff39d2b93008aba01adbca846a7e77))
+- Markdown import: tasks in table cells, embedded PDF/audio/video, callout titles with formatting (#658, #664, #666) ([9ad7972](https://github.com/yannicschuller/flowplan/commit/9ad79725a45aee2766b8200ea46df38041f31ae3))
+- Obsidian import: link labels, table pipes, missing embeds, folder notes, closest match, highlights, comments, page meta, database columns, report (#657 #659 #660 #661 #662 #663 #665 #669 #670 #671) ([488a194](https://github.com/yannicschuller/flowplan/commit/488a1949c1da62321aff59479ee6dfd25fe0819a))
+- Visual baselines from ubuntu-latest ([9efaed1](https://github.com/yannicschuller/flowplan/commit/9efaed18f1a93f7cddc1779fe96bcac8750f34cc))
+- Issue links: use a token only for repositories its connection is configured for (#654) ([96f2100](https://github.com/yannicschuller/flowplan/commit/96f2100392cb56f9cecda4a2ccf6b3e2175fae2b))
+- Obsidian import: .canvas files become whiteboards (#667) ([bcf56ce](https://github.com/yannicschuller/flowplan/commit/bcf56ce55f0ee46c13b8632af722ad9423a55e17))
+- Issue links: state icon and hover card for GitHub, GitLab and Forgejo (#654) ([4965dbb](https://github.com/yannicschuller/flowplan/commit/4965dbb77cdb3806076a138c669294e33a901303))
+- Help docs: regenerate for #644 #646 #647 #649 #653 ([c857f3d](https://github.com/yannicschuller/flowplan/commit/c857f3d204e28927d13fb17ca2ea844ddfefb020))
+- Records: named sections for the properties (#646) ([99da100](https://github.com/yannicschuller/flowplan/commit/99da100db37d2ab81968e52b72bde76392d50b68))
+- Database search: text and placeholder centred in the field (#650) ([26ab23b](https://github.com/yannicschuller/flowplan/commit/26ab23bdcb067f069cad6c150cf50be31415ead0))
+- Linked databases: filter by "Relation = This record" in a record's content (#649) ([abd605d](https://github.com/yannicschuller/flowplan/commit/abd605df788792ccb476a838b2a819ba35812aaa))
+- Offline settings: one sync status at the top, kept in view (#644) ([0b19a8d](https://github.com/yannicschuller/flowplan/commit/0b19a8d728b36681b66808c179899094a249c329))
+- Split view: frame the right page like the main one (#652) ([da9731a](https://github.com/yannicschuller/flowplan/commit/da9731ac8229f8ce32779b826d6c9e2d5b0c969a))
+- Page header: one title size in the iPad app, equal phone margins (#643, #645) ([0b1f881](https://github.com/yannicschuller/flowplan/commit/0b1f881100fd80cb95f5cae397e5872452ca8bb2))
+- Fill placeholders in page templates when a page is created (#653) ([4f71065](https://github.com/yannicschuller/flowplan/commit/4f710654bfc2d86763afea183763d3182d89d5a2))
+- Dock a record's formatting toolbar at the bottom on phones (#648) ([6c3d1a5](https://github.com/yannicschuller/flowplan/commit/6c3d1a5ee57160184a6a5251aa2f404d9c549238))
+- Phone navigation: forward swipe from the right edge, "Recently visited" on the back arrow (#647) ([7895b74](https://github.com/yannicschuller/flowplan/commit/7895b74544308e70cd4b72fc49a26f12a044513b))
+- Regenerate the SDKs and help docs for the installation details example (#642) ([1dfe425](https://github.com/yannicschuller/flowplan/commit/1dfe42533198227e002fe544e9b641be45455e53))
+- Images: resize handles only on the selected image on touch screens (#642) ([21ebc1b](https://github.com/yannicschuller/flowplan/commit/21ebc1b61e8e96b502e4b1c3d785a140b45bd7bb))
+- Keep the hidden sidebar when the app starts offline (#641) ([253d272](https://github.com/yannicschuller/flowplan/commit/253d272a19627f0d6b28e346657832c9a579e89e))
+- Installation details without the "Backend: " label (#642) ([2d8854a](https://github.com/yannicschuller/flowplan/commit/2d8854a9d22e20701bd15635bf4bafe8def355e8))
+- Option picker on touch: list below the search with the keyboard, no ghost tap (#625) ([28626ac](https://github.com/yannicschuller/flowplan/commit/28626ac4de52e55015baf92b8eac0e98131c8b2a))
+- Visual baselines from ubuntu-latest ([c3d9d1a](https://github.com/yannicschuller/flowplan/commit/c3d9d1a762677f1e01645179cd9fc2b1d54e7950))
+- Help docs: Node.js 24 or newer (#636) ([92fd9e3](https://github.com/yannicschuller/flowplan/commit/92fd9e364842a7c8a76ed3aa55a468b628e5f23e))
+- Flashcards: move to ts-fsrs 6, still on the FSRS-6 model (#636) ([71a984b](https://github.com/yannicschuller/flowplan/commit/71a984bd86aef602023e69dde3458d00147e3a02))
+- Release notes: phone text sizes (#639) ([0446c28](https://github.com/yannicschuller/flowplan/commit/0446c28aca1e88b2147c56666dedc7110993b504))
+- Phones: 14 px text floor through a type scale, 16 px drawer rows (#639) ([12b56a4](https://github.com/yannicschuller/flowplan/commit/12b56a44122db05506b2eabf062bd0bc67082873))
+- Graph: show the marked points and areas, tidy options row ([1d76a07](https://github.com/yannicschuller/flowplan/commit/1d76a07ca3f16612ca8d79b34309599e003182c6))
+- Maths: calculus for written functions ([de2bff7](https://github.com/yannicschuller/flowplan/commit/de2bff73c4d7c21a05c939e6e9bb2dc9f26b686f))
+- Columns block: 2–3 columns, resize, stacking, exports ([a4f2642](https://github.com/yannicschuller/flowplan/commit/a4f26427db218321a300d12753c69e3a7abc4d5b))
+- Bug report template: the copied installation details replace version, database and device fields ([38cc2bc](https://github.com/yannicschuller/flowplan/commit/38cc2bcc538fbb203eeaa8056168537f3f0508dd))
+- Sidebar on phones: smooth, calm touch drag of pages by the handle (#637) ([78c1b13](https://github.com/yannicschuller/flowplan/commit/78c1b13a1a3c670d73129879e844ed3afb1e6c95))
+- Tables: "Zellen umbrechen / Wrap cells" per view (#638) ([5bc4916](https://github.com/yannicschuller/flowplan/commit/5bc4916383796b3dc830bee51152cd7f8ed45779))
+
+</details>
+
+## v0.12.2 – 2026-11-27
+
+### New
+
+- “Copy for bug report” under Settings → About Flowplan copies version, build and your device in one line; admins also get Node.js, database, storage and install method. The same is available from the REST API and MCP. Names, addresses and hosts never go in ([#630](https://github.com/yannicschuller/flowplan/issues/630)).
+
+### Improved
+
+- On a phone, “More” is now the last entry of the sidebar, right below “Add space”, instead of in a bar of its own. Every entry has the same, slightly larger text and less empty space between groups; the tap targets stay as large as before ([#629](https://github.com/yannicschuller/flowplan/issues/629)).
+
+### Bug fixes
+
+- On the iPhone and other touch screens, a record’s select property (“Change Status”) now opens without the keyboard, so every option stays visible. A tap on the search field brings up the keyboard; hiding it keeps the list open, and a tap elsewhere closes it ([#625](https://github.com/yannicschuller/flowplan/issues/625)).
+- The quick capture that opens on a phone shows the workspace's accent colour and font instead of the default blue ([#626](https://github.com/yannicschuller/flowplan/issues/626)).
+- In the sidebar, folded sections such as Collections or Favourites follow each other without a large gap, and on a phone a space’s name sits close above its first page. The tap targets stay as large as before ([#627](https://github.com/yannicschuller/flowplan/issues/627), [#628](https://github.com/yannicschuller/flowplan/issues/628)).
+- On a phone, “New row” and the calculations below a table, and “Open library” in the sidebar, are large enough to tap again.
+
+<details>
+<summary>All commits</summary>
+
+- Release notes 0.12.2: touch targets on phones ([e2fc75d](https://github.com/yannicschuller/flowplan/commit/e2fc75dce21bb560a610ac0220a80105444c0988))
+- Bump mathjs from 15.2.0 to 15.3.0 ([52ff352](https://github.com/yannicschuller/flowplan/commit/52ff352e2e6ef97c8f4c0629d7f2648a84214872))
+- Bump pdfjs-dist from 6.4.299 to 6.5.438 ([f1f30e5](https://github.com/yannicschuller/flowplan/commit/f1f30e5b3ced62645c38eee0fb2cfa01fc082771))
+- Bump @types/ssh2 from 1.15.5 to 1.15.6 ([1897fda](https://github.com/yannicschuller/flowplan/commit/1897fda3892236f4019bdac18b0107a1c1838b34))
+- Bump openid-client from 6.8.8 to 6.9.1 ([a0d3bd1](https://github.com/yannicschuller/flowplan/commit/a0d3bd179b0d67b4394762bde372388e454b8e81))
+- Tests for #630: the about answer carries the member diagnostics; PostgreSQL in the admin view ([c530460](https://github.com/yannicschuller/flowplan/commit/c5304603be67c8c748c3392c140add373a114bb8))
+- Visual baselines from ubuntu-latest ([8deffcc](https://github.com/yannicschuller/flowplan/commit/8deffcc3a28f55ddd97d26f5f36f8cf9371771a1))
+- Copy for bug report: installation details in one line (#630) ([b1af728](https://github.com/yannicschuller/flowplan/commit/b1af728c83ac3ae647c3f39cdffd18af1f8fcd67))
+- Phone sidebar: "Mehr" as the list's last entry, one 15 px size, tighter groups (#629) ([acd0ed6](https://github.com/yannicschuller/flowplan/commit/acd0ed6878415c0260a03857d108e70c3bc168ff))
+- Visual baselines from ubuntu-latest ([28c0c38](https://github.com/yannicschuller/flowplan/commit/28c0c38a02738b89224349abeac112d6044511b7))
+- Touch targets: "Neue Zeile", the column calculations and "Bibliothek öffnen" 44 px tall on phones ([5512f58](https://github.com/yannicschuller/flowplan/commit/5512f58d5cebd0abe0b41d356b644f21b25d3b62))
+- Sidebar: space name close to its first page on phones, folded sections compact (#627, #628) ([0150938](https://github.com/yannicschuller/flowplan/commit/01509382e3a42f7cc19a4580c75abcab467edd8e))
+- Quality budgets: +4 KB where #626's workspace look in the start chunk left no room ([c6cf9d5](https://github.com/yannicschuller/flowplan/commit/c6cf9d50e1d62e3113a794ee001abe02c033ed59))
+- Quick capture start screen: the workspace's look and the personal font (#626) ([38d9360](https://github.com/yannicschuller/flowplan/commit/38d9360bb58fc907b324ab29e3ad75e6b84cd1a4))
+- Quality budgets: monitoring 905 KB (measured 901.0 KB after #610, #612, #613) ([b596c95](https://github.com/yannicschuller/flowplan/commit/b596c953675b2773152e033aa7daffe65cb608b1))
+- Option picker on touch screens: open without the keyboard (#625) ([039af3f](https://github.com/yannicschuller/flowplan/commit/039af3f829242e86cf48b9c915f4187da56c4e9c))
+- Help docs: app widgets after app 1.1.9 ([7fe8786](https://github.com/yannicschuller/flowplan/commit/7fe8786ce0749a59babc871d2b3c706bdb1f91b5))
+
+</details>
+
+## v0.12.1 – 2026-11-27
+
+### New
+
+- Upload files straight into a space: drop them on a space or a page in the sidebar, or use “Upload file…” in “New page” and the space menu, or “Upload…” in Media. Each file becomes a page of its own with its preview ([#569](https://github.com/yannicschuller/flowplan/issues/569)).
+- More forms for the journal’s “Day title”: short (“Thu, 26 Nov 2026”), the ISO date with the weekday after it (“2026-11-26 Thu”) or before it (“Thu 2026-11-26”), or a custom pattern such as “ddd DD.MM.YYYY” with a preview. In the journal settings under “Days” ([#571](https://github.com/yannicschuller/flowplan/issues/571)).
+- Report server errors: under Monitoring → Errors in detail, “Open GitHub issue” shows exactly what goes into the issue (no error IDs or host names), and “Already reported?” searches for its build-independent signature. On Mondays the “Weekly error summary” names new and returning errors.
+- Choose which symbols sit at the bottom of the sidebar: in Appearance & language → Sidebar, or right-click a symbol (long-press on touch screens). Hidden places stay reachable through the quick search. Applies on all devices ([#589](https://github.com/yannicschuller/flowplan/issues/589)).
+- An own logo colour: in the workspace appearance, the logo at the top of the sidebar and in the browser tab can get a colour of its own – otherwise it follows the accent colour as before ([#591](https://github.com/yannicschuller/flowplan/issues/591)).
+
+### Improved
+
+- The bottom of the sidebar is tidier: the row with profile picture, name and connection status is gone – who is signed in and all account entries are in the workspace menu at the top. On a phone only “More” stays there ([#570](https://github.com/yannicschuller/flowplan/issues/570)).
+- Tidier settings: no grey “Off”/“None” pills next to the button that sets it up, status pills without a dot, aligned checkboxes for API tokens and a usage overview that wraps long translations ([#574](https://github.com/yannicschuller/flowplan/issues/574), [#575](https://github.com/yannicschuller/flowplan/issues/575), [#576](https://github.com/yannicschuller/flowplan/issues/576), [#577](https://github.com/yannicschuller/flowplan/issues/577), [#579](https://github.com/yannicschuller/flowplan/issues/579), [#580](https://github.com/yannicschuller/flowplan/issues/580)).
+- When Flowplan runs behind more reverse proxies than configured, the log now says so once instead of silently taking the proxy's internal address ([#583](https://github.com/yannicschuller/flowplan/issues/583)).
+- Polish: notification kind switches centred under their column, quieter level markers in the settings, a tidier trash and the space symbol in the sidebar at the size of its name ([#584](https://github.com/yannicschuller/flowplan/issues/584), [#585](https://github.com/yannicschuller/flowplan/issues/585), [#586](https://github.com/yannicschuller/flowplan/issues/586), [#587](https://github.com/yannicschuller/flowplan/issues/587), [#588](https://github.com/yannicschuller/flowplan/issues/588)).
+- Date properties show “Remove date” and “+ Time” beside the date instead of below it, and the “Saved” cloud fades out on computers too once everything is saved ([#597](https://github.com/yannicschuller/flowplan/issues/597), [#599](https://github.com/yannicschuller/flowplan/issues/599)).
+- “Related pages” no longer lists pages that only link here – “Linked from” shows them already. Callouts without the bar at the side, and “+ Tag” and “+ Property” sit closer together ([#600](https://github.com/yannicschuller/flowplan/issues/600), [#601](https://github.com/yannicschuller/flowplan/issues/601), [#602](https://github.com/yannicschuller/flowplan/issues/602)).
+- A database's calendar sync now sits in the “…” menu with the other tools instead of as an icon of its own in the toolbar ([#605](https://github.com/yannicschuller/flowplan/issues/605)).
+- Charts of a single colour – sparklines, single-series charts, usage rings and bars – now take the workspace’s accent colour, readable in light and dark. Charts with several series keep their colour-blind-safe palette ([#590](https://github.com/yannicschuller/flowplan/issues/590)).
+- Large imports (Obsidian vaults and other ZIP exports) are written faster and no longer sit at 50 % for a long time: the progress says which page the import is at (“Preparing page 812 of 2000”), and the server keeps answering meanwhile ([#594](https://github.com/yannicschuller/flowplan/issues/594)).
+- The Obsidian import takes over Obsidian’s property types (list, number, checkbox, date). Lists become multi-selects, a few recurring short values like “status: open” a select – with every value of the vault as an option. Free text stays text ([#598](https://github.com/yannicschuller/flowplan/issues/598)).
+- Quick search (⌘K / Ctrl+K) opens faster in workspaces with thousands of pages, and typing in it is smoother: the sidebar and the open page are no longer rebuilt meanwhile ([#610](https://github.com/yannicschuller/flowplan/issues/610)).
+- Tidier “My tasks”: the top shows only “Add a task …”, “List / Board” and “Filters” with the number of filters set; workspaces, source and due range are behind it. Filters that are set show as chips you remove one by one or all at once with “Reset” ([#612](https://github.com/yannicschuller/flowplan/issues/612)).
+- “New row” and “+ New” open the new record right away instead of waiting for the server’s answer. What you type straight away is saved as soon as the record is created ([#608](https://github.com/yannicschuller/flowplan/issues/608)).
+- Polish in database tables: no “0 records” above the empty state, “New row” and “Calculate” highlight only as wide as their label, the footer no longer reacts to the mouse, the icon and name in a column header sit closer, as do the versions clock and { } above a record’s content ([#606](https://github.com/yannicschuller/flowplan/issues/606)).
+- A record’s ⋯ menu now says “Export as Word (DOCX)”, like “Export as Markdown (.md)” above it ([#609](https://github.com/yannicschuller/flowplan/issues/609)).
+- On phones the sidebar fills the whole screen. Swiped to the left it follows your finger and closes; scrolling the page tree no longer closes it. The second close button at the top right is gone – “× Navigation” at the bottom does the same ([#617](https://github.com/yannicschuller/flowplan/issues/617), [#621](https://github.com/yannicschuller/flowplan/issues/621), [#622](https://github.com/yannicschuller/flowplan/issues/622)).
+- On phones “More” sits small at the bottom left and holds only the tools, without keyboard shortcuts; theme, About Flowplan, the legal pages and Sign out are in the workspace menu at the top. Favourites and Collections start collapsed there ([#613](https://github.com/yannicschuller/flowplan/issues/613), [#616](https://github.com/yannicschuller/flowplan/issues/616), [#620](https://github.com/yannicschuller/flowplan/issues/620)).
+- In the sidebar the carets for expanding and collapsing line up on the left and the buttons on the right share one column; emoji page icons are as large as the other icons ([#614](https://github.com/yannicschuller/flowplan/issues/614), [#619](https://github.com/yannicschuller/flowplan/issues/619)).
+
+### Bug fixes
+
+- Ticking a task off in the iPhone and iPad app no longer brings up the keyboard: the box changes without putting the caret into the text.
+- In the “Move pages” dialog for several pages, “(top level)” now appears in the interface language ([#572](https://github.com/yannicschuller/flowplan/issues/572)).
+- Signed-in devices show the year of the expiry date when it is not this year ([#581](https://github.com/yannicschuller/flowplan/issues/581)).
+- Portuguese: more natural terms for the web clipper, emergency access, the second factor, comments and contents ([#573](https://github.com/yannicschuller/flowplan/issues/573), [#578](https://github.com/yannicschuller/flowplan/issues/578), [#582](https://github.com/yannicschuller/flowplan/issues/582), [#595](https://github.com/yannicschuller/flowplan/issues/595), [#596](https://github.com/yannicschuller/flowplan/issues/596)).
+- Backups: “Back up now” at normal size, and the SFTP destination's “Sign-in” choice no longer cuts off “Private key” ([#592](https://github.com/yannicschuller/flowplan/issues/592), [#593](https://github.com/yannicschuller/flowplan/issues/593)).
+- Calendar view: the selects, date field and buttons in its bar share one height and font size ([#611](https://github.com/yannicschuller/flowplan/issues/611)).
+- Text typed into a new, empty page is no longer lost when content arrives from elsewhere at the same moment (such as “Turn into → Page” or a script).
+- A date in a table cell is now edited in a popover beside the cell: the date, the time, “Remove date” and the time zone are no longer cut off in narrow columns and no longer spill out of the row with “+ Time”. Enter saves, Escape cancels ([#607](https://github.com/yannicschuller/flowplan/issues/607)).
+- Reordering pages in the sidebar by their handle with a finger works reliably: the page lands where you let go, and no coloured drop lines stay behind – also not after a cancel or Esc ([#618](https://github.com/yannicschuller/flowplan/issues/618)).
+- Document pages have one edge: the page icon, title, properties and formatting toolbar start where the text starts – no longer 26 pixels further left. The block handles sit left of it in the margin, at normal and full width and on a phone ([#603](https://github.com/yannicschuller/flowplan/issues/603)).
+- Switching between long pages is quicker: the text of the page you leave is no longer rebuilt, and the new page is no longer measured several times while it is being built ([#604](https://github.com/yannicschuller/flowplan/issues/604)).
+
+<details>
+<summary>All commits</summary>
+
+- Release notes 0.12.1: quick search opens faster, not instantly (#610) ([f022d23](https://github.com/yannicschuller/flowplan/commit/f022d23eaf0262ddb7d70c6b561d6939f193a91b))
+- Obsidian import: select and multi-select properties (#598) ([3900d10](https://github.com/yannicschuller/flowplan/commit/3900d1095673b2647f65ab1ccc2eab47c7323d9d))
+- Visual baselines from ubuntu-latest ([0b8f1a7](https://github.com/yannicschuller/flowplan/commit/0b8f1a75e9f98b1cbfd3f83139339c1659b29a4b))
+- Release notes: #603, #604 ([488cafb](https://github.com/yannicschuller/flowplan/commit/488cafb8a07990f04a115820a58df0467bf538fb))
+- Page switch: no redraw of the old text, fewer forced layouts (#604) ([97730c9](https://github.com/yannicschuller/flowplan/commit/97730c9cc3d2a342df4c00e92d303e74d046fc63))
+- Document pages: head starts where the text starts (#603) ([077a08c](https://github.com/yannicschuller/flowplan/commit/077a08cfbdeafb9d2587da330be3523afbaea5c9))
+- Sidebar on phones: full-width drawer, tools-only "Mehr", aligned axes, reliable touch drag (#613, #614, #616-#622) ([2b9b641](https://github.com/yannicschuller/flowplan/commit/2b9b6411462f5cf9705e5ae51953fd77536fa1c9))
+- My tasks: one "Filters" button with chips for the filters set (#612) ([a2b3622](https://github.com/yannicschuller/flowplan/commit/a2b3622ebcb7e4e6d37a51127aa0ae9a2d1f6341))
+- Date popover on phones, refused new record as a toast (#607, #608) ([396aefe](https://github.com/yannicschuller/flowplan/commit/396aefe401cc2d147f70f02c50abfb6cbe40b5b7))
+- Import progress test: the last prepared page reaches the end of the prepare share (0.8) ([b0d7e25](https://github.com/yannicschuller/flowplan/commit/b0d7e25662277879b64f0929ecb4bcf48c399486))
+- Quick search opens without re-rendering the workspace (#610) ([1083df0](https://github.com/yannicschuller/flowplan/commit/1083df0c47757e460a2596deabfb29f2c68c6f6e))
+- Import progress test: on PostgreSQL, wait for the progress written beside the transaction ([b200417](https://github.com/yannicschuller/flowplan/commit/b200417dbb6624f2d34de9aa4b0828db303ccf48))
+- Widgets: 4 KB for the task and page lists, and the overdue count of tasks ([4f8a8c8](https://github.com/yannicschuller/flowplan/commit/4f8a8c83dd3efe11ed676259fbfd051d6960a6ad))
+- Import: faster write phase with real progress (#594) ([1976a3f](https://github.com/yannicschuller/flowplan/commit/1976a3f92f2f6fd5b0e4547764b09df88035821f))
+- Documents: keep text typed into a blank page that content from scratch replaced ([5a1e06f](https://github.com/yannicschuller/flowplan/commit/5a1e06fcf2c903abf53be513a9f0e480e01d8397))
+- Quality budgets: the workflow and monitoring pages 4 KB more for #589/#590 ([74100ec](https://github.com/yannicschuller/flowplan/commit/74100ec8fe66d5313c68ba90bed8dfb4b422a1dc))
+- Release notes and help docs: #606–#609 ([1a0fa3a](https://github.com/yannicschuller/flowplan/commit/1a0fa3ad036b0cfaa74e55587563e344aff47f58))
+- API: text PostgreSQL cannot store (a NUL character) is a 400, not a 500 ([5acedf7](https://github.com/yannicschuller/flowplan/commit/5acedf7b2b23c94864aa19e191f9360bfd7d95de))
+- Sidebar symbols per person, single-colour charts in the accent, own logo colour (#589, #590, #591) ([2f6ff0e](https://github.com/yannicschuller/flowplan/commit/2f6ff0e36ac1eb5fed9dc795e3247149b09059ed))
+- Browser spec: the sidebar's space symbol is 22px since #588 ([1f3b6d1](https://github.com/yannicschuller/flowplan/commit/1f3b6d12aaac9703dafc3df5af3d38df45dd3f34))
+- Tests: a real AsyncLocalStorage for Next's request scope in every run ([f507884](https://github.com/yannicschuller/flowplan/commit/f507884309b4ddf9a722f716f5057930c272c7ab))
+- Database table: footer polish, date popover, instant new record (#606, #607, #608) ([d446c4e](https://github.com/yannicschuller/flowplan/commit/d446c4ee9019ac318e6eb663e9683b0f8c54a2fd))
+- Calendar view: one compact control size in its bar (#611) ([333e040](https://github.com/yannicschuller/flowplan/commit/333e0402ba289850b1b19ef6f3f2a668df7282d3))
+- Record menu: "Export as Word (DOCX)" (#609) ([135ca1f](https://github.com/yannicschuller/flowplan/commit/135ca1fb46e510cb49bea8796cea77baefdb8d1f))
+- Database: Calendar sync in the "⋯" menu (#605) ([f688a1c](https://github.com/yannicschuller/flowplan/commit/f688a1c0f72b68430d8ef22095ca650244994736))
+- Related pages without backlinks, callouts without the side bar, tag/property buttons closer (#600–#602) ([f2241aa](https://github.com/yannicschuller/flowplan/commit/f2241aa80fc43c4cf10c84f9c75055856f879722))
+- Date properties inline, quiet save cloud on wide screens (#597, #599) ([a46fc83](https://github.com/yannicschuller/flowplan/commit/a46fc83d7927f2ec700c90664f581950b0c20dbd))
+- Error details: report 5xx errors as GitHub issues, weekly error digest ([90dd5a8](https://github.com/yannicschuller/flowplan/commit/90dd5a84d36d4f1a091049246ac6c0d7460f63d4))
+- Backups and pt texts: #592, #593, #595, #596 ([3e5a964](https://github.com/yannicschuller/flowplan/commit/3e5a9640f755ec799b800c6966ec8c9cca97815a))
+- Release notes: UI polish #584–#588 ([b31578d](https://github.com/yannicschuller/flowplan/commit/b31578d73e21c2200e1c01970e26556d4bef5eea))
+- Tests: property-based tests of parsers and formats ([94f438c](https://github.com/yannicschuller/flowplan/commit/94f438cda5b49a8cc2a5a517a7c7b7363c5f11f7))
+- Database CSV: text with ";", tabs or "|" keeps the comma delimiter ([ec39fd8](https://github.com/yannicschuller/flowplan/commit/ec39fd8f38aa757fcd2a9e4cd7d050438f41607b))
+- Pages from files: the title is cut without halving an emoji ([58d86de](https://github.com/yannicschuller/flowplan/commit/58d86de516fc9ec3d27a8f2dc3ee3fab2892cca9))
+- Uploads: sanitizeFileName gives safe names and is idempotent ([ba9a52c](https://github.com/yannicschuller/flowplan/commit/ba9a52c169d4ea4ada5a2987e0e888cd53971a3f))
+- Markdown: code with "\\|" in a table cell comes back as code ([d0d847a](https://github.com/yannicschuller/flowplan/commit/d0d847a3fe64c51c002e7d4184b9177852884fa4))
+- Markdown export: a paragraph of only "#", "+" or "1." ([54510ca](https://github.com/yannicschuller/flowplan/commit/54510ca994fa4cfbe4d0a9b037c2c59bcb55ce9f))
+- Markdown export: "!" and "^" right before a link ([a9dc967](https://github.com/yannicschuller/flowplan/commit/a9dc96765edf2925d11e478b3d4a604ac6255f74))
+- Markdown export: Unicode spaces at a block's ends, line separators ([c5eb34e](https://github.com/yannicschuller/flowplan/commit/c5eb34e024452da95f92646c0fe79d39c0506d1d))
+- Markdown export: lists of the same kind one after the other stay apart ([f60cdc9](https://github.com/yannicschuller/flowplan/commit/f60cdc9e4c16536e009d22734d66d9bbdde035e5))
+- Markdown export: delimiters next to letters, links and emoji ([98db1b4](https://github.com/yannicschuller/flowplan/commit/98db1b4976e24feabecfbb595ce135d8972b98c3))
+- Markdown export: runs that share a mark side by side keep it ([7d5cd8c](https://github.com/yannicschuller/flowplan/commit/7d5cd8c5935f46cca53b973de5908e8c82ceded8))
+- Tests: fast-check for property-based tests ([7dca455](https://github.com/yannicschuller/flowplan/commit/7dca4558dacf4fd45641a255abac7899e729519e))
+- UI polish: #584–#588 ([66ff7de](https://github.com/yannicschuller/flowplan/commit/66ff7ded1fd1cd1b04102c1b0183ee9494fa053d))
+- Release notes: #583 without the variable name ([b8eadbe](https://github.com/yannicschuller/flowplan/commit/b8eadbec9939daa6920d2bfe670222e9f3e04449))
+- Client address: warn once when an internal proxy address is taken (#583) ([9384e53](https://github.com/yannicschuller/flowplan/commit/9384e53964f678ad48a7af1db7e68270ba2a1053))
+- Settings polish: #578–#582 ([a1bb091](https://github.com/yannicschuller/flowplan/commit/a1bb0917bb489de223d8dcdc25d04dafd5bf4935))
+- Tests: API fuzzing of the commands, uploads and forms ([cffa718](https://github.com/yannicschuller/flowplan/commit/cffa7183e0fb60cc0d08428c26edd23cf97e87ce))
+- Workflows: a deeply nested import is refused, not a stack overflow ([601205d](https://github.com/yannicschuller/flowplan/commit/601205d2f6cc9c9de12f9dfa7960a3e03aeda535))
+- Settings polish from #573–#577 ([2b3d1c5](https://github.com/yannicschuller/flowplan/commit/2b3d1c5224d573f60cbcfff40088a2509c6ca618))
+- API: an id field that is an object no longer fails a command with 500 ([0ef5339](https://github.com/yannicschuller/flowplan/commit/0ef53399123d06f841a09230b12861989ae30819))
+- Uploads: a broken multipart body is a 400, not a 500 ([21e5b76](https://github.com/yannicschuller/flowplan/commit/21e5b76aaed217053b28563b03a14d728bacfa90))
+- API: a body that is not JSON is a 400, not a 500 ([f461cfa](https://github.com/yannicschuller/flowplan/commit/f461cfade2a310a877f6e6ef2b287855ebb4321f))
+- Move pages dialog: translate "(top level)" (#572) ([902b6d6](https://github.com/yannicschuller/flowplan/commit/902b6d60eddb9dbbd0af9d3fe4536974d93e5e07))
+- Review fixes: unpublish rolled-back uploads, journal settings read once ([a45040a](https://github.com/yannicschuller/flowplan/commit/a45040a36ed70951eb8531535b7f0e67dcd26bf3))
+- Gallery: the journal settings' Days tab (#571) ([6683087](https://github.com/yannicschuller/flowplan/commit/66830871ef3b05d48a4addd0d76c3b7974d7af0b))
+- Journal: more automatic day title formats (#571) ([b11deee](https://github.com/yannicschuller/flowplan/commit/b11deee181ca51306cb8945b076b57b4a028da69))
+- Release notes: ticking tasks without the keyboard ([b99c100](https://github.com/yannicschuller/flowplan/commit/b99c10087a758f9c7461d40711bb6de01d4f0e97))
+- Browser spec: exact locators for the tick-focus spec ([88f5565](https://github.com/yannicschuller/flowplan/commit/88f556589c0a8f07e7064923b51130b00ea819a7))
+- Tasks: ticking a box does not focus the editor ([f3c4383](https://github.com/yannicschuller/flowplan/commit/f3c43839ec6170954378df7367cbba5c2adc278a))
+- File pages: quota tests with a whole-MB quota (PostgreSQL); help docs ([a2e1a6d](https://github.com/yannicschuller/flowplan/commit/a2e1a6d1fd3fd97a172473beba401f6008ae6fb8))
+- Visual baselines from ubuntu-latest ([9347a91](https://github.com/yannicschuller/flowplan/commit/9347a91f658c353079b3000c96fe680aa4d0c3a7))
+- Release notes: the sidebar without its account row (#570) ([a4b9aff](https://github.com/yannicschuller/flowplan/commit/a4b9affa43912ce8e5724972120b3d65d9fe29f8))
+- Upload files straight into a space: one page per file (#569) ([480bd17](https://github.com/yannicschuller/flowplan/commit/480bd17c7cfbb5ef05abc413c7ee6a768f1ca607))
+- Sidebar: drop the account row below the tools (#570) ([bd41c3d](https://github.com/yannicschuller/flowplan/commit/bd41c3d453aa0a89ab1345003a17fae78c41ec65))
+
+</details>
+
+## v0.12.0 – 2026-11-26
+
+### New
+
+- Preview for presentations and text documents: .pptx and .odp files show titles, bullet points, tables, pictures and notes slide by slide (arrow keys, buttons or a swipe), .docx and .odt files headings, lists, tables and pictures – without the exact layout, with the download ([#562](https://github.com/yannicschuller/flowplan/issues/562)).
+- Your own profile picture: accounts with e-mail and password upload a picture under Settings → Account & security (PNG, JPEG, WebP or GIF, up to 2 MB) or remove it again. SSO accounts still get their picture from the identity provider ([#559](https://github.com/yannicschuller/flowplan/issues/559)).
+- Pages on whiteboards: “New page” creates a document right from the board. Large page cards show the whole document, live and scrollable; a double-click or “Open beside” edits the page next to the board ([#549](https://github.com/yannicschuller/flowplan/issues/549)).
+- Polish as an interface language – thanks to erykosky for the complete translation! ([#550](https://github.com/yannicschuller/flowplan/issues/550))
+- Day title: in each journal's settings under “Days” you choose whether new days are named in full (“Thursday, 26 November 2026”) or just by date (“2026-11-26”). Existing and renamed days keep their title ([#560](https://github.com/yannicschuller/flowplan/issues/560)).
+- Workspace as library (Settings → Workspace → General): every space appears as shelves of books, e.g. for a handbook. My tasks, Journal, Study and Graph can be hidden for everyone. Nothing is deleted; switched off, everything is as before ([#564](https://github.com/yannicschuller/flowplan/issues/564)).
+- My tasks: “All workspaces” shows the tasks of all your workspaces in one list, filterable, each with its workspace. The “Board” shows the due dates as columns – drag a card to another column and it gets the matching date ([#564](https://github.com/yannicschuller/flowplan/issues/564)).
+- European Portuguese as an interface language – thanks to @franciscorcastro ([#566](https://github.com/yannicschuller/flowplan/issues/566)).
+- Whiteboard: “@” in sticky notes, texts and shapes links pages, whiteboards, journal days, records and people as in documents. A click opens the page, which lists the whiteboard under “Linked from” and in the graph ([#567](https://github.com/yannicschuller/flowplan/issues/567)).
+
+### Improved
+
+- Database sorting now always puts records without a value last – ascending and descending, e.g. records without a date when sorted by due date ([#551](https://github.com/yannicschuller/flowplan/issues/551)).
+- Deleting the open page now takes you to its parent page (or the start page) instead of the trash; "Undo" brings it back ([#553](https://github.com/yannicschuller/flowplan/issues/553)).
+- Space names in the sidebar are as large as the pages below them and a little bolder ([#557](https://github.com/yannicschuller/flowplan/issues/557)).
+- Files dragged or pasted into a document show a placeholder with their progress (“12 MB of 48 MB”) and a cancel button where they will go; the finished file lands there, even if you have moved on to write elsewhere ([#561](https://github.com/yannicschuller/flowplan/issues/561)).
+- The workspace menu at the top of the sidebar shows who is signed in and now also holds the former “⋯” account menu: theme, About Flowplan, What’s new, legal notice, privacy and, last and set apart, “Sign out” ([#565](https://github.com/yannicschuller/flowplan/issues/565)).
+
+### Bug fixes
+
+- The footer of e-mails now appears in French, Russian and Chinese too instead of English.
+- Apple Pencil strokes in notebooks, PDF annotations and whiteboards no longer have gaps: pressure strokes are filled without holes, also in tight turns and when writing slowly ([#548](https://github.com/yannicschuller/flowplan/issues/548)).
+- Empty journal days no longer stay: days of the last week that were opened from the calendar, brought back or emptied later also go with the next day; spaces, empty lines and empty tasks no longer count as an entry ([#547](https://github.com/yannicschuller/flowplan/issues/547)).
+- Manage space: the space icon and the background colour now sit neatly one below the other instead of staggered side by side ([#555](https://github.com/yannicschuller/flowplan/issues/555)).
+- ZIP files made on a Mac (Finder, Archive Utility) keep their accents and umlauts on import: “Diárias” no longer turns into “Dia╠ürias”, and links, embedded images and titles in Obsidian vaults with such names work ([#556](https://github.com/yannicschuller/flowplan/issues/556)).
+- Markdown with tables and formulas copied from a text editor is formatted again when pasted instead of arriving line by line as raw text.
+- The Notion import with an integration token no longer stops with “Notion did not answer the request”: it tries longer and with smaller queries, skips what Notion still does not deliver and lists it with the reason in the import report ([#563](https://github.com/yannicschuller/flowplan/issues/563)).
+- Journal: the “Place” field shows the usual focus ring while editing instead of a blue line below it ([#568](https://github.com/yannicschuller/flowplan/issues/568)).
+
+<details>
+<summary>All commits</summary>
+
+- Release notes: the next release is the minor 0.12.0 ([77e6066](https://github.com/yannicschuller/flowplan/commit/77e60665914ab2a5481c2031e4fc3258205b0144))
+- Help docs: @ mentions on whiteboards (#567) ([df51cae](https://github.com/yannicschuller/flowplan/commit/df51cae3c7390501a21e0875798facf69d087808))
+- Gallery: the mention picker scene covers the shared picker (#567) ([d63c7f7](https://github.com/yannicschuller/flowplan/commit/d63c7f75b132c22f2bc141481730013f9876dcff))
+- Whiteboard: link pages with @ mentions in text (#567) ([509c2f6](https://github.com/yannicschuller/flowplan/commit/509c2f6876b26e294b501d296ead6ddcdf0e38b0))
+- Journal: the Place input gets the standard focus ring (#568) ([d6a202f](https://github.com/yannicschuller/flowplan/commit/d6a202f24025eb7c5be58debba3f2346711eee6a))
+- Gallery coverage: list the workspace library dialog (#564) ([2816cd1](https://github.com/yannicschuller/flowplan/commit/2816cd12b0481620f58ba4251886d7f875b0bad4))
+- Polish: fix mistranslations of Deck, Mentions and Board ([2c19e2c](https://github.com/yannicschuller/flowplan/commit/2c19e2cb14e949a2c1bc296d20231107624aa1ca))
+- Visual baselines from ubuntu-latest ([ce25fd9](https://github.com/yannicschuller/flowplan/commit/ce25fd9bc053675e99cbcdebeee6f67cade69198))
+- Help docs: workspace menu (#565) ([ed026a1](https://github.com/yannicschuller/flowplan/commit/ed026a14a69350e23518c917e4737da1ff1cb0e4))
+- Portuguese: drop the unused "Account menu" text (#565) ([4bbeec8](https://github.com/yannicschuller/flowplan/commit/4bbeec81d150e84ebaa57313952763fd23bb6e7b))
+- Sidebar: the account menu joins the workspace menu (#565) ([f49d84b](https://github.com/yannicschuller/flowplan/commit/f49d84bc41a4f4720c1350e9dfd57b09f6cdfeb0))
+- Portuguese: the 15 texts added since PR #566 was opened; release note ([8224256](https://github.com/yannicschuller/flowplan/commit/822425617005eb233a344feb8b47600cea1c60f7))
+- Help docs: My tasks across workspaces, workspace as library (#564) ([1d99428](https://github.com/yannicschuller/flowplan/commit/1d99428044a8c9dbfa0ebfadd99740de5d7d72c0))
+- Add European Portuguese (pt-PT) as an interface language ([d228f27](https://github.com/yannicschuller/flowplan/commit/d228f279cd677c27c3bc18c07779a4c819184ece))
+- My tasks: all workspaces in one list and a board view (#564) ([55a48c6](https://github.com/yannicschuller/flowplan/commit/55a48c62abaadda1415b699bcfc95f196c15a0c5))
+- Workspace as library: every space as shelves of books, hide sidebar places (#564) ([56e3bec](https://github.com/yannicschuller/flowplan/commit/56e3bec0ff0eaacbac0f51c4568ea885a346d365))
+- French: "vous" and typographic apostrophes in the Notion import texts; workflow JS budget 1070 KB ([4837f2b](https://github.com/yannicschuller/flowplan/commit/4837f2b1dad21543c3d9dee285cab9c6c34a6b4c))
+- Help docs: upload progress, office previews ([0008dea](https://github.com/yannicschuller/flowplan/commit/0008dea198b00b560a585a53ae05b91245708a1e))
+- Content preview for presentations and text documents (#562) ([7da6a2f](https://github.com/yannicschuller/flowplan/commit/7da6a2f25a531fd3a103aa633281b96d077f8f32))
+- Upload progress for files dropped or pasted into a document (#561) ([6d968ee](https://github.com/yannicschuller/flowplan/commit/6d968ee979a5da597791726bf852660118aaa710))
+- Help docs: Notion import skips (#563) ([301ccf9](https://github.com/yannicschuller/flowplan/commit/301ccf9162b8ca474b972329bccd51dc1d6d80df))
+- Notion API import: retry harder, skip what does not come (#563) ([33262d5](https://github.com/yannicschuller/flowplan/commit/33262d544097915f69aa72c99cfc14a9a2c04c3c))
+- Visual baselines from ubuntu-latest ([6d189d9](https://github.com/yannicschuller/flowplan/commit/6d189d948cfc88170c1a4fa21b02869b74bb4a0b))
+- Help docs: profile picture and journal day title ([2789786](https://github.com/yannicschuller/flowplan/commit/2789786a335733ea1b9ddb72668f26b7412598ae))
+- Add a per-journal "Day title" option: long or ISO date (#560) ([13d99de](https://github.com/yannicschuller/flowplan/commit/13d99de44b8dd844640308dd4c45e10f47d8ee1d))
+- Upload and remove an own profile picture for local accounts (#559) ([eee5955](https://github.com/yannicschuller/flowplan/commit/eee59557ca45e32dd16b7b6b7053e4577d745fa9))
+- Inactivity message: explanation below the "Not available" label (#558) ([409a42f](https://github.com/yannicschuller/flowplan/commit/409a42fcdf3d05fe0f4365f1df2efd68255a343a))
+- Browser specs: the language menus list Polski ([1940298](https://github.com/yannicschuller/flowplan/commit/1940298c3cfa348b9b6e1291559d5bbcbe91439e))
+- Convert Markdown pasted with line-wrapping clipboard HTML ([dcf1c96](https://github.com/yannicschuller/flowplan/commit/dcf1c967d0e1e8aba378abe03326118c586a62ed))
+- Sidebar: space names at 13 px like their pages (#557) ([aec60e2](https://github.com/yannicschuller/flowplan/commit/aec60e24f15966111e18ec18cd7406a4bccb39c4))
+- Polish: the six texts added since PR #550; release note ([5352109](https://github.com/yannicschuller/flowplan/commit/5352109ad5e7c88eb1f85a9967a697d337d75b8e))
+- Prepare for Polish; widget test across midnight; document JS budget ([d4c02a6](https://github.com/yannicschuller/flowplan/commit/d4c02a68b2ed306f92243a55ed345e9d61b52092))
+- Import: decode macOS ZIP names as UTF-8 and normalise to NFC (#556) ([02326c6](https://github.com/yannicschuller/flowplan/commit/02326c6aad971673300cc03f521501be070fea0d))
+- Space dialog: icon and background colour aligned (#555) ([472b51c](https://github.com/yannicschuller/flowplan/commit/472b51c8b538e4ab24340119e9af4cc3785590b4))
+- /issue: hosted users wait for the next release, not the beta ([e04c3de](https://github.com/yannicschuller/flowplan/commit/e04c3dea0bb4339b4506230edf251f05cad80ca2))
+- Tests: empty values sort last (#551) ([6c5d702](https://github.com/yannicschuller/flowplan/commit/6c5d70251b9f84f7880ddeec20f20fe332eecb3c))
+- Deleting the open page leads to its parent, not the trash (#553) ([472cb94](https://github.com/yannicschuller/flowplan/commit/472cb9432ed64117e57f651d8ee7730dce9818b0))
+- Use plural verbs in the count-led import sentences ([beaace1](https://github.com/yannicschuller/flowplan/commit/beaace1f14a4b77d1d8508f7801a4fdc5f493a09))
+- Translate one more AFFiNE import sentence the sweep found ([21e54b3](https://github.com/yannicschuller/flowplan/commit/21e54b37e59aa083f73bd9dcc102f65559bb0b84))
+- Fix placeholders and finish skipped Polish texts ([65dfad5](https://github.com/yannicschuller/flowplan/commit/65dfad5221bc1c2621a80e290de6665af1443fb0))
+- Help docs: pages on whiteboards (#549) ([a630a2e](https://github.com/yannicschuller/flowplan/commit/a630a2e410a815728ca5505ac935844f01e6b0e2))
+- Pages on whiteboards: new page, whole document on cards, edit beside (#549) ([cf0863d](https://github.com/yannicschuller/flowplan/commit/cf0863daee948e7be109a89e8fc707e260145e4a))
+- Database sorting: empty values always last (#551) ([2a79984](https://github.com/yannicschuller/flowplan/commit/2a7998484c02ac862bdb5e285e0cd5b445433823))
+- Add Polish as an interface language ([d29b967](https://github.com/yannicschuller/flowplan/commit/d29b96740577bd01949639d6f3ddbb2a9e3e3498))
+- Help docs: journal empty days (#547) ([f1b76e7](https://github.com/yannicschuller/flowplan/commit/f1b76e7dbf335c40b29ef50bf444ae581f9010de))
+- Journal: tidy away empty days that used to stay (#547) ([bd9f6ad](https://github.com/yannicschuller/flowplan/commit/bd9f6ad2b3acba51ebd8cdfe2383be8bfb7e9061))
+- Settings start: instance tiles fit on phones ([c070da8](https://github.com/yannicschuller/flowplan/commit/c070da8d2ad00eaf72a7ee5bcd90b02a3dabe214))
+- Fill Apple Pencil strokes without gaps (#548) ([eaf1e16](https://github.com/yannicschuller/flowplan/commit/eaf1e16da53b9afb6ddd4edb7fad73d2c37a26a5))
+- E-mail footer in French, Russian and Chinese ([4f3b17f](https://github.com/yannicschuller/flowplan/commit/4f3b17f79925414e12b189c21984a4804acb4e6f))
+
+</details>
+
+## v0.11.6 – 2026-11-25
+
+### New
+
+- Number properties with their own unit, e.g. kg or m – also in sums; the values stay numbers ([#522](https://github.com/yannicschuller/flowplan/issues/522)).
+- Published pages show their title, the start of their text and their cover in messenger and social network previews – behind a password only the general preview ([#531](https://github.com/yannicschuller/flowplan/issues/531)).
+- Settings and administration are one screen: one sidebar, a start page with storage, AI and your setup, for admins with live charts of the instance (active people, requests, AI, storage, errors, server, accounts, sign-ins, backups) – and previews in the sections ([#532](https://github.com/yannicschuller/flowplan/issues/532)).
+- Person properties can hold several people: with “Several people” in the property's settings you pick members as chips with a search; the board shows a record under each of its people, and the notification goes only to people newly added ([#535](https://github.com/yannicschuller/flowplan/issues/535)).
+- A journal can go into your favourites as “<journal> – Today” with “Add today to favourites” (page menu): the link always opens the current day and moves on at midnight – separate from the journal page's own favourite ([#537](https://github.com/yannicschuller/flowplan/issues/537)).
+- Choose the AI model yourself: when your plan or group allows several models (“Up to Opus – your choice”), pick one in the AI panel or under Settings → AI. The administration sets whether you start on the smallest or the most capable; workflows use the most capable ([#538](https://github.com/yannicschuller/flowplan/issues/538)).
+
+### Improved
+
+- Writing alone in a document saves after a short pause in typing (2 s, at the latest every 10 s while typing on) instead of all the time; ticking off, status changes and leaving the page save at once ([#515](https://github.com/yannicschuller/flowplan/issues/515)).
+- Database pickers are grouped by space; databases with the same title show where they are, e.g. “Notes · Family” ([#520](https://github.com/yannicschuller/flowplan/issues/520)).
+- The save status at the top right shows only the cloud while you type (check when saved, arrow while saving); text appears only when something needs attention ([#527](https://github.com/yannicschuller/flowplan/issues/527)).
+- Published and link-shared pages take the page icon position, font and strike-through of done tasks from the person who shares them; changeable in the Web tab ([#526](https://github.com/yannicschuller/flowplan/issues/526)).
+- Record properties are compact: values as text and chips with a type icon, edited with a click in a small panel (a sheet on phones) ([#519](https://github.com/yannicschuller/flowplan/issues/519)).
+- The link dialog edits a link's text and address together ([#530](https://github.com/yannicschuller/flowplan/issues/530)).
+- Security: incidents can be searched and filtered by open, resolved and severity, in pages with “Load more”.
+- New inbox: grouped by day and type, compact rows with the person, page and start of a comment, similar ones collapsed, incidents with severity and “View incident”. Read and remove on hover (phones: ⋯), also for several at once; “Load older”; texts in your language.
+- With “Open tasks: copy”, a continued task keeps its box (open or in progress) on its day, with a small ➔ on the corner – “Continued on …”. It stays when you change the status there and still does not count as open ([#536](https://github.com/yannicschuller/flowplan/issues/536)).
+- Settings: “Active people and server load” is back – people, CPU and RAM in one wide chart on top of “Instance at a glance”. Restarts come in pages (20, “Load more”) and can be filtered to unexpected ones.
+- Formulas from the keyboard: Backspace after a formula and the arrow keys open it for editing instead of deleting or skipping it; at its edges the arrow keys lead back out. The editor appears right at the formula ([#541](https://github.com/yannicschuller/flowplan/issues/541)).
+- Polish: pen, highlighter, eraser and laser in one row with the colours in a single line; flashcards larger on phones; Markdown export without pages has “Choose pages” right in the notice, and “Refresh” sits level with the title.
+- Records and My tasks: “Related pages” folds (folded with its count), recurrence and repeating task show only once set (otherwise in the date’s menu), several reminders name their date. On phones: filters in one row, the rest and the due range as a sheet.
+- Boards are calmer: groups without grey column backgrounds, slightly more compact cards; the target column is lightly tinted while you drag. “No group” only appears when a card has no group or while you drag one.
+
+### Bug fixes
+
+- Backups and Markdown exports to S3 are uploaded with a known size: S3 servers that require Content-Length (VersityGW, AWS) rejected them with HTTP 411. Stored errors now also name their cause ([#518](https://github.com/yannicschuller/flowplan/issues/518)).
+- “New in Flowplan” fits its window in the iOS app again.
+- Date columns in tables start as wide as their format needs; dragged narrower, the date ends in “…” instead of being cut off ([#523](https://github.com/yannicschuller/flowplan/issues/523)).
+- “Publish on the web” also works in reading mode; when the switch is disabled, the reason is shown below it ([#524](https://github.com/yannicschuller/flowplan/issues/524)).
+- Shared pages say in a full sentence what the link allows (“With this link you can read this page.”); printouts and PDFs leave that part out ([#525](https://github.com/yannicschuller/flowplan/issues/525)).
+- “Recurrence” and “Repeating task” only appear where they apply and hide with the empty properties ([#521](https://github.com/yannicschuller/flowplan/issues/521)).
+- Titles of type date, number, select and more can be typed in the record (“23.11.2026”, “1,234.5 kg”); input that doesn't fit is explained at the field ([#529](https://github.com/yannicschuller/flowplan/issues/529)).
+- Present opens the slides even when a browser extension changes full screen, instead of stopping with “Something went wrong” ([#533](https://github.com/yannicschuller/flowplan/issues/533)).
+- Jira export: callouts become coloured panels that Jira renders, instead of literal {info} … {info} text ([#534](https://github.com/yannicschuller/flowplan/issues/534)).
+- The probing rule counts only different refused requests: signed-out tabs and deleted records no longer raise an incident.
+- In the iPhone and Android app, the “Flowplan could not be loaded completely” message now has “Switch server”: if your server moved to a new address, it takes you straight to the app's server switcher ([#539](https://github.com/yannicschuller/flowplan/issues/539)).
+- New tab: screens such as My tasks, Inbox or Settings picked in the quick search after the tab bar's "+" open in the new tab instead of the current one ([#542](https://github.com/yannicschuller/flowplan/issues/542)).
+- With a mouse or finger, no blue focus ring shows on menu items or on the "⋯" after a menu closes any more; with the keyboard it stays.
+- Over the sidebar, menus and buttons the mouse shows the arrow instead of the text cursor, and whole page rows the hand; cards no longer jump up on hover, and documents do less work while the mouse moves ([#543](https://github.com/yannicschuller/flowplan/issues/543), [#544](https://github.com/yannicschuller/flowplan/issues/544), [#545](https://github.com/yannicschuller/flowplan/issues/545), [#546](https://github.com/yannicschuller/flowplan/issues/546)).
+
+<details>
+<summary>All commits</summary>
+
+- Spec: block selection clicks until the caret is in Alpha after the move ([029022f](https://github.com/yannicschuller/flowplan/commit/029022fcf287e51f02b26b4383fbf45d8baa2b6d))
+- Spec: meeting attendees search a name no other member's name contains ([250e3e7](https://github.com/yannicschuller/flowplan/commit/250e3e7f9fe78dfa77592ae970d35b78a7bd5649))
+- Help docs: default model of a choice rule (#538) ([8231859](https://github.com/yannicschuller/flowplan/commit/82318599cdf0de4c2694388fe489e6f6677ee364))
+- AI: the administration chooses the default of a model choice – smallest or most capable ([b2efede](https://github.com/yannicschuller/flowplan/commit/b2efede2fb879b5ca7d9b021279dafe7d89146dc))
+- Calmer pointer: arrow over chrome, no hover lifts, fewer move handlers ([1fab547](https://github.com/yannicschuller/flowplan/commit/1fab54730b0b1cca8549053ab598098f3425269e))
+- Visual baselines from ubuntu-latest ([87ade7c](https://github.com/yannicschuller/flowplan/commit/87ade7c1dbe33d403b7251537d3702790d1f3a86))
+- Help docs: board "No group" ([7860fa5](https://github.com/yannicschuller/flowplan/commit/7860fa546dcce8f92b421f30fdbe3d5f232dbc99))
+- Design review: Databases – board groups without filled columns, compact cards, "No group" only when needed ([31297e9](https://github.com/yannicschuller/flowplan/commit/31297e9692ed482f6aa50b8f0b95fc4b3a4739f0))
+- Help docs: records and My tasks design review ([b62aef6](https://github.com/yannicschuller/flowplan/commit/b62aef6feeea456f3a6431fe057ddbd428274a0e))
+- Design review: Records & My tasks – related pages fold, recurrence rows only when set, phone filters in one row ([dc65daf](https://github.com/yannicschuller/flowplan/commit/dc65dafa2527bd63eda4ed60a926eae231426676))
+- No focus ring on menu items and menu buttons when used with a pointer ([41afa9b](https://github.com/yannicschuller/flowplan/commit/41afa9b4935e08a926c083ffe5138f152348f0a2))
+- Design review: Whiteboard, Flashcards, Export – one drawing switch, taller cards, plain empty state ([cd553b0](https://github.com/yannicschuller/flowplan/commit/cd553b0f210fddcf211afc77406f8a389ac661d5))
+- Help docs: formulas from the keyboard (#541) ([b3ba69a](https://github.com/yannicschuller/flowplan/commit/b3ba69a2dfdbf5fd8f00f9a4ecbf1b967265ec76))
+- Help docs: model choice (#538) ([dfa0f1c](https://github.com/yannicschuller/flowplan/commit/dfa0f1c3d8afb1c188b2816ea7356198e17b4899))
+- Formulas from the keyboard: Backspace and arrows open them in place (#541) ([cdf4e14](https://github.com/yannicschuller/flowplan/commit/cdf4e14745ad2b288379f710712d2686c1ebb5f6))
+- New tab: screens picked in the quick search open in the new tab (#542) ([ced2de1](https://github.com/yannicschuller/flowplan/commit/ced2de15abae1d0921e920bbe4614fce233c30a5))
+- AI: choose the model yourself among those your plan or group allows (#538) ([ee5e6e1](https://github.com/yannicschuller/flowplan/commit/ee5e6e10cc23368bd55917150e0067279ff4b535))
+- Help docs: switch server (#539) ([c36f1f5](https://github.com/yannicschuller/flowplan/commit/c36f1f500fe190134fbb8940af46af31223e4c07))
+- Stale-copy message: "Switch server" inside the app (#539) ([01e17bf](https://github.com/yannicschuller/flowplan/commit/01e17bfced8f133bd350e704b8280e4c6db8373e))
+- Restarts counts in portable SQL; person picker spec types the full name ([8ff2827](https://github.com/yannicschuller/flowplan/commit/8ff2827547e1129fa87bcd291a7c54e8f91f0a2b))
+- French: "par ex." in the incident search hint ([1e790e9](https://github.com/yannicschuller/flowplan/commit/1e790e90d4e828676178085466944ed53f61aeca))
+- Help docs: server load chart, restarts paging ([a7b3a16](https://github.com/yannicschuller/flowplan/commit/a7b3a16076455cb58fe1276b9da880ca7434829a))
+- Admin: "Aktive Personen und Serverlast" back on top; restarts in pages ([867f734](https://github.com/yannicschuller/flowplan/commit/867f7345fc34164001c9d90cfbac0606e1d6d139))
+- Quality: JS budgets after #535 and the new inbox (+8 KB database, +2 KB home) ([f607959](https://github.com/yannicschuller/flowplan/commit/f607959869db4e2ffb308afb2dbc96c35a80ec3c))
+- Help docs: today of a journal as a favorite (#537) ([0c1e9d3](https://github.com/yannicschuller/flowplan/commit/0c1e9d3b5c61099988132d6a6a1abe5ac93c9c2f))
+- Journal "Today" link as a favourite of its own (#537) ([1160a81](https://github.com/yannicschuller/flowplan/commit/1160a81237f382a80a3598f3abe3bbc08689ad89))
+- Help docs: continued journal tasks (#536) ([1b4d130](https://github.com/yannicschuller/flowplan/commit/1b4d1301014fb8831e48b3441e735d5c5e5dc952))
+- Journal: keep the original task status on source days (#536) ([5a87f1e](https://github.com/yannicschuller/flowplan/commit/5a87f1ea55f4243a10f065742b4e9e57a1b50325))
+- Help docs: the new inbox ([51fb3a2](https://github.com/yannicschuller/flowplan/commit/51fb3a203c337e23bba73e4d726731f255d32e60))
+- New inbox: grouped by day and type, structured notifications ([9fb67a5](https://github.com/yannicschuller/flowplan/commit/9fb67a575d9c1ec41faaab643f7035b05b71f7aa))
+- Help docs: several people in a Person property (#535) ([846e07a](https://github.com/yannicschuller/flowplan/commit/846e07abad95bb00f1b1706de2ff926057271c32))
+- Person property: allow several people per record (#535) ([1021bf0](https://github.com/yannicschuller/flowplan/commit/1021bf0214f4902e96884bc1f95d9288509feb74))
+- Help docs and release notes: incidents search, probing rule ([7b6d96f](https://github.com/yannicschuller/flowplan/commit/7b6d96f734bf68e0ebbcd8330378dceffbd563f9))
+- Incidents: search, filters and pages; probing counts different requests only ([f2f23e0](https://github.com/yannicschuller/flowplan/commit/f2f23e041c58f37c223e7ad9328fda52261515bb))
+- Present never fails on full screen (#533); Jira callouts as panels (#534) ([bf759f5](https://github.com/yannicschuller/flowplan/commit/bf759f582ec4633d71584473b1107a6c5d7f5389))
+- CI after #532: JS budgets for the one settings screen, two steady tests ([8aff1c5](https://github.com/yannicschuller/flowplan/commit/8aff1c5d9fe118860a03ff743dcc0ec92498d933))
+- Visual baselines from ubuntu-latest ([855599e](https://github.com/yannicschuller/flowplan/commit/855599eb7332a2cd31a5ff2e51f2c9a802b94a89))
+- Settings: fix CI after #532 ([c80caba](https://github.com/yannicschuller/flowplan/commit/c80caba4a6010c45e4d104b364b551c953688bba))
+- Help docs and release notes: #532 ([79b918b](https://github.com/yannicschuller/flowplan/commit/79b918bdb970ed24341835c218f6753421b37ea5))
+- Settings start page: live panels of the instance on top (#532) ([3b74823](https://github.com/yannicschuller/flowplan/commit/3b74823d3c1ced61b67bc25e76091e3c3dad2bfb))
+- Settings: the instance's general section is called Allgemein / General (#532) ([f8c0c87](https://github.com/yannicschuller/flowplan/commit/f8c0c8790c41912fbdb7e93b289e904255363468))
+- Gallery: a scene for editing a record property (#519) ([fd863be](https://github.com/yannicschuller/flowplan/commit/fd863be38463644a6d45f737992d5baef27f302f))
+- Docs: settings architecture for the one settings screen (#532) ([16bf032](https://github.com/yannicschuller/flowplan/commit/16bf032b01e03100841fdb45ab190512d75e69c9))
+- Settings start page: monitoring tile counts like the live strip (#532) ([fa1f59e](https://github.com/yannicschuller/flowplan/commit/fa1f59e8ecdcc2bd7b95687e0e87874f6b1c70dc))
+- Browser specs, gallery and quality check for the one settings screen (#532) ([dfcfe60](https://github.com/yannicschuller/flowplan/commit/dfcfe60f2a4e08b049217bbd6a2ade610c76779e))
+- Texts: "Einstellungen → Instanz → …" instead of "Administration → …" (#532) ([b7f9112](https://github.com/yannicschuller/flowplan/commit/b7f91125677dd33f05467723feee72fd56554eed))
+- Settings: one screen with one sidebar and a graphical start page (#532) ([3caee07](https://github.com/yannicschuller/flowplan/commit/3caee070ffc60a9956efd0e8ba2381462de8856b))
+- Settings addresses for the instance: #settings/instance/<section> (#532) ([6f09ed2](https://github.com/yannicschuller/flowplan/commit/6f09ed264ac52180db47c22295554070540bdcdd))
+- Limits file: accept the plan key "creem" from flowplan-billing ([f9d0df8](https://github.com/yannicschuller/flowplan/commit/f9d0df8d48503e80ef84432215d0a5c698aa161b))
+- Published pages: title, excerpt and cover in link previews (#531) ([8a064d2](https://github.com/yannicschuller/flowplan/commit/8a064d2df2e2962a6bbab0dfcc8c8b58252bc940))
+- Help docs and release notes: #530 ([99a1ae3](https://github.com/yannicschuller/flowplan/commit/99a1ae3dbda5b4ee07b8477ea3d69dfe5de7a188))
+- Link dialog: edit the link's text together with its address (#530) ([3c15a77](https://github.com/yannicschuller/flowplan/commit/3c15a776baf164266c0081208e81146eb31507ca))
+- Spec: number unit in the compact record view (#519, #522); release notes #529 ([a817d22](https://github.com/yannicschuller/flowplan/commit/a817d2292c2363af5b22bede475a9cd18e2c17b7))
+- Record view: titles of every type can be typed – dates, numbers and more (#529) ([8548d90](https://github.com/yannicschuller/flowplan/commit/8548d90b0c381cfe8b66e31fb4c609b3bb79e704))
+- Help docs and release notes: #519, #521 ([2415a0f](https://github.com/yannicschuller/flowplan/commit/2415a0f5818e7300946af0b4874aa5be5135118b))
+- Merge fix: number formatting in the record view uses the field's unit (#519, #522) ([bb68d7c](https://github.com/yannicschuller/flowplan/commit/bb68d7ceccf03aa918288773dc01a8859a043fa8))
+- Record view: recurrence and repeating task only where they apply (#521) ([2e8f495](https://github.com/yannicschuller/flowplan/commit/2e8f495d2077a52fc6410b21599df8ffa7c9b012))
+- Compact record properties: values as text and chips, editor on click (#519) ([a9d3927](https://github.com/yannicschuller/flowplan/commit/a9d3927f949b4f6691af06c541c48c9983d774cb))
+- Issue skill: replies in the first person singular, not "we" ([942ab5c](https://github.com/yannicschuller/flowplan/commit/942ab5cb8d9da2e758725400f1582fef23f13288))
+- Help docs and release notes: #526, #527 ([e42944c](https://github.com/yannicschuller/flowplan/commit/e42944c8ac98898bae78b1866039b3eed51f45f9))
+- Save status: only the cloud while typing, words when attention is needed (#527) ([107d165](https://github.com/yannicschuller/flowplan/commit/107d1652c2abb704d92c3f2b4ec7f947a424dba6))
+- Shared and published pages follow the publisher's page appearance (#526) ([ee12604](https://github.com/yannicschuller/flowplan/commit/ee12604a50a2e5432d2e5ae7379669dfa38e318f))
+- Shared pages: what the link allows in a full sentence, and not in printouts (#525) ([0590a37](https://github.com/yannicschuller/flowplan/commit/0590a37940e5631166fdd2db845b7529005519e1))
+- Help docs: publishing on its own page (#524) ([dc2fc66](https://github.com/yannicschuller/flowplan/commit/dc2fc660e5cb2bcc410c716b6cac4999b1e6a711))
+- Share dialog: publishing works in reading mode, a disabled switch says why (#524) ([514bcb1](https://github.com/yannicschuller/flowplan/commit/514bcb1825cb790a38b1a62c71f674d65f0d3db8))
+- Release notes: date columns (#523) ([89509f9](https://github.com/yannicschuller/flowplan/commit/89509f9f36f10bee237a301c33cdd9235fbd5890))
+- Table: date columns can be narrowed; default width fits the date format (#523) ([c6ea57c](https://github.com/yannicschuller/flowplan/commit/c6ea57c4576c3cef98d9c741a0d5d347a1183880))
+- Help docs and release notes: number units (#522) ([b611969](https://github.com/yannicschuller/flowplan/commit/b611969b026675184aba7036b7275c1f26b6c4a0))
+- Number properties: own unit, e.g. kg or m (#522) ([475d1e6](https://github.com/yannicschuller/flowplan/commit/475d1e67ef57463dea4d3829406d8baa80038921))
+- Help docs and release notes: database pickers by space (#520), saving after a pause (#515) ([9529d74](https://github.com/yannicschuller/flowplan/commit/9529d742a58355c9d4ca6c4ec874780008102546))
+- Editor alone: save after a 2 s pause in typing, at the latest every 10 s (#515) ([02bea33](https://github.com/yannicschuller/flowplan/commit/02bea3379ddf56c65f4d170823d1d1f0b8960ad1))
+- Database pickers: grouped by space, duplicates with their location (#520) ([d20f3fb](https://github.com/yannicschuller/flowplan/commit/d20f3fb33fc5ef1f46c03446783925b8b7bd8dd4))
+- "Neu in Flowplan": notes no wider than the sheet on iOS ([3917ebb](https://github.com/yannicschuller/flowplan/commit/3917ebb6776276425e13635326cf002c7c44b3a5))
+- S3: requests carry their body's length; backup errors name their cause (#518) ([105e4a2](https://github.com/yannicschuller/flowplan/commit/105e4a25884a59b33fdc93c1c9824dcce12af84c))
+
+</details>
+
+## v0.11.5 – 2026-11-24
+
+### Security
+
+- Security update for workflows and database rules: dry runs also respect private records, protected properties, journal PINs and encrypted spaces, runs stay with their person, and tokens without the AI permission start no AI steps. Updating is recommended ([#471](https://github.com/yannicschuller/flowplan/issues/471), [#482](https://github.com/yannicschuller/flowplan/issues/482), [#489](https://github.com/yannicschuller/flowplan/issues/489), [#502](https://github.com/yannicschuller/flowplan/issues/502), [#503](https://github.com/yannicschuller/flowplan/issues/503), [#509](https://github.com/yannicschuller/flowplan/issues/509)).
+- Detached and next occurrences of a series keep their access and grants; the timeline, calendar, reminders and two-way relations respect protected properties and records ([#486](https://github.com/yannicschuller/flowplan/issues/486), [#487](https://github.com/yannicschuller/flowplan/issues/487), [#488](https://github.com/yannicschuller/flowplan/issues/488), [#490](https://github.com/yannicschuller/flowplan/issues/490), [#496](https://github.com/yannicschuller/flowplan/issues/496)).
+- Flashcard exports, home statistics, AI properties, AI plans and emergency access no longer show anything from records, properties or databases the person may not see ([#472](https://github.com/yannicschuller/flowplan/issues/472), [#479](https://github.com/yannicschuller/flowplan/issues/479), [#483](https://github.com/yannicschuller/flowplan/issues/483), [#491](https://github.com/yannicschuller/flowplan/issues/491), [#497](https://github.com/yannicschuller/flowplan/issues/497), [#498](https://github.com/yannicschuller/flowplan/issues/498), [#499](https://github.com/yannicschuller/flowplan/issues/499)).
+- The web clipper and “changed since your visit” respect protected properties, locked bookmark databases and private records ([#506](https://github.com/yannicschuller/flowplan/issues/506), [#507](https://github.com/yannicschuller/flowplan/issues/507), [#508](https://github.com/yannicschuller/flowplan/issues/508)).
+- Workspace owners still manage other members' private spaces but can no longer open them to the team or give themselves rights on them; share-link comments and meeting recordings of private records stay where they belong, and whiteboard drawings take only numbers as device sizes ([#473](https://github.com/yannicschuller/flowplan/issues/473), [#476](https://github.com/yannicschuller/flowplan/issues/476), [#480](https://github.com/yannicschuller/flowplan/issues/480), [#477](https://github.com/yannicschuller/flowplan/issues/477)).
+- Sign-in and access: moving an instance needs a fresh sign-in, the LDAP contacts directory is open only to people the organisation invited, blocked addresses also apply to requests with a body, and every sign-out removes the offline copy ([#474](https://github.com/yannicschuller/flowplan/issues/474), [#475](https://github.com/yannicschuller/flowplan/issues/475), [#481](https://github.com/yannicschuller/flowplan/issues/481), [#484](https://github.com/yannicschuller/flowplan/issues/484), [#501](https://github.com/yannicschuller/flowplan/issues/501), [#505](https://github.com/yannicschuller/flowplan/issues/505)).
+- Stability: Office, spreadsheet and Anki files are read in linear time, requests stop at their size limit, and at most two exports or imports per account and three open recordings per person run at the same time ([#470](https://github.com/yannicschuller/flowplan/issues/470), [#478](https://github.com/yannicschuller/flowplan/issues/478), [#485](https://github.com/yannicschuller/flowplan/issues/485), [#492](https://github.com/yannicschuller/flowplan/issues/492), [#493](https://github.com/yannicschuller/flowplan/issues/493), [#494](https://github.com/yannicschuller/flowplan/issues/494), [#495](https://github.com/yannicschuller/flowplan/issues/495), [#504](https://github.com/yannicschuller/flowplan/issues/504)).
+- Quick capture from the phone, widgets and the desktop no longer writes into features switched off in the administration ([#500](https://github.com/yannicschuller/flowplan/issues/500)).
+
+### New
+
+- Journal: open tasks can be copied to the new day instead of moved – they stay on the day before, marked as carried over ([#469](https://github.com/yannicschuller/flowplan/issues/469)).
+- Sync calendars with CalDAV servers, series as single occurrences ([#460](https://github.com/yannicschuller/flowplan/issues/460)).
+- Ask AI: instructions become a checked plan, and plans keep reading until the quota is used up ([#462](https://github.com/yannicschuller/flowplan/issues/462)).
+- Templates: edit the content of saved page templates ([#461](https://github.com/yannicschuller/flowplan/issues/461)).
+
+### Improved
+
+- My tasks: a switch for unassigned tasks from your own pages, also without a date ([#511](https://github.com/yannicschuller/flowplan/issues/511)).
+- Appearance: your own font for menus, text and pages – only for you, on all devices ([#512](https://github.com/yannicschuller/flowplan/issues/512)).
+- Page links stay in one piece, and pinned tabs keep their page ([#466](https://github.com/yannicschuller/flowplan/issues/466)).
+- Move list items across the edge of a list with Ctrl/Cmd+Shift+Up/Down; text on a task lifts it cleanly out of its list ([#464](https://github.com/yannicschuller/flowplan/issues/464), [#467](https://github.com/yannicschuller/flowplan/issues/467), [#468](https://github.com/yannicschuller/flowplan/issues/468)).
+- Formatting toolbar with an inline code button ([#465](https://github.com/yannicschuller/flowplan/issues/465)).
+- My tasks: choose where “Add a task” goes, and show done tasks without strikethrough.
+- Monitoring: errors from external services (AI provider, link previews, image search …) are listed separately and no longer count as server errors ([#514](https://github.com/yannicschuller/flowplan/issues/514)).
+- Less background traffic: one activity signal per browser instead of per tab, maintenance and move notices arrive over the live connection, and writing alone in a document saves at most once a second ([#515](https://github.com/yannicschuller/flowplan/issues/515)).
+- The recommendation “AI answers slowly” counts only enough comparable requests and measures times between 10 and 30 s more precisely ([#516](https://github.com/yannicschuller/flowplan/issues/516)).
+
+### Bug fixes
+
+- The sidebar can be hidden at every window width, also in half-screen windows with Windows display scaling ([#510](https://github.com/yannicschuller/flowplan/issues/510)).
+- The title property can no longer become an ID or another computed property; formula and rollup titles stay possible ([#463](https://github.com/yannicschuller/flowplan/issues/463)).
+- Journal: “Today” no longer says “offline” while the connection works ([#456](https://github.com/yannicschuller/flowplan/issues/456)).
+- Russian: the last English texts translated.
+- A signed-out tab no longer keeps asking the server – this wrongly triggered the “probing addresses and IDs” alert ([#513](https://github.com/yannicschuller/flowplan/issues/513)).
+- An unchanged document shows “Saved” instead of “Syncing …” for ever.
+- The own page “Tasks” is no longer created in a private space shown as a library, where it opened as a book.
+
+<details>
+<summary>All commits</summary>
+
+- Editor: a tick or other non-typing change sends the typed text first (#515) ([8430afa](https://github.com/yannicschuller/flowplan/commit/8430afa46060c38ddffa26c038a91dc30fdd8a04))
+- Fewer saves when alone in a document (#515); own Tasks page never in a library shelf ([2b1c736](https://github.com/yannicschuller/flowplan/commit/2b1c736cf4f692d39d1947f11c4dc2003e9195d2))
+- Help docs and release notes 0.11.5: #513–#516 ([535f9eb](https://github.com/yannicschuller/flowplan/commit/535f9eb9a4c55ce6c045195ab795a37e80bd6957))
+- Spec: image-resize draws its picture on about:blank ([f9fd2fd](https://github.com/yannicschuller/flowplan/commit/f9fd2fd17e5162d95193858886bcc6c571a5a8f5))
+- Specs' servers keep idle connections for 65 s ([b89616c](https://github.com/yannicschuller/flowplan/commit/b89616c0fa711167122193571754c45198c46fa9))
+- Editor: an unchanged document says "Gespeichert" after the first check ([6925608](https://github.com/yannicschuller/flowplan/commit/6925608e4cdac104647451773242c6cecb253f8d))
+- Dialogs: a notice scrolled into view stays below the sticky heading ([a88111a](https://github.com/yannicschuller/flowplan/commit/a88111ad0aac776b83727bc202f7d8d2db3ceb0d))
+- Monitoring: upstream failures counted apart from server errors (#514) ([940b1b7](https://github.com/yannicschuller/flowplan/commit/940b1b7acde4a62db564512cb08780ebc335d9fe))
+- Less background traffic: one activity ping per browser, notices over the live stream (#515) ([0fcc9a2](https://github.com/yannicschuller/flowplan/commit/0fcc9a212ee762857dce9d326477dc5b16e961d6))
+- Metrics: latency buckets of 15 s and 20 s (#516) ([3b83f01](https://github.com/yannicschuller/flowplan/commit/3b83f017df69652ee2adcc9d8b5dfb8d805399d5))
+- Recommendations: AI latency only on enough comparable requests (#516) ([36625f1](https://github.com/yannicschuller/flowplan/commit/36625f1f300bc57809ebecc731bedc234f78c419))
+- Activity ping: stop after a 401, none while signed out (#513) ([a989c9f](https://github.com/yannicschuller/flowplan/commit/a989c9f2f23ffb5ffb39d82b66b85227693717ce))
+- Live stream: back off after failures, none while signed out (#513) ([11f0820](https://github.com/yannicschuller/flowplan/commit/11f0820aac34a6982fc152d4604189f523a0fb77))
+- Help docs and release notes: personal font choice (#512) ([8898355](https://github.com/yannicschuller/flowplan/commit/8898355de60463d09eba0483beb787822a99f2df))
+- Appearance: personal font choice (#512) ([a3da55c](https://github.com/yannicschuller/flowplan/commit/a3da55cb81da9d5a97b79ffceb1bef8d710fa9c2))
+- Specs: load hash addresses afresh instead of changing only the hash ([f72e8a6](https://github.com/yannicschuller/flowplan/commit/f72e8a61aa775d0f560a8a293e56546c22ffc3aa))
+- Spec: a formula or rollup title stays possible (#463) ([50b76c5](https://github.com/yannicschuller/flowplan/commit/50b76c563261bae5af5db769189084d6e1ab766c))
+- A page opened offline without a kept copy loads once the connection is back (#456) ([aac1776](https://github.com/yannicschuller/flowplan/commit/aac1776a7ee2fbd02866b622f8be488fb5a9aeeb))
+- Phones: the navigation fold caret is a 44 × 44 px touch target (#452) ([aab8fca](https://github.com/yannicschuller/flowplan/commit/aab8fca3e346256df27d0447c567b6a42accb80e))
+- LDAP directory access: dialect-neutral admin id list (Postgres) (#474) ([c425b00](https://github.com/yannicschuller/flowplan/commit/c425b004bd36b1365624a9ea9851528bbf5fb5af))
+- Release notes 0.11.5: #469, #510, #511, Russian ([195f20d](https://github.com/yannicschuller/flowplan/commit/195f20df82a7d661cfdc509d295bde4a1768a24e))
+- Help docs: journal open tasks option (#469), unassigned tasks switch (#511), Russian ([2e1fe7e](https://github.com/yannicschuller/flowplan/commit/2e1fe7e80f55e944303d74cbb87f12c97a33efe5))
+- Sidebar can be hidden at every window width (#510) ([00fa93e](https://github.com/yannicschuller/flowplan/commit/00fa93ea716b364b9fd2a3c3127bab71741e7398))
+- Journal: copy open tasks to the new day instead of moving them (#469) ([b14b26a](https://github.com/yannicschuller/flowplan/commit/b14b26a75c643a4d0c41311e45ef6ee0143f493c))
+- My tasks: switch for unassigned tasks from my pages (#511) ([b9f365d](https://github.com/yannicschuller/flowplan/commit/b9f365d872542d09cdc91371b005676e8240db1e))
+- Language skill: list Russian (web app only) ([3daa672](https://github.com/yannicschuller/flowplan/commit/3daa672859a75ce737d3c7d6cbc1ee4dce1adebe))
+- Russian: translate the remaining English texts ([b7035a6](https://github.com/yannicschuller/flowplan/commit/b7035a6377cc7dcb5d59306231f8849562b2b6f0))
+- Help docs for 0.11.5: behaviour after the security fixes ([df8eff8](https://github.com/yannicschuller/flowplan/commit/df8eff817e80fe244bbcca68143cb066682d9740))
+- French: formal vous and typographic apostrophes in the new private-space messages (#473) ([ea47807](https://github.com/yannicschuller/flowplan/commit/ea47807fd9bbf1b8e434463521f581d2fca53506))
+- Release notes for 0.11.5 (security fixes #470–#509 and the changes since 0.11.4) ([5ddd6de](https://github.com/yannicschuller/flowplan/commit/5ddd6de5bd17e64b512d7b6230516bad6fba4105))
+- Security: since-visit row count skips hidden records (#508) ([b7b725d](https://github.com/yannicschuller/flowplan/commit/b7b725dfbf13e98e40ca28a9ecbf29a9979a20e2))
+- Security: apply the address block to API requests with a body (#484) ([d240e74](https://github.com/yannicschuller/flowplan/commit/d240e74f61c220e91f04a5319b62a4ce27004445))
+- Security: same record, field, PIN and E2EE checks in every workflow run mode (#502, #503, #509) ([e79218b](https://github.com/yannicschuller/flowplan/commit/e79218b68fb90c62767ed40b9914c89f25142c75))
+- Security: read request bodies with a limit, also chunked ones (#485) ([4264162](https://github.com/yannicschuller/flowplan/commit/4264162302d4fd795c59f8843da69bdd63f858e5))
+- Security: bind workflow runs to their runner and token AI rights (#471, #482) ([cc6d358](https://github.com/yannicschuller/flowplan/commit/cc6d358f4727d5a5424c510def936330c56097d5))
+- Security: cap worker-pool jobs per account, drop aborted waiting jobs (#504) ([25eda61](https://github.com/yannicschuller/flowplan/commit/25eda615ab694ee39e11f5e3b4f0c587b998fd06))
+- Security: owners manage private spaces without opening them (#473) ([ac75157](https://github.com/yannicschuller/flowplan/commit/ac7515763c25ed1d46acbc16939152caa10b6157))
+- Security: linear-time Anki protobuf decoding (#478) ([f831bc6](https://github.com/yannicschuller/flowplan/commit/f831bc6a3cd021bd58229ac2ec054903c4e404bc))
+- Security: linear-time Office and spreadsheet XML parsing (#470) ([ea1dfcf](https://github.com/yannicschuller/flowplan/commit/ea1dfcffeeb5997fa89279eeaa784de388ff958f))
+- Security: per-person staging bounds for recordings and transcription (#493, #494, #495) ([36225ff](https://github.com/yannicschuller/flowplan/commit/36225ff72d2fdb8b920bdd2f0c6204ba7b8d057d))
+- Security: date reminders respect field read rules and stay cheap (#490, #492) ([e8c1523](https://github.com/yannicschuller/flowplan/commit/e8c1523564537c444772b8d55f0a3880ed2378c4))
+- Security: clear this device's account data on every sign-out (#501, #505) ([139956d](https://github.com/yannicschuller/flowplan/commit/139956d361d440e5f0ee7033a699f5005b5ebf0d))
+- Security: no guest comments through page publications (#480) ([c5f944b](https://github.com/yannicschuller/flowplan/commit/c5f944b237d690ceddb7cc9fb2aa8a0bc082e882))
+- Security: only numbers for device w/h in whiteboard drawings (#477) ([e3224dc](https://github.com/yannicschuller/flowplan/commit/e3224dca5305c53954a0a9803a05e023a6ed91ee))
+- Security: hide kept meeting audio of private records (#476) ([cd0c15f](https://github.com/yannicschuller/flowplan/commit/cd0c15f9281ce06469ba63fa8d34f065cd5a8954))
+- Security: two-way relation sync respects the other side's write rules (#496) ([9312de6](https://github.com/yannicschuller/flowplan/commit/9312de61aed36e7aea897a36fa80edf8568ecdc4))
+- Security: emergency and AI exports render no values from other databases (#483) ([54efb43](https://github.com/yannicschuller/flowplan/commit/54efb437d32d99a93e2b349395748b14884e0693))
+- Security: anchor LDAP directory access to the organisation, re-check it in the background sync (#474, #481) ([a1217fb](https://github.com/yannicschuller/flowplan/commit/a1217fb8fe4aab61126000d2708e62328a1c224e))
+- Security: stats widget counts only visible done records (#499) ([d050349](https://github.com/yannicschuller/flowplan/commit/d0503499c6ad729ea04022fe63ebaa330b841fe5))
+- Security: respect record and property access in flashcard exports and optimiser counts (#491, #497, #498) ([2ed3fd0](https://github.com/yannicschuller/flowplan/commit/2ed3fd034714f640378690adccb2d3eb4e343d7b))
+- Security: rule tasks only carry what the rule's creator may read (#489) ([77c260e](https://github.com/yannicschuller/flowplan/commit/77c260e493acb92491c1d47abd15e6e0ab0a3757))
+- Security: clipper field write rules and bookmark database locks (#506, #507) ([9b2b321](https://github.com/yannicschuller/flowplan/commit/9b2b321ba2edb9bb9aa3dcf11c70a482e85a6ca0))
+- Security: AI plan read tools name a parent page only when it is readable (#479) ([a3db6d8](https://github.com/yannicschuller/flowplan/commit/a3db6d8b7aa0284abbd8473618cb10d661fa132c))
+- Security: scheduling commands respect property write rules (#488) ([1f9c767](https://github.com/yannicschuller/flowplan/commit/1f9c7673c5f97365c6b55b5a4a5d1da451218839))
+- Security: AI compute and auto values only use related titles every reader sees (#472) ([555fc6d](https://github.com/yannicschuller/flowplan/commit/555fc6d4468567964d84277c9bc52fe55b2c4137))
+- Security: refuse capture into pages of a switched-off feature (#500) ([d8235d9](https://github.com/yannicschuller/flowplan/commit/d8235d9f94a8a06c74451c24d3a7e8154ff833e7))
+- Security: derived records keep creator, access and grants (#486, #487) ([6fbd862](https://github.com/yannicschuller/flowplan/commit/6fbd8626d53f12a10b9a4e60fc04cc0a367ee095))
+- Security: judge the instance-move step-up by the sign-in time (#475) ([7add12b](https://github.com/yannicschuller/flowplan/commit/7add12bf48586283cd38a0d95f7c47b4c73e76c6))
+- Visual baselines from ubuntu-latest ([144746c](https://github.com/yannicschuller/flowplan/commit/144746ce0d59199117eae321107aee12d2eaa63f))
+- Help docs for 0.11.5 (#456–#468) ([489321f](https://github.com/yannicschuller/flowplan/commit/489321fe4ca77f18f67e893737cf42d244dcce37))
+- Fixes from the full test run: formula and rollup titles stay possible (#463), CalDAV form posts, French apostrophes, SDKs regenerated ([edd2d62](https://github.com/yannicschuller/flowplan/commit/edd2d62c689048595301af44381572d2b7be7c3d))
+- Page links as unbreakable chips; pinned tabs keep their page (#466) ([16f0937](https://github.com/yannicschuller/flowplan/commit/16f0937b21ed38b138853385c6c982465dc63c3f))
+- CalDAV calendar sync: series as occurrences, allowed hosts (#460) ([f5322b9](https://github.com/yannicschuller/flowplan/commit/f5322b9621b1d130daf9e6bf7c1ad5be200ff88e))
+- Text on a task or list item lifts it cleanly out of its list (#464) ([3f11136](https://github.com/yannicschuller/flowplan/commit/3f11136cbb95a3a7bf6101a7b17da12d36f1e9be))
+- Move list items across list edges with Ctrl/Cmd+Shift+Up/Down (#467, #468) ([576cee1](https://github.com/yannicschuller/flowplan/commit/576cee10030fe2332bc67be2b4533c136f8bdd12))
+- Ask AI plans: keep reading until the quota is used up (#462) ([4d3fc4d](https://github.com/yannicschuller/flowplan/commit/4d3fc4da249472091be443b08d18d351176d98ad))
+- CalDAV calendar sync spec: open the settings directly (#460) ([90449ea](https://github.com/yannicschuller/flowplan/commit/90449ea2a82188ff279d1150f0eb72cf1849da70))
+- Formatting toolbar: inline code button (#465) ([bd22c06](https://github.com/yannicschuller/flowplan/commit/bd22c06c463a454ad34a374f0e685a4f8f382303))
+- Templates: edit the content of saved page templates (#461) ([3ae4048](https://github.com/yannicschuller/flowplan/commit/3ae40482397d1c092e8d61605464304e35b51d24))
+- The title property cannot become an ID or another computed property (#463) ([792e293](https://github.com/yannicschuller/flowplan/commit/792e2933221cf89f318f3936a1f670195c27bf0b))
+- My tasks: choose where "Add a task" goes; option to show done tasks without strikethrough ([eb36157](https://github.com/yannicschuller/flowplan/commit/eb361579e8ec01dddaac19cc2ddb52a4183aa763))
+- Ask AI: instructions become a checked plan (#462) ([a1e9805](https://github.com/yannicschuller/flowplan/commit/a1e9805bbee1ba53280fc2af6513bb53b1884930))
+- Calendar sync with CalDAV servers (#460) ([dadaace](https://github.com/yannicschuller/flowplan/commit/dadaaceb083909a178e22959b195271c25144623))
+- Help docs: ways to run Flowplan (#459) ([2580bed](https://github.com/yannicschuller/flowplan/commit/2580bed9932cd0becdab266d69b68293a4fa5042))
+- Journal: "Heute" no longer says "offline" while the connection works (#456) ([7bec5e3](https://github.com/yannicschuller/flowplan/commit/7bec5e351e61e7c4df95da29056b3d4d1750ce2a))
+- Docker image: no second build from the release tag ([32272fc](https://github.com/yannicschuller/flowplan/commit/32272fcb454be930715a1aa0915cb1a89cf93ddb))
+
+</details>
+
+## v0.11.4 – 2026-11-23
+
+### New
+
+- Comments: text comments open right beside their passage (a bottom sheet on phones), with a colour per thread, the number of posts at the highlight and a preview on hover; you can reply right in the comment panel ([#450](https://github.com/yannicschuller/flowplan/issues/450)).
+- Comments with attachments (up to 10 files and images), @-mentions of pages and records and link previews; page and record comments are formatted and can be edited and deleted ([#450](https://github.com/yannicschuller/flowplan/issues/450)).
+- draw.io ships with Flowplan: the editor runs from your own instance instead of diagrams.net and, with offline use, works without a connection too ([#454](https://github.com/yannicschuller/flowplan/issues/454)).
+- Whiteboard: collapsible frames, highlighter and pen opacity, a colour wheel everywhere, row and column colours for tables, links and previews in tables, link cards for any web page ([#455](https://github.com/yannicschuller/flowplan/issues/455)).
+- Whiteboard: sharp PDFs with annotations, page choice when adding a PDF, and board comments with formatting, attachments, colour and preview ([#455](https://github.com/yannicschuller/flowplan/issues/455)).
+- QR codes for every page and record, plus QR label sheets for databases ([#448](https://github.com/yannicschuller/flowplan/issues/448)).
+- Administration: export and import all instance settings as one file ([#447](https://github.com/yannicschuller/flowplan/issues/447)).
+- Administration: add people to directory groups (SCIM, LDAP, SSO) and remove them by hand ([#451](https://github.com/yannicschuller/flowplan/issues/451)).
+
+### Improved
+
+- Sidebar: the navigation at the top (Search, Home, Inbox …) folds into one row of icons ([#452](https://github.com/yannicschuller/flowplan/issues/452)).
+- Record layout: sub-pages go above or below the document ([#449](https://github.com/yannicschuller/flowplan/issues/449)).
+- The English interface shows no German leftovers any more, error messages included ([#453](https://github.com/yannicschuller/flowplan/issues/453)).
+
+### Bug fixes
+
+- Whiteboard: exporting as PNG works again and includes pictures ([#455](https://github.com/yannicschuller/flowplan/issues/455)).
+- Bold parts of a paragraph stay bold after saving.
+- Inserting, changing or removing a footnote is its own undo step.
+- A calculation hint closed with Esc stays away; keys typed right after Esc and Enter in block selection go into the text.
+- iPhone: emoji icons in the sidebar are no longer cut off.
+
+<details>
+<summary>All commits</summary>
+
+- Release notes 0.11.4: split the whiteboard line (300 characters at most) ([517c42b](https://github.com/yannicschuller/flowplan/commit/517c42bc9448968d59ca3f1adb83456538c08714))
+- Release notes 0.11.4 ([b394ccd](https://github.com/yannicschuller/flowplan/commit/b394ccd4cf91d6ab5472c1a82638e466b29c58f1))
+- Help docs: whiteboard follow-ups (#455) ([19bc9fb](https://github.com/yannicschuller/flowplan/commit/19bc9fb3ac1b35b5b1fed6e68b03229310794cdc))
+- Whiteboard follow-ups to #455: link pictures as board files, collapsed frames, editing board comments ([71c2f42](https://github.com/yannicschuller/flowplan/commit/71c2f420de9d8f01bb390c47eef3241d14516a33))
+- Help docs: whiteboard improvements (#455) ([8c64e7a](https://github.com/yannicschuller/flowplan/commit/8c64e7a0a35335279c0014d4cd544197caf54c89))
+- i18n: French vous form and par ex. in the PDF page picker (#455) ([ffd2f12](https://github.com/yannicschuller/flowplan/commit/ffd2f12b48f2b5fe37b950565fa7edd21551f0fb))
+- Whiteboard: table colours, links in cells, link cards, PNG export fix (#455) ([16f0f1a](https://github.com/yannicschuller/flowplan/commit/16f0f1acabb8a7f001e3064f70d5973247b83944))
+- Whiteboard: sharp PDFs with annotations, page choice on import, rich comment pins (#455) ([38c5b19](https://github.com/yannicschuller/flowplan/commit/38c5b1977b87462966546aeda1cf8351bb2e0ffa))
+- Whiteboard: highlighter and pen opacity, colour wheel, collapsible frames (#455) ([3a7ecc4](https://github.com/yannicschuller/flowplan/commit/3a7ecc4e9e73b2194330c0aee8cf66e6700848c5))
+- Help docs: shipped draw.io (#454) ([00f5106](https://github.com/yannicschuller/flowplan/commit/00f510616926fab0e06d4ddf7ce7766c22180a7c))
+- Ship draw.io with Flowplan, offline like in VS Code (#454) ([3eabec7](https://github.com/yannicschuller/flowplan/commit/3eabec74c2679b9b9b17104b61d0b8ab3b43f2a2))
+- Gallery: list the page comment's delete dialog as uncovered (#450) ([e9a6aca](https://github.com/yannicschuller/flowplan/commit/e9a6acac00f126bbb27c6ab6f3a85e85e0d07ebc))
+- Help docs: edit and delete page comments (#450) ([e5c61ee](https://github.com/yannicschuller/flowplan/commit/e5c61eec6d62ae7a61214bfa24d40d210dd36216))
+- Page and record comments: edit and delete (#450) ([8fdc508](https://github.com/yannicschuller/flowplan/commit/8fdc508b537a497bf9db7fd293352107b686db64))
+- Help docs for #450, #451 ([8382be7](https://github.com/yannicschuller/flowplan/commit/8382be762a7967f74216d4dd5d7cf3b922ff2ffa))
+- Gallery: list the comment popover and the moved image viewer as uncovered (#450) ([f51aa5e](https://github.com/yannicschuller/flowplan/commit/f51aa5e2c11ae3a0a6d9911066729b08e3747bb4))
+- i18n: English for the comment attachment limit (#450) ([37082a0](https://github.com/yannicschuller/flowplan/commit/37082a0eff76f41489d72511e62ffa1157a26da6))
+- Text comments beside their passage everywhere, colours, counts, replies in the side panel, hover preview (#450) ([e2300ef](https://github.com/yannicschuller/flowplan/commit/e2300ef78f5d8656e4f29a6b5c0e952414b7efca))
+- Comments: the comment field opens the editor when used (#450) ([c957431](https://github.com/yannicschuller/flowplan/commit/c9574315bc9c03c4fbf68272efebcd24267ac0b2))
+- i18n: no German left in the English interface (#453) ([d908b74](https://github.com/yannicschuller/flowplan/commit/d908b7400a6b9ba729ba6fe34164520788a31c20))
+- Text comments: a highlight colour per thread (#450) ([0664f1f](https://github.com/yannicschuller/flowplan/commit/0664f1f5a5923aaabe71c050d1dca0c6a9eb43b2))
+- Administration: add people to directory groups and remove them by hand (#451) ([fb16a82](https://github.com/yannicschuller/flowplan/commit/fb16a82d256fb489e447ded129099bcd60a128e4))
+- Comments: attachments, page mentions and link previews (#450) ([98264fd](https://github.com/yannicschuller/flowplan/commit/98264fdc3f96aae00ae7cdd5edcdfa390944e59e))
+- Help docs: fold the sidebar navigation (#452) ([9943d4d](https://github.com/yannicschuller/flowplan/commit/9943d4de0554ed99b41834d92a2487ac3059447f))
+- Sidebar: the navigation at the top folds into a row of icons (#452) ([531ba74](https://github.com/yannicschuller/flowplan/commit/531ba743c5b650da6be839a70051bdf634499842))
+- Help docs: sub-pages above or below a record's document (#449) ([7086430](https://github.com/yannicschuller/flowplan/commit/7086430282a7a51417d293f4107077cc4d25e476))
+- Record layout: sub-pages above or below the document (#449) ([dd714c1](https://github.com/yannicschuller/flowplan/commit/dd714c1d839f80a94106e725da507f1fcf3cab7a))
+- Sidebar: emoji icons keep their sides on the iPhone ([29de924](https://github.com/yannicschuller/flowplan/commit/29de92458964dea3ea1067f1925e71b87750eeb2))
+- Help docs: QR codes and label sheets (#448) ([ccaf823](https://github.com/yannicschuller/flowplan/commit/ccaf8231b8cbf9d08b67b928710fa04a72bfd7b4))
+- QR codes for every page and record, QR label sheets for databases (#448) ([d0690e6](https://github.com/yannicschuller/flowplan/commit/d0690e6559e69dfc6cbb3dd283cf710b83631575))
+- Help docs: export and import the instance settings (#447) ([4374cee](https://github.com/yannicschuller/flowplan/commit/4374cee81f8f7ae04b6af561656a3dba581ab794))
+- Administration: export and import all instance settings as one file (#447) ([8c37456](https://github.com/yannicschuller/flowplan/commit/8c3745678d9ea0e7dafa9f386685cdb6d85751b8))
+- Test: table-mobile-scroll swipes across the screen ([b0d606e](https://github.com/yannicschuller/flowplan/commit/b0d606eef23a509e4e052e41ef83729ba3b18be8))
+- Block ids keep the stored marks: "**fetter** Absatz" stays half bold ([42f5f29](https://github.com/yannicschuller/flowplan/commit/42f5f29fc67021d1d6cb85fe0d034e5c2a500d89))
+- Footnotes: inserting, changing or removing one is its own undo step ([5cf91c2](https://github.com/yannicschuller/flowplan/commit/5cf91c28776da1a507c77e3e26a8e6e4f9773e4f))
+- Test: math-calc measures the new line once it stands ([20a9223](https://github.com/yannicschuller/flowplan/commit/20a9223c390d33afe584d7714cd716f74f7fd1dc))
+- Calculation hint: dismissed with Esc, it stays away ([e222881](https://github.com/yannicschuller/flowplan/commit/e2228810c6f0f49056228ed9e3157dc96ce7de5d))
+- Test: slash-menu goes to a new line without a stray Esc ([65d8542](https://github.com/yannicschuller/flowplan/commit/65d85424ca423d6286722f2f049ebc99ef844b08))
+- Block selection: keys typed right after Esc, Enter go into the text ([9b98754](https://github.com/yannicschuller/flowplan/commit/9b987547930574b05e87c3ba97226bf653ed3978))
+- A page link that leads nowhere keeps its empty state over the refresh ([bd57239](https://github.com/yannicschuller/flowplan/commit/bd57239de44a40135b3da78f573e86d7fafe6c5a))
+- Test: required-field waits until the table knows the note is required ([0de20e7](https://github.com/yannicschuller/flowplan/commit/0de20e72d2764fe3700ee4eeeeb6f252fb76da03))
+- Test: content archive restore reads the current import message ([5bd3c39](https://github.com/yannicschuller/flowplan/commit/5bd3c39d2715abddb2eb4cb34c78347b4506874c))
+- Test: ai-quota starts from no usage of the demo account ([385d57f](https://github.com/yannicschuller/flowplan/commit/385d57f1adfe48d9871c78559f87057aebd2189b))
+
+</details>
+
+## v0.11.3 – 2026-11-23
+
+### New
+
+- Required properties in databases: mark a property as required – new records get its default value or the first option, it can't be cleared any more, and a board grouped by it has no empty column ([#443](https://github.com/yannicschuller/flowplan/issues/443)).
+- /page creates a sub-page, inserts a link to it and opens it – in database records too ([#444](https://github.com/yannicschuller/flowplan/issues/444)).
+- Tabs: a new tab with Alt+T (desktop app ⌘T) or "+", pinned tabs, and named, coloured tab groups ([#444](https://github.com/yannicschuller/flowplan/issues/444)).
+- Type formulas as $…$ and $$ right in the text; ⌘/Ctrl+Enter inserts in the formula dialog ([#446](https://github.com/yannicschuller/flowplan/issues/446)).
+- Uploads up to 10 GB: files are streamed to disk instead of read into memory; the limit set in Administration now applies above 12 MB too ([#442](https://github.com/yannicschuller/flowplan/issues/442)).
+- Settings → "Storage & AI": your storage and AI quotas at a glance, with a notice from 80 %.
+- Administration: export and import the limits and AI settings as one file (with a preview); AI quotas in tokens too, and a limit of its own for the model after the quota.
+- Draw your own cover image.
+
+### Improved
+
+- Sankey diagrams are now called that (instead of "flow diagram") – no mix-up with the whiteboard's flowcharts.
+- Formatted footnotes; the page menu in labelled sections; compact pen options on the whiteboard and more polish from the design review.
+- Error messages give the exact reason when the server names one, instead of "changed elsewhere".
+
+### Bug fixes
+
+- Board: cards can be moved into empty swimlane cells; a move after a change made elsewhere is retried once instead of refused ([#445](https://github.com/yannicschuller/flowplan/issues/445)).
+- Whiteboard: tables are readable in dark mode.
+- PostgreSQL: other tabs reliably get changes such as renaming a page.
+
+<details>
+<summary>All commits</summary>
+
+- Release notes for 0.11.3 ([9184d7a](https://github.com/yannicschuller/flowplan/commit/9184d7a32305b6a614a082d2e9ad9e946eb6218e))
+- PostgreSQL: a committed transaction counts as a write again ([74a6322](https://github.com/yannicschuller/flowplan/commit/74a6322b1fe842998995f220737e0b9834a9c005))
+- Help docs: formulas with $ and $$ (#446) ([99d95a9](https://github.com/yannicschuller/flowplan/commit/99d95a9f2709c714528119540b13c505cd4bf355))
+- Shortcut flashcards: the new tab, tab group and formula shortcuts ([16d86a6](https://github.com/yannicschuller/flowplan/commit/16d86a62fa0401db586db8c396ad9c3e326dff10))
+- Quality: JS budgets for 0.11.3 (tab groups, move retry, $ formulas in the shell) ([f96f6b6](https://github.com/yannicschuller/flowplan/commit/f96f6b629c82f2c86815c8b1403ccec33a9426cf))
+- Paste: $…$ becomes a formula only when it looks like LaTeX (#446) ([ba0e243](https://github.com/yannicschuller/flowplan/commit/ba0e243c97546501513689085c196eb155ed014a))
+- Editor: $…$ and $$…$$ become formulas; formula dialog keys (#446) ([7a706c7](https://github.com/yannicschuller/flowplan/commit/7a706c7da69634faa6ee3806b539cffea2ce8ccf))
+- Help docs: /page sub-pages, new tab, pinned tabs and tab groups (#444) ([4a37346](https://github.com/yannicschuller/flowplan/commit/4a37346a4c723bf4f56cfe0d52fb28bdd534ff64))
+- Test: study.params no longer depends on the time of day ([9d1a6bd](https://github.com/yannicschuller/flowplan/commit/9d1a6bdba72e35da41023cda95e366fa4aaeca77))
+- Tab groups (#444) ([0a9b68e](https://github.com/yannicschuller/flowplan/commit/0a9b68e2577af4c58b5cceee1890309bb66f07c6))
+- Help docs: Sankey diagrams ([c60904b](https://github.com/yannicschuller/flowplan/commit/c60904bfefeb41c7f03df79e23065457df017502))
+- "/Seite" sub-pages, a new tab with Alt+T / ⌘T and "+", pinned tabs (#444) ([83c3a8e](https://github.com/yannicschuller/flowplan/commit/83c3a8e19309e0c0d341946d5accc56d264a781f))
+- Test: the record's status is a picker button (board-add-group.spec) ([2d916f1](https://github.com/yannicschuller/flowplan/commit/2d916f14f60c017a63cf1977c2209a60c1e54f4f))
+- Sankey diagrams are called Sankey diagrams, not "flow diagrams" ([7886eca](https://github.com/yannicschuller/flowplan/commit/7886ecad4e674f49e174c7074417180aa41a2a0a))
+- Board: move cards into empty swimlane cells; retry stale moves once (#445) ([7eb595d](https://github.com/yannicschuller/flowplan/commit/7eb595d5c4fcdc1a27d7d7d9d4284c2fe72d89d6))
+- Help docs: required properties (#443) ([0baa871](https://github.com/yannicschuller/flowplan/commit/0baa8717ef2be0ff7d0f9566d3f8fd50596ab770))
+- Required properties ("Pflichtfeld") for databases (#443) ([3d390ed](https://github.com/yannicschuller/flowplan/commit/3d390edb1377d5576b5d878e3aa44524381f0883))
+- CI: limits import transaction test under PostgreSQL, JS budgets for 0.11.3 ([79e6033](https://github.com/yannicschuller/flowplan/commit/79e6033d2276182d01232858c510634472a05123))
+- Visual baselines from ubuntu-latest ([61181ef](https://github.com/yannicschuller/flowplan/commit/61181ef464e73a331d5c82c39f4a9c3a5fdcb878))
+- Help docs for 0.11.3: uploads, AI tokens, limit after the quota ([9723f82](https://github.com/yannicschuller/flowplan/commit/9723f8258561e8b7f9b79f8ead7850e8856c71fa))
+- AI quotas: a limit for "Danach: weiter mit <Modell>" ([6b774c0](https://github.com/yannicschuller/flowplan/commit/6b774c0e42c4425f0f2539147a5b019c15d49c05))
+- Design review: Dialogs – the database kind's label centred on its row ([21d3ff7](https://github.com/yannicschuller/flowplan/commit/21d3ff7ac90b78f2935013504037377aeb3d055c))
+- Whiteboard: table cells follow the board's display colours (readable in dark mode) ([b9837ba](https://github.com/yannicschuller/flowplan/commit/b9837ba02968b7ddc53559795e001960de4cd94a))
+- Design review: Dialogs – the database kind beside its label on phones, Draw next to Upload ([63b93e8](https://github.com/yannicschuller/flowplan/commit/63b93e873580d97486384f6987f1427a05b70272))
+- Limits file: aiTokens sets the AI quota in tokens directly ([6c56b0c](https://github.com/yannicschuller/flowplan/commit/6c56b0c9a108b8aa0da78e886f030ad8c96bc4c2))
+- Uploads up to 10 GB, streamed to disk instead of read into memory ([52f65eb](https://github.com/yannicschuller/flowplan/commit/52f65eb5cbbe055a80e21a1cafe10088e6f5b28a))
+- Unconfirmed deletion: the notice's resend button waits for the app to take over ([b9bc5a3](https://github.com/yannicschuller/flowplan/commit/b9bc5a3c22213de0b2e5e40301248e7b22637dfb))
+- Design review: browser specs for the design batch; gallery reaches the Appearance submenu ([8428bf5](https://github.com/yannicschuller/flowplan/commit/8428bf591506ab1e390cb5209f6cf8883aaa2d4e))
+- Help docs: Storage & AI, limits export/import ([d91910d](https://github.com/yannicschuller/flowplan/commit/d91910d13e781dfc207d03e2d61526c6b8075260))
+- Limits per group: a change right after another no longer undoes it ([03c4df4](https://github.com/yannicschuller/flowplan/commit/03c4df43119ab92fa403b09f8f15c2123e72be21))
+- Limits file spec: Speicher & KI shows the storage as "von 25 GB" ([ed46d71](https://github.com/yannicschuller/flowplan/commit/ed46d716a6da56dad6457361ce86a03621335c1b))
+- Limits: the more-link shows under Speicher & KI, not „Deine Grenzen“ ([c506a9a](https://github.com/yannicschuller/flowplan/commit/c506a9ae929a0c4c156f8286cdb33b8a20ce50f3))
+- Limits file spec: the member's limits under Settings → Speicher & KI ([89ae180](https://github.com/yannicschuller/flowplan/commit/89ae180c8f9e60603fa6c111ec142afe080303c7))
+- Limits: export / import of the limits and AI settings as one file ([411118a](https://github.com/yannicschuller/flowplan/commit/411118a59b23f6cd4395adf6132db92acb30df3e))
+- Design review: translations for the design batch (fr, zh, ru) ([cda6cb6](https://github.com/yannicschuller/flowplan/commit/cda6cb6dc5cabd15bd27f612a89ee7c924aa0cf8))
+- Design review: Documents & editor – draw your own cover ([1544703](https://github.com/yannicschuller/flowplan/commit/15447038eac872ab4fb1f819455c1f4f170ebd0d))
+- Design review: Documents & editor – formatted footnotes, no empty strip in the footnote dialog ([8057c3e](https://github.com/yannicschuller/flowplan/commit/8057c3e3d1b9fb48303b8e27f66c87b0f524a6e2))
+- Settings: "Speicher & KI" page and tile, notice at 80 % ([203ee1d](https://github.com/yannicschuller/flowplan/commit/203ee1d245ae6cdf581b91431e221281d2c26f36))
+- Design review: Documents & editor – the page menu in labelled sections ([0b8c0fa](https://github.com/yannicschuller/flowplan/commit/0b8c0faba64f1c266aeb5b76462796fbd39f4c9e))
+- Design review: Whiteboard – compact pen options with three widths ([82a0efc](https://github.com/yannicschuller/flowplan/commit/82a0efcf1370c53366865c67b7cdc783a4caba32))
+- Design review: Admin users – toolbar and cancel deletion inline ([fdeec1c](https://github.com/yannicschuller/flowplan/commit/fdeec1c117fa09f8282b5c6e2a668ae720095b0a))
+- Design review: Dialogs – the kind of a new database as a select ([0167539](https://github.com/yannicschuller/flowplan/commit/0167539eef98d8b574adaed133c41dd7653b7b6d))
+- Design review: Databases – study header names its counts, the card fits its content ([1109af5](https://github.com/yannicschuller/flowplan/commit/1109af538596487a7750e283cb9962b492b8acfd))
+- Design review: Admin – Refresh as a compact icon button in the page header ([f0d8024](https://github.com/yannicschuller/flowplan/commit/f0d80242c3dde4bbf8df2f90213aa6f398e26216))
+- Design review: Databases – tests pick the grouping property with one tap ([3011674](https://github.com/yannicschuller/flowplan/commit/3011674616a246615d91297a048d819b47c4a96e))
+- Design review: Pages – date range menu as a proper option list, Group chip with one-tap choices, narrower pinned table column ([bdd0db4](https://github.com/yannicschuller/flowplan/commit/bdd0db4d33b277486db3710b43a60124f7b3e539))
+
+</details>
+
+## v0.11.2 – 2026-11-23
+
+### New
+
+- Limits per group: a group's storage as an add-on – it is added to the storage from the plan or the default instead of replacing it (e.g. 25 GB + 50 GB = 75 GB).
+
+### Improved
+
+- "Your limits" and the account in Administration show what the storage is made of.
+
+<details>
+<summary>All commits</summary>
+
+- Release notes for 0.11.2 ([4b13c22](https://github.com/yannicschuller/flowplan/commit/4b13c22fd25b971aad746bfec4f95e2ee21b3edd))
+- Help docs: storage as an add-on ([21f4245](https://github.com/yannicschuller/flowplan/commit/21f42455b30b7ad3ca9735ac783a41a9fe1658da))
+- Limits per group: storage as an add-on on top of the base ([c76ce9e](https://github.com/yannicschuller/flowplan/commit/c76ce9ee460655475778f108f8bd88b11d8661b3))
+- Release notes 0.11.1: the drawing area fixes (#440, #441) ([8375387](https://github.com/yannicschuller/flowplan/commit/8375387f8d7c67e95f63551ccb17c266b9e9c00a))
+
+</details>
+
+## v0.11.1 – 2026-11-23
+
+### New
+
+- Administration: create accounts with e-mail and password – the person gets a link to set their password ([#433](https://github.com/yannicschuller/flowplan/issues/433)).
+- Limits per group: storage, own workspaces and upload size per group, also for groups from SCIM, LDAP and SSO; after the AI quota optionally go on with a cheaper model.
+- Mark accounts with an unconfirmed e-mail address for deletion – with a warning e-mail, a reminder and an optional automatic rule ([#436](https://github.com/yannicschuller/flowplan/issues/436)).
+- Flow diagrams (Sankey) as a block and as a database chart type ([#427](https://github.com/yannicschuller/flowplan/issues/427)).
+- Select properties: search, create and remove options by typing ([#423](https://github.com/yannicschuller/flowplan/issues/423), [#426](https://github.com/yannicschuller/flowplan/issues/426)).
+- Writing assistant: change a selection's block type, e.g. turn a list into tasks ([#431](https://github.com/yannicschuller/flowplan/issues/431)).
+- Russian as a full language in the language menu ([#422](https://github.com/yannicschuller/flowplan/issues/422)).
+- Change your own e-mail address ([#405](https://github.com/yannicschuller/flowplan/issues/405)).
+- Default values per database property ([#411](https://github.com/yannicschuller/flowplan/issues/411)).
+- Move a document's tasks into a task database ([#420](https://github.com/yannicschuller/flowplan/issues/420)).
+- Forms: a QR code for the link; forms that need a sign-in go to the sign-in page and come back ([#415](https://github.com/yannicschuller/flowplan/issues/415), [#416](https://github.com/yannicschuller/flowplan/issues/416)).
+- Several server processes behind one port for more load on one machine (setting in the docs) ([#383](https://github.com/yannicschuller/flowplan/issues/383)).
+- Offline copy: storage budget per device, persistent storage, "Keep offline" and storage per space ([#417](https://github.com/yannicschuller/flowplan/issues/417)).
+
+### Improved
+
+- Printing in the iPhone/iPad and Android app goes through the app (app 1.1.3 or later) ([#424](https://github.com/yannicschuller/flowplan/issues/424)).
+- HTML preview: "Always allow for this file" remembers scripts per person ([#425](https://github.com/yannicschuller/flowplan/issues/425)).
+- Library: rename a book or chapter in place on its overview ([#421](https://github.com/yannicschuller/flowplan/issues/421)).
+- Rules: placeholder picker for "Create task" ([#413](https://github.com/yannicschuller/flowplan/issues/413)).
+- Signed-in people get their own 404 page with a way back for unknown pages.
+- Texts with inserted words are now fully translated in every language; language catalogues load on first use (less memory).
+- Leaner live connection: cursors and whiteboard pointers only while someone else is there ([#383](https://github.com/yannicschuller/flowplan/issues/383)).
+
+### Bug fixes
+
+- Drawing area: while drawing with a pen, the resting hand is ignored and no longer scrolls the page – also in notebooks and PDF annotations ([#441](https://github.com/yannicschuller/flowplan/issues/441)).
+- Drawing area: a newly inserted drawing area comes fully into view, and two fingers scroll the page meanwhile ([#440](https://github.com/yannicschuller/flowplan/issues/440)).
+- Records made offline open with an empty, editable document; pages made offline open even while the app copy lags behind ([#370](https://github.com/yannicschuller/flowplan/issues/370)).
+- Document tables: borders on wide tables in Safari/WebKit too ([#419](https://github.com/yannicschuller/flowplan/issues/419)).
+- Forms: long titles wrap on narrow screens ([#412](https://github.com/yannicschuller/flowplan/issues/412)).
+- iPad: the image bar and markup tools take the tap instead of the text menu.
+- The push test tells "relay could not fetch this instance's keys" apart from Apple/Google errors ([#414](https://github.com/yannicschuller/flowplan/issues/414)).
+
+<details>
+<summary>All commits</summary>
+
+- Release notes and help docs: drawing area fixes (#440, #441) ([5c1b404](https://github.com/yannicschuller/flowplan/commit/5c1b4045e2b05da3264cce839443a20b755add1d))
+- Drawing block: reveal a new block, palm rejection while drawing with a pen (#440, #441) ([f12ae7c](https://github.com/yannicschuller/flowplan/commit/f12ae7c3dc00888ea84c22af3ce7a4fa958fa9a3))
+- Release notes for 0.11.1 ([f46ed9e](https://github.com/yannicschuller/flowplan/commit/f46ed9ec07bdd2adfc809698ddad3cd3b932aca3))
+- Test: invites.created_at is a number (account-create under PostgreSQL) ([132cb9f](https://github.com/yannicschuller/flowplan/commit/132cb9f97cd5508b4d7fbb35c6d2872cf4c159f7))
+- Help docs: 0.11.1 pages (new accounts, account limits, #423–#436) ([2920319](https://github.com/yannicschuller/flowplan/commit/292031953aa2b60aefeed98d30b17b9858c9aa8d))
+- Administration: mark accounts with an unconfirmed address for deletion (#436) ([ed00aa6](https://github.com/yannicschuller/flowplan/commit/ed00aa6d8ba9e110dc639adc16875337226f7a30))
+- Comments: "1 post" instead of "1 posts"; translations for the group limits keywords ([69aaa4b](https://github.com/yannicschuller/flowplan/commit/69aaa4b51e4e9fb09e288d648a399bf5b336f794))
+- Record the UI gallery in English only (#438) ([a6df233](https://github.com/yannicschuller/flowplan/commit/a6df2335d8373f47e695e5605476b19756749600))
+- Load the server's language catalogues on first use ([2549423](https://github.com/yannicschuller/flowplan/commit/25494234e9bfdea13263efd0b998341bef11405c))
+- Limits per group, directory groups, and a model after the AI quota ([8ba993c](https://github.com/yannicschuller/flowplan/commit/8ba993c4dea2b79b8c81ddac2b1416d151c870be))
+- Update actions/cache to v6 and actions/download-artifact to v8 ([f88e7ab](https://github.com/yannicschuller/flowplan/commit/f88e7ab9fb88444ba79f627fb0c497c1a3543cbb))
+- Make texts with English words in placeholders fully translatable ([2bc5702](https://github.com/yannicschuller/flowplan/commit/2bc570247c7d39dc628b0a5b86bafb9fda5cd040))
+- Design review: Errors – 404 for signed-in people, empty state for unknown pages ([1816192](https://github.com/yannicschuller/flowplan/commit/18161927865270404080887a3be312c67bf8d0ba))
+- Fill the four missing worker-pool error texts in French and Chinese ([83a66d2](https://github.com/yannicschuller/flowplan/commit/83a66d21a6a9c28ee2b9c8b01c43deb02e3e6564))
+- Writing assistant: change a selection's block type, e.g. a list into tasks (#431) ([59cc96c](https://github.com/yannicschuller/flowplan/commit/59cc96c0f53be84a29b6476125e691ffa078d909))
+- Administration: create accounts with e-mail and password (#433) ([28501a7](https://github.com/yannicschuller/flowplan/commit/28501a7e14de2b093a582cbe242786ed6642bbed))
+- Offline: a record made offline opens with an empty, editable document (#370) ([bbab1d9](https://github.com/yannicschuller/flowplan/commit/bbab1d9d35ebe15f03b9421ad69a3f582bb2e509))
+- Flow diagrams: browser spec, larger labels, no ligatures in the text (#427) ([7ca1e44](https://github.com/yannicschuller/flowplan/commit/7ca1e443a12a9d546fdb7484a6d4fcac14b8a8a0))
+- Add flow diagrams (Sankey) as a block and a database chart kind (#427) ([f207b2b](https://github.com/yannicschuller/flowplan/commit/f207b2bee128dc19d600f906fc328f3ba53d368c))
+- Help docs: docs check for 0.9–0.11 (#430) ([8952de2](https://github.com/yannicschuller/flowplan/commit/8952de2a42614aaed48b4bbdd230bd318d3b40e0))
+- Russian joins the language menu (#422) ([076c068](https://github.com/yannicschuller/flowplan/commit/076c068ba4813ebbc1e47fcba522573ce459c2a3))
+- Find, create and deselect select options by typing (#423, #426) ([c451623](https://github.com/yannicschuller/flowplan/commit/c451623cf8b104dd3230f77243fc8182e14f4f07))
+- Russian catalogue translated; count texts without English plural endings ([f477233](https://github.com/yannicschuller/flowplan/commit/f47723374c37af43cf7b085d51ec44300ce9d867))
+- HTML viewer: "Always allow for this file" remembers scripts per person (#425) ([228f188](https://github.com/yannicschuller/flowplan/commit/228f1883302805aa8dbe9048ec9954473d21d01a))
+- Print in the iPhone/iPad and Android app through the app (#424) ([9d79b1d](https://github.com/yannicschuller/flowplan/commit/9d79b1d159a1332dd4dea46e68536526188dc37c))
+- Help docs: Russian in translation (#422) ([8bc143a](https://github.com/yannicschuller/flowplan/commit/8bc143a9f421de8e4b95c4579d22968620d8d12e))
+- Russian catalogue for translate.flowplan.org, not in the app yet (#422) ([8b4a831](https://github.com/yannicschuller/flowplan/commit/8b4a83193c8e85b49901fe92976207ef12249512))
+- Test workflow queue: judge the longest hold against the whole drain ([aa7ed81](https://github.com/yannicschuller/flowplan/commit/aa7ed815dbb45701bf884a2d89028fc16ce5a3dc))
+- Offline: pages made offline open while the app copy lags; say when the device has no room (#370, #417) ([dcad92a](https://github.com/yannicschuller/flowplan/commit/dcad92af128fd9d624c6eff57654c121afcc3475))
+- Test study: the whole file stays clear of the study day boundary ([91727ea](https://github.com/yannicschuller/flowplan/commit/91727ea6450c050092c8be3198636e192021066b))
+- iPad: image bar and markup tools take the tap, not the text menu ([a35f35c](https://github.com/yannicschuller/flowplan/commit/a35f35c499c4ea956625f2d72bc5c2db5d9b6914))
+- Test: read-rule check ignores digits inside random ids ([c17f095](https://github.com/yannicschuller/flowplan/commit/c17f0951772afb67af1f4d194869acedad6f1e09))
+- Live streams uncompressed; unchanged cursor heartbeats stay home (#383) ([f7840db](https://github.com/yannicschuller/flowplan/commit/f7840db184f892ca6733d2f0d686e92d7b1f66a0))
+- Help docs: move tasks to a database (#420) ([24615ac](https://github.com/yannicschuller/flowplan/commit/24615ac08e879f6d1e3387b8900749918606eab2))
+- Documents: move a document's tasks into a task database (#420) ([cc10efd](https://github.com/yannicschuller/flowplan/commit/cc10efddca5d93f185e5b31141b9c93dac22044b))
+- Help docs: rename books and chapters (#421) ([c13631e](https://github.com/yannicschuller/flowplan/commit/c13631eee5565f1ea7747a551656d341b5473135))
+- Library: rename a book or chapter in place on its overview (#421) ([ceacfcb](https://github.com/yannicschuller/flowplan/commit/ceacfcbbcdbcfcf59173462e166ebad9703de0ec))
+- Document tables: the grid with separate borders, so WebKit paints it on wide tables too (#419) ([87069ab](https://github.com/yannicschuller/flowplan/commit/87069ab15f4225e9e4f74a60b3dd4c1d45ba450a))
+- Help docs: offline storage (#417) ([b4bd0a3](https://github.com/yannicschuller/flowplan/commit/b4bd0a388b411cba7a3958bab09107d09154f096))
+- Offline copy: storage budget per device, persistent storage, "Keep offline" and storage per space (#417) ([955e589](https://github.com/yannicschuller/flowplan/commit/955e5890f00b5c6a819dc3b3153d5868ca4a2848))
+- Test study: count today's cards at a fixed midday, not across the 04:00 study day start ([b08de8f](https://github.com/yannicschuller/flowplan/commit/b08de8fb0834f66008a3f98fb7db66a1de256d24))
+- Help docs: several processes on one host ([78f59df](https://github.com/yannicschuller/flowplan/commit/78f59df47d9162c6484bb1b80d14d7630e0b2c91))
+- Several processes: measurements, the knee and the recommended default (#383) ([7fe010a](https://github.com/yannicschuller/flowplan/commit/7fe010a957920fb24f152d8ffc5472d5af092156))
+- Standalone check: three processes behind the port, a write read by all, SIGTERM ends all (#383) ([6814cb4](https://github.com/yannicschuller/flowplan/commit/6814cb4a250c47af22edd4ab28b4f11767d04fac))
+- Visual baselines from ubuntu-latest ([4d9aac4](https://github.com/yannicschuller/flowplan/commit/4d9aac414b4124ac9de2a986aabf8b7836ae4cc7))
+- Browser specs: e-mail change matches its own alert, form QR reads the downloads ([99d98d3](https://github.com/yannicschuller/flowplan/commit/99d98d3ce0587a662907b6cdc6d173f10ada1f4e))
+- Help docs: e-mail change, default values, rule placeholders, relay keys, form QR code ([1c72140](https://github.com/yannicschuller/flowplan/commit/1c721409a7dc35ba59eecdde166a3f815447493b))
+- Add a QR code for a form's link (#415) ([f58e164](https://github.com/yannicschuller/flowplan/commit/f58e164e76eddca08f445ae541d8dac0d76f9773))
+- Processes: keep the IPC channel referenced; a channel error is not a supervisor crash (#383) ([696c47a](https://github.com/yannicschuller/flowplan/commit/696c47a4019dc61c50a1b3382bcaafc415a3ee84))
+- Forms that ask for a sign-in link to the sign-in page and come back (#416) ([291998a](https://github.com/yannicschuller/flowplan/commit/291998a6747fa1e591213950768879398395f5ad))
+- Load test: serve.mjs --data-from, a seeded data directory copied for each run (#383) ([65bbb5a](https://github.com/yannicschuller/flowplan/commit/65bbb5a87cc51535ff493dfc59f9a02707f1462d))
+- Entrypoint tests: processes.mjs with FLOWPLAN_PROCESSES > 1, on every path (#383) ([ed36b2d](https://github.com/yannicschuller/flowplan/commit/ed36b2d9310c0e854d1741a281599f7cf5b3a8fe))
+- Test journal-completed: days ten years ahead, so entries written now never land on them ([bd82d55](https://github.com/yannicschuller/flowplan/commit/bd82d5568b9276672e302689f72d47182c81f638))
+- Processes: JSDoc types for the supervisor's helpers (#383) ([95bfb36](https://github.com/yannicschuller/flowplan/commit/95bfb3683b7eb0e85ed44712f878c420ca156bbf))
+- Processes in the image, the archives, the specs' servers and the load test (#383) ([6bf9039](https://github.com/yannicschuller/flowplan/commit/6bf90390342bc5fda7c080799bdd7b8736c6a51a))
+- Monitoring with several processes: a row per process, the host counted once (#383) ([4db7679](https://github.com/yannicschuller/flowplan/commit/4db76792a77f6aa60cafd217afecfddbd695e41c))
+- Setup restore with several processes: progress from the restoring process, restart to apply (#383) ([bcc759e](https://github.com/yannicschuller/flowplan/commit/bcc759e5505ebcaa4953dd62efe14c5ca54151ba))
+- Processes: rate limits, AI slots and presence shared per host (#383) ([1eb07da](https://github.com/yannicschuller/flowplan/commit/1eb07dafe3bc5cd1241a6abfa6da0eb4e089ae57))
+- Processes: the bus over IPC, process 1 runs the timed jobs and the restore (#383) ([479d796](https://github.com/yannicschuller/flowplan/commit/479d79678e82bcc7d625f3c0b17bea2df2317ac1))
+- Processes: a supervisor that runs FLOWPLAN_PROCESSES copies of server.js (#383) ([771afe4](https://github.com/yannicschuller/flowplan/commit/771afe47c729197aa4842195414dad96ea8eff24))
+- Design note: several processes behind one port (#383) ([a50fb86](https://github.com/yannicschuller/flowplan/commit/a50fb866af448caf88fd7ed7880d75ed275643a8))
+- Default values per database property (#411) ([f40555c](https://github.com/yannicschuller/flowplan/commit/f40555cf9160d5ad01c341574699d84d37fddb02))
+- Push test: tell "relay could not fetch this instance's keys" apart from Apple/Google (#414) ([9c6c0c7](https://github.com/yannicschuller/flowplan/commit/9c6c0c7ebe12cdff676d926577d4e57021a7dfc6))
+- Change your own e-mail address (#405) ([a105ce2](https://github.com/yannicschuller/flowplan/commit/a105ce2b2cea189403aab8751a7373f90f310da5))
+- Rules: placeholder picker for "Aufgabe erstellen" (#413) ([807dfe0](https://github.com/yannicschuller/flowplan/commit/807dfe043729c9723b5be6d14b2eead7b8f8d99b))
+- Forms: long titles wrap and shrink on narrow screens (#412) ([a6a8462](https://github.com/yannicschuller/flowplan/commit/a6a8462749cb3cfb254c47e621a4a52c9bed8f65))
+- Cluster test: who else has a document open counts across instances (#383) ([678dd1a](https://github.com/yannicschuller/flowplan/commit/678dd1aaa8b84317ace7e4a0c014821bccfce5d1))
+- Bootstrap page list: who reads what kept under "roles" alone (#383) ([cff06ae](https://github.com/yannicschuller/flowplan/commit/cff06ae1dc30d80375483cd7539e29affc2dd53b))
+- Whiteboard pointer only while someone else is on the board (#383) ([a667b62](https://github.com/yannicschuller/flowplan/commit/a667b6239769d11b052acebf4d59713543467e33))
+- Editor cursors over the live channel; none sent while alone (#383) ([fe20298](https://github.com/yannicschuller/flowplan/commit/fe20298dbc171af77fc383d48ab666b6f634d941))
+- Load test: cursors as the web editor sends them, whiteboard pointers (#383) ([b8642f2](https://github.com/yannicschuller/flowplan/commit/b8642f20ffddca3bddec2c0ae2f89305b6e13426))
+
+</details>
+
+## v0.11.0 – 2026-11-20
+
+### New
+
+- File previews: 3D and CAD files (STL, OBJ, glTF/GLB, 3MF, STEP, IGES), 2D drawings (DXF, DWG), spreadsheets (CSV, XLSX) and uploaded HTML files open right in Flowplan – HTML isolated, scripts only on request ([#384](https://github.com/yannicschuller/flowplan/issues/384), [#398](https://github.com/yannicschuller/flowplan/issues/398), [#402](https://github.com/yannicschuller/flowplan/issues/402)).
+- Timeline: ranges, continuous zoom, free scrolling, milestones, and arrows and hierarchy set per view ([#390](https://github.com/yannicschuller/flowplan/issues/390), [#394](https://github.com/yannicschuller/flowplan/issues/394), [#395](https://github.com/yannicschuller/flowplan/issues/395)).
+- Side panel: open records beside the view and PDFs beside the page – with annotations and snippets into a notebook ([#392](https://github.com/yannicschuller/flowplan/issues/392)).
+- Comments on text sit in the margin beside their passage ([#387](https://github.com/yannicschuller/flowplan/issues/387)).
+- AI: model and quota per person and group (Administration → Users), limits for the whole instance, and everyone sees what is left ([#382](https://github.com/yannicschuller/flowplan/issues/382)).
+- "Ask AI" as a chat with a greeting, suggestions and an input box with options.
+- Show and hide features: per person, with a default for new accounts, or for the whole instance ([#378](https://github.com/yannicschuller/flowplan/issues/378), [#386](https://github.com/yannicschuller/flowplan/issues/386)).
+- Offline: new pages, databases, boards, notebooks, template pages and uploads wait on the device until the connection is back ([#370](https://github.com/yannicschuller/flowplan/issues/370)).
+- Automations: "Create task" adds a task to the record or to a task database ([#380](https://github.com/yannicschuller/flowplan/issues/380)).
+- Starter content for new accounts ([#381](https://github.com/yannicschuller/flowplan/issues/381)).
+- Flashcards: Anki sub-decks as databases of their own, AI flashcards right from the PDF viewer, image occlusion with zoom, a memory model per sub-deck and card type, decks as marketplace templates ([#341](https://github.com/yannicschuller/flowplan/issues/341), [#342](https://github.com/yannicschuller/flowplan/issues/342), [#343](https://github.com/yannicschuller/flowplan/issues/343), [#344](https://github.com/yannicschuller/flowplan/issues/344), [#345](https://github.com/yannicschuller/flowplan/issues/345)).
+- Whiteboards follow dark mode; anyone who prefers a light canvas picks "Always light" ([#399](https://github.com/yannicschuller/flowplan/issues/399)).
+- A short sound for new notifications while Flowplan is open (can be switched off) ([#401](https://github.com/yannicschuller/flowplan/issues/401)).
+- Image markup: pinch to zoom and pan, a visible "Mark up" button ([#404](https://github.com/yannicschuller/flowplan/issues/404)).
+- Forms suggest earlier answers while typing and support fixed suggestion lists ([#374](https://github.com/yannicschuller/flowplan/issues/374), [#385](https://github.com/yannicschuller/flowplan/issues/385)).
+- Emoji suggestions after ":" in the editor, and password fields with an eye button ([#388](https://github.com/yannicschuller/flowplan/issues/388), [#372](https://github.com/yannicschuller/flowplan/issues/372)).
+- S3 storage: optionally cache only part of the files locally, the bucket holds them all ([#389](https://github.com/yannicschuller/flowplan/issues/389)).
+
+### Improved
+
+- Much faster with many people: a live signal instead of polling, search, exports and opening large databases in background threads, filters in SQL, less memory per person ([#383](https://github.com/yannicschuller/flowplan/issues/383)).
+- A smaller image (435 → 278 MB) and less JavaScript when the app loads.
+- Library: all shelves in the navigation, books and chapters open as overviews ([#329](https://github.com/yannicschuller/flowplan/issues/329)).
+- Published and shared pages: full width for databases, a theme button, back to the view ([#391](https://github.com/yannicschuller/flowplan/issues/391), [#393](https://github.com/yannicschuller/flowplan/issues/393)).
+- The AI writing assistant makes room for "AI actions" and closes once they ran ([#400](https://github.com/yannicschuller/flowplan/issues/400)).
+- Marketplace packages and templates leave people out ([#345](https://github.com/yannicschuller/flowplan/issues/345)).
+- Litestream: a stuck replica is detected earlier; how much it logs can be set ([#335](https://github.com/yannicschuller/flowplan/issues/335)).
+- Mac desktop app: passkeys from the iCloud Keychain through the browser; passkeys can also be added from the phone apps.
+- Missing French and Chinese texts filled in ([#339](https://github.com/yannicschuller/flowplan/issues/339)).
+
+### Bug fixes
+
+- Nothing moves under your finger on touch screens any more; drawing blocks no longer trap touches ([#377](https://github.com/yannicschuller/flowplan/issues/377), [#322](https://github.com/yannicschuller/flowplan/issues/322)).
+- Clicks right after switching a database view reach the new view ([#338](https://github.com/yannicschuller/flowplan/issues/338)).
+- Moving, renaming or restyling a space shows up in other tabs at once.
+- A link to a record no longer reports it as gone too early.
+- Timeline on phones: titles in two lines, labels clear of the arrows.
+- Emoji icons in the sidebar, favorites and recent pages are no longer clipped.
+
+<details>
+<summary>All commits</summary>
+
+- Release notes for 0.11.0, version references from 0.10.2 to 0.11.0 ([218486c](https://github.com/yannicschuller/flowplan/commit/218486c71548fe5be24cffda0ff157087183152a))
+- Revert the @xyflow/react 13 upgrade for now ([94708fc](https://github.com/yannicschuller/flowplan/commit/94708fc5e1c6a7b3948856124d509bf5a76773a5))
+- Upgrade @xyflow/react to 13 ([e07d7c5](https://github.com/yannicschuller/flowplan/commit/e07d7c51e2ee0ae28a500be1078a4dd8be102cc4))
+- Update all @tiptap packages to 3.35.0 ([6d8f06f](https://github.com/yannicschuller/flowplan/commit/6d8f06fa8e15195b277492e85172546877612900))
+- Bump @simplewebauthn/server from 14.0.3 to 14.1.0 ([050345e](https://github.com/yannicschuller/flowplan/commit/050345e7d0843ef91657eed53953e7789088eb61))
+- Browser spec image-markup-zoom: a pinch lands within a few per cent ([19ea0a4](https://github.com/yannicschuller/flowplan/commit/19ea0a407e156d0c354fb137fccbb7a1e56411c1))
+- Help docs: image markup with zoom ([e728270](https://github.com/yannicschuller/flowplan/commit/e7282702e9a684dbf1c29e7c8ef5f64efaff9458))
+- Opening a database: the backlinks' table brought up to date first (#383) ([265fe81](https://github.com/yannicschuller/flowplan/commit/265fe8121c0ef36ece675eba7fb17845f47e87bb))
+- Worker pool: ifFree work whose thread ends runs on the request thread (#383) ([24f3138](https://github.com/yannicschuller/flowplan/commit/24f31382c570cf8f91efea2bf11cf3d22ca96e87))
+- Opening a database: built and serialised in a worker thread when one is free (#383) ([e8a1ed6](https://github.com/yannicschuller/flowplan/commit/e8a1ed6ef4ef6929798d4621a32e5cecc083b04c))
+- MCP query_database in a worker thread when one is free (#383) ([6e5589b](https://github.com/yannicschuller/flowplan/commit/6e5589bcdf995d16e17580eedec071d93e9f831b))
+- Search in a worker thread when one is free (#383) ([13cde69](https://github.com/yannicschuller/flowplan/commit/13cde69e1beccb7d8358178bfeaf7a1d650f2fc2))
+- SQLite rows as fast objects: built from arrays in column order (#383) ([52fdc2e](https://github.com/yannicschuller/flowplan/commit/52fdc2e53f6e09e9d257ebca85d779a497fc2fd4))
+- Image markup: pinch to zoom and pan, a visible "Markieren" button (#404) ([31959a2](https://github.com/yannicschuller/flowplan/commit/31959a2c877891b176c53355628459a29da8b847))
+- Help docs: changing the e-mail address ([9175038](https://github.com/yannicschuller/flowplan/commit/9175038d20a11d880c084ae0974bd7cdfd48085a))
+- Help docs: file previews page, scripts in the HTML preview, notification sound ([1a536df](https://github.com/yannicschuller/flowplan/commit/1a536df528e55a54dcd08bcaa324bb16f48c30f0))
+- Read-only viewer for CSV and XLSX files (#402) ([f84d8ea](https://github.com/yannicschuller/flowplan/commit/f84d8ea81276746d948dead741e100cd9284b978))
+- AI writing assistant: closes once its actions ran (#400) ([07db71b](https://github.com/yannicschuller/flowplan/commit/07db71b009e752effe0620dfbb651b6b24cde3c3))
+- Notifications: a short sound in the open app (#401) ([fdbcbb3](https://github.com/yannicschuller/flowplan/commit/fdbcbb351fa6b2fdb0cf6069a78c614f755ad438))
+- HTML preview: tidy the comment on scripts (#398) ([eaa1b0f](https://github.com/yannicschuller/flowplan/commit/eaa1b0f08d4ac4b2a49415d335411e4f63698846))
+- HTML preview: run scripts on request, isolated (#398) ([6f7a59d](https://github.com/yannicschuller/flowplan/commit/6f7a59d62c96bb9b6175d44917e1bacb684ec8b0))
+- Help docs: document scanning on Android ([bfc993d](https://github.com/yannicschuller/flowplan/commit/bfc993df7caf72393277c0a2c8c73eba5e335064))
+- HTML preview: the size limit from FLOWPLAN_HTML_PREVIEW_MB (#398) ([b9f800d](https://github.com/yannicschuller/flowplan/commit/b9f800dc998f767f7d8a4f623ee1dea4a42be7ab))
+- AI writing assistant: step aside for "KI-Aktionen" (#400) ([cbeb563](https://github.com/yannicschuller/flowplan/commit/cbeb56309597693feb29d387723a801b7b4bc09e))
+- Gallery: the HTML preview dialog is not in a scene yet ([766b2c5](https://github.com/yannicschuller/flowplan/commit/766b2c5d54aceb5ec931316a7351f0a72ea2f607))
+- Help docs: HTML preview, dark whiteboard canvas ([b10328b](https://github.com/yannicschuller/flowplan/commit/b10328b3d27d633a1c73ae7d873589f4f9896c13))
+- Whiteboard: dark canvas in dark mode (#399) ([5ed1e0a](https://github.com/yannicschuller/flowplan/commit/5ed1e0a9c4601f89d3fe068ecbbced7daeaa0868))
+- Sandboxed viewer for uploaded HTML files (#398) ([6cc97d6](https://github.com/yannicschuller/flowplan/commit/6cc97d68453c9fe4eefd7451a021631ca9160bd4))
+- Browser specs: published records beside the view, layout saved via API ([a5750f8](https://github.com/yannicschuller/flowplan/commit/a5750f8ec50fbe7c15b69e6813d008c6d86dfc1a))
+- Bootstrap cache test: space changes move the workspace's page version ([3c52548](https://github.com/yannicschuller/flowplan/commit/3c52548dec51f295a9b223f54cb48632a3cc399e))
+- Live signal: moving, renaming or restyling a space tells the other tabs ([dbd57ce](https://github.com/yannicschuller/flowplan/commit/dbd57ceb81ab411dcaee782027ef36bd3575a478))
+- Record links: ask for the database once before calling a record gone ([bb1dd2c](https://github.com/yannicschuller/flowplan/commit/bb1dd2c0694e033f22b5dd3d90d0be338e2a156e))
+- Timeline: titles on phones in two lines, beside-labels clear of arrows ([97a4ae0](https://github.com/yannicschuller/flowplan/commit/97a4ae0e1c35d14bcab0b3a7bfccf40d88cf9a89))
+- Help docs: FLOWPLAN_WORKERS ([c5d2f97](https://github.com/yannicschuller/flowplan/commit/c5d2f97fb04879a0a8894beaafead0681f575ff1))
+- Ask AI on phones: the greeting from the top, without the hint in the short sheet ([da11085](https://github.com/yannicschuller/flowplan/commit/da11085bf482666e79b6f22b09d23468d11408f5))
+- Ask AI: a failed answer keeps its own quiet error box; spec shots of the details ([8e9eb17](https://github.com/yannicschuller/flowplan/commit/8e9eb1746a15d9543e40fa2f691c5304cda3a5ea))
+- Help docs: AI model per person, desktop passkeys ([fc376d3](https://github.com/yannicschuller/flowplan/commit/fc376d3c30594371a0da2eb071cd9959e65acad6))
+- Mac desktop app: passkeys from the iCloud Keychain through the browser ([dbb41b2](https://github.com/yannicschuller/flowplan/commit/dbb41b267ceb21a8d29f6b7b8201e37324182003))
+- Worker threads: AsyncLocalStorage on globalThis, as Next.js's server has it (#383) ([a129507](https://github.com/yannicschuller/flowplan/commit/a129507549c120b0157b0b8322ba4cb87ec1d7f2))
+- Worker threads: English texts of the new messages (#383) ([7d6f9e9](https://github.com/yannicschuller/flowplan/commit/7d6f9e94ec338e6467bf4f1e439e447443081e98))
+- Server-side database queries: filters in SQL, only the page computed (#383) ([5c6cbbf](https://github.com/yannicschuller/flowplan/commit/5c6cbbf9acc60eb86ce32c509194a302db914c7a))
+- AI model per person: English, French and Chinese error texts ([e7a73bf](https://github.com/yannicschuller/flowplan/commit/e7a73bf98f1c38bc37d2ce5682c2466bee40e2a7))
+- Ask AI: browser spec for the greeting, suggestions, composer pills and phone sheet ([7569a4f](https://github.com/yannicschuller/flowplan/commit/7569a4fa7b27d6447148249f0811d15a7ea3455c))
+- Ask AI: chat with suggestions – greeting, composer box with pills, quiet sources ([88637fb](https://github.com/yannicschuller/flowplan/commit/88637fba26dedeadf38a1672a2af4f7018c8db09))
+- Worker threads: .env.example and the database architecture notes (#383) ([a469fe5](https://github.com/yannicschuller/flowplan/commit/a469fe5894e80a481c7e0b136f46f06c87ddb6df))
+- AI model per person: browser spec (Opus for one person, Haiku for the rest) ([d1d284d](https://github.com/yannicschuller/flowplan/commit/d1d284ddc4bf82f4b5c4de3562352c341864305e))
+- AI model per person: French and Chinese texts ([15702cd](https://github.com/yannicschuller/flowplan/commit/15702cdab7188327ddd287ebc45974fd8a17a84a))
+- Worker threads: metrics, standalone check, type fixes (#383) ([a49fcd3](https://github.com/yannicschuller/flowplan/commit/a49fcd3aca2989c97268a8d6b2a4432c4bb00dc9))
+- AI: model and quota per person and group (Administration → Benutzer) ([b031512](https://github.com/yannicschuller/flowplan/commit/b03151243f26f89ca00fd43a0bfc70593352568a))
+- Desktop sign-in page: the code wraps and has a copy button ([aca8e8a](https://github.com/yannicschuller/flowplan/commit/aca8e8a5272453a60f97486f5d1942a192cc0a27))
+- Exports and import reading in worker threads (#383) ([8f9b485](https://github.com/yannicschuller/flowplan/commit/8f9b485d0884939238beb2226cf82253d77b08d1))
+- AI quotas: the usage card lines up with its header and tables ([26f42be](https://github.com/yannicschuller/flowplan/commit/26f42becc45dddf79ed1f70cd9c18ab72db07427))
+- Help docs: timeline arrows, shifting, hierarchy and groups (#394, #395) ([cf0b48c](https://github.com/yannicschuller/flowplan/commit/cf0b48cae4749933f3e9d2fd2c664cc846f186a2))
+- SDK: timeline settings and the unlink/restore commands (#394 #395) ([387e991](https://github.com/yannicschuller/flowplan/commit/387e991aedac919ca4ec56688267960a250b73f5))
+- Help docs: removing old cover images (#396) ([4e009f8](https://github.com/yannicschuller/flowplan/commit/4e009f877b5430721105c1030e9f76800f03b6ab))
+- Timeline: one arrowhead size, coloured bars keep their colour on hover (#394 #395) ([66e1f8f](https://github.com/yannicschuller/flowplan/commit/66e1f8f1004f3d0fb441c7e91b901942efeb63b6))
+- Timeline: browser specs for arrows, shift modes with undo and the hierarchy (#394 #395) ([a6cc528](https://github.com/yannicschuller/flowplan/commit/a6cc52892677cdecc29c1995d571494a4e0dfbee))
+- Gallery: cover picker scene with a former, unused cover (#396) ([f719ada](https://github.com/yannicschuller/flowplan/commit/f719ada4fa1d2467c7ffa69acdea0923ed72654b))
+- Timeline settings: French and Chinese texts (#394 #395) ([7258895](https://github.com/yannicschuller/flowplan/commit/725889561d2f0fd8a5cdfa56c6b14c3d60dd5d58))
+- Timeline: per-view arrow and hierarchy settings (WIP, #394 #395) ([3d08bea](https://github.com/yannicschuller/flowplan/commit/3d08beae287e22d77daebff3ee719aa8dd2872e0))
+- Cover dialog: remove images no longer used (#396) ([d72418d](https://github.com/yannicschuller/flowplan/commit/d72418d40d1fb9acac634fb6b583aad95a01dbdc))
+- Help docs: live updates without reloading (#383) ([9ff286d](https://github.com/yannicschuller/flowplan/commit/9ff286d5baa7a5868838ea65171847e1b07eff26))
+- Workspace live signal instead of polling, cheap 304 before building (#383) ([424c133](https://github.com/yannicschuller/flowplan/commit/424c13301ebc5e86dfc5a46b739de84057c07b76))
+- CI: start a fresh Next build cache (v2) ([8f9d2f5](https://github.com/yannicschuller/flowplan/commit/8f9d2f5297b5e7ac857df11be55e811188d568ec))
+- Quality: JS budgets after trimming the shell (about 3 % above the new values) ([4efaf86](https://github.com/yannicschuller/flowplan/commit/4efaf8620afed6fbee66444525963ee2c956b177))
+- Image: one API route and shared server chunks – standalone 435 → 278 MB ([19f5a94](https://github.com/yannicschuller/flowplan/commit/19f5a94d7ab4891d6619c85427ee8ae256a2d4cd))
+- Client JS: the root page's sign-in loads only for visitors (-15 KB shell) ([1f4a55c](https://github.com/yannicschuller/flowplan/commit/1f4a55c4e9482b7367c36fdbb6dac38e71402fa7))
+- Client JS: embedded whiteboards load their renderer on use (-43 KB document) ([bf8aded](https://github.com/yannicschuller/flowplan/commit/bf8aded7c30e54c8b8d12027cf17de750f6d29b4))
+- Client JS: the database view loads with the first database (-121 KB shell) ([415c387](https://github.com/yannicschuller/flowplan/commit/415c38779463460a3760d37b645fa1eeae02c2a2))
+- Client JS: icons only in the weights the app draws (-75 KB shell) ([2155ecc](https://github.com/yannicschuller/flowplan/commit/2155ecc9884d543c791cecdb2b040acf87ca045a))
+- Help docs: side panel and PDF side panel (#392) ([05ae635](https://github.com/yannicschuller/flowplan/commit/05ae635753d692a18ead00287315ef02d2c57c68))
+- Side panel: records beside the view (#392), PDFs beside the page ([a6b52c9](https://github.com/yannicschuller/flowplan/commit/a6b52c9c784b23bb250bafeb09326e4963004139))
+- Help docs: #384, #387, #389, #390, #393, #329 ([8762527](https://github.com/yannicschuller/flowplan/commit/8762527d7092946f1695270f3d227f295463fc5b))
+- Quality: JS budgets after #329, #390 and #393 (measured +1-5 KB in the shell) ([c6b51bd](https://github.com/yannicschuller/flowplan/commit/c6b51bd587b99d76df434064de8f9af1782c3e04))
+- Timeline: ranges, continuous zoom, free scrolling, milestones (#390) ([6ff5d4a](https://github.com/yannicschuller/flowplan/commit/6ff5d4a03b27f4e62c7386e2162d69ed62f58bae))
+- Library: books and chapters open as overviews, a small "New book" dialog (#329) ([7403a38](https://github.com/yannicschuller/flowplan/commit/7403a38e6e360126f385ddb7edfca974e409e22b))
+- Published pages: theme button, back to the view, record title in the path (#393) ([1793cfc](https://github.com/yannicschuller/flowplan/commit/1793cfc962bf8ae5eec13584d813f7c92fecaaf1))
+- Drawing viewer for DXF and DWG files (#384) ([973afd1](https://github.com/yannicschuller/flowplan/commit/973afd11f072dbd93a23a5946fcd921d6c1ae25e))
+- S3_LOCAL_CACHE: keep only part of the files locally, the bucket holds them all (#389) ([c36b007](https://github.com/yannicschuller/flowplan/commit/c36b007a4b53028f6fcd138084e4923f31184a97))
+- Gallery: list the emoji suggestions popup as not yet covered (#388) ([3411327](https://github.com/yannicschuller/flowplan/commit/34113270f68e1f75f5a7d148643c78bda21a2c5a))
+- Gallery: list the emoji suggestions popup as not yet covered (#388) ([3150841](https://github.com/yannicschuller/flowplan/commit/3150841729d76ea84919b08460c7695621f5034d))
+- Text comments in the margin beside their passage (#387) ([e7e598b](https://github.com/yannicschuller/flowplan/commit/e7e598b8e0bb8e14e7ab9a745c04257133500c68))
+- Shared and published database pages use the full width, like in the app (#391) ([d24ab5b](https://github.com/yannicschuller/flowplan/commit/d24ab5b9fb8fa7aaa42b34f054e1aa455c40f7a5))
+- help-docs: features of this instance (#386), emojis with ":" (#388) ([cc07d31](https://github.com/yannicschuller/flowplan/commit/cc07d312a4ae0054eab6dc64fd9f009f4e054c83))
+- Editor: the image annotator loads when an image is annotated ([b974623](https://github.com/yannicschuller/flowplan/commit/b97462324d7964f6e8ae61c103c0a6903638a1bd))
+- Editor: emoji suggestions after ":" (#388) ([f45282f](https://github.com/yannicschuller/flowplan/commit/f45282f380056d2e45285c03d00a8a9a804a8188))
+- Switch features off for the whole instance (#386) ([67ead07](https://github.com/yannicschuller/flowplan/commit/67ead07beb515206eadcaa40b6e29263c747271c))
+- help-docs: widgets 2026 ([772c998](https://github.com/yannicschuller/flowplan/commit/772c9986a8a1d6c3a8a57559a1643462f91abde8))
+- Form responses: strictly increasing positions, so responses of the same millisecond keep their order ([fe0c95f](https://github.com/yannicschuller/flowplan/commit/fe0c95fceb6bfe7635860afc7dfc1983c6eb5128))
+- Opening a database: keep the records' content (#383) ([58a1848](https://github.com/yannicschuller/flowplan/commit/58a18487219d065462a516dd5569c312f92a8410))
+- Widgets 2026 (server): workspace colours, four new kinds, iOS widget push, multi-profile devices ([54d9656](https://github.com/yannicschuller/flowplan/commit/54d9656c8815a296a13922b7a1f58617be174db9))
+- help-docs: 3D and CAD files (#384) ([10e1d47](https://github.com/yannicschuller/flowplan/commit/10e1d47af64caf17a6c82bd713a42fb6840184e8))
+- 3D viewer for STL, OBJ, glTF/GLB, 3MF, STEP and IGES files (#384) ([8b58c1c](https://github.com/yannicschuller/flowplan/commit/8b58c1cc323b6b4fd40d0f81ee1e5f4dc08a655f))
+- Opening a database: one copy per record, not two (#383) ([7a8ee70](https://github.com/yannicschuller/flowplan/commit/7a8ee70da8a6c155b113b2a86c1a7ba583270738))
+- Sidebar, favorites, recent pages: emoji icons are no longer clipped ([90e0969](https://github.com/yannicschuller/flowplan/commit/90e09696a8e1b26c2bf84b4a57755a3c2ea64469))
+- Opening a database: slim related data, kept record previews (#383) ([1550158](https://github.com/yannicschuller/flowplan/commit/155015898e5093db359f8ef3d0938584927d7754))
+- Kept roles and page lists: less memory per person (#383) ([800bac0](https://github.com/yannicschuller/flowplan/commit/800bac0004ce2bf9fa02b80399eaf1faa515a7b2))
+- Bootstrap: page list and members kept across requests, cheap 304 (#383) ([3152822](https://github.com/yannicschuller/flowplan/commit/3152822147fbd36a40307e6fc34b51569d8f1569))
+- Form designer: one notice above the questions instead of one per question, options in one row (#385) ([a866cc0](https://github.com/yannicschuller/flowplan/commit/a866cc04ae8a5517da7de34f0feae75b88dbdc0c))
+- help-docs: form suggestion lists (#385) ([fab5a96](https://github.com/yannicschuller/flowplan/commit/fab5a96a0b1f77666bf4599b06ec280750d9af98))
+- help-docs: templates leave people out (#345) ([a7468c5](https://github.com/yannicschuller/flowplan/commit/a7468c56fe5d57c9c9ae8e274d842e56ab9b533c))
+- Forms: fixed suggestion lists and a visible members-only hint (#385) ([ede28ce](https://github.com/yannicschuller/flowplan/commit/ede28ce2eba7f5a156e9300e5ccfd15fa6e3e166))
+- Roles of all pages of a workspace at once (#383) ([e54736f](https://github.com/yannicschuller/flowplan/commit/e54736fa2f4741d0b294bde707b327f2db54cf1d))
+- Marketplace: every published package leaves people out (#345) ([24394db](https://github.com/yannicschuller/flowplan/commit/24394dbec4c35644cfb64b0b4d7e8ff6f1d12093))
+- Load test: idle tabs (--kind idle) and the cost of a 304 in the probe (#383) ([8cbca79](https://github.com/yannicschuller/flowplan/commit/8cbca79834d8a8aca3ace1a65dff7d3908ca8ed8))
+- help-docs: how Flowplan uses the SQLite file (#383) ([1cc1b37](https://github.com/yannicschuller/flowplan/commit/1cc1b37a08995f0bd3d982de0d6813e43928b640))
+- Library test: index all 1,000 pages before measuring the search (#383) ([a283834](https://github.com/yannicschuller/flowplan/commit/a283834d4c219a414649ee45dd8d32f62288ca71))
+- help-docs: AI quotas (#382) ([7253fb1](https://github.com/yannicschuller/flowplan/commit/7253fb1529959678a9141dcbece0b52f8dde508d))
+- marketplace-study test: portable cells update (PostgreSQL has no json_set) ([4c94179](https://github.com/yannicschuller/flowplan/commit/4c9417949589d968bcf50207ebdc7d0edf0a4402))
+- AI quotas: limits per instance, group and person, remaining usage for everyone (#382) ([3b4986f](https://github.com/yannicschuller/flowplan/commit/3b4986faaa51d28b1d2eced9125e91ea82dbbbad))
+- help-docs: flashcard decks in the marketplace (#345) ([83e95a3](https://github.com/yannicschuller/flowplan/commit/83e95a3124b4fd7e9736ae63637a4617b6c35b9b))
+- Schema 107: backlinks from a links table instead of a full scan (#383) ([31f5a6a](https://github.com/yannicschuller/flowplan/commit/31f5a6a9043c5f78d70952cdb02523499a2282df))
+- Flashcard decks as marketplace templates, README flashcard screenshots (#345) ([137756a](https://github.com/yannicschuller/flowplan/commit/137756a36cb00d87937a49e9beb179a7c4fd4cf2))
+- Search: slim candidates, snippets for the returned hits only (#383) ([806c08c](https://github.com/yannicschuller/flowplan/commit/806c08c5134d4c4c2499b16dee16ab5a3fecf352))
+- Page presence in memory instead of a write per page GET (#383) ([45458f7](https://github.com/yannicschuller/flowplan/commit/45458f73c7e12ca3db7550fe66a355226916b252))
+- SQLite rows without a copy (#383) ([b5f6e16](https://github.com/yannicschuller/flowplan/commit/b5f6e1647b2870cd10c6d427eb457a4d68771f37))
+- Remember encryptedSpace and the record grants within a request (#383) ([c92f07f](https://github.com/yannicschuller/flowplan/commit/c92f07fe6033160f302e0245ecba8af9c21e5026))
+- Schema 106: indexes for permission checks and the page tree (#383) ([fe0a7fa](https://github.com/yannicschuller/flowplan/commit/fe0a7fa366dea7d08e0ec7089311a82c6b5dd418))
+- SQLite: synchronous=NORMAL, a larger cache, mmap, PRAGMA optimize (#383) ([1d72e91](https://github.com/yannicschuller/flowplan/commit/1d72e912723686acd9a4988f3ba8f1d0285ebccb))
+- Pause the timed refresh in hidden tabs (#383) ([a5eee5b](https://github.com/yannicschuller/flowplan/commit/a5eee5b5479469d2a2f44c7c7c1dea954ec693d8))
+- Quality: budgets with the offline page builder in the shell and the features switch (#370, #378) ([fdfc479](https://github.com/yannicschuller/flowplan/commit/fdfc47957b0a17139b6e1ec4412f25106fe8af93))
+- Fill the missing French and Chinese UI texts (#339) ([e44f5e0](https://github.com/yannicschuller/flowplan/commit/e44f5e0976f2d36d183fb602943953a10c800ad8))
+- Offline: the builder of pages made offline is in the shell again ([7319d85](https://github.com/yannicschuller/flowplan/commit/7319d85fea25baf346df2f83a8c6e8419231362a))
+- Offline: fetch the code for pages made offline in the background after start ([fc5fde5](https://github.com/yannicschuller/flowplan/commit/fc5fde5992946914e304dad516c58a61390e89b8))
+- French: starter content hint with vous (#381) ([92b07d3](https://github.com/yannicschuller/flowplan/commit/92b07d3850e258e8265dd07caf5fa9fa739c0908))
+- French: starter content hint with vous (#381) ([23f7739](https://github.com/yannicschuller/flowplan/commit/23f7739964434a67a6753d233760504cf96d48a3))
+- Next.js 16.4.6 (#348) ([51ff270](https://github.com/yannicschuller/flowplan/commit/51ff270e465b684fbc46411cff5b50cc5fbb2502))
+- help-docs: show and hide features (#378) ([911bb79](https://github.com/yannicschuller/flowplan/commit/911bb7930ffae42d6897ba3b3a9e4296e6ed63c0))
+- Quality: JS budgets for offline creation, the library and app passkeys in the shell ([de07fcb](https://github.com/yannicschuller/flowplan/commit/de07fcb3148e5db14f14f11c7ca6b4801344b488))
+- help-docs: automation tasks (#380), starter content (#381) ([e20b325](https://github.com/yannicschuller/flowplan/commit/e20b325b07c66832118458ebe6169b17eea56e6a))
+- Features: unique card anchors, server-only schema, light/dark spec shots (#378) ([f798a5b](https://github.com/yannicschuller/flowplan/commit/f798a5be9565373e5a1231adfdb652584e288abb))
+- Workspace shell: the ink model loads with the first notebook to send, database kinds on their own ([ed7c304](https://github.com/yannicschuller/flowplan/commit/ed7c304d9552f37400053b2e8d3a5d22018e413a))
+- Nothing moves under a finger on touch screens (#377) ([bb0b431](https://github.com/yannicschuller/flowplan/commit/bb0b431d80e9dfbe0754791a8a7d74c745e27cf5))
+- Starter content for new accounts (#381) ([7076793](https://github.com/yannicschuller/flowplan/commit/7076793437d3261c4fcdad404d36b2253702d087))
+- Automations: "Aufgabe erstellen" – a task in the record or a task database (#380) ([df993f7](https://github.com/yannicschuller/flowplan/commit/df993f775ca703a5400f8c9563c6e5f4e9a62720))
+- Load offline page data on demand; library test counts statements only with metrics ([d8fef73](https://github.com/yannicschuller/flowplan/commit/d8fef737b6b7fbf28464348e38e2e771e8b62e8a))
+- Features: switch off unused ones per person, admin default for new accounts (#378) ([b2c54fd](https://github.com/yannicschuller/flowplan/commit/b2c54fd07662081c788fd911f6f60a11c8b0b5e6))
+- help-docs; desktop-sign-in spec sets the instance up itself ([c66e653](https://github.com/yannicschuller/flowplan/commit/c66e6530950837c47c56aad3be3da205ef7b2f9c))
+- Password eye button: "Show characters" instead of "Show password" (#372) ([379be7a](https://github.com/yannicschuller/flowplan/commit/379be7af115680b98974d2f641d77968d6615219))
+- Library: all shelves in the main navigation, search grouped by level (#329) ([3cbfc88](https://github.com/yannicschuller/flowplan/commit/3cbfc88f9cc1b2e11d4b1ed96eceeb203e6dfd07))
+- Forms: suggest earlier answers while typing a text question (#374) ([2a14aa2](https://github.com/yannicschuller/flowplan/commit/2a14aa264a4ee02b5d810f2bc0c76f00b803ecb4))
+- Add a passkey from the phone and desktop apps with a one-time link ([8f179b6](https://github.com/yannicschuller/flowplan/commit/8f179b64d717c6feecc6cb8047194cc1b2f9b08f))
+- password-forms test: the shared PasswordInput counts as a password field (#372) ([c84d403](https://github.com/yannicschuller/flowplan/commit/c84d40366a99497d41950f49d9313f3233091c93))
+- Workflows: a placeholder alone on its line is Markdown in "Append to journal day" (#376) ([d1c5d1c](https://github.com/yannicschuller/flowplan/commit/d1c5d1c48fb552c31f90ad495e41329024084253))
+- Image occlusion: pinch zoom in the card, Anki's text shapes as texts on the picture (#343) ([7f364a0](https://github.com/yannicschuller/flowplan/commit/7f364a01753781f2eb4c897ec59ee50a6f0c9b1f))
+- AI flashcards: document-side decks and "Lernkarten erstellen" in the PDF viewer (#342) ([7c6179a](https://github.com/yannicschuller/flowplan/commit/7c6179a65318cde46c8618420f4040f19208c5a0))
+- Offline: new pages, databases, boards, notebooks, template pages and uploads wait on the device (#370) ([023c8f3](https://github.com/yannicschuller/flowplan/commit/023c8f363e7de24c7987d44ffbec9baba121e33c))
+- Password fields: an eye button shows or hides what was typed (#372) ([6abb1a0](https://github.com/yannicschuller/flowplan/commit/6abb1a09350f3bf219c4fa1ca6d25b110e3b316e))
+- Offline: one set of database setups for the server and the device (#370) ([a3a6e19](https://github.com/yannicschuller/flowplan/commit/a3a6e19a0161f2f7a1b4a1286ad51eaafeb1295a))
+- Offline: the server takes ids chosen by the device (#370) ([9f62f81](https://github.com/yannicschuller/flowplan/commit/9f62f812e6617cb55fcd313f06dca33771c9d50d))
+- FSRS optimisation: on the server, per sub-deck and card type, fsrs-rs's initialisation, workload (#344) ([661f08d](https://github.com/yannicschuller/flowplan/commit/661f08d3343b7b4a40d395dca831a322e068a3d8))
+- Anki import: sub-decks as databases of their own, suspended new cards (#341) ([b9e9fff](https://github.com/yannicschuller/flowplan/commit/b9e9fffb8a1d69db8cddd1e6671ea7c386ba6765))
+- Docs links: French and Chinese first steps, restore page (#367, #349) ([09bbd44](https://github.com/yannicschuller/flowplan/commit/09bbd4420a7c112dbd7c66e86144c77f507de5ca))
+- help-docs: flashcards, card types, calendar on the phone ([9916bac](https://github.com/yannicschuller/flowplan/commit/9916bacb997003ceada9df4d6c510cede440718e))
+- Browser specs: view-switch click checks the cross-fade at the press, not a fixed delay ([79f44e7](https://github.com/yannicschuller/flowplan/commit/79f44e7922c74d14986cab4b8dea5c48fa820a61))
+- New page dialog: the template tile reads "Template", long labels wrap (#371) ([9ca159c](https://github.com/yannicschuller/flowplan/commit/9ca159c1e1759d57f6c14f71fd10511c2552432f))
+- SDK: regenerate after the study queue's streak (#346) ([81702bb](https://github.com/yannicschuller/flowplan/commit/81702bb59a16d25f5d50330ed941c5e92888ca95))
+- Design review: Databases – phone calendar, chart width, dialog focus and smaller fixes ([3580846](https://github.com/yannicschuller/flowplan/commit/3580846bb97a52407f30a8133ccfc6cdf069cfbf))
+- Design review: Databases – flashcard pages and dialogs (#346) ([d648c71](https://github.com/yannicschuller/flowplan/commit/d648c7131a81f622b1fb352848a34954412706a5))
+- Design review: Databases – calmer session end: rating cells, equal buttons (#346) ([836c0e0](https://github.com/yannicschuller/flowplan/commit/836c0e0bb5c579b7a523a6973d1c500e97521cf6))
+- Design review: Databases – flashcard focus mode (#346) ([716e063](https://github.com/yannicschuller/flowplan/commit/716e063dbe75c2b2952ca01f366d5cd1b696c821))
+- Databases: changing a record moves the database up in Recently updated (#369) ([f5ce122](https://github.com/yannicschuller/flowplan/commit/f5ce122915beba76fabcca152ba2bc1b86e6e94f))
+- help-docs: sharing (#340), drawing block (#322) ([8e0a65b](https://github.com/yannicschuller/flowplan/commit/8e0a65b5e457260882030c1cfede2f36f4daeb5a))
+- Public flashcards: "In Flowplan lernen" starts the session of the view (#340) ([ab85fed](https://github.com/yannicschuller/flowplan/commit/ab85fed7b8f3d40267c78cc717b7aa5224849858))
+- Drawing block: a touch while the block is out of sight does not end drawing (#322) ([66706c7](https://github.com/yannicschuller/flowplan/commit/66706c79c2d4f5061ec89546177364570ee46f69))
+- Drawing block: a block flung out of sight no longer traps touches (#322) ([f6957ec](https://github.com/yannicschuller/flowplan/commit/f6957ec4fe92c22f15f4a83c6a5d6c4aeeed644d))
+- Database views: clicks right after switching reach the new view (#338) ([7816289](https://github.com/yannicschuller/flowplan/commit/7816289fc0b4d277563b6975d684918364bad3ca))
+- Browser specs: restore the instance's AI settings after each test (#336) ([2224d36](https://github.com/yannicschuller/flowplan/commit/2224d363639f4a302f775a64bdfeceab8de725c3))
+- Help docs after the app passkey docs ([828c0fb](https://github.com/yannicschuller/flowplan/commit/828c0fb091b2f87777708b05dc561703008f172d))
+- App: passkeys are added in the browser ([bbde91c](https://github.com/yannicschuller/flowplan/commit/bbde91c540dcec39f07d919f3a52c5f259f40579))
+- Help docs after the troubleshooting page ([5ceceeb](https://github.com/yannicschuller/flowplan/commit/5ceceebf3456f003027227ae2e4f36da61a2ce51))
+- CI: report AI help docs that are out of date with flowplan-docs (#368) ([0ea3f8a](https://github.com/yannicschuller/flowplan/commit/0ea3f8a48439f9a15e5a066eb8d458090efc2504))
+- Litestream: detect a stuck replica earlier, by its memory (#335) ([aa217fc](https://github.com/yannicschuller/flowplan/commit/aa217fce3d4d548ae0cee84669ee6c1c682f8763))
+- Litestream: FLOWPLAN_LITESTREAM_LOG_LEVEL sets how much it logs ([154558c](https://github.com/yannicschuller/flowplan/commit/154558cf7966eb69d95b38a0aa521bcc908d1d2d))
+- Site media: check the screenshot pipeline weekly (#363) ([87b424f](https://github.com/yannicschuller/flowplan/commit/87b424fc75ea40db0a4fe73544c56f1c17857930))
+
+</details>
+
+## v0.10.1 – 2026-11-18
+
+### Bug fixes
+
+- Litestream: the automatic repair of a stuck replica failed in the image with "Cannot find module", because the folder /app/scripts was not readable for the app user. The build checks this now.
+- The archives for installs without Docker (e.g. YunoHost) are attached to the release again.
+- No more "cannot open … litestream.log" on the first start with Litestream.
+
+<details>
+<summary>All commits</summary>
+
+- Release notes for 0.10.1 ([22b3075](https://github.com/yannicschuller/flowplan/commit/22b3075fba40193071afb8fed35b7dc5e90a1743))
+- Entrypoint: no "cannot open" for a Litestream log that does not exist yet ([4fa57f2](https://github.com/yannicschuller/flowplan/commit/4fa57f2ac98066ac5c0e2809b684a21f14958de4))
+- Image: /app/scripts stays traversable for the app user ([d04a30c](https://github.com/yannicschuller/flowplan/commit/d04a30c037eeef315eb91808250084927a58f3af))
+
+</details>
+
+## v0.10.0 – 2026-11-18
+
+### Security
+
+- Workflows: e-mail to addresses from placeholders, AI answers or forms now needs its own switch; HTTP targets and recipients from AI or trigger data only where allowed. Existing workflows that already do this keep running and are listed in the administration.
+- AI and MCP: other people's content and embedded material come back as data and can no longer pass for instructions.
+- Image: Litestream with the fixes for go-jose (CVE-2026-116587) and golang.org/x/net (CVE-2026-78661).
+
+### New
+
+- Flashcards: any database becomes a deck, scheduled with FSRS – front and back, cloze, type the answer, multiple choice and image occlusion, a focus mode with keys and swipes, limits per deck and every person's own learning state.
+- Flashcards: a "Study" overview of all decks, statistics with heatmap and forecast, a "Cards due" widget, studied cards in the journal, a daily study reminder and studying without a connection.
+- Flashcards: import from Anki (.apkg, with media and optionally the learning state), Quizlet and CSV; export as an Anki package or CSV.
+- Create flashcards with AI – from a page, a selection, a PDF or pasted text, with a review step before they are added.
+- Share flashcards: a public link to browse and practise without an account (progress stays in the browser), decks as templates and in the marketplace, new templates "Vocabulary" and "Flowplan shortcuts".
+- Your own memory model: fit the FSRS parameters to your review log from 1,000 reviews, with a before/after comparison and a recommended retention.
+- Show a space as a library of books, and import from BookStack through its API ([#329](https://github.com/yannicschuller/flowplan/issues/329)).
+- Notifications with formatted messages, mentions and formulas ([#330](https://github.com/yannicschuller/flowplan/issues/330)).
+- Date properties optionally with a time; tags can be typed in search and suggested with # ([#327](https://github.com/yannicschuller/flowplan/issues/327), [#328](https://github.com/yannicschuller/flowplan/issues/328)).
+- App: "Switch instance…" in the workspace menu (and a long press on your account) opens the app's profiles.
+- Monitoring: unexpected restarts with a reason (crash, likely out of memory, without a trace) and the last log lines before them; errors in detail (where 5xx answers come from), server and AI statistics and recommendations.
+- Litestream: a stuck replica in the bucket is detected and rebuilt on the next start; two containers on one data folder no longer start a second replication.
+- High availability: PostgreSQL survives lost connections and a failover, cluster mode on Kubernetes with Helm chart 0.3.0, a warning for two instances without cluster mode, an example for Hetzner Cloud.
+
+### Improved
+
+- Drawing blocks: open only with Draw or the Pencil, a "…" menu on the block, a one-time height tip and a fine hover dot ([#315](https://github.com/yannicschuller/flowplan/issues/315), [#322](https://github.com/yannicschuller/flowplan/issues/322), [#324](https://github.com/yannicschuller/flowplan/issues/324)).
+- Faster: fewer requests when a page opens, 304 answers for unchanged data, KaTeX, mathjs and emoji data only when needed, PDFs in a thread of their own.
+- Workflows run in their creator's time zone; a night run no longer makes yesterday's journal day disappear.
+- Whiteboard: an element's toolbar sits above or below it on narrow boards too, not on top of it.
+- The sidebar stays hidden per device, a single offline indicator, today's journal entry opens offline, no flash of the start page on reload ([#331](https://github.com/yannicschuller/flowplan/issues/331), [#332](https://github.com/yannicschuller/flowplan/issues/332), [#333](https://github.com/yannicschuller/flowplan/issues/333)).
+- French uses "vous" throughout.
+
+### Bug fixes
+
+- Journal: a day with tasks done that day stays, an empty day goes to the trash instead of being deleted.
+- Desktop app on macOS and Linux: "Add a passkey" no longer hangs but points to the browser.
+- The journal day title fits on one line on phones; the workspaces tile no longer names demo workspaces ([#334](https://github.com/yannicschuller/flowplan/issues/334)).
+
+<details>
+<summary>All commits</summary>
+
+- Release notes for 0.10.0 ([87c828f](https://github.com/yannicschuller/flowplan/commit/87c828f6a94892600c4d2588bd47292600ccd025))
+- Help docs with the 0.10.0 markers ([7359ed9](https://github.com/yannicschuller/flowplan/commit/7359ed99d5e79aab908d2113be52b8ef843e0abd))
+- Version 0.10.0 instead of 0.9.9 in texts and comments ([65e4d82](https://github.com/yannicschuller/flowplan/commit/65e4d82a711e426bb871ddf9434cedc2f215aa94))
+- Browser spec: indent measures again when the line was just redrawn ([1c8eb1b](https://github.com/yannicschuller/flowplan/commit/1c8eb1b0c5350eb7fa8ac9451f463f49f0972bdb))
+- Help docs after the restarts docs ([c929873](https://github.com/yannicschuller/flowplan/commit/c9298734ec281f3db0c8ecb0789d254856fc2844))
+- Restarts: a host out of memory counts as a likely OOM ([0ff018f](https://github.com/yannicschuller/flowplan/commit/0ff018f0aadb70377a015a171762c162db9b4f91))
+- Monitoring: unexpected restarts with the saved server log ([a493d18](https://github.com/yannicschuller/flowplan/commit/a493d18d1df3ecb46944c03613cf4e3ac8d3ee42))
+- Help docs after the Litestream self-healing docs ([78f9a96](https://github.com/yannicschuller/flowplan/commit/78f9a96a741df2c46e2adca05f215d280233d313))
+- Litestream: detect a stuck replica and rebuild it on the next start ([77b0238](https://github.com/yannicschuller/flowplan/commit/77b02381a2e3d216d4db4e431b2e66dbb28fb638))
+- Help docs after the SQLite overlap docs ([8793e0d](https://github.com/yannicschuller/flowplan/commit/8793e0dcff389ae1dd36dc8bf6a7605e093b1b0b))
+- SQLite: one container per data folder (flock), no second Litestream on overlap ([ddcf943](https://github.com/yannicschuller/flowplan/commit/ddcf943df6cccf706fdacc9fd16765545a119de5))
+- Image: Litestream also with golang.org/x/net 0.62.0 (CVE-2026-78661) ([f2fed8a](https://github.com/yannicschuller/flowplan/commit/f2fed8ab76fb164c249d001c4368f6cc755e42b7))
+- Help docs after the app's instance switcher ([07b2a56](https://github.com/yannicschuller/flowplan/commit/07b2a56cc55acb7b3c0cb0172c2d0481e6318a6b))
+- App: "Instanz wechseln …" and a long press open the app's profile switcher ([bbf03f7](https://github.com/yannicschuller/flowplan/commit/bbf03f7cc4aaeb84f128656ef8ab68836988dbf3))
+- Site media: the seed opens sign-up for the team's accounts ([1c5dc90](https://github.com/yannicschuller/flowplan/commit/1c5dc90917184d7d820ae7496ad937eb26375d06))
+- Administration: the workspaces tile never names a demo workspace ([043b96a](https://github.com/yannicschuller/flowplan/commit/043b96aceedff273c69c4fa3ff50294f1aabe303))
+- Desktop app: passkeys are added in the browser on macOS and Linux ([8434cd6](https://github.com/yannicschuller/flowplan/commit/8434cd6cb9a45bb6a148b064cc7f8d03c700eb1d))
+- Image: Litestream built from source with go-jose 4.1.6 (CVE-2026-116587) ([81161a5](https://github.com/yannicschuller/flowplan/commit/81161a5cbaaa5732ac31cb55c438e406cc5f97f0))
+- Calendar time spec: click the table's start cell beside the pinned column ([d77aa32](https://github.com/yannicschuller/flowplan/commit/d77aa32ed151774c1af6d67821c55f2803f779a2))
+- README: the own memory model for flashcards ([1b04f55](https://github.com/yannicschuller/flowplan/commit/1b04f553a213b8eb997d35f349adaa4082795fd9))
+- Help docs after the optimisation docs ([413c3b1](https://github.com/yannicschuller/flowplan/commit/413c3b1fd5b5b44e6fb7f0598d545abf166da660))
+- Whiteboard: place the style bar by its measured size ([885e536](https://github.com/yannicschuller/flowplan/commit/885e536e2bd203ee93b0a1915875fdf8617ad303))
+- Notebook spec: no instance AI for the handwriting conversion tests ([1537623](https://github.com/yannicschuller/flowplan/commit/15376236593988cf165fcbc1841d879fd0eb1327))
+- Flashcards phase 8: FSRS parameter optimisation ([f7b5b9c](https://github.com/yannicschuller/flowplan/commit/f7b5b9cd0a655ed896275be8f0dccdd93943c81a))
+- Docker: a beta build rolls out only the beta instance, a release only production ([7332870](https://github.com/yannicschuller/flowplan/commit/7332870a2c6ee9947121e8599006bf00deeb8906))
+- Docker: roll out a beta and a production instance on Coolify ([d37871b](https://github.com/yannicschuller/flowplan/commit/d37871b7a5876ac4574f7d59ef32259a605c02fc))
+- README: flashcards ([2d0ee6a](https://github.com/yannicschuller/flowplan/commit/2d0ee6a69da7ea596448103118e74163ba2eb6aa))
+- Help docs after the public flashcards docs ([999bfe4](https://github.com/yannicschuller/flowplan/commit/999bfe4000605bfa95e62147acf67d4485c7c4f9))
+- Flashcards phase 7: public link, marketplace and built-in decks ([73645a2](https://github.com/yannicschuller/flowplan/commit/73645a26ab9bf9bf47714a024635c0d4476be7fe))
+- Help docs after the image occlusion docs ([177f716](https://github.com/yannicschuller/flowplan/commit/177f71640c460eeabce453a1a318449a79b92fee))
+- Study reminder: a new time is saved shortly after it was chosen ([f445fe6](https://github.com/yannicschuller/flowplan/commit/f445fe62787e9fd113bb49fc452811eb9914d8af))
+- Flashcards image occlusion: own module for the card picture ([6d85ce5](https://github.com/yannicschuller/flowplan/commit/6d85ce589293b5bc2d1511f9e1790dacc1f65401))
+- Flashcards phase 6: image occlusion ([29d36d7](https://github.com/yannicschuller/flowplan/commit/29d36d7f1a55b7feefa667edd64014304099f0e8))
+- Flashcards: offline ratings are sent without loading the queue in the app shell ([c01c9c5](https://github.com/yannicschuller/flowplan/commit/c01c9c56eb05e860681089a281c40d438308ca01))
+- Flashcards phase 5: study reminder, app summary and widget, offline study ([4503f13](https://github.com/yannicschuller/flowplan/commit/4503f130cf399750e7a98988f1194c0ef2138b00))
+- Browser spec: block selection clicks until the caret is in Alpha ([4fea68b](https://github.com/yannicschuller/flowplan/commit/4fea68b329ce7984fa7b0915ab4f33ff5d5ba3f3))
+- Visual baselines from ubuntu-latest ([e43f4f5](https://github.com/yannicschuller/flowplan/commit/e43f4f5644a8c136fac31144f63d29b1118f1bf5))
+- Browser specs: Lernen behind Mehr, a free combination for the shortcut search ([526e793](https://github.com/yannicschuller/flowplan/commit/526e793b1e05ee57aaa952842ab2f2622ed9c794))
+- Flashcards: media of a new-format package without zstd, French "par ex.", buttons wrap ([7e6a2bc](https://github.com/yannicschuller/flowplan/commit/7e6a2bc63096875f5cc34187c98612b93b67b445))
+- Flashcards spec: decisions of phase 3b and 4 ([a4d81b4](https://github.com/yannicschuller/flowplan/commit/a4d81b4e66e9b2b646b2e5e97f7ea411e88c9eaa))
+- Flashcards: translations, SDKs and help for Anki and AI cards ([85df861](https://github.com/yannicschuller/flowplan/commit/85df861b7193a8a3f69513ac865932d8d7f2b827))
+- Flashcards: "Lernkarten mit KI erstellen" dialog and browser specs ([7f0a5b8](https://github.com/yannicschuller/flowplan/commit/7f0a5b8d52af592fcac06974fda07fa2ad6bc2c1))
+- Flashcards: AI feature "flashcards" – propose, check, add ([efdb19b](https://github.com/yannicschuller/flowplan/commit/efdb19be8ddc91b775c6a5f01f7f7115a612732b))
+- Flashcards: Anki import wizard and export menu ([a77b886](https://github.com/yannicschuller/flowplan/commit/a77b886f3304b84821bd79b8a0d6299a6101f334))
+- Flashcards: Anki import and export (.apkg) ([2459a42](https://github.com/yannicschuller/flowplan/commit/2459a424934305fdf6952b0864103b16c34a9144))
+- Help docs after the flashcards docs ([3614c92](https://github.com/yannicschuller/flowplan/commit/3614c92d8313bc5e176fb3427ce47a9f2304f590))
+- Flashcards spec: decisions of phase 2 and 3a ([869f6f0](https://github.com/yannicschuller/flowplan/commit/869f6f06a3255bf05c4bbbd094cb260629d40baf))
+- Flashcards phase 2: translations, SDKs, help docs, gallery scenes, browser specs ([a80fc92](https://github.com/yannicschuller/flowplan/commit/a80fc923496f431463a01763098502003d340bae))
+- Flashcards phase 2 and 3a: cloze, typed and multiple choice cards, #study, widget, journal, statistics, CSV/Quizlet import ([c532c6e](https://github.com/yannicschuller/flowplan/commit/c532c6e8b01d2496b450f8c993451978ac7d09bb))
+- PostgreSQL session connection: keep the process alive while a query runs ([dff70c8](https://github.com/yannicschuller/flowplan/commit/dff70c804c28a3d1dcf76d7366039b99016f661c))
+- Help docs: high availability, PostgreSQL failover, cluster updates ([99b73cd](https://github.com/yannicschuller/flowplan/commit/99b73cd8996d0d03399b6f265d743d34645dda22))
+- Deploy: highly available example for Hetzner Cloud ([1568549](https://github.com/yannicschuller/flowplan/commit/15685493a6472e14c31ce9ac96ed892f91a1f124))
+- Ask AI help: the flashcards pages ([f1100ad](https://github.com/yannicschuller/flowplan/commit/f1100ad06ec3439f1d47c6b1d8ba67dd76f94b3d))
+- Flashcards phase 1: the view "Lernen", card setup and focus mode ([6d04bf0](https://github.com/yannicschuller/flowplan/commit/6d04bf0bedc8978d2f431f94b16681f0debe1ac6))
+- Flashcards phase 1: study tables, card index, commands and API ([15b6700](https://github.com/yannicschuller/flowplan/commit/15b6700340d590e4a8b577d233c4ca396d6143c4))
+- Docs: shared short-lived state and PostgreSQL failover ([e4a5e40](https://github.com/yannicschuller/flowplan/commit/e4a5e40e8767ce9696fef05fcd7dabc0c43a1309))
+- Next.js deployment id from the build for skew protection ([0a2fe6e](https://github.com/yannicschuller/flowplan/commit/0a2fe6ed58b822b5ee61e9f3376e491c35b00ce9))
+- Warn when a second instance runs without cluster mode on PostgreSQL ([2ccf43b](https://github.com/yannicschuller/flowplan/commit/2ccf43bec5c41d102bdaf14dd7f0dfce53a74cff))
+- PostgreSQL: survive lost connections and a failover ([2ef16c4](https://github.com/yannicschuller/flowplan/commit/2ef16c42f5a1412afb8fc345663519df8c3631d5))
+- Cluster: parallel AI answers per person counted across instances ([5d3b531](https://github.com/yannicschuller/flowplan/commit/5d3b53113c4719aa23c967dc8375ad9ed159b363))
+- Cluster: background job outcomes and print views live in the database ([09800a6](https://github.com/yannicschuller/flowplan/commit/09800a65f2727c243a39630b64d4c8062c2d0b06))
+- Tests: block handles and synced blocks without racing the router or ProseMirror's focus ([c427433](https://github.com/yannicschuller/flowplan/commit/c42743316dbadf5ac8cb37e4074c96ce473e73c8))
+- Flashcards phase 0: FSRS on ts-fsrs 5.4.2 and the 04:00 study day ([59518e0](https://github.com/yannicschuller/flowplan/commit/59518e0f9520423629662ee9db787f05db70e757))
+- Skill /announce: a Discord announcement for a release ([47463c8](https://github.com/yannicschuller/flowplan/commit/47463c8bc2bbc08b0d515bbc46a76bbab942e02d))
+- Journal: a day with tasks done that day stays, an empty day goes to the trash ([ed5de62](https://github.com/yannicschuller/flowplan/commit/ed5de629a35efcc1305971d6d2ad07f309138346))
+- Drawing blocks: the hovering Pencil's dot is a 2 px point without a halo (#315) ([13a8454](https://github.com/yannicschuller/flowplan/commit/13a8454512fe4fa4344516455d701057b7ac10f7))
+- Help docs and catalogues after the workflow time zone ([ac7794f](https://github.com/yannicschuller/flowplan/commit/ac7794f7d8dd7f7d2416d9eb66c471cb4911d256))
+- Workflows: a new workflow runs in its creator's time zone, and says so ([d49b704](https://github.com/yannicschuller/flowplan/commit/d49b70441a46d96cbb249362ac8c00ead08ea4df))
+- Workflows: a night run never makes yesterday's journal day disappear ([0f17c1c](https://github.com/yannicschuller/flowplan/commit/0f17c1c39d77d80d619a0032e2ddda984936f402))
+- Drawing blocks: open only with Draw, a "…" menu on the block, a first-time height tip (#322, #324) ([41b3f0f](https://github.com/yannicschuller/flowplan/commit/41b3f0f9c5566ba9275469e87e5508b71d1c6a2e))
+- Offline: today's journal entry opens, creating says it needs a connection (#333) ([77c03a2](https://github.com/yannicschuller/flowplan/commit/77c03a2f046bf0c61b939b459e473203837f90db))
+- Reload on a hash route: a placeholder instead of the server's start page ([e9a1d0e](https://github.com/yannicschuller/flowplan/commit/e9a1d0e312bbd0da97112efe276b36f035cf9709))
+- Journal: a day's date title fits on one line on phones (#334) ([93cdd63](https://github.com/yannicschuller/flowplan/commit/93cdd6315f153d22b57c028fff1f4fc98456d0d4))
+- French: "vous" imperatives in the last informal texts ([3f98102](https://github.com/yannicschuller/flowplan/commit/3f9810277cf1ffcade393fea1f3a7e3b26a10e61))
+- Offline: one indicator in the top bar, no connection toast over a kept page (#332) ([d28e9bc](https://github.com/yannicschuller/flowplan/commit/d28e9bc0752e4a528e3b201b9bb051ea9a014222))
+- Sidebar: remember the hidden sidebar per device (#331) ([2e56db4](https://github.com/yannicschuller/flowplan/commit/2e56db4eca70c1f5d16dc4f790dee698b054c5f8))
+- Tests: browser specs after the error details and a swipe that rests before lifting ([9fc1999](https://github.com/yannicschuller/flowplan/commit/9fc1999ba1e1654846962fd6f1babf7078f3e87b))
+- CI: publish the UI gallery nightly at gallery.flowplan.org ([abc5749](https://github.com/yannicschuller/flowplan/commit/abc574992cf2242ec6dccb53b0769cd4d329707f))
+- Gallery: themed report with thumbnails, WebP and a "Changed" view ([871f710](https://github.com/yannicschuller/flowplan/commit/871f71044ef57628ca028005ef4b8d09c2d23dbd))
+- Settings: the sign-in methods no longer reload in a loop ([5fb74b4](https://github.com/yannicschuller/flowplan/commit/5fb74b4653d7d51d3e38cb3f8403adad7f52bc2f))
+- Monitoring: the share bars keep round ends ([4d64487](https://github.com/yannicschuller/flowplan/commit/4d64487dbe8804bd438797e72d9a231a4e3d4ca5))
+- Tests: tag order independent of the database's collation; calendar cell click from the top ([86e8a48](https://github.com/yannicschuller/flowplan/commit/86e8a483afb9e1ebab9e5d6ba2ab785611728459))
+- Monitoring: error details stay within the card on phones ([685fc14](https://github.com/yannicschuller/flowplan/commit/685fc142541651e5d3f36635fb3d7ab905967755))
+- Help docs: regenerate after the monitoring's error details ([4d3d9b0](https://github.com/yannicschuller/flowplan/commit/4d3d9b0cc38f4c32b375441771c95141e4e9536d))
+- Monitoring: errors in detail – where the 5xx answers come from ([d1f3d1a](https://github.com/yannicschuller/flowplan/commit/d1f3d1a54bfa997f2cd839354594c3b044a9d3eb))
+- Notification e-mails: the link colour comes from lib/mail.ts (#330) ([cdbc2d5](https://github.com/yannicschuller/flowplan/commit/cdbc2d5ec2bfcf5fad6d8d1caa0c9ebed2c245a0))
+- Notification messages: underline in the format bar, placeholders in a link's address, browser spec (#330) ([cf6ff2b](https://github.com/yannicschuller/flowplan/commit/cf6ff2b826e21b6eac0c455ebedb9a7aa026c58a))
+- Import from BookStack through its REST API (#329) ([100394f](https://github.com/yannicschuller/flowplan/commit/100394f6d44c5d2a8820c23130836436d46a13d0))
+- Help docs: formatted notification messages (#330) ([83ee84f](https://github.com/yannicschuller/flowplan/commit/83ee84f12c08bae649e734040c0d34b7feae126c))
+- Notifications: formatted messages with mentions and formulas (#330) ([e7e8089](https://github.com/yannicschuller/flowplan/commit/e7e80899fea08f12362ca5b7b1ad4c8615701773))
+- Help: the space-as-library docs in the built-in help (#329) ([f47f552](https://github.com/yannicschuller/flowplan/commit/f47f552f859accaf9aa734b506784a38774e5765))
+- Spaces: show a space as a library of books (#329) ([ef34e81](https://github.com/yannicschuller/flowplan/commit/ef34e8172dc527fe33c9677a8c11d608f586d4f8))
+- Whiteboard: the board is clipped, not a scroll box – a double click no longer misses the note ([78c43f3](https://github.com/yannicschuller/flowplan/commit/78c43f3325dfa524ffadf6ad712d4ce780f5d07c))
+- Tests: the sign-in spike test can no longer straddle a full hour ([e52225d](https://github.com/yannicschuller/flowplan/commit/e52225d2ab4fc0afb3b8159f00e61ebc601a6e31))
+- Browser spec calendar-time: centre the table cell before clicking it ([b0e4afe](https://github.com/yannicschuller/flowplan/commit/b0e4afef634d637c126e245eb7aed7ddfb6345dd))
+- Search: find tags by typing; # in the search input suggests tags (#328) ([5bbec35](https://github.com/yannicschuller/flowplan/commit/5bbec35a3526826b7672fad5597239b22bb1d8c2))
+- Help docs: regenerate for the "With time" setting (#327) ([952188f](https://github.com/yannicschuller/flowplan/commit/952188fa511c7c808773d099bf87af5d65f0f711))
+- Date properties: optional "With time" setting (#327) ([e9de077](https://github.com/yannicschuller/flowplan/commit/e9de0771c27df2c7005acfe05e8086718ec07019))
+- Cursors: a tab's cursor goes when its live channel closes ([5b9afb3](https://github.com/yannicschuller/flowplan/commit/5b9afb39314060b6db39d43a160d5d9c07b86c1c))
+- Editor: a key right after a click acts where the click put the caret ([5025d8f](https://github.com/yannicschuller/flowplan/commit/5025d8f83ebdd28866874f46856543667fb32ad3))
+- Browser spec whiteboard-board: open the element link once the start page shows ([b31438a](https://github.com/yannicschuller/flowplan/commit/b31438ac1d790042fc1fe1bed1081e5a3495e922))
+- Browser spec safe-areas: the related pages come with the record's context ([5f150d9](https://github.com/yannicschuller/flowplan/commit/5f150d9d44d85cd5dfd737f34551b4406c20c043))
+- Tabs: a layout change made just before a reload or close is kept ([c8ffee1](https://github.com/yannicschuller/flowplan/commit/c8ffee13b9915aa7408c3b66f05bb9cab4a735cc))
+- Monitoring: disk forecast from Flowplan's own data; plain chart tables ([4fa3008](https://github.com/yannicschuller/flowplan/commit/4fa3008da7174b870dea85b6ca3dc468630c032b))
+- README: translation badges from translate.flowplan.org ([172c47b](https://github.com/yannicschuller/flowplan/commit/172c47b62c6a80451871736f90efcc17d5a1c3bd))
+- i18n: npm run i18n also writes the German text of every key ([8b23c02](https://github.com/yannicschuller/flowplan/commit/8b23c02919c5f73a78bf2f3c4c93dd5431ca8b73))
+- Typing: block handles keep their elements, toolbar ticks once per frame, HTML when it is needed ([1c66094](https://github.com/yannicschuller/flowplan/commit/1c660947c1af4cfd7357311320f6eca3225ca72f))
+- pdf.js in a worker thread: PDF text and scan images no longer hold the event loop ([85064bb](https://github.com/yannicschuller/flowplan/commit/85064bb8bb8e451a79b80ddb18d1d735ccc30cc7))
+- Tests: published media no longer expect Content-Length on HEAD ([32f6b42](https://github.com/yannicschuller/flowplan/commit/32f6b42c47274d0c1dadb7aec4209eb71b6d7602))
+- Server chunks: big shared packages external, the PostgreSQL schema read from its file ([b895dbc](https://github.com/yannicschuller/flowplan/commit/b895dbce3b9362313d1f40a9bb797d50acf415b3))
+- Image: no sharp, no traced sources and tests, only the tesseract cores and pdf.js parts the server loads ([d2ecc81](https://github.com/yannicschuller/flowplan/commit/d2ecc812e62f6db9d9db2d49d21438269f75f0bf))
+- Bundle: KaTeX and mathjs only when a formula is there ([3f5b1c2](https://github.com/yannicschuller/flowplan/commit/3f5b1c2f8dbdcf2b480a6f142a6b749f1ebdad60))
+- Bundle: emoji data when a picker opens, the server messages' English on first use ([b186559](https://github.com/yannicschuller/flowplan/commit/b186559b541ef25fc889642711bb7ff40be50245))
+- 10 s refresh: ETag and 304 for bootstrap and the open page, unchanged answers render nothing ([4b5d510](https://github.com/yannicschuller/flowplan/commit/4b5d5102080ac9a047514e90ff8eb4688c25a718))
+- Fewer requests when a page or record opens: threads by the live signal, one record bundle, no save without a change ([83c44f7](https://github.com/yannicschuller/flowplan/commit/83c44f7511e178853dd4923decd0f87ca00d5182))
+- Whiteboard sync: the state vector goes along, the answer is the difference; ask only on change or signal ([bb9c32b](https://github.com/yannicschuller/flowplan/commit/bb9c32bcb94fc273e63bfc676462df5897804b0d))
+- Presence: a heartbeat while alone, a newcomer by the live signal ([3e58a58](https://github.com/yannicschuller/flowplan/commit/3e58a58dc4fad2e0973a3c33b3aba6792e0a89cf))
+- Workflow queue: every round in a macrotask of its own, nothing asked while nothing is due ([575c69a](https://github.com/yannicschuller/flowplan/commit/575c69a8a35df6e4481884c9ac8ba8309d73915e))
+- Tests: the SFTP key sign-in takes a key pair ssh2 can parse ([7db2f0c](https://github.com/yannicschuller/flowplan/commit/7db2f0c06ef1a2ffb039b0d1ab02f182ce9e428c))
+- Image: PostgreSQL client tools without Perl ([35ec2a8](https://github.com/yannicschuller/flowplan/commit/35ec2a8ff8dc5cc51d24cc0e6a2ece5f443de257))
+- Tests: the nested filters spec waits for the table before opening its filter ([fd538fd](https://github.com/yannicschuller/flowplan/commit/fd538fd2043ea6106c60bd85c0430a69147cdfbe))
+- Tests: the share target spec chooses "Als Seite" itself ([b20e68b](https://github.com/yannicschuller/flowplan/commit/b20e68b2b029719ab6f482bf6eb6a5779f1cc7ce))
+- Tests: the edge swipe spec waits for the workspace before swiping ([57d9bb1](https://github.com/yannicschuller/flowplan/commit/57d9bb135b7bd67ea1dfe7963942fdc3edb28ce5))
+- Tests: the image copy spec selects the picture without a double click ([4c2f330](https://github.com/yannicschuller/flowplan/commit/4c2f3305af3d1743bd530d7fb068464486bb4715))
+- Tests: the offline spec accepts the sign-in page of a fresh instance ([c1d1bc3](https://github.com/yannicschuller/flowplan/commit/c1d1bc38b9c31f1e12e4aaef48cb39cfeb300b8b))
+- Tests: the whiteboard record card comes from the spec's own database ([3b1dc8f](https://github.com/yannicschuller/flowplan/commit/3b1dc8fa2a4c6359039dafd3f93a9adb5f3cdba1))
+- Tests: the record permissions spec brings its own second member ([bc0e093](https://github.com/yannicschuller/flowplan/commit/bc0e093f2b77631bc50174a3755e480d2dcdb14b))
+- Tabs follow a new address before the workspace renders it ([59db789](https://github.com/yannicschuller/flowplan/commit/59db789c59702ac3f62e12add05acfda79b1df09))
+- Scroll position: the first place of a visit is kept under its tab step ([f0ecf94](https://github.com/yannicschuller/flowplan/commit/f0ecf94c340bf8556aa13c02fd1d87c22c87c316))
+- Tests: the drawing shield spec waits out the palm window before the finger check ([d8077cf](https://github.com/yannicschuller/flowplan/commit/d8077cfac08d66388a95f37f2b301b5ed6934b23))
+- Drawing blocks: Escape right after a stroke ends drawing again ([d80c5ab](https://github.com/yannicschuller/flowplan/commit/d80c5ab3af252a1b68a9cfc013cc9fc52dbbfaa6))
+- Block handles: ids given to moved blocks no longer cancel the next drag ([c8797a2](https://github.com/yannicschuller/flowplan/commit/c8797a2e65c4044aaf563d13855e1eca77211bfe))
+- Block selection: ⌘A right after a click selects the clicked block's text ([d4c5c1f](https://github.com/yannicschuller/flowplan/commit/d4c5c1f41c4b4e025060caae9b819246352eab7c))
+- Server metrics tests: SQLite's page cache and the backend name on PostgreSQL ([4348e3a](https://github.com/yannicschuller/flowplan/commit/4348e3a1f8f72d61478f4a03feadbe672744ce2d))
+- Help docs: prompt-injection protection ([ac355fb](https://github.com/yannicschuller/flowplan/commit/ac355fbb8c39b2cbbd1fda2ef131d9ffae0ff6c4))
+- Help docs: configuration ([1c0ff8b](https://github.com/yannicschuller/flowplan/commit/1c0ff8beb4a12fc321c86ce3bd96524cdad72941))
+- Help docs: protection against prompt injection (workflow setting, outside e-mail, MCP, meeting notifications) ([c265c69](https://github.com/yannicschuller/flowplan/commit/c265c69d8dac9c494ab14cb5c5feb58b5770cabf))
+- Help docs: Kubernetes page, drawing blocks ([858577f](https://github.com/yannicschuller/flowplan/commit/858577ffefc69017da96b12c49d4710b2f4feb7f))
+- Chart README, design notes: the image keeps starting as root; the chart runs the pod as uid 1000 ([97956b6](https://github.com/yannicschuller/flowplan/commit/97956b6f36f798b55e59179ad183e419947c4d47))
+- Revert "Image starts as USER 1000:1000; the entrypoint keeps PUID/PGID for a start as root" ([971c6c6](https://github.com/yannicschuller/flowplan/commit/971c6c6306fdac9eed2d267295d18ed949dff261))
+- Meetings: tasks of the AI summary notify their people only after a person confirms ([91f81c0](https://github.com/yannicschuller/flowplan/commit/91f81c0ada70f9002f53ce5c90cb1da09ea370c1))
+- SDK: regenerate for the workflow setting untrustedTargets ([f31d5c0](https://github.com/yannicschuller/flowplan/commit/f31d5c05f0e4de23f99fe92a0d30345155532f9a))
+- Bump next from 16.4.3 to 16.4.5 ([ec4fba0](https://github.com/yannicschuller/flowplan/commit/ec4fba081690927395c7869b9307cd1f6d736228))
+- Move into another workspace: wait for its spaces, close the dialog at once ([1d39e6d](https://github.com/yannicschuller/flowplan/commit/1d39e6db8136010d042a0ad8d381c0b16b004cf0))
+- Help docs: drawing blocks (#322, #324) ([739ca18](https://github.com/yannicschuller/flowplan/commit/739ca1873bfb20931c8e96cf13ff8efbcb819c11))
+- Drawing blocks: no height handle while drawing (#324) ([5affc8b](https://github.com/yannicschuller/flowplan/commit/5affc8ba95a3e6250268d65d6f713a564b0c7195))
+- AI: material in prompts cannot close its block or pass for instructions ([8186eda](https://github.com/yannicschuller/flowplan/commit/8186eda963cb4a38b3ed5093342b788dd33118ed))
+- Workflows: tighter outward channels – e-mail from placeholders, pinned hosts, redirects ([6226503](https://github.com/yannicschuller/flowplan/commit/622650393ab023620ad6725711c13944102632d1))
+- Workflows: AI and trigger data choose recipients and targets only when allowed ([76d407e](https://github.com/yannicschuller/flowplan/commit/76d407e8e3ba2ef3cb497b7ae7d846aea39f4720))
+- Catalogues: the new texts of the monitoring and AI statistics ([f8ddbed](https://github.com/yannicschuller/flowplan/commit/f8ddbed4130dd951b74b8b953cad93276fd49ffe))
+- Monitoring: recommendations derived from the measurements ([b1e9144](https://github.com/yannicschuller/flowplan/commit/b1e91443d7ca63cdf82aa3e6cd7828523f037fa5))
+- Account merge: list the AI counts per person ([01d439a](https://github.com/yannicschuller/flowplan/commit/01d439a22b0c33104992ecf2da8a47dd27d91b10))
+- Help docs: the Kubernetes page and the cluster changes of 0.9.9 ([27e380f](https://github.com/yannicschuller/flowplan/commit/27e380f150f67ced0870e2c3c553374601b76cd3))
+- Design notes: Kubernetes from one pod to several (database.md §14b), .env.example for the new variables ([55804a9](https://github.com/yannicschuller/flowplan/commit/55804a91d3b1f76f8d6f38c5abdb734b3000aacd))
+- Helm chart 0.3.0: one pod to several with HA – secrets only as references, read-only root, probes and resources for production, examples, schema, CI ([3c81c3e](https://github.com/yannicschuller/flowplan/commit/3c81c3ef2eff4ecaad6e542387d95e3ba9bde4aa))
+- Image starts as USER 1000:1000; the entrypoint keeps PUID/PGID for a start as root ([d9ce2b1](https://github.com/yannicschuller/flowplan/commit/d9ce2b1696f3aa9cdd2c1f8d4e0ee04bd9754854))
+- Metrics per pod: process figures with instance_id, the installation's figures only from the leader ([4e1f0c1](https://github.com/yannicschuller/flowplan/commit/4e1f0c1e5a64f01431bcf3fdc8c8be0a79e5e1a1))
+- Cluster mode: the bucket is the truth for files; uploads in several requests keep their parts in it ([0ce5d86](https://github.com/yannicschuller/flowplan/commit/0ce5d861dca854010b93cbab97f1f9b4d1010b85))
+- Cluster mode on Kubernetes: graceful stop that holds Next.js's exit, fenced leader rounds, readiness after the opening steps ([836bbc1](https://github.com/yannicschuller/flowplan/commit/836bbc1edf187a7d5528990811f173bb7cad17a4))
+- Admin strip: chart carousel; monitoring server view and AI statistics ([2fd491c](https://github.com/yannicschuller/flowplan/commit/2fd491ca5c178fa4782a6570ae2373c93ee38dd9))
+- Workflows: targets stay in the workflow's own workspace ([678e124](https://github.com/yannicschuller/flowplan/commit/678e124049e98b28b8b90eb606b6b1a18d18594c))
+- MCP: Markdown written through MCP keeps no remote images ([dcde1ae](https://github.com/yannicschuller/flowplan/commit/dcde1ae5e499f5bac2bad908ab86838857c855bf))
+- MCP: content of other people comes back marked as data ([de7abcb](https://github.com/yannicschuller/flowplan/commit/de7abcba3ff93f0c07bf6f08b2843778a62db9a4))
+- MCP: test_workflow runs only as an offline dry run, honest tool hints ([e4ab1b6](https://github.com/yannicschuller/flowplan/commit/e4ab1b6dba85ef7249747c062ba3a14feeaedb68))
+- Drawing blocks: an existing block opens with Draw or the Pencil, a finger scrolls (#322) ([a2f6dd9](https://github.com/yannicschuller/flowplan/commit/a2f6dd9ecbe78790c45cb57d58b45fe6f6c29842))
+- Phones: switching the workspace in the drawer keeps the drawer open ([67ebb16](https://github.com/yannicschuller/flowplan/commit/67ebb16ff7b389679780b53c48f15f5ceb21d919))
+- Monitoring: server metrics, time per route and detailed AI statistics ([16ae146](https://github.com/yannicschuller/flowplan/commit/16ae146523f11cdac33c2411639606d7bcf25d51))
+- Drawing blocks: a pinpoint hover dot, an eraser ring as wide as the eraser (#315) ([5dabc0b](https://github.com/yannicschuller/flowplan/commit/5dabc0b9e7c330057f554daacae8dff10668eb38))
+- npm run test:browser: browser specs locally on a server of their own ([b4100e0](https://github.com/yannicschuller/flowplan/commit/b4100e09306482e49efad9153f27e7b3bfa6bf11))
+- Browser specs every night, failed specs in the run's summary ([5953214](https://github.com/yannicschuller/flowplan/commit/5953214b74b3376862a201c8ee1fb7d9874a2f6f))
+- CI caches: Next's build cache, Playwright's Chromium, fresh release layers ([c54c273](https://github.com/yannicschuller/flowplan/commit/c54c2735406e18d9056f958c49cec1002290a354))
+- CI on PostgreSQL: only the tests that reach the database, no second build ([12f7f79](https://github.com/yannicschuller/flowplan/commit/12f7f791462bcdafa548d553dfa13fd69ee0c2b3))
+- CI: tests split over runners, more test files at a time ([cd636a3](https://github.com/yannicschuller/flowplan/commit/cd636a370a39856de1ac8c3c7800169e85a78f96))
+- Marketplace test: skip the browser specs' build directory too ([f3ad2df](https://github.com/yannicschuller/flowplan/commit/f3ad2df1673b8ba99a21c9180c8525464e68af9d))
+- Browser specs against a production build, one server per worker ([5ff2767](https://github.com/yannicschuller/flowplan/commit/5ff2767c7d916ce2cf91dd4c3994ab387fd4dc93))
+- Large database spec: click the last step's button where it is ([b3929a5](https://github.com/yannicschuller/flowplan/commit/b3929a5874b5fd45dfe9aec96d1fbc0bf97933c2))
+- Board drop: the card glides on from where its copy is ([7dc75ba](https://github.com/yannicschuller/flowplan/commit/7dc75ba295e6f5e01ef3ecef99360fa966b24073))
+- View transitions: a skipped transition is no page error ([311be0e](https://github.com/yannicschuller/flowplan/commit/311be0ead372338bc4213283ab89230bbc0f00e5))
+
+</details>
+
+## v0.9.8 – 2026-11-16
+
+### Security
+
+- New security alerts for all admins: admin rights removed, an admin's two-factor sign-in turned off, emergency access granted or used for an export, access to the instance opened and SSO group mappings changed ([#321](https://github.com/yannicschuller/flowplan/issues/321)).
+
+### New
+
+- Invite links for several people with a role, an expiry and an optional maximum number of joins; inviting someone who already has an account with a confirmed address adds them right away ([#320](https://github.com/yannicschuller/flowplan/issues/320)).
+- Sidebar: "Focus in sidebar" shows only a page and the pages below it, with a path to go back up ([#318](https://github.com/yannicschuller/flowplan/issues/318)).
+- MCP: AI assistants can update, move and trash pages and change tasks (done, state, due date, assignee) – nothing is ever deleted for good.
+- Sign-in through a trusted reverse proxy such as YunoHost SSOwat, Authelia or Authentik (off by default).
+- Every release comes with archives for Linux (amd64, arm64) to run without Docker.
+- My tasks: one list for tasks from documents and records from databases, with filters for source, person and date range; records can be ticked off right there ([#314](https://github.com/yannicschuller/flowplan/issues/314)).
+- Journal: choose a saved template as the daily template ([#316](https://github.com/yannicschuller/flowplan/issues/316)).
+- Checklists: check all tasks at once or mark them all as open again ([#309](https://github.com/yannicschuller/flowplan/issues/309)).
+- Indent and outdent from the block menu and as optional toolbar buttons, also for several blocks ([#302](https://github.com/yannicschuller/flowplan/issues/302)).
+- Record pages: drag properties into an order of their own per database ([#305](https://github.com/yannicschuller/flowplan/issues/305)).
+- Forms: the description and hints take bold, italic, links, colours and line breaks ([#306](https://github.com/yannicschuller/flowplan/issues/306)).
+- ID property: the prefix is optional; without one it is the plain running number ([#313](https://github.com/yannicschuller/flowplan/issues/313)).
+- Formatting toolbar: a default for the whole instance, a preview while customizing and blocks from the "/" menu as buttons ([#292](https://github.com/yannicschuller/flowplan/issues/292)).
+- Drawing blocks on the iPad: drawing starts on insert, touches outside are ignored, Scribble no longer writes into the text, and the Apple Pencil shows where it hovers ([#311](https://github.com/yannicschuller/flowplan/issues/311), [#315](https://github.com/yannicschuller/flowplan/issues/315)).
+
+### Improved
+
+- Faster live editing: typing no longer re-renders the whole workspace.
+- The workspace loads less up front: settings, dialogs and rare views load when you open them.
+- Keyboard shortcuts work with Cyrillic and other non-Latin keyboard layouts ([#319](https://github.com/yannicschuller/flowplan/issues/319)).
+- The template gallery follows the current space, and new pages from templates go there ([#317](https://github.com/yannicschuller/flowplan/issues/317)).
+- Text comments: one button and one panel, line breaks in quotes, and comments follow moved blocks ([#314](https://github.com/yannicschuller/flowplan/issues/314)).
+- Records: "+ Time" for dates and a readable repeat row; onboarding and the whiteboard fit phones better ([#314](https://github.com/yannicschuller/flowplan/issues/314)).
+- Emoji categories, space colours and the default mood tracker follow the language ([#308](https://github.com/yannicschuller/flowplan/issues/308), [#310](https://github.com/yannicschuller/flowplan/issues/310)).
+- Documents scroll past their last line on touch devices, so the text stays above the keyboard ([#300](https://github.com/yannicschuller/flowplan/issues/300)).
+- iPads and tablets: with the keyboard open, the top bar follows the visible area, which should keep it from slipping out of view while typing ([#307](https://github.com/yannicschuller/flowplan/issues/307)).
+- Screen readers get one announcement in the sidebar for moved spaces and the focused branch.
+- Polish for phones and dialogs: consistent footers, the page menu as a bottom sheet, larger touch targets, room for the hide-keyboard button, a better hover colour in the dark theme.
+- The table of contents has its own icon ([#301](https://github.com/yannicschuller/flowplan/issues/301)).
+
+### Bug fixes
+
+- A newer state of a document shows at once instead of on the next sync – for example when deleting a formula changed elsewhere.
+- Your own selection no longer jumps while others type earlier in the same paragraph.
+- Tabs: "Open in database" from a related record keeps the view below it.
+- Pages made in quick succession keep the order they were made in.
+- Database tables: a save that finishes late no longer closes the cell you are editing.
+- Saving a cover right after opening a page no longer wrongly reports it as changed.
+- Split view: an address with ?split= opens the page in the right frame again.
+- Select options: spaces can be typed in new options ([#304](https://github.com/yannicschuller/flowplan/issues/304)).
+- Database cards: icons sit on the title's first line with a gap ([#299](https://github.com/yannicschuller/flowplan/issues/299)).
+- Block menu from the toolbar's "+" tapped with a finger: no keyboard, the list scrolls at once ([#298](https://github.com/yannicschuller/flowplan/issues/298)).
+- Whiteboard on phones: the selection's tool row fits the screen, and a tap with the shape tool gives a shape with a size.
+- With reduced motion, bottom sheets on phones fade in again.
+- Ask AI: help links lead to the right section, without a version marker in the anchor.
+
+<details>
+<summary>All commits</summary>
+
+- Release notes for 0.9.8 ([727a026](https://github.com/yannicschuller/flowplan/commit/727a026526d21760f898bcda7075680666047f11))
+- Save status in a store of its own: typing no longer re-renders the workspace ([d9c5eef](https://github.com/yannicschuller/flowplan/commit/d9c5eeffcdadce4a986c3febfa8da1b1b250c1d9))
+- inline-comments spec: check the toolbar against the panel on phones too ([05aaa40](https://github.com/yannicschuller/flowplan/commit/05aaa405ac9b5b6565897c6c9bb3738caa8068ab))
+- record-linked-views spec: wait for the app to boot after the reload ([94916ff](https://github.com/yannicschuller/flowplan/commit/94916ffe5787cb70d16d3ebaadfeb07fc93b1cad))
+- Editors: keep the own selection on its text through others' typing ([d05722f](https://github.com/yannicschuller/flowplan/commit/d05722f541b6cdca7101ecc0a4cdd40513984c15))
+- Editor: merge a newer document state at once, not on the next sync ([68159c3](https://github.com/yannicschuller/flowplan/commit/68159c391bef68a9b891c0c6391386d9d9742bb6))
+- Browser CI: 10 s expect timeout for slow hosted runners ([088f5d1](https://github.com/yannicschuller/flowplan/commit/088f5d18380680d51f47e73294b9d017e8988365))
+- Stale build spec: allow the dev server's live reload in its own contexts ([6f0053c](https://github.com/yannicschuller/flowplan/commit/6f0053c4606afed86f289d4890c5e0f42e23f9c7))
+- Mobile scroll spec: hide the dev server's badge over the tab bar ([467412a](https://github.com/yannicschuller/flowplan/commit/467412a4375b6a9b469ae30a95abe30a8fdf08a1))
+- Relation records spec: ⌘-click opens a tab of the app on computers ([8d68194](https://github.com/yannicschuller/flowplan/commit/8d681945621826fd010072c0f2ff386fa050f47e))
+- Tabs: "In Datenbank öffnen" from a related record keeps the tasks below ([e33e887](https://github.com/yannicschuller/flowplan/commit/e33e887645a7f3337cf68394715343081935d5b5))
+- Slash menu touch spec: tap only once the swiped list has come to rest ([48ed624](https://github.com/yannicschuller/flowplan/commit/48ed624d4fd9db16a6b09d561ca93a6f0233de87))
+- Calendar time spec: a timeout reports the step that ran out of time ([2e2f98e](https://github.com/yannicschuller/flowplan/commit/2e2f98eb1bd0485f3e9ad7013ecf99c21b6e5ea4))
+- Browser specs: on-demand views after a load on phones; a faster outline spec ([e5aeef2](https://github.com/yannicschuller/flowplan/commit/e5aeef23310078f0ac3bf717aca07ea0a1bae90b))
+- Guest edit spec: wait for hydration and the dev server's slow steps ([7590fe2](https://github.com/yannicschuller/flowplan/commit/7590fe289e5ff23402ed195241e592bb5c088c48))
+- Formula spec: open the property again once the reload's fresh data is there ([bb21126](https://github.com/yannicschuller/flowplan/commit/bb211262363c21a6461723efb1c70acc3ad93e64))
+- Admins are alerted when admin rights are removed, an admin's two-factor goes off, emergency access is granted or access to the instance is opened ([f4bc1ff](https://github.com/yannicschuller/flowplan/commit/f4bc1ffeb8e26c234e7d44d27966d2e58fc98d89))
+- Sidebar: one live region for moved spaces and a focused branch ([845fbd5](https://github.com/yannicschuller/flowplan/commit/845fbd5fde8f745e032760898f2023545539d6a2))
+- Pages made in the same millisecond keep the order they were made in ([ca5785d](https://github.com/yannicschuller/flowplan/commit/ca5785d514729662fde82bf7c14566093b1c8eec))
+- MCP tests: order snapshots by seq, which Postgres has too ([e84d6d4](https://github.com/yannicschuller/flowplan/commit/e84d6d4e2dfb27f9fa2dd8c269e2cf6de4513243))
+- Browser specs: give views that load on demand their time after a page load ([a799fee](https://github.com/yannicschuller/flowplan/commit/a799fee9abd442be5d509698280f744590b6ead9))
+- Browser specs: follow today's UI changes ([8d0c23f](https://github.com/yannicschuller/flowplan/commit/8d0c23f3b67b57b7122ed88be0b0d52421fdbdc4))
+- Invite links for several people and direct add of registered accounts (#320) ([8532a4b](https://github.com/yannicschuller/flowplan/commit/8532a4b47ef99b6898c6c07b5bd872aefdccbde9))
+- MCP: update, move and trash pages, change tasks ([2fa77bc](https://github.com/yannicschuller/flowplan/commit/2fa77bca6426cb0d09dc994605aa6641c9786125))
+- Ask AI: help links no longer carry the docs' version marker ([ddb9ccd](https://github.com/yannicschuller/flowplan/commit/ddb9ccd50f83c680192b4e0ea6b7d1bb7d36a469))
+- Keyboard shortcuts work with Cyrillic and other non-Latin layouts (#319) ([ea6b8ca](https://github.com/yannicschuller/flowplan/commit/ea6b8caa1c0a7c6854d162e06dbab9823aafb56c))
+- Cover dialog: saving right after opening a page no longer reports it as changed ([33add32](https://github.com/yannicschuller/flowplan/commit/33add326c8278326051d8ee2af2db9aa7f08d25c))
+- Phones: full 44 px touch targets for the alignment button and the sidebar's "+" buttons ([12bfcd9](https://github.com/yannicschuller/flowplan/commit/12bfcd9d64e44d8bbd20a857e8040fc4f46568b4))
+- Records opened from a link load their editor together with the data ([723347c](https://github.com/yannicschuller/flowplan/commit/723347c6a122d4ebfe5389899ef6714047525fa2))
+- Split view: an address with ?split=<id> opens the page in the right frame again ([d38a39d](https://github.com/yannicschuller/flowplan/commit/d38a39d5fc8aa716e1c5772ffac901120350cd7a))
+- Sidebar: focus a branch of the page tree (#318) ([9d291a1](https://github.com/yannicschuller/flowplan/commit/9d291a1149c4166085c7ca65568d53fe60b53da0))
+- Browser specs: follow the record property handles, exact view names, first linked views, reader copy ([88d9a74](https://github.com/yannicschuller/flowplan/commit/88d9a7448ed97b467ea5aba8bc38d7b75cfc2c72))
+- Browser specs: the demo account starts past the introduction ([6437fa8](https://github.com/yannicschuller/flowplan/commit/6437fa8b9e5563db0108da725d50a6d9a20f03b1))
+- Database tables: a save that finishes late no longer closes the cell being edited ([f5829de](https://github.com/yannicschuller/flowplan/commit/f5829de509d7d49c39ef25bff57b198a77c1f1f9))
+- Browser specs: allow the first view after a load its time; open the gallery after hydration ([1e66936](https://github.com/yannicschuller/flowplan/commit/1e66936b7ae24becc68d8b9bfc4059fededd3386))
+- Inline comments spec: comment an image that has a size, move the commented paragraph ([cee170a](https://github.com/yannicschuller/flowplan/commit/cee170a171214c41ac9f2716eda1ee1848c78c9f))
+- Inline comments spec: read the new comment's quote from its composer ([457c8c2](https://github.com/yannicschuller/flowplan/commit/457c8c2d525eb8de1fb3cf3a3a91a7c0e235fe58))
+- Whiteboard on phones: the selection's tool row fits the screen; a tapped shape gets its size ([c51703e](https://github.com/yannicschuller/flowplan/commit/c51703eb7e7f9959fdff53e60cf2f1a5c7798a7b))
+- Phones: with "Animationen: Reduziert" bottom sheets fade in ([766ceaf](https://github.com/yannicschuller/flowplan/commit/766ceaf84f24bcd519a5ce3e011b86d261171e3b))
+- Template gallery spec: wait for the first page view of a page load ([7cb05b7](https://github.com/yannicschuller/flowplan/commit/7cb05b78fb891bed07c59df4c4e89134d7ea572a))
+- Drawing blocks: a pen tap on Done or a tool no longer starts Scribble ([7d0e3e3](https://github.com/yannicschuller/flowplan/commit/7d0e3e39a30aec78b8b40c9d07128c1e55242147))
+- Calendar spec: fill the date and the time field separately ([de829f4](https://github.com/yannicschuller/flowplan/commit/de829f4c8efbfd8ff4ce4c1eb0618e17f2732eac))
+- Gallery: the inline comments scene scrolls without the scene context in the page ([032cf2c](https://github.com/yannicschuller/flowplan/commit/032cf2cfe6506779789b67bdf70bc9b4418e13e3))
+- Help docs: regenerated from the docs for 0.9.8 ([bcd072b](https://github.com/yannicschuller/flowplan/commit/bcd072bc7523b360053b3ef8e253b7616f9c9789))
+- Trim the workspace bundle: settings, dialogs and rare views load on demand ([c7b5a48](https://github.com/yannicschuller/flowplan/commit/c7b5a487cc2df6f8a7c43ae332ce18e4f6a01ba8))
+- README: AlternativeTo badge follows light and dark mode ([6ff9946](https://github.com/yannicschuller/flowplan/commit/6ff9946766e9f12d886f38bcbeb302ad1c5d8722))
+- README: Product Hunt badge follows light and dark mode ([fceef70](https://github.com/yannicschuller/flowplan/commit/fceef70668754cd5fd567b7169f9574093308f95))
+- README: badges in two short rows, listings in their own block ([d08ca55](https://github.com/yannicschuller/flowplan/commit/d08ca5540326579e62f22cc73871c1599eabcc5a))
+- Status badge in the README ([131c9ba](https://github.com/yannicschuller/flowplan/commit/131c9ba2e45d5683c23205089b6328f21d74cad6))
+- Sign-in through a trusted reverse proxy (YunoHost SSOwat, Authelia, Authentik) ([72bd90f](https://github.com/yannicschuller/flowplan/commit/72bd90f3d9ec000df6d2b924a205a1e8e0dcfec0))
+- Point to the status page in the issue forms and the README ([2054909](https://github.com/yannicschuller/flowplan/commit/2054909f6c06dfd96b2fb45f0321d7eb55dc5f5b))
+- Template gallery follows the current space; saved templates as a journal's daily template (#317, #316) ([95c910e](https://github.com/yannicschuller/flowplan/commit/95c910edc54653496e96cef6ca041c3de7e9340d))
+- My tasks: one list for tasks from documents and records from databases (#314) ([86856a5](https://github.com/yannicschuller/flowplan/commit/86856a5f37185bed99e46a88b992c3deaf64b867))
+- Design review: Pages – tasks filter, journal row, record toolbar, workflow actions, graph select, gallery waits ([e2bb498](https://github.com/yannicschuller/flowplan/commit/e2bb49856fabd5fc8f2754a42b2fd4fb9d253eaf))
+- Onboarding and whiteboard on phones and in the apps (#314) ([fb64e2f](https://github.com/yannicschuller/flowplan/commit/fb64e2fb55278833685f209c8e45b57c836f1dc4))
+- Drawing blocks: hover feedback and a hover dot for the Apple Pencil, pen taps without Scribble (#315) ([705e69c](https://github.com/yannicschuller/flowplan/commit/705e69cb0d9f7f7047797f2156a1e4265b8c921b))
+- Records: "+ Time" button for dates, readable repeat row, even kind tabs (#314) ([e3d21aa](https://github.com/yannicschuller/flowplan/commit/e3d21aacd64d3e01c19874b5e80b6818128486f5))
+- Text comments: one button and panel, line breaks in quotes, comments follow moved blocks (#314) ([ba298f4](https://github.com/yannicschuller/flowplan/commit/ba298f45911f2c8c5bebd0f613ce8c8be240ba05))
+- Design review: Documents & editor – cover dialog footer and upload, full-width comments on phone, page menu sheet and icons, version history rows, callout scene ([d167828](https://github.com/yannicschuller/flowplan/commit/d16782823c6052b741da52520f6cbba90ea596ab))
+- Add the /sponsors skill ([6fd94f6](https://github.com/yannicschuller/flowplan/commit/6fd94f6adc778486032da3d1ae6dd361ec7b7ede))
+- Drawing blocks on the iPad: start drawing on insert, no Scribble into the text, one Done (#311) ([8be12da](https://github.com/yannicschuller/flowplan/commit/8be12da942ae0845d2583bb680076ff80b0b3e24))
+- Design review: Settings – tag form and empty-state buttons on phones, level marks on every card, meetings notice, journal select ([abb51a9](https://github.com/yannicschuller/flowplan/commit/abb51a99820d9511528c5c689c1b9f2f794181d9))
+- Release archives for installs without Docker ([cdfe68b](https://github.com/yannicschuller/flowplan/commit/cdfe68bd1f1f80de7e18491bca7f77eb7a60598f))
+- Design review: Dialogs – consistent footers, room for the hide-keyboard button, dark hover colour, two-line page selection bar ([7151e32](https://github.com/yannicschuller/flowplan/commit/7151e321ad1e3dbdebc6fdd2ea7faf778770eadd))
+- Enhance SKILL.md with writing style guidelines for bug reports and feature requests ([ff8ac41](https://github.com/yannicschuller/flowplan/commit/ff8ac4114874108030a2a6de873e69dbed155e68))
+- Skill /design-review: ask the maintainer about the findings before changing anything ([635e6c9](https://github.com/yannicschuller/flowplan/commit/635e6c9b9ef4db73a1f17fd9d5e49e606d5e2685))
+- Skill /design-review: review one UI area from screenshots and fix what doesn't fit ([b823311](https://github.com/yannicschuller/flowplan/commit/b823311e8d610f6d84e7d3d861a849ec8bc50e87))
+- Quality budgets: signed-in pages 1760 KB, workflow 1900 KB after #302–#313 ([5527bf9](https://github.com/yannicschuller/flowplan/commit/5527bf978469b05088306e5837968b3eb2a68489))
+- Help docs: ID properties without a prefix ([8ddf623](https://github.com/yannicschuller/flowplan/commit/8ddf62367888a87bb1df74e565c77c3ba8058ae1))
+- ID property: the prefix is optional (#313) ([c9b0140](https://github.com/yannicschuller/flowplan/commit/c9b01409f21599a8b48f07c909145969158c4762))
+- Top bar follows the visible area with the keyboard open on iPads and tablets only (#307) ([e716d8b](https://github.com/yannicschuller/flowplan/commit/e716d8b114a8646ad5e9ce5c579cf2b6d1eb4756))
+- Help docs: drawing block touch protection ([ba3eba8](https://github.com/yannicschuller/flowplan/commit/ba3eba8891cd958f31b6893806e8ba8bc4aa90da))
+- Ignore touches outside an active drawing block on tablets (#311) ([2e00438](https://github.com/yannicschuller/flowplan/commit/2e004389de8e4b017edfdc6625fa0331ce034c13))
+- Add some skills useful for testers to search the documentation and report feature requests and bug properly ([c4fee71](https://github.com/yannicschuller/flowplan/commit/c4fee715bbf61e6b1c2e7d21b59e1c695cfb1f6d))
+- Keep the top bar in view while typing with the keyboard open (#307) ([6e8fc90](https://github.com/yannicschuller/flowplan/commit/6e8fc90724e7b57fb79a9258679b97120c7bc8dd))
+- Help docs: reset a whole checklist ([c559163](https://github.com/yannicschuller/flowplan/commit/c5591633f8980d1044e988dacf6b3a8784ceca2f))
+- Checklists: mark all tasks as open or check all at once (#309) ([c126047](https://github.com/yannicschuller/flowplan/commit/c1260474b5b465a596f6cd5078145844092e8da2))
+- Emoji categories and names, space colours and the default mood tracker follow the language (#308, #310) ([d2d62bf](https://github.com/yannicschuller/flowplan/commit/d2d62bfdfefe8c7848591ff185643d626b57069c))
+- Help docs: indent without a keyboard, property order, formatted form descriptions ([cdd9f5b](https://github.com/yannicschuller/flowplan/commit/cdd9f5b9c003de38b91416d139fd54e0c2b947d2))
+- Form descriptions: inline formatting with a small editor (#306) ([58dc06f](https://github.com/yannicschuller/flowplan/commit/58dc06f37036b5bb46282193c1316b28eaade03c))
+- Indent and outdent from the block menu and the toolbar (#302) ([6d593a5](https://github.com/yannicschuller/flowplan/commit/6d593a5669cd0259b20820d40a56a74fd966517a))
+- Record pages: own property order per database (#305) ([ec9473e](https://github.com/yannicschuller/flowplan/commit/ec9473e2f0c1a34616c77a24e6c2a9e3da7fdc53))
+- Select options: spaces can be typed in new options (#304) ([a739c22](https://github.com/yannicschuller/flowplan/commit/a739c22f331152424703fa4c1bea94fc61a90a1f))
+- Toolbar blocks: text, headings and quote turn the current block (#292); help docs ([14ba88e](https://github.com/yannicschuller/flowplan/commit/14ba88eb421c57daf57ac979c67db06fc79f7d66))
+- Formatting toolbar: instance default, preview, clearer dividers, blocks as buttons (#292) ([67ea05b](https://github.com/yannicschuller/flowplan/commit/67ea05b5e79a3057878d265027e2934fe26a9c11))
+- Documents scroll past their last line on touch devices (#300) ([51d50e0](https://github.com/yannicschuller/flowplan/commit/51d50e0165e97671a08854a09277792d773abd74))
+- Block menu from the toolbar's "+" tapped by finger: the list scrolls at once (#298) ([07e4eb6](https://github.com/yannicschuller/flowplan/commit/07e4eb66038fd0788dca09f4832ed6c4def508c1))
+- Table of contents gets its own icon, not the bulleted list's (#301) ([714c493](https://github.com/yannicschuller/flowplan/commit/714c49318ba18c78cd99962d00f4a104971bf493))
+- Bump all Tiptap packages together to 3.33.1; Trivy 0.76.2 ([af36774](https://github.com/yannicschuller/flowplan/commit/af36774a22e931ae8bef26c0e287ef4723becbe1))
+- Database cards: the record icon sits on the title's first line with a gap (#299) ([db4ad98](https://github.com/yannicschuller/flowplan/commit/db4ad98f590b4c98846c2374cae70e9f5a1c2473))
+- Bump @babel/parser from 8.0.7 to 8.1.2 ([d7e379e](https://github.com/yannicschuller/flowplan/commit/d7e379e7b96bf10eb07f42186d25edd5cad7df67))
+- Bump marked from 18.1.2 to 18.2.0 ([a7a7517](https://github.com/yannicschuller/flowplan/commit/a7a7517ae452e5fdd3196595baad2b9ea9d703f9))
+- Bump @tiptap/y-tiptap from 3.0.10 to 3.3.0 ([7a3b355](https://github.com/yannicschuller/flowplan/commit/7a3b355daaca5210e6027d68bbf4895ed4ce96f6))
+
+</details>
+
+## v0.9.7 – 2026-11-15
+
+### Security
+
+- The image is based on Debian 13 (trixie) and no longer contains curl; the health check for Coolify works without it.
+- SMTP and LDAP: an own certificate authority for internal mail servers, a name to check certificates against, and an explicit opt-out of verification with warnings ([#286](https://github.com/yannicschuller/flowplan/issues/286)).
+
+### New
+
+- Settings levels Beginner, Normal and Expert: settings above your level are hidden, the search still finds everything. Admins set the level for new accounts and per person ([#294](https://github.com/yannicschuller/flowplan/issues/294)).
+- A new onboarding for moving over: "Where are you coming from?" with export guides and import, "What it's called here", a "First steps" checklist, a sample space, a setup overview for admins and the offer to work offline – per device ([#295](https://github.com/yannicschuller/flowplan/issues/295)).
+- Notion: import straight through the Notion API with an integration token; databases from the export come over more completely with properties and connected relations. Every import writes an import report.
+- Customize the formatting toolbar: hide, reorder and group buttons ([#292](https://github.com/yannicschuller/flowplan/issues/292)).
+- Quick capture as the start screen on phones.
+- Journal: create entries for earlier days from the day picker ([#288](https://github.com/yannicschuller/flowplan/issues/288)).
+- AI settings: "Fetch models" lists the provider's models ([#290](https://github.com/yannicschuller/flowplan/issues/290)).
+- Administration → Users shows the groups from the SSO provider at the last sign-in – to check the admin group ([#289](https://github.com/yannicschuller/flowplan/issues/289)).
+- Admins set "What's new after updates" per person ([#223](https://github.com/yannicschuller/flowplan/issues/223)).
+- Swiping from the left edge opens the sidebar over the page – on touch devices and in the Android app ([#285](https://github.com/yannicschuller/flowplan/issues/285)).
+
+### Improved
+
+- Offline shows as a small icon on the right of the top bar instead of a banner ([#296](https://github.com/yannicschuller/flowplan/issues/296)).
+- Phones: "New page" is a round "+", counters in the tab bar are centred ([#297](https://github.com/yannicschuller/flowplan/issues/297)).
+- The header row of tables stays at the top while scrolling ([#287](https://github.com/yannicschuller/flowplan/issues/287)).
+- Published pages follow the link arrow setting ([#217](https://github.com/yannicschuller/flowplan/issues/217)).
+- The text style button reads "Aa" and is as wide as the others ([#293](https://github.com/yannicschuller/flowplan/issues/293)).
+
+### Bug fixes
+
+- The block menu from the toolbar's "+" scrolls on the iPad ([#298](https://github.com/yannicschuller/flowplan/issues/298)).
+- The tab bar counts only visible tabs ([#291](https://github.com/yannicschuller/flowplan/issues/291)).
+- A server restart behind a proxy no longer leaves the page or drops pending changes ([#284](https://github.com/yannicschuller/flowplan/issues/284)).
+
+<details>
+<summary>All commits</summary>
+
+- Release notes for 0.9.7 ([ff3380e](https://github.com/yannicschuller/flowplan/commit/ff3380e1c9a3ea352611961d91d9d0b82a894fe3))
+- Quality budgets: database 1720 KB, workflow 1860 KB for 0.9.7's workspace bundle ([8396634](https://github.com/yannicschuller/flowplan/commit/83966348d98604b04b4593b2fcfe5f3682837664))
+- Visual baselines from ubuntu-latest ([9b36a8d](https://github.com/yannicschuller/flowplan/commit/9b36a8dc227c1098ade3424f929a87f9963d4f71))
+- Glossary: Notion relations are connected by the import; help docs for 0.9.7 ([d61be96](https://github.com/yannicschuller/flowplan/commit/d61be96e45a88cbe4ed8669b4316c076f82e0774))
+- Onboarding's goal suggests a settings level; specs start with the offline card answered ([e372c78](https://github.com/yannicschuller/flowplan/commit/e372c7881ae90589f2d53c106e4552acef373fe8))
+- Settings levels per person: Einsteiger, Normal, Experte (#294) ([36b4062](https://github.com/yannicschuller/flowplan/commit/36b4062a1acccd3dd5559350c1e3fd35921964ce))
+- Block menu from the toolbar's "+" scrolls by touch on iPad (#298) ([bbb2446](https://github.com/yannicschuller/flowplan/commit/bbb24466bd838d310b493344aba29424d6c27007))
+- Phone tab bar: New page is only the round "+", without a label (#297) ([27e74d7](https://github.com/yannicschuller/flowplan/commit/27e74d7dbade6523fa935c8cc04885e7913e1bf1))
+- Onboarding: moving from Notion & co., goals, checklist, admin setup, offline per device (#295) ([3d3bacf](https://github.com/yannicschuller/flowplan/commit/3d3bacf4177caa1dba4dd2bf700689f7a7505cb4))
+- Onboarding: checklist "Erste Schritte", sample space and admin setup status (server) ([906b56d](https://github.com/yannicschuller/flowplan/commit/906b56d301765a9aa06f9a2395044a7e812c8590))
+- Phone tab bar: round "+" for New page, centred counter badges (#297) ([0ec3a0f](https://github.com/yannicschuller/flowplan/commit/0ec3a0f62778d6b978e3e0474034e829d90e573f))
+- Offline icon on the right of the top bar, not in its middle (#296) ([46ac657](https://github.com/yannicschuller/flowplan/commit/46ac6570827e2ab7e3e911c9fcf0a233171012c7))
+- Offline as a small icon in the top bar instead of a banner (#296) ([8bd260f](https://github.com/yannicschuller/flowplan/commit/8bd260f8f13b233ccf23dc31deb7d85c33fb8ee4))
+- Quick capture as the start screen on phones ([c2964eb](https://github.com/yannicschuller/flowplan/commit/c2964eb99a603717a861651a68a44c7eed68823e))
+- Import from Notion through its API with an integration token ([3edcaa5](https://github.com/yannicschuller/flowplan/commit/3edcaa53645f2a6f52e368ccd9c0601e4b23401e))
+- Imports: Notion databases complete from the export, an import report for every importer ([568ab33](https://github.com/yannicschuller/flowplan/commit/568ab33405b6c50087cd728192b43fdc8379e975))
+- Postgres schema: users.toolbar_layout (#292) ([8a714c8](https://github.com/yannicschuller/flowplan/commit/8a714c89a5818530dfd08161487959c5346f82f5))
+- Toolbar: the text style button is as wide as the other buttons (#293) ([4e14923](https://github.com/yannicschuller/flowplan/commit/4e14923ed2e11899cf410c2bed12a663f7dc6a97))
+- Customize the formatting toolbar: choose, reorder and group buttons (#292) ([c0d6701](https://github.com/yannicschuller/flowplan/commit/c0d6701aa906d63a76d23dd015754e24b3d09ff7))
+- Comment wording ([9d0c021](https://github.com/yannicschuller/flowplan/commit/9d0c021124f1a2bcbfcf2661ee4935f43a540f77))
+- Edge swipe report says the choice is offered on Android (#285) ([b15b0a9](https://github.com/yannicschuller/flowplan/commit/b15b0a920ca94bf4b22e44d75aebce82ffb484b4))
+- "Swipe from the left edge" in the Android app too (#285) ([3834af4](https://github.com/yannicschuller/flowplan/commit/3834af47a16a17d906005238111b6108e5096604))
+- Admins set "Neuigkeiten nach Updates" per person (#223) ([885a08a](https://github.com/yannicschuller/flowplan/commit/885a08abc6aa0491cc2376aaa7a536bd1138dfa6))
+- Journal: create entries for earlier days from the day picker (#288) ([0504075](https://github.com/yannicschuller/flowplan/commit/05040750996cc704b58f9f4997abb74c918a44c3))
+- Administration → Users: groups from the SSO provider at the last sign-in (#289) ([29c4aec](https://github.com/yannicschuller/flowplan/commit/29c4aec353896523434e8065a7012161dd80fed1))
+- Tab bar: count only the frames on screen (#291) ([6504420](https://github.com/yannicschuller/flowplan/commit/650442067afc13c5886023b59817d3ad6d22c437))
+- Published pages follow the publisher's link arrow setting (#217) ([955a878](https://github.com/yannicschuller/flowplan/commit/955a87817d4002011ac8ae5dc89420f309d338e2))
+- AI settings: "Fetch models" lists the provider's models as typed (#290) ([2907eda](https://github.com/yannicschuller/flowplan/commit/2907edac0871d62baffc050ed3b4e834d13deb82))
+- Help docs: sticky table header (#287) ([71c8739](https://github.com/yannicschuller/flowplan/commit/71c87396dd42f7765cfe21fd0d7f6ae8ef4ae640))
+- frame-tabs spec: wait for the new tab's title before renaming ([249bc88](https://github.com/yannicschuller/flowplan/commit/249bc88d71e98ebf982272cf42b3ebde07e3dbd8))
+- Database tables: the header row sticks to the top while scrolling (#287) ([2256c5b](https://github.com/yannicschuller/flowplan/commit/2256c5b6a74f6cc11049f2a19941caef5e2a285d))
+- Image: no curl/libcurl – a health-check stand-in for Coolify's HTTP check ([f4d0a55](https://github.com/yannicschuller/flowplan/commit/f4d0a55b99c98d0fc47949519b6edaffafe586b4))
+- Image: Debian 13 (trixie) instead of 12; the scan also lists critical findings without a fix ([cb3cceb](https://github.com/yannicschuller/flowplan/commit/cb3cceb15837dbcfa68b286d65d97ab221f95bc7))
+- Help docs: TLS options for SMTP and LDAP (#286) ([49ad1c2](https://github.com/yannicschuller/flowplan/commit/49ad1c2a8257f3d5f3b4e80cf9a8f457d4609ab3))
+- SMTP/LDAP: name to check certificates against, explicit opt-out of verification with warnings (#286) ([201c368](https://github.com/yannicschuller/flowplan/commit/201c368c8ddd539b0c2db85675e6b6db2480294d))
+- SMTP: an own CA for internal mail servers (SMTP_TLS_CA); certificate errors say where the CA goes (#286) ([a01bcb4](https://github.com/yannicschuller/flowplan/commit/a01bcb4e273d404f9d129e86ee82e9023c289b4b))
+- Visual baselines from ubuntu-latest ([cd1d26f](https://github.com/yannicschuller/flowplan/commit/cd1d26f384e9cbe6cbbfa2d9ecf0470eebe10880))
+- Help docs: the swipe from the left edge (#285) ([12aeca1](https://github.com/yannicschuller/flowplan/commit/12aeca1f6344b486e3f62f290df13a3aa94f1132))
+- ipad-app spec: the app's own tabs (#279) are offered; no browser tab ([e188fce](https://github.com/yannicschuller/flowplan/commit/e188fceddd0cbcd8ba03c98c94471f9894007225))
+- Touch: the swipe from the left edge opens the sidebar over the page (#285) ([96189e0](https://github.com/yannicschuller/flowplan/commit/96189e07f03785ab49bad17be03c74549db3b173))
+- Server restart: a proxy's 404 no longer leaves the page or drops queued changes (#284) ([ebb1d99](https://github.com/yannicschuller/flowplan/commit/ebb1d992e076b8ef2cfa30528cd97aeae8bd3a6c))
+
+</details>
+
+## v0.9.6 – 2026-11-14
+
+### Security
+
+- Resetting an account's encryption key shows as a warning of its own in the security overview; several accounts resetting theirs within an hour open an incident.
+
+### New
+
+- Tabs above the page: ⌘/Ctrl-click or the middle mouse button opens a new tab, and every tab has its own history. The split view shows two views with their own tabs, and tabs can be dragged between them. Your device remembers tabs and views ([#279](https://github.com/yannicschuller/flowplan/issues/279)).
+- Emergency access: trusted contacts can read and export your private spaces, encrypted ones included, after a waiting period in which you can deny ([#281](https://github.com/yannicschuller/flowplan/issues/281)).
+- Inactivity message: if you don't use Flowplan for a period you choose, a note of yours goes to up to ten e-mail addresses – with reminders before and, if you like, immediate emergency access ([#282](https://github.com/yannicschuller/flowplan/issues/282)).
+- Guests with an edit link edit whiteboards and notebooks live in the same editor – without an account and without uploads ([#280](https://github.com/yannicschuller/flowplan/issues/280)).
+- Tabs block: titled tabs holding any blocks ([#272](https://github.com/yannicschuller/flowplan/issues/272)).
+- Insert between any blocks (“+” everywhere), copy and cut blocks from the block menu, choose blocks with their handle ([#261](https://github.com/yannicschuller/flowplan/issues/261), [#263](https://github.com/yannicschuller/flowplan/issues/263), [#264](https://github.com/yannicschuller/flowplan/issues/264)).
+- Lock, unlock, favourite or copy the links of several pages in the sidebar at once ([#275](https://github.com/yannicschuller/flowplan/issues/275)).
+- The workspace accent colour now also applies to the logo, the tab icon, default avatars and all controls ([#277](https://github.com/yannicschuller/flowplan/issues/277)).
+- Collections page through all matches with “Load more” ([#270](https://github.com/yannicschuller/flowplan/issues/270)).
+- AI and workflows see a journal day's completed tasks; new workflow step “Read journal day” ([#273](https://github.com/yannicschuller/flowplan/issues/273)).
+- Settings for full-width pages and for animations ([#257](https://github.com/yannicschuller/flowplan/issues/257), [#260](https://github.com/yannicschuller/flowplan/issues/260)).
+
+### Improved
+
+- Text style and alignment are small menus in the toolbar; edit links use the same toolbar and block menu as the workspace ([#278](https://github.com/yannicschuller/flowplan/issues/278)).
+- Official marketplace templates carry their title in German and English; publishing requires the English title ([#276](https://github.com/yannicschuller/flowplan/issues/276)).
+- Meeting citations show the passage's time; first-person commitments name the owner ([#199](https://github.com/yannicschuller/flowplan/issues/199)).
+- Back and forward bring a place back where you left it ([#262](https://github.com/yannicschuller/flowplan/issues/262)).
+- The mobile app can offer offline use and switch it on through the page ([#203](https://github.com/yannicschuller/flowplan/issues/203)).
+
+### Bug fixes
+
+- Links in locked and read-only pages open in the same window ([#274](https://github.com/yannicschuller/flowplan/issues/274)).
+- A header cell's own background colour in tables is shown ([#283](https://github.com/yannicschuller/flowplan/issues/283)).
+- Tables: pointing at a column border no longer makes every row taller; the table of contents' close button stays in reach ([#258](https://github.com/yannicschuller/flowplan/issues/258), [#259](https://github.com/yannicschuller/flowplan/issues/259)).
+- Tasks can no longer appear ticked in reading mode; callouts and quotes have a single handle ([#278](https://github.com/yannicschuller/flowplan/issues/278)).
+- Pasted blocks land where the caret is; one undo fully reverts a “Turn into”.
+- Sideways strips no longer scroll up and down on phones; “+” and the handle are fully visible in records and on share pages.
+
+<details>
+<summary>All commits</summary>
+
+- CI: new tests order by seq or insertion on Postgres; text style button's name includes what it shows; workflow page budget 1830 KB ([03f2523](https://github.com/yannicschuller/flowplan/commit/03f2523b6bd20ceaf0f8b5d954f3354cee1bda52))
+- Release notes 0.9.6 ([78db91d](https://github.com/yannicschuller/flowplan/commit/78db91dc18b2d489e80b21a57b54f4d4f90aa62c))
+- Help docs: tabs, guest editing, emergency access, inactivity message, toolbar menus ([6bc8858](https://github.com/yannicschuller/flowplan/commit/6bc885853848d45a4141270c82e7a678a93b5931))
+- Gallery: list the tab bar's context menu as not yet shown in a scene (#279) ([040dff7](https://github.com/yannicschuller/flowplan/commit/040dff71d901131944c8c3e0c7a90bff3ad715ac))
+- Gallery coverage: list the emergency access and inactivity message settings as not shown yet (#281, #282) ([1b90ad7](https://github.com/yannicschuller/flowplan/commit/1b90ad7b34da491f17153f1de18b5713e789888e))
+- Inactivity message: settings, administration switch, translations (#282) ([3ecee46](https://github.com/yannicschuller/flowplan/commit/3ecee463770e879998c149e5ecacd42a76387372))
+- Inactivity message per workspace ("dead man's switch"): server side (#282) ([e7870d9](https://github.com/yannicschuller/flowplan/commit/e7870d969b5c6cdd7af641de8b0d73986fafe165))
+- Tabs above the page, two frames side by side, history per tab (#279) ([4b9b67b](https://github.com/yannicschuller/flowplan/commit/4b9b67b12b7431498660db2f0ffc8d5836a5ce07))
+- Tabs and frames: the layout model (#279) ([541efde](https://github.com/yannicschuller/flowplan/commit/541efde2b362c567106e46ed54e5d00c17ffb845))
+- Emergency access: waiting period and access length selects wide enough for their labels (#281) ([fb7d31a](https://github.com/yannicschuller/flowplan/commit/fb7d31aa5370a4b865033b8269caf8bc59508d1c))
+- Browser test: emergency access from designation to reading and ending (#281) ([958b8f1](https://github.com/yannicschuller/flowplan/commit/958b8f1ec2e29efb2818eac0b5166a0d6262b251))
+- Editor UI quirks (#278): style and alignment menus, suggest label, read-mode tasks, shared editor ([5902930](https://github.com/yannicschuller/flowplan/commit/5902930ff52a1e5f8c674f91a5f71f15720f42a9))
+- Guests edit shared whiteboards and notebooks live through an edit link (#280) ([cf3aec8](https://github.com/yannicschuller/flowplan/commit/cf3aec89c012e76144e001148e77a45c7bcb595e))
+- Tables: a header cell's own background colour is shown (#283) ([0f4919f](https://github.com/yannicschuller/flowplan/commit/0f4919fd33e12c76853e45357981b48d9b4eb521))
+- Emergency access: settings, viewer, administration switch, translations (#281) ([5bdcc11](https://github.com/yannicschuller/flowplan/commit/5bdcc11255c6d5a1b34fedbce006f1231b14ba5f))
+- Emergency access for trusted contacts: server side (#281) ([b5929f9](https://github.com/yannicschuller/flowplan/commit/b5929f97f60976eb82484fd235907e19911c5d05))
+- Quality: document page JavaScript budget 2300 KB ([bcb1378](https://github.com/yannicschuller/flowplan/commit/bcb1378774e5c89369f3925ad839874f2b775288))
+- Block "+" and handle sit inside record and share-page editors (#278) ([b916fdb](https://github.com/yannicschuller/flowplan/commit/b916fdb8ddc92a4452b6c939335bf4c177689449))
+- Regenerate help docs for #276 and #277 ([aa74e69](https://github.com/yannicschuller/flowplan/commit/aa74e69676048ce88937ff39aa70b5521e8d353f))
+- Release skill: the marketplace English-title switch is already on ([8447174](https://github.com/yannicschuller/flowplan/commit/84471746a3151bc3f8d3fd96989fdc19e5b28287))
+- Skills: mark docs for unreleased features with the next version; release reminds of the docs redeploy and the marketplace English-title switch ([a142190](https://github.com/yannicschuller/flowplan/commit/a142190ec2616a48c5bde85cde30fca9c73810b7))
+- Tabs block: the handle sits on the tab strip whichever tab is open ([f753488](https://github.com/yannicschuller/flowplan/commit/f7534881a68151d21cc9675904d0ca4102cf4033))
+- Workspace accent beyond text: mark, tab icon, default avatars, controls (#277) ([7d45002](https://github.com/yannicschuller/flowplan/commit/7d450023ffa2754c1feafc70f08ad2f45756159e))
+- Pasted blocks go above a paragraph when the caret is at its start ([5254ea6](https://github.com/yannicschuller/flowplan/commit/5254ea6d0b6917a29124103d46fc326f2e7f2f1d))
+- Publish dialog: German and English title, the English one required (follow-up to #276) ([7db10ca](https://github.com/yannicschuller/flowplan/commit/7db10ca1ca13d26dc3c7bb8f89ba62e8b175f22d))
+- Regenerate help docs for #275 ([f2f55b7](https://github.com/yannicschuller/flowplan/commit/f2f55b72b9edfb6d53bfdddea39649d124dfb171))
+- Sidebar selection: lock, unlock, favourite and copy links of several pages (#275) ([a3920ea](https://github.com/yannicschuller/flowplan/commit/a3920ea5699e8861328f3f0f16f715ef641c8a95))
+- Official marketplace templates: the title in both languages (#276) ([0062a90](https://github.com/yannicschuller/flowplan/commit/0062a909a274f5b9907f876055d055443709246a))
+- Block ids join the undo step of the change that needed them ([24ad109](https://github.com/yannicschuller/flowplan/commit/24ad10951dd1d302572c4163c940c037c85060d7))
+- locked-page-links spec: check the same-window navigation, back and external links ([50fefc9](https://github.com/yannicschuller/flowplan/commit/50fefc9f0c7a546223c7b7dc718e8aafecc05892))
+- Sideways strips no longer scroll up and down on phones ([d687b8f](https://github.com/yannicschuller/flowplan/commit/d687b8f3832c36ee95977e9443fbdf97b8eee18b))
+- Locked and read-only pages open page links in the same window ([6fef3ca](https://github.com/yannicschuller/flowplan/commit/6fef3ca2dd96271faa1c3c506f936e1209fa6e09))
+- Encryption key resets get their own warning instead of a critical "rights changed" ([9c0efdf](https://github.com/yannicschuller/flowplan/commit/9c0efdf378762a997af35473c3c6784d724b7008))
+- Regenerate help docs: Flowplan docs in your AI ([62f0b6e](https://github.com/yannicschuller/flowplan/commit/62f0b6ea8ffdb4dbad031f6043a59424999861d3))
+- New pages written from scratch get no stray empty paragraph ([5451260](https://github.com/yannicschuller/flowplan/commit/54512608f8e249262c1460190b691fbc51167502))
+- Regenerate help docs for #273 ([d9e76f9](https://github.com/yannicschuller/flowplan/commit/d9e76f94b0446ece147cbfde7d991f7d78ddc0ec))
+- AI and workflows see a journal day's "Completed this day" (#273) ([22975c3](https://github.com/yannicschuller/flowplan/commit/22975c3f2b1fa4a4b4431a8194e2e517685d14ca))
+- Regenerate help docs for #272 ([cc83e39](https://github.com/yannicschuller/flowplan/commit/cc83e390a676ffd32272bc83001637c33abbb198))
+- Tabs block: titled tabs with any blocks inside (#272) ([e5d050b](https://github.com/yannicschuller/flowplan/commit/e5d050b1a91203c5ddcd92e2b252a7cdad8689b3))
+- Let the mobile app offer offline use and switch it on through the page (#203) ([211e4f1](https://github.com/yannicschuller/flowplan/commit/211e4f18989cdffb5c961de3957880e4909365d6))
+- Regenerate help docs for #270 ([c163d8f](https://github.com/yannicschuller/flowplan/commit/c163d8f9bacdf4e32d7606247346215b813fc47c))
+- Collections: page through all results with "Load more" (#270) ([c978d8e](https://github.com/yannicschuller/flowplan/commit/c978d8eaffb333e84174e2c884ed71ea684062a6))
+- Regenerate help docs for #199 #257-#264 ([232ade8](https://github.com/yannicschuller/flowplan/commit/232ade86688e304bab31ffc75e123092709dcaba))
+- Setting to show every page at full width (#257) ([2d70b73](https://github.com/yannicschuller/flowplan/commit/2d70b734822945cecda0e45a44684e0396db33ee))
+- One motion standard and an "Animationen" setting (#260) ([3f3a65e](https://github.com/yannicschuller/flowplan/commit/3f3a65e8de5fe704c86f1ca1ac246bcd4a6d6e96))
+- Add a block between any blocks: "+" everywhere, gaps, toolbar "+" (#261) ([1880b1a](https://github.com/yannicschuller/flowplan/commit/1880b1a7aeb8dbb043b6e324aa889de49fa6b873))
+- Copy and cut blocks from the block menu (#263) ([18f4c07](https://github.com/yannicschuller/flowplan/commit/18f4c07c8a381b1b0fc803dd7c682f4e17300b07))
+- Choose a block with its handle; Esc keeps the choice, ⌘A in two steps (#264) ([99d0fd5](https://github.com/yannicschuller/flowplan/commit/99d0fd50c8a95b922ad1cd4b2c7488eed922991e))
+- Meeting citations show the passage's time; first-person commitments name the owner (#199) ([e63a37a](https://github.com/yannicschuller/flowplan/commit/e63a37a7a6c1c3935913f6fc0d6de46787555542))
+- Back and forward bring a place back where it was left, never another page's position (#262) ([59cf92e](https://github.com/yannicschuller/flowplan/commit/59cf92ee63a59ca44cb6993acacd0f34fe4d1a8e))
+- Table of contents: the close button stays in reach in a long list (#259) ([337516f](https://github.com/yannicschuller/flowplan/commit/337516f03a7c5e34301511288caf8a469c3578b3))
+- Tables: pointing at a column border no longer makes every row taller (#258) ([33c88d3](https://github.com/yannicschuller/flowplan/commit/33c88d3eb9ac5d44fee29cd45c7f7602ec5625ea))
+
+</details>
+
+## v0.9.5 – 2026-11-13
+
+### Security
+
+- A record's share link only names linked records that the person who created it may read, and links to records you can't read can no longer be set.
+- Guests with an edit link can only comment on the sub-pages of a read-only record.
+- Crafted Markdown, Notion ZIP files or toggles can no longer keep the server busy for a long time.
+
+### New
+
+- Blocks like in Notion: “+” at the handle, a block menu with search and flyouts, a complete “Turn into”, block colours, selecting blocks with the mouse or keyboard, choosing the level while dragging, ⌥ to copy ([#236](https://github.com/yannicschuller/flowplan/issues/236), [#237](https://github.com/yannicschuller/flowplan/issues/237), [#238](https://github.com/yannicschuller/flowplan/issues/238), [#239](https://github.com/yannicschuller/flowplan/issues/239), [#244](https://github.com/yannicschuller/flowplan/issues/244)).
+- Toggles without a dialog: “> ” makes one, Tab nests blocks into it, closed toggles stay closed after a reload, toggle headings 1–4 ([#230](https://github.com/yannicschuller/flowplan/issues/230), [#244](https://github.com/yannicschuller/flowplan/issues/244), [#246](https://github.com/yannicschuller/flowplan/issues/246)).
+- Tables with row and column handles, menus, dragging, “+” bars and cell colours; images with a corner toolbar ([#240](https://github.com/yannicschuller/flowplan/issues/240)).
+- Colours of their own for the options of select and multi-select properties ([#242](https://github.com/yannicschuller/flowplan/issues/242)).
+- Quick search ranks by your visits, shows each hit's path and date and lists recently viewed pages by day ([#243](https://github.com/yannicschuller/flowplan/issues/243)).
+- Records as pages of their own with an address and the full path, shared and published on their own, with sub-pages ([#231](https://github.com/yannicschuller/flowplan/issues/231)).
+- Journal: carried-over tasks go at the top, after the template or below a heading. New workflow step “Append to journal day” ([#247](https://github.com/yannicschuller/flowplan/issues/247), [#250](https://github.com/yannicschuller/flowplan/issues/250)).
+- Choose the due date per database; status and due words are recognised in every language ([#248](https://github.com/yannicschuller/flowplan/issues/248)).
+- Spaces can use an uploaded image as their icon ([#251](https://github.com/yannicschuller/flowplan/issues/251)).
+- The fixed formatting toolbar can be hidden; the text menu then has every tool ([#235](https://github.com/yannicschuller/flowplan/issues/235)).
+- Meeting block: live transcription, retranscribing and a structured summary ([#199](https://github.com/yannicschuller/flowplan/issues/199), [#225](https://github.com/yannicschuller/flowplan/issues/225)).
+- Nested lists with 1. → a. → i. and • → ◦ → ▪ ([#234](https://github.com/yannicschuller/flowplan/issues/234)).
+
+### Improved
+
+- “Open records as → Full page” now shows records as a real page with its own address instead of a large dialog – also in databases already set that way (e.g. “Documents”, “Contacts”). For the dialog, set the database or view to “Centred” ([#231](https://github.com/yannicschuller/flowplan/issues/231)).
+- The block menu opens left of the handle, handles only show on hover and sit at indented text, and the target block is tinted while dragging ([#253](https://github.com/yannicschuller/flowplan/issues/253), [#255](https://github.com/yannicschuller/flowplan/issues/255)).
+- Dark mode: highlights and Mermaid diagrams follow it; inline code is easier to spot and can be bold ([#241](https://github.com/yannicschuller/flowplan/issues/241)).
+- 50 more official templates in the marketplace.
+
+### Bug fixes
+
+- Wide tables scroll sideways again, also by dragging the scrollbar; on published pages only the table scrolls, not the whole page ([#256](https://github.com/yannicschuller/flowplan/issues/256)).
+- Lists: Tab no longer jumps to other blocks, Enter in an empty item outdents only that item, and drops create no empty items ([#254](https://github.com/yannicschuller/flowplan/issues/254)).
+- Handles of blocks inside closed toggles no longer show in the wrong place, and the meeting block can be grabbed by its handle ([#252](https://github.com/yannicschuller/flowplan/issues/252)).
+- Done tasks stay under “Completed this day” when their text is changed ([#249](https://github.com/yannicschuller/flowplan/issues/249)).
+- The table of contents no longer covers records opened as a page, and dialogs no longer scroll sideways ([#245](https://github.com/yannicschuller/flowplan/issues/245)).
+- Two quick changes to a database view in a row no longer fail with “was changed”.
+- Long recordings are transcribed instead of failing with “not reachable” ([#225](https://github.com/yannicschuller/flowplan/issues/225)).
+- Profile pictures and the sidebar width are right from the first paint.
+- Database pages show the table icon in their header, and whiteboard menu labels on phones wrap only between words.
+
+<details>
+<summary>All commits</summary>
+
+- Release notes 0.9.5: wide tables scroll sideways again (#256) ([df42032](https://github.com/yannicschuller/flowplan/commit/df4203287d9848941ac7ac564a304dbd081c05d5))
+- Wide tables: nothing over the table's horizontal scrollbar (#256) ([90a314d](https://github.com/yannicschuller/flowplan/commit/90a314dc197a226b15b6032934e088d909186afd))
+- Release notes 0.9.5: everything since 0.9.4 ([5ec4229](https://github.com/yannicschuller/flowplan/commit/5ec4229c3ea7eddab0a80f2bd06cb4d6dfaad40f))
+- Run the UI gallery's Chromium with a German process locale ([05e513b](https://github.com/yannicschuller/flowplan/commit/05e513ba3fa67638c8c891d24f601c4fb7cf96a0))
+- Show the table icon for databases without an icon of their own ([61a13e8](https://github.com/yannicschuller/flowplan/commit/61a13e88b05bdb6400998a189942892e435ecb22))
+- Break whiteboard sheet labels only between words on phones ([733e4ed](https://github.com/yannicschuller/flowplan/commit/733e4edaf2b9b44f4a88486e9aee066b66af45b6))
+- Add a local UI gallery of all pages, dialogs and menus ([8e19aa6](https://github.com/yannicschuller/flowplan/commit/8e19aa6bc98a1f0c473918cf9025b6df4e728152))
+- Toggle ids: linear-time insertion ([5a9e5f9](https://github.com/yannicschuller/flowplan/commit/5a9e5f9f4034c9277a5aba049e6ac1f59aa20096))
+- Documents: keep the meeting block's language when cleaning ([a34952e](https://github.com/yannicschuller/flowplan/commit/a34952ec8762862374d2ae44ebbd80ef9595ffe4))
+- Page links: a read-only record lets guest editors only comment on its sub-pages ([83e1fbc](https://github.com/yannicschuller/flowplan/commit/83e1fbc43622c642b939f8db52d875b9f671e708))
+- Record shares: name linked records only as far as the creator may read them ([cd0eb66](https://github.com/yannicschuller/flowplan/commit/cd0eb66b76e9de5bb430047e267943c7903dbeaa))
+- Notion import: linear-time detection of Notion's HTML pages ([407149d](https://github.com/yannicschuller/flowplan/commit/407149d7364b9e92961cb655e1924ed4707f6859))
+- Markdown: linear-time list item colours ([bbe235d](https://github.com/yannicschuller/flowplan/commit/bbe235db903a27be84a255ab85a9a2c614eec0d8))
+- Help docs: space images and the block docs for #252–#255 ([f1f73a6](https://github.com/yannicschuller/flowplan/commit/f1f73a69049e44c07193184344af11551b8c53e3))
+- Lists: Tab stays in the page editor too, Enter before sub-items starts a first sub-item (#254) ([1d9f1c3](https://github.com/yannicschuller/flowplan/commit/1d9f1c395e2a2827f6b2944a5ea3cd2a8ba9bbed))
+- Block handles only on hover, at the indented text, and a tinted drop target (#255) ([fdf861a](https://github.com/yannicschuller/flowplan/commit/fdf861ad9a0bf6ae9a7dc2c3982c979883a72596))
+- Block menu placement spec: measure menus once they stop moving ([8024c8c](https://github.com/yannicschuller/flowplan/commit/8024c8c19cb6df26aa88fe3e56af4b9e264123ae))
+- Block drops into lists: no empty items, the level of the drop line (#254) ([65e2231](https://github.com/yannicschuller/flowplan/commit/65e223136fdd89b28d9a15dd9f2d61ea7e452fda))
+- Lists: Tab stays in the text, Enter in an empty item lifts only that item (#254) ([dede50e](https://github.com/yannicschuller/flowplan/commit/dede50ea861e5986bae0c18214695e022f7437c1))
+- Block menu flyouts open over the menu where there is no room further left (#253) ([89e2b29](https://github.com/yannicschuller/flowplan/commit/89e2b294fe887da58b18d4ccc623f3a24cc6768b))
+- Spaces: an uploaded image as the space icon (#251) ([cad24fa](https://github.com/yannicschuller/flowplan/commit/cad24fa7e3a347416409c4f21892bef51d0825f4))
+- Block handles skip closed toggles, meeting handle at its header, block menu left of the handle (#252, #253) ([cf13fb8](https://github.com/yannicschuller/flowplan/commit/cf13fb85ec2b2898caaa6143bb4128d930d4d743))
+- Browser specs: new tabs, phone double taps, the gated save, a fresh account ([94d3861](https://github.com/yannicschuller/flowplan/commit/94d3861cb18dee8c963cb0f4f7c2cffae30590fe))
+- Workspace spec: the template copy's records by their own titles ([daf1d62](https://github.com/yannicschuller/flowplan/commit/daf1d629a912026e8db2d01901dfcff47649f6fd))
+- Browser specs: follow the changes since the last run of the workflow ([addfa08](https://github.com/yannicschuller/flowplan/commit/addfa08c7fb335a6dd1d6f4747d28104bd097da4))
+- Phones: path segments in the top bar are 44px touch targets ([6b124f8](https://github.com/yannicschuller/flowplan/commit/6b124f89e0b996cfe02f4e6836fa37705f06e9b4))
+- Database views: a drag or a second view setting right after a save no longer conflicts ([7d92980](https://github.com/yannicschuller/flowplan/commit/7d9298071cd8d7177d75777c00e8e435e866e432))
+- Visual baselines from ubuntu-latest ([52d8a75](https://github.com/yannicschuller/flowplan/commit/52d8a75641af0d120c00011ebdff2b1c1e8d4961))
+- Visual setup: wait for the server's database lock ([192e546](https://github.com/yannicschuller/flowplan/commit/192e546a6aa961778ac7224aa457d5897cdbe633))
+- Help docs: blocks page and the docs for #235–#250 ([a049dc8](https://github.com/yannicschuller/flowplan/commit/a049dc826d306000e54935316000d4e0fe140f87))
+- Text menu spec: back into the text after Escape (block selection since #237) ([92bf025](https://github.com/yannicschuller/flowplan/commit/92bf02576b365d3bab121801faf2ae1d8183408a))
+- Tables: row and column handles, menus, drag, + bars, cell colours; image corner toolbar (#240) ([a48388e](https://github.com/yannicschuller/flowplan/commit/a48388e2b06fa3453c637ce019c0f283594d326c))
+- Tab nests blocks into toggles, like Notion (#246) ([90d682d](https://github.com/yannicschuller/flowplan/commit/90d682d6154739a589d5817fc78b4bcaf440c1e8))
+- Setting to hide the fixed formatting toolbar; full text menu (#235) ([055d5e0](https://github.com/yannicschuller/flowplan/commit/055d5e08d9acd0767bdbd9ac5170104379d85748))
+- Toggle heading test: imported toggles carry a block id first (#230) ([be87a15](https://github.com/yannicschuller/flowplan/commit/be87a15ed472ea58c9f62f4d6401eed608258bbf))
+- Drag & drop: nesting level by horizontal position, ⌥ copies (#239) ([cceba36](https://github.com/yannicschuller/flowplan/commit/cceba3632161bbd7501253f09bc77965f41f867c))
+- Translate the journal workflow step's error messages (#250) ([28c0c82](https://github.com/yannicschuller/flowplan/commit/28c0c82d030d2c9664a309ea17c56de609001740))
+- Block selection with the mouse and the keyboard, like Notion (#237) ([ab8ca5e](https://github.com/yannicschuller/flowplan/commit/ab8ca5e0273e1a92ebde16d0de614bcc4b751bcd))
+- Block menu: search, flyouts, complete "Turn into", block colours (#238, #244) ([82f3549](https://github.com/yannicschuller/flowplan/commit/82f3549b2967ce98fab8858abe83cd0ff00d1abc))
+- Block handle: "+", gap to the text, full colour, marked block, nested handles (#236) ([07e824c](https://github.com/yannicschuller/flowplan/commit/07e824c1542da3d14cb99935e9f2d96752a1468e))
+- Journal settings: fix the German hint of "Übernommene Aufgaben" (#247) ([3ac3424](https://github.com/yannicschuller/flowplan/commit/3ac3424aef4c906876c47c9ad46896781d00e847))
+- Journal: a tick saved together with the last letters still counts (#249) ([eced834](https://github.com/yannicschuller/flowplan/commit/eced834795e23b6437a6e8c0919595addc30a1dd))
+- Done words: leave out "Utilisé" ([1b173de](https://github.com/yannicschuller/flowplan/commit/1b173ded88b38f705a57ead07f763362596e2e7c))
+- Due date setting per database; due and done guesses in every UI language (#248) ([6846c6c](https://github.com/yannicschuller/flowplan/commit/6846c6c394f9bbac845121ec64a2ff79152a65b3))
+- Workflows: new step "Append to journal day" (#250) ([18f3778](https://github.com/yannicschuller/flowplan/commit/18f37789892f40ebf86e670739c17139b4cb1057))
+- Journal: choose where carried-over tasks go in a new day (#247) ([41ee9f7](https://github.com/yannicschuller/flowplan/commit/41ee9f7daaa5a7da1ea613f64f6fe703dc45a198))
+- Journal: a done task keeps its place under "Completed this day" when reworded (#249) ([3356718](https://github.com/yannicschuller/flowplan/commit/3356718c01d9ab799c4c12b29df8c2f2e7d87f90))
+- Option colours: undo beside "Assign colours automatically" (#242) ([7b2a4a6](https://github.com/yannicschuller/flowplan/commit/7b2a4a6de0cde836d3c022b6637880d13ebb7f48))
+- Record pages keep out from under the open table of contents (#245) ([7825e8a](https://github.com/yannicschuller/flowplan/commit/7825e8a1d11b03a4435930f57900f4e3cd1777ed))
+- Keep the pastel ring around profile pictures ([40bad63](https://github.com/yannicschuller/flowplan/commit/40bad632abd5fb4e0dbb3e9d5b3d5a06f3831bb7))
+- Toggle: Backspace at the start of the title turns it into text (#244) ([a4f3390](https://github.com/yannicschuller/flowplan/commit/a4f3390439e46fd03079b5459d3e83dea0f8190c))
+- Per-option colours for select and multi-select properties (#242) ([2de24ec](https://github.com/yannicschuller/flowplan/commit/2de24ec359bcbd6eaa9e3f06a9e6b3ce1b0611ec))
+- Render the stored sidebar width in the first paint ([da17888](https://github.com/yannicschuller/flowplan/commit/da178882b9db32d5e3a334f5a3a2250bd46cc909))
+- Show profile pictures correctly from the first paint ([0ed6d46](https://github.com/yannicschuller/flowplan/commit/0ed6d4678224f393a5741d4c9b21cf5a4b1eff23))
+- Dark-mode highlights and Mermaid, inline code accent, bold code, caption button, toggle ids (#241, #230) ([1d9912d](https://github.com/yannicschuller/flowplan/commit/1d9912db812af3fedf4c51d7d90044affb5a8743))
+- Quick search: personal frecency ranking, path and date per hit, recently visited by day (#243) ([45f3147](https://github.com/yannicschuller/flowplan/commit/45f31471c400e09824ed885d5eb887d2c3e2af97))
+- Dialogs no longer scroll sideways ([a73b534](https://github.com/yannicschuller/flowplan/commit/a73b53416c6eec15ada0a575b8f6b1c498cebc2d))
+- Record pages: no own sub-pages as related, one sidebar highlight (#231) ([f47bbb6](https://github.com/yannicschuller/flowplan/commit/f47bbb6ef40b072eee426dafbdd6dd773ec90141))
+- Help docs: sub-pages under records (#231) ([c7f3ed3](https://github.com/yannicschuller/flowplan/commit/c7f3ed35da8b95fe88b097f8bfd1734aa8191019))
+- Sub-pages under records (#231, wave 3) ([ec5b3a5](https://github.com/yannicschuller/flowplan/commit/ec5b3a5bd4d491e160265cb8632debea3b26aa7d))
+- Help docs: share a single record (#231) ([70be232](https://github.com/yannicschuller/flowplan/commit/70be232a9a292e26d6499128b5a58e196f59d935))
+- Share and publish a single record (#231, wave 2) ([060d723](https://github.com/yannicschuller/flowplan/commit/060d7232961dc38e05e4aa48be6e913dc21fe525))
+- Issue form: docs site problems go to the Documentation form ([34ac5b3](https://github.com/yannicschuller/flowplan/commit/34ac5b32aa2ae5a7464c97fa319b33f1bc67ad97))
+- Release notes 0.9.5: keep the line within 300 characters ([137ed52](https://github.com/yannicschuller/flowplan/commit/137ed52536d33790b399e76629634fc2312a396f))
+- Release notes 0.9.5: records open as real pages with "Full page" (#231) ([9c0d901](https://github.com/yannicschuller/flowplan/commit/9c0d90100019da41e73dcd35eff9aea5feff0ff5))
+- Help docs: docs wave 4 (split pages, env vars) ([3d56518](https://github.com/yannicschuller/flowplan/commit/3d565188a681e9b3409bf262549c4dbd439bfed8))
+- Help docs: records as pages, path (#231) ([2e8cc79](https://github.com/yannicschuller/flowplan/commit/2e8cc79f4bed3adbff64c846e343bc9031760d9d))
+- Records as pages of their own and the full path in the top bar (#231, wave 1) ([3501226](https://github.com/yannicschuller/flowplan/commit/350122665cdf13caab39d59ec3a002619b82d3b5))
+- Visual baselines from ubuntu-latest ([b7a393b](https://github.com/yannicschuller/flowplan/commit/b7a393bef3ac6d595dfd824691cac3ecff7af925))
+- Help docs: list levels, Notion HTML import (#234) ([d3eaaa6](https://github.com/yannicschuller/flowplan/commit/d3eaaa65be243286d8360e0acbeac023d721cfa6))
+- Nested lists 1. → a. → i. and • → ◦ → ▪, readable list rhythm, Notion HTML import (#234) ([b9ead62](https://github.com/yannicschuller/flowplan/commit/b9ead62708bb6feb409430dbae6d6c6fd26a30f2))
+- Menus in record dialogs, nested lists in tasks, fewer meeting citations (#232, #233, #199) ([4fdd622](https://github.com/yannicschuller/flowplan/commit/4fdd622ee4ad4e8e79b2660d03348f4a571a9922))
+- Help docs: toggles (#230) ([813c087](https://github.com/yannicschuller/flowplan/commit/813c08796cda694c00bcde50bda53cd795ca7d30))
+- Toggles without a dialog, "> " makes a toggle, closed toggles remembered (#230) ([3a1a074](https://github.com/yannicschuller/flowplan/commit/3a1a074f88a44f6768ff91e53e65c524cf51460e))
+- Help docs: read the docs' new syntax (counts, reference tables, steps, tabs, keys, callouts) ([688b950](https://github.com/yannicschuller/flowplan/commit/688b950e88725fc1ab56d45fd6c2543ab2d247aa))
+- Marketplace check: steps completed on import are hints, not errors ([b363fbe](https://github.com/yannicschuller/flowplan/commit/b363fbed5f7080b8f7f763f80b3c40e93c88c56c))
+- Help docs: marketplace check ([42812e9](https://github.com/yannicschuller/flowplan/commit/42812e93b38b5f64bbc9b95af555ed0fcb8af295))
+- Help docs: refresh after the 2FA wording ([b98ec8f](https://github.com/yannicschuller/flowplan/commit/b98ec8fd923298553e4c49dd722cd69ba0d76807))
+- Help docs from the split docs pages ([55ce116](https://github.com/yannicschuller/flowplan/commit/55ce1164534a76a2aa1485cbc801e4f3a13ac0cb))
+- Point docs links at the split docs pages; skip front matter in help docs ([b8bb2be](https://github.com/yannicschuller/flowplan/commit/b8bb2bef908dffc3e93a5760b21490fb6859eac8))
+- Marketplace: import check of a package, for API tokens with the new "Marketplace check" permission ([6721603](https://github.com/yannicschuller/flowplan/commit/672160355adab33dd44a5bd1cd06462d22527a38))
+- Meeting block: wire the pipeline – keep or replace corrections, record everyone in Chrome/Edge, one track, live levels ([c9b840f](https://github.com/yannicschuller/flowplan/commit/c9b840fc780dfd4041f9277991731ea7cb4b69f6))
+- Another page opens at its top, not as far down as the page before (#224) ([463bc18](https://github.com/yannicschuller/flowplan/commit/463bc184f02ccbbd6f4a24681b6242aea917a5e5))
+- Marketplace: 50 more official templates, every category at 17-18 ([9de396a](https://github.com/yannicschuller/flowplan/commit/9de396a69f8f3159bddfafabc01cc20f3441dc6f))
+- Meeting block: anchored menus, calm state after recording, pickers, notes and transcript lock ([efef163](https://github.com/yannicschuller/flowplan/commit/efef163442725523d775e7b39451d9758129dfd0))
+- Marketplace publishing: file fallback where no opener can exist ([952381e](https://github.com/yannicschuller/flowplan/commit/952381ed0cb89df8a51de70a47a1d6807a455a9e))
+- Meetings: live transcription, retranscribe, hallucination filter, structured summary (#199, #225) ([c6acf2b](https://github.com/yannicschuller/flowplan/commit/c6acf2b6c34ee625e1f283f073f73337af3a1ddb))
+- Transcription: long recordings no longer fail with "not reachable" (#225) ([fb928f4](https://github.com/yannicschuller/flowplan/commit/fb928f4f6be52ccae4a8bc2efe63ed08ebd4d6dd))
+- Command palette: emoji icons keep their slot, titles line up (#227) ([ba206a4](https://github.com/yannicschuller/flowplan/commit/ba206a49dcf7cddb99640a98fd072a148ba0bd28))
+- Block handles: the dots sit on the middle of the text line (#226) ([12f2009](https://github.com/yannicschuller/flowplan/commit/12f20092558c54862b246d85a649ae67539e5962))
+
+</details>
+
+## v0.9.4 – 2026-11-12
+
+### Security
+
+- Task notices only reach assignees who may read the task.
+- Lists of where tags and properties are used only show titles you may read.
+- Workspace tags from archives only by owners; tagging several journal days at once needs the PIN.
+- A deleted account leaves no calendar tokens, keys, grants or settings behind.
+
+### New
+
+- Flowplan Marketplace: publish templates, workflows, whiteboards, appearances and link rules, and take them over with one click – the instance never connects to the marketplace itself.
+- Print and PDF: options before printing (cover, tags, properties, page numbers, fonts, links) and print presets for you or the whole workspace ([#215](https://github.com/yannicschuller/flowplan/issues/215)).
+- New “Page break” block for print, PDF and Word ([#216](https://github.com/yannicschuller/flowplan/issues/216)).
+- Export to the clipboard, and for Jira (wiki markup) and Confluence (storage format) ([#220](https://github.com/yannicschuller/flowplan/issues/220), [#221](https://github.com/yannicschuller/flowplan/issues/221)).
+- What’s new: after an update Flowplan shows once what changed – can be turned off under Appearance & language ([#223](https://github.com/yannicschuller/flowplan/issues/223)).
+- Meeting notes with /meet: recording including system sound, a summary with citations, tasks, API and MCP ([#199](https://github.com/yannicschuller/flowplan/issues/199)).
+- My tasks: your own tasks without a document, filters, a badge for new tasks, completed tasks in the journal and a “Create task” workflow step ([#208](https://github.com/yannicschuller/flowplan/issues/208)).
+- Tasks have five states: open, in progress, done, cancelled, deferred – pick one with a right click or long press ([#201](https://github.com/yannicschuller/flowplan/issues/201)).
+- Automatic links: workspace rules turn ticket IDs into links while you type and paste ([#202](https://github.com/yannicschuller/flowplan/issues/202)).
+- Workspace appearance: accent colour, background tint and typefaces, uploaded ones too ([#196](https://github.com/yannicschuller/flowplan/issues/196)).
+- The page icon can sit small next to the title ([#214](https://github.com/yannicschuller/flowplan/issues/214)).
+- Menu on text selection: a new setting, by default only on a computer; copy a calculation’s result with one click ([#200](https://github.com/yannicschuller/flowplan/issues/200)).
+- Publications can publish new sub-pages automatically.
+- The keyboard shortcuts overview has a search field ([#204](https://github.com/yannicschuller/flowplan/issues/204)).
+- Apps: assigned database records in the overview, the calendar widget, Spotlight and Siri.
+
+### Improved
+
+- Sign-in shows the fastest way first, split in two on wide screens.
+- Phones: one “More” sheet with the account, the whole page title in the top bar, follow, favourite and share in the ⋯ menu ([#197](https://github.com/yannicschuller/flowplan/issues/197)).
+- Favourite records show their own icon in the sidebar ([#198](https://github.com/yannicschuller/flowplan/issues/198)).
+- Inbox notices in the reader’s language ([#206](https://github.com/yannicschuller/flowplan/issues/206)).
+- Backups keep the workspace’s link rules and appearance.
+- CSV import adds missing select options and reads common number and date formats.
+- Flowplan’s own Markdown ZIP imports again with its page tree and databases; Git sync and ZIP import handle files above 10 MB.
+- Search finds words with formatting inside and short queries in any script; people, records and sprints sort by name.
+- PDF viewer: smooth two-finger zoom.
+- The home page and dashboards fill the gaps below short widgets automatically ([#218](https://github.com/yannicschuller/flowplan/issues/218)).
+- The arrow after links to the web can be turned off ([#217](https://github.com/yannicschuller/flowplan/issues/217)).
+- The sign-in page loads considerably less JavaScript.
+
+### Bug fixes
+
+- “@” and “/” open their menus with Android keyboards too ([#207](https://github.com/yannicschuller/flowplan/issues/207)).
+- The text menu no longer covers the formatting toolbar ([#210](https://github.com/yannicschuller/flowplan/issues/210)).
+- Workflows: a failed check when activating can be run again ([#209](https://github.com/yannicschuller/flowplan/issues/209)).
+- A new page from a template keeps the title you typed ([#213](https://github.com/yannicschuller/flowplan/issues/213)).
+- Dialogs keep all four rounded corners while they scroll ([#205](https://github.com/yannicschuller/flowplan/issues/205)).
+- AI: no temperature for models that only accept the default ([#222](https://github.com/yannicschuller/flowplan/issues/222)).
+- Offline edits survive a briefly unreachable server.
+- Restored records keep their history; restoring a page no longer brings back sub-pages trashed before it.
+- Forms accept answers again when a required property has an access rule.
+- A very long search query no longer runs the server out of memory.
+- Times in date fields show as “08:30”; shape fill colours can be picked again.
+- Phones: calendar entries show their time and title, long page titles wrap, the journal day bar stays on screen.
+- Dropdown lists in dialogs no longer cause a scrollbar ([#219](https://github.com/yannicschuller/flowplan/issues/219)).
+- In Safari and the apps, no text shows through above dialog headings any more.
+
+<details>
+<summary>All commits</summary>
+
+- Release notes 0.9.4: marketplace, print options, page break, clipboard and Jira/Confluence export, gap-free home ([28cdf6b](https://github.com/yannicschuller/flowplan/commit/28cdf6b742f9ec40fb3783b4f35a4f3ba8b55ecf))
+- Dialogs: no content showing through above the sticky heading in WebKit ([0b92789](https://github.com/yannicschuller/flowplan/commit/0b92789a9231bf36d3877fb60499e00282a1cc41))
+- Visual baselines from ubuntu-latest ([168869d](https://github.com/yannicschuller/flowplan/commit/168869d93df9c833458c3c62661a6860766c90fd))
+- Sign-in page: server message table, backup restore and marketplace receiver load on demand ([eb16aab](https://github.com/yannicschuller/flowplan/commit/eb16aab1fba0811e17187c59120c6a68c90ef7fe))
+- Marketplace packages: workflow-meta.json for the marketplace's workflow viewer ([927922a](https://github.com/yannicschuller/flowplan/commit/927922a704252b46c00b88106d70fd520e2fed10))
+- Help docs: What's new after updates (#223) ([f2d7517](https://github.com/yannicschuller/flowplan/commit/f2d7517c042e4a63149ed146370265098c223c6a))
+- Help docs: print options, page break, clipboard and Jira/Confluence export, marketplace instance ([452570e](https://github.com/yannicschuller/flowplan/commit/452570edccca73ec9f696c498a3240c952e50a1d))
+- "Neu in Flowplan": release notes once after a server update (#223) ([97827e7](https://github.com/yannicschuller/flowplan/commit/97827e7ce74fd2a3bceb3a028459fe9427743d0c))
+- Release notes: curated notes per version lead the release and CHANGELOG (#223) ([0171b86](https://github.com/yannicschuller/flowplan/commit/0171b8627a310801cfb47236a9814a36ca90d1d8))
+- Marketplace links tell the marketplace which instance they come from ([396e057](https://github.com/yannicschuller/flowplan/commit/396e057cf096bb31e995c2f6eab9b7429e9d5b96))
+- Export dialog: copy text formats to the clipboard, Jira and Confluence formats (#220, #221) ([e6e16ff](https://github.com/yannicschuller/flowplan/commit/e6e16ff35efacd984b948a35e7df7ed8b5ae5fd2))
+- Dialogs no longer scroll or show a scrollbar while a select list is open (#219) ([8376276](https://github.com/yannicschuller/flowplan/commit/8376276fffde753d1eec2edd92760c5979bbd3ed))
+- Help docs: external link icon, gap-free start page (#217, #218) ([3cc5597](https://github.com/yannicschuller/flowplan/commit/3cc5597c97c3192d0a2d7276dffffc48c1d0da35))
+- Print options: browser spec, editing buttons stay off paper (#215, #216) ([9075924](https://github.com/yannicschuller/flowplan/commit/90759240d9d186bb737671e0402cee65e35c6807))
+- Setting to hide the arrow after external links (#217) ([e872f82](https://github.com/yannicschuller/flowplan/commit/e872f8271ded29b7d150279bc129d3edf6248ad2))
+- Start page and dashboards fill gaps below short widgets (#218) ([257bce7](https://github.com/yannicschuller/flowplan/commit/257bce7d8c2a903edc56011510f02a2599f0ff8e))
+- Export pages and records as Jira wiki markup and Confluence storage format (#221) ([0a372b1](https://github.com/yannicschuller/flowplan/commit/0a372b16b6641b1a2b37f6a841eed9aca368e6ae))
+- Help docs: Marketplace ([dc3dd98](https://github.com/yannicschuller/flowplan/commit/dc3dd98aaccaba4517fa1a34ae4c2591cd50a25a))
+- Official marketplace packages: kebab-case file names (the marketplace's slug) ([37c2638](https://github.com/yannicschuller/flowplan/commit/37c2638700b1947f44ac4e6a2e67565d8dda5093))
+- Marketplace: publish templates, workflows, whiteboards, looks and link rules; take them over from the marketplace ([441fc52](https://github.com/yannicschuller/flowplan/commit/441fc525ccadc7a40639396119ab893847dbc0ca))
+- AI: no temperature for models that accept only the default (#222) ([693ca62](https://github.com/yannicschuller/flowplan/commit/693ca62599a3f3aa69aefe2ed6da287be112d8a7))
+- Page break block (#216) ([5aadc46](https://github.com/yannicschuller/flowplan/commit/5aadc463d954ee035a94e448923a571e7d199488))
+- Print / PDF options with print presets (#215) ([e707a07](https://github.com/yannicschuller/flowplan/commit/e707a07c04ee5882f0d406f8adedf1c6d91bcea1))
+- Fix circular import of TASK_TEXT_MAX between doc-tasks and personal-tasks ([b67a6b3](https://github.com/yannicschuller/flowplan/commit/b67a6b3af01b88c14c1974adea61c055b8e5f39d))
+- Help docs: page icon next to the title (#214) ([b07a4b6](https://github.com/yannicschuller/flowplan/commit/b07a4b6b06518e028e4ec9f0281845225254661d))
+- Page icon next to the title: new appearance setting (#214) ([abc6a06](https://github.com/yannicschuller/flowplan/commit/abc6a06c7d431cbd8326143f2578aa5c476d2147))
+- Help docs: own tasks, Create task node (#208) ([6344253](https://github.com/yannicschuller/flowplan/commit/63442531a8e05a54a3ff0df6ec3337e3250b5922))
+- My tasks: own tasks without a document, filter, new-task badge, completed tasks in the journal, "Create task" workflow node (#208) ([b26f57e](https://github.com/yannicschuller/flowplan/commit/b26f57e78e2fadcdcf6fa52d8505cf5b0dae2866))
+- Ask AI: equal full-text ranks no longer decided by random page ids ([d198a80](https://github.com/yannicschuller/flowplan/commit/d198a80324bb21f57c77084f4f6ee371bdf9667e))
+- Help docs: template titles (#213) ([ec4ef55](https://github.com/yannicschuller/flowplan/commit/ec4ef55762520e7aba0dd18ba5b49b3781fc89e3))
+- New page from a template: the name typed stays, the template's only as a start ([ab236f4](https://github.com/yannicschuller/flowplan/commit/ab236f421ed3acf375e84e26db2cbc1c42e0c905))
+- Help docs: toolbar and text menu (#210) ([4ecfe20](https://github.com/yannicschuller/flowplan/commit/4ecfe2038ca9be3ff5dcd1d7427ee99a04331b6e))
+- Text menu no longer covers the formatting toolbar (#210) ([fed3442](https://github.com/yannicschuller/flowplan/commit/fed3442526d3da6cbe206a320cfa73573e8fa630))
+- Editor: "@" and "/" open their menus with Android keyboards (#207) ([0b0fc25](https://github.com/yannicschuller/flowplan/commit/0b0fc25e131406cc43f685c2575c88eea0175af4))
+- Workflows: a failed check in "Activate the workflow" can be run again (#209) ([27e639a](https://github.com/yannicschuller/flowplan/commit/27e639a8806a7344a191c27eda1bd151d8f64531))
+- Pages from a template: the given title wins, the template's name only as fallback ([40286e8](https://github.com/yannicschuller/flowplan/commit/40286e8d5be39fa8f37ccc04cf8f77378f026fd7))
+- French: typographic apostrophe in the new-device notice; browser specs on demand only ([264c82d](https://github.com/yannicschuller/flowplan/commit/264c82d5b2784ef46535c9f1a734e1f7f5d17bab))
+- CI: the browser specs in a workflow of their own ([252f444](https://github.com/yannicschuller/flowplan/commit/252f444cfceacaad2eeeeb2f357101113c5f8da5))
+- Dialogs keep all four corners rounded while they scroll (#205) ([7b6bec9](https://github.com/yannicschuller/flowplan/commit/7b6bec9c5a31ce20d06bebe67e75e5b4a23e01ce))
+- Help docs: settings in the archive ([1abea15](https://github.com/yannicschuller/flowplan/commit/1abea15ab8db6e565d184dc8452820fd1765be95))
+- Backups keep the workspace's link rules and look, checked like the settings ([b1b3c00](https://github.com/yannicschuller/flowplan/commit/b1b3c00d01907d2d349a57aaf57a66f363e6f525))
+- Inbox: the journal PIN reset notice in the reader's language ([cd72f32](https://github.com/yannicschuller/flowplan/commit/cd72f32946839fc39a2955fe08c7c920d5ae8b71))
+- Inbox: the new-device sign-in notice in the reader's language (#206) ([2251aff](https://github.com/yannicschuller/flowplan/commit/2251aff3f8a331053148d3121b15857a3bb65ad9))
+- Search: a long query no longer runs the server out of memory ([f227bfd](https://github.com/yannicschuller/flowplan/commit/f227bfdaee3867d46c08c52f34fca2ec52d6f71f))
+- Tests: session-ended spec recognises the new sign-in page ([1ffe1d5](https://github.com/yannicschuller/flowplan/commit/1ffe1d5e3c4d3b1acf44573e7385786e05d8b6ee))
+- Help docs: shortcuts search (#204) ([98a0995](https://github.com/yannicschuller/flowplan/commit/98a099528dca3b4cb84678a7aaab47d2402306a8))
+- Keyboard shortcuts: search field, and all four corners rounded (#204, #205) ([1d24a08](https://github.com/yannicschuller/flowplan/commit/1d24a08a802717c3a9ecbef4f0929805058e6b9a))
+- Tests: read-mode spec finds reading mode in the phone's page menu ([84a93b4](https://github.com/yannicschuller/flowplan/commit/84a93b4f0e46d548a86567c760fa9e2dd0047568))
+- Visual baselines from ubuntu-latest ([f29e733](https://github.com/yannicschuller/flowplan/commit/f29e733c03ddc14a04a974dc0002430c5be780e7))
+- Help docs: automatic links (#202) ([87dc1d5](https://github.com/yannicschuller/flowplan/commit/87dc1d5ab2886793316d48a74c9f8e71ddd0be40))
+- Automatic links: safe with collaboration, Markdown marks and pasted links at the end (#202) ([a393624](https://github.com/yannicschuller/flowplan/commit/a39362438094fdbf53a85b2e99c506b37e35be18))
+- Sign-in: load the passkey library only when a passkey is used ([e48f9df](https://github.com/yannicschuller/flowplan/commit/e48f9dfc57b436f0e04bc656c5caef9919b06685))
+- Help docs: task statuses (#201) ([8b309bb](https://github.com/yannicschuller/flowplan/commit/8b309bbf9c6b99c0dfdf9bea197f726a7e081ad2))
+- Task boxes show their state; right click or long press picks one (#201) ([17a4dcc](https://github.com/yannicschuller/flowplan/commit/17a4dcc9a542ad839596ba93899c5e204ec6f119))
+- Automatic links: workspace rules turn ticket IDs into links while typing and pasting (#202) ([67b1062](https://github.com/yannicschuller/flowplan/commit/67b10625f6e4ea2a59bdaf85ba6b88ed93b38cb6))
+- Tests: iOS print spec runs in Chromium with the iPhone's profile ([cafb502](https://github.com/yannicschuller/flowplan/commit/cafb502538379985d7d613e6f3c7c47ae2cf680e))
+- Tasks get five states: open, in progress, done, cancelled, deferred (#201) ([57ed620](https://github.com/yannicschuller/flowplan/commit/57ed6206cc47b452c4eccdff4ef80b3b89547164))
+- Phones: a line break lost in the touch-target rules ([da9486f](https://github.com/yannicschuller/flowplan/commit/da9486f8efd3ae5d9cea566473fc632251094eb5))
+- CI: the browser specs on eight runners against the dev server ([c1ef9a2](https://github.com/yannicschuller/flowplan/commit/c1ef9a2d128367a7bd5f573756d7d430aa10142e))
+- CI: install Chromium from Playwright's CDN; Ubuntu packages best-effort ([a1350b6](https://github.com/yannicschuller/flowplan/commit/a1350b6e3016b0d8c53efac0035f690157bda83d))
+- Help docs: publish new sub-pages automatically ([011208f](https://github.com/yannicschuller/flowplan/commit/011208fe0aa5de4d4df8da0ffc8963631a180f86))
+- Publications: option to publish new sub-pages automatically ([927e32e](https://github.com/yannicschuller/flowplan/commit/927e32eadf0ddc58937dbef18a2efa7a77387542))
+- Tests: page tree autoscroll spec drags in a space of its own ([971c1da](https://github.com/yannicschuller/flowplan/commit/971c1da720d35dc68aac9691e1426f4d4f095df6))
+- Tests: optimistic-cells spec unfolds a record's properties on the phone ([24bc613](https://github.com/yannicschuller/flowplan/commit/24bc613068473ac9eef8da4e8ed2427caf21f995))
+- Tests: my-tasks spec waits for the page to catch up with the server ([549d3ef](https://github.com/yannicschuller/flowplan/commit/549d3ef5ad82a662337fdbf0d6833d28fad326c2))
+- Help docs: menu on text selection, copy a calculation result ([f7635c0](https://github.com/yannicschuller/flowplan/commit/f7635c03343108fad8e65ca06284a90a68ee82d2))
+- Text menu: copy a calculation's result with a button at the end of its row ([c8b4a2a](https://github.com/yannicschuller/flowplan/commit/c8b4a2af993a641463cd2f46c13822cb9c189653))
+- Text menu on selection: new setting, by default only on a computer (#200) ([dc4e2fd](https://github.com/yannicschuller/flowplan/commit/dc4e2fd26f390a11fa549227d5f50f3102330b7a))
+- Highlights: muted colours in the dark theme, room around the letters ([343580e](https://github.com/yannicschuller/flowplan/commit/343580efe0934556708f811826e6b5ea26a382dd))
+- Help docs: meeting notes (#199) ([b8d9fb3](https://github.com/yannicschuller/flowplan/commit/b8d9fb39cc9369cb8c4454b9c06e6474d9baeda9))
+- Meeting blocks remind when their calendar event starts; empty status for blocks not recorded yet ([92284a4](https://github.com/yannicschuller/flowplan/commit/92284a46dd51af60b2fd9f029ea835b0ffa3dfc3))
+- CI: install Chromium through the runners' Ubuntu mirror, with retries ([3593016](https://github.com/yannicschuller/flowplan/commit/3593016155026577eb23b9315f4c7901845fc283))
+- Meeting block: the recording survives the editor being rebuilt, passages highlighted after a chip click, consent panel layout; guest and private-space tests ([191f388](https://github.com/yannicschuller/flowplan/commit/191f388543a674f7165de12815a21fcf0c0559f8))
+- Slash menu follows the "/" when the page scrolls under it ([3684d0e](https://github.com/yannicschuller/flowplan/commit/3684d0e8b0b7c009d41b3419424b761bd737fe21))
+- Slash menu: re-placed when iOS reports the keyboard late ([6c79630](https://github.com/yannicschuller/flowplan/commit/6c79630682befedcae7921bff603949d0f5b2b61))
+- Meeting notes: OpenAPI (Meetings, token permission) and regenerated SDKs, error messages and French/Chinese texts ([084652b](https://github.com/yannicschuller/flowplan/commit/084652b495a57fc5699b58ee6860f743a2c5a34c))
+- Tests: image copy spec loads the page with a full navigation ([4bc8b61](https://github.com/yannicschuller/flowplan/commit/4bc8b610de9707e6bedf43324078729612f1e19b))
+- Meeting block in the editor: /meet (/besprechung), recording with system sound, tabs, citation chips, ask; workspace meeting settings ([2985c0e](https://github.com/yannicschuller/flowplan/commit/2985c0e3c7ac2f1db907e9e8e0adcd4d58eac0be))
+- Tests: idempotency spec opens comments with the page's own button ([ca91e1f](https://github.com/yannicschuller/flowplan/commit/ca91e1fd97dcb22ce911de9c6f0d4dd21b655240))
+- Phones: folded record properties and saved collections get 44 px touch targets ([3f83ac7](https://github.com/yannicschuller/flowplan/commit/3f83ac7f19ea0d6b97b581b6764b72170b97198e))
+- Meeting notes: tests for citations, echoes, tasks, flow, retention, consent, rights, tokens, API and MCP ([95d986c](https://github.com/yannicschuller/flowplan/commit/95d986c6b5150e17e7c49d31525aa544cf2226a3))
+- Meeting notes: schema 103, meeting block nodes, server processing, API and MCP; API tokens get an opt-in AI and transcription permission ([57a2258](https://github.com/yannicschuller/flowplan/commit/57a2258a6d66e9b6c431b690e6417066f36d2998))
+- Tests: quote the end column in the account deletion test for PostgreSQL ([6811a9f](https://github.com/yannicschuller/flowplan/commit/6811a9f1aa94f63a54ae44c475c0c1a0b15b4990))
+- Tests: export spec exports a space of its own ([669e932](https://github.com/yannicschuller/flowplan/commit/669e932cbc5a26fcbd748ebf9eb9b8143b10ca86))
+- Favourite records show their own icon in the sidebar (#198) ([3f397ea](https://github.com/yannicschuller/flowplan/commit/3f397eabda7df23ef75c53fe2f613396b57080f5))
+- Help docs: sign-in, phone sidebar and top bar, CSV import, restore, import, account deletion, widgets, appearance ([b93661e](https://github.com/yannicschuller/flowplan/commit/b93661e107bb4461d54b097b3184e3af13031aa6))
+- Tests: desktop sign-in and on-device AI specs independent of the run ([2781fa1](https://github.com/yannicschuller/flowplan/commit/2781fa14bd835c0f81d94af4b960c588403124dd))
+- Workspace appearance settings: stable font list fetch, neutral preview code ([fdd6f18](https://github.com/yannicschuller/flowplan/commit/fdd6f18d9c5c31f38970f750a0b4ef90f1046f25))
+- Tests: demo spec starts the demo at /demo ([41d2724](https://github.com/yannicschuller/flowplan/commit/41d272455b56450474799568d4f2949195702d3c))
+- Sign-in shows the fastest way first ([7c02995](https://github.com/yannicschuller/flowplan/commit/7c02995bfae53bf5717ed8d811ba775f5f9cfce9))
+- Phones show the whole page title in the top bar ([1ccf7d4](https://github.com/yannicschuller/flowplan/commit/1ccf7d46d78f98adae958737065be774645d6b9c))
+- Tests: board spec unfolds a record's properties on the phone ([8300a32](https://github.com/yannicschuller/flowplan/commit/8300a325b4e1bf2f5601b52b58dbd12b90b300e6))
+- Workspace appearance: accent colour, background tint and typefaces (#196) ([c8b10cf](https://github.com/yannicschuller/flowplan/commit/c8b10cf7f6f143fb2d4d3134b7c7278bbb16894c))
+- Tests: notebook and PDF ink browser specs run again ([807aff0](https://github.com/yannicschuller/flowplan/commit/807aff05830fc19273e0d37700a41e441b5159a1))
+- PDF viewer: smooth two-finger pinch zoom anchored at the fingers, as in notebooks ([cafebff](https://github.com/yannicschuller/flowplan/commit/cafebff963f497915b384ca5f0f269c8f2b5b742))
+- Shape fill colours can be picked again ([692c734](https://github.com/yannicschuller/flowplan/commit/692c734e2889d2ae11dae9589160c2bbda8f08ae))
+- Notebook recordings load again where the recordings route starts the server ([a950d13](https://github.com/yannicschuller/flowplan/commit/a950d13f91c93cb5ec579b0203d9a29a114b774c))
+- Whiteboard on phones: long tool names stay inside their tiles ([ba13eca](https://github.com/yannicschuller/flowplan/commit/ba13eca21ec95ef6d18183732a5a66879575098e))
+- Phones: calendar month entries show their time and title ([e04f2ac](https://github.com/yannicschuller/flowplan/commit/e04f2ac47939a577fb75dccedf57c08ee0c4ce7c))
+- Date fields show times as "08:30", not "08:30:00.000" ([317a035](https://github.com/yannicschuller/flowplan/commit/317a035dbfc9a05c864dc06aedcbaef9ee67fa55))
+- Shape panel: line styles and measuring tools fit in every language ([b75a83d](https://github.com/yannicschuller/flowplan/commit/b75a83d93bda268f52f886bba4beaa62359a1c14))
+- Phones: the journal day bar stays inside the screen ([6d1c877](https://github.com/yannicschuller/flowplan/commit/6d1c87717f724e2d3087abfe3ac6e5154725dc79))
+- Phones: long page titles wrap instead of being cut off ([2333df9](https://github.com/yannicschuller/flowplan/commit/2333df92243347143b0e180b36fa540fa12e5a7d))
+- A deleted account keeps no calendar tokens, keys, grants or settings ([4436de4](https://github.com/yannicschuller/flowplan/commit/4436de426ea6c2f1a9332aeb3c72331ccc06a03a))
+- CSV import adds missing select options instead of storing unknown values ([470e13b](https://github.com/yannicschuller/flowplan/commit/470e13b662bbf5ba291247b60ced5c3c7498309f))
+- Mobile: account menu merged into "Mehr" in the sidebar's profile row (#197) ([8cf6008](https://github.com/yannicschuller/flowplan/commit/8cf60088043a01be066aae4d8861e4168f6adab0))
+- Large-attachment Git test cleans up after itself ([27e884a](https://github.com/yannicschuller/flowplan/commit/27e884a3292e4b04e12ce1a86a70fa6dc8a7fb61))
+- Offline edits survive a briefly unreachable server and conflicts found while resolving one ([14c4acf](https://github.com/yannicschuller/flowplan/commit/14c4acf18bb613aabbfe4454efdd6e5166c8db77))
+- Flowplan's own Markdown ZIP imports with its page tree, titles and databases ([df2ab26](https://github.com/yannicschuller/flowplan/commit/df2ab26aa05d6893d773217e78c4223723c4b653))
+- Tag and property usage lists only titles the owner may read ([75461c4](https://github.com/yannicschuller/flowplan/commit/75461c44674d15e09e206c72c0096e0aa0e6fbb9))
+- Test the "is not empty" filter on formula errors with its real operator ([984013e](https://github.com/yannicschuller/flowplan/commit/984013ea5b12ca49c3e5c814afc65eb57617c4b3))
+- CSV import keeps empty numbers empty and reads common number and date writings ([706be02](https://github.com/yannicschuller/flowplan/commit/706be0269c99eafebd8bb03198e924220189f265))
+- Workspace tags from archives only by owners; batch tagging needs the PIN ([727c9df](https://github.com/yannicschuller/flowplan/commit/727c9dfebdedeb5a0793acc8d9391c3d38a9ca32))
+- Copied, restored and templated databases get a ticket prefix of their own ([8d17b9f](https://github.com/yannicschuller/flowplan/commit/8d17b9fc367d8efb4c0b1559fd0a51d0edf7936e))
+- Sort and search people, related records and sprints by name ([ccfda3b](https://github.com/yannicschuller/flowplan/commit/ccfda3b2f9a18e83a135a0b566bcafb49b6b9f8b))
+- Search finds words with formatting inside them and short non-ASCII queries in any case ([d58cd0f](https://github.com/yannicschuller/flowplan/commit/d58cd0fdcaf1867dd2e447da8a3f99a17cf7cc50))
+- Task notices only reach assignees who may read the task ([eb36820](https://github.com/yannicschuller/flowplan/commit/eb36820f1b5c9acf4800058da34be2049c2ecfed))
+- Each copy of a page sits directly after its source ([11e851b](https://github.com/yannicschuller/flowplan/commit/11e851b604192c577d7b0128f715f4959deb041b))
+- Filters skip records whose formula shows #DIV/0 or #RELATION ([f8060cf](https://github.com/yannicschuller/flowplan/commit/f8060cfa92077027f51a0285f7fb4c5257324571))
+- Git sync and ZIP import handle files above 10 MB ([7203e0b](https://github.com/yannicschuller/flowplan/commit/7203e0b43484711ee92bc2478d5b6c40ec7b4160))
+- Restored records keep their history and restore despite deleted links ([c60d3af](https://github.com/yannicschuller/flowplan/commit/c60d3af9407e86ee817f043ce91e5289cc983c96))
+- Restoring a page no longer revives sub-pages trashed before it ([faa9387](https://github.com/yannicschuller/flowplan/commit/faa93870916743783f346f9fd25f2d0bdc7c67ae))
+- Apps: assigned records in the overview, calendar widget and Spotlight ([5b1db27](https://github.com/yannicschuller/flowplan/commit/5b1db2754790d1b25db452865faabe49461bc9f4))
+- Survey results list ranking options nobody placed last, without an average ([75c5ed6](https://github.com/yannicschuller/flowplan/commit/75c5ed650280a18de84e95f1204be472db855187))
+- Forms accept answers again when a required property got an access rule ([7e213a8](https://github.com/yannicschuller/flowplan/commit/7e213a8d505201e25786029d47a904a35fedf4e3))
+- An invalid journal date answers 400 instead of 500 ([f3fb0ec](https://github.com/yannicschuller/flowplan/commit/f3fb0ec5a4c170d2bcce60cc5f5730a24f321ab3))
+- Sprint actions on a page that is not a database answer 400 instead of 500 ([d124efe](https://github.com/yannicschuller/flowplan/commit/d124efeb79a8d0422d90ed254944ae57f12e8b7d))
+- Text style menus leave the text in view ([efccd40](https://github.com/yannicschuller/flowplan/commit/efccd40ea4104e081f9f58d60ad73dc32d7b40ae))
+
+</details>
+
+## v0.9.3 – 2026-11-11
+
+- Ink ends at the edge of the page ([9b54ba6](https://github.com/yannicschuller/flowplan/commit/9b54ba63cbcc44ce2e44fe0c031b1b6926e29929))
+- Tests: whole-megabyte quota in the template quota test ([5df9652](https://github.com/yannicschuller/flowplan/commit/5df96522e1f6e6aee40117f460b5351ba4b2268e))
+- Help docs: restyle existing notebook text ([8bfe3ec](https://github.com/yannicschuller/flowplan/commit/8bfe3ec3374c406740effb15f580b625b7ac43b8))
+- Notebook text: edit the look of existing text boxes ([a75a402](https://github.com/yannicschuller/flowplan/commit/a75a40242ad1d903011a9724026af6c2ffa99e61))
+- Due date pill: emoji and date side by side again where the pill is a label ([65fed36](https://github.com/yannicschuller/flowplan/commit/65fed36aca8fbe862b45e96c649b994bc093c3eb))
+- Notebook dialogs: radio groups as choice buttons, captions left above their field ([1309fb1](https://github.com/yannicschuller/flowplan/commit/1309fb1941514fe005cd371ed6931e3d7c9a4d03))
+- Help docs: notebook tools, shapes, lasso, pictures, audio, overview and presenting ([6b13559](https://github.com/yannicschuller/flowplan/commit/6b135593bbc1c188833b739019b58ee6376d6f3c))
+- French: formal address and "par ex." in the new notebook texts; account merge covers sticker, template and sheet-trash owners ([d0a2cb0](https://github.com/yannicschuller/flowplan/commit/d0a2cb0c35d591538d5f026fcb132156ca95aecc))
+- Slash menu on iPhones: placed in the visible area, scrolls by touch ([dcb7323](https://github.com/yannicschuller/flowplan/commit/dcb73234be0e06ae34a8949c0019b2fc9ffc62a3))
+- Ask AI: name the journal-day column with AS, PostgreSQL refuses a bare "day" ([ae98ef4](https://github.com/yannicschuller/flowplan/commit/ae98ef43728c0fa5375345eabc1c02882c4da503))
+- Notebooks: own template layout as a segmented control in the paper dialog ([6bb1c6b](https://github.com/yannicschuller/flowplan/commit/6bb1c6b53eafcbd64b9dc851abb0b2b86a27f046))
+- Workflows: picking a placeholder no longer takes the builder down in newer Chromium (#182) ([976d124](https://github.com/yannicschuller/flowplan/commit/976d124610c5995fc9238963282d2250a55fe1f9))
+- Notebooks: pictures, stickers and own paper templates ([bc7d380](https://github.com/yannicschuller/flowplan/commit/bc7d380e41d8421872d07826f282dfd828070a76))
+- Notebook audio: record while writing, play back in step with the ink ([93987cf](https://github.com/yannicschuller/flowplan/commit/93987cf6816b6e2cc0388b94b0dcae5e72057fa7))
+- Help docs: notebook PDF insert, zoom, pen, fonts, GoodNotes import, AI, widget ([6bb5f29](https://github.com/yannicschuller/flowplan/commit/6bb5f29bd439a25694d5067d86e7c3b46f37c54f))
+- Ink README: notebook organising commands ([d594c95](https://github.com/yannicschuller/flowplan/commit/d594c9553754f16bf465cbaf7fd53d05455e2c1a))
+- Notebooks: page overview, contents, links and presenting with follow mode ([94e9119](https://github.com/yannicschuller/flowplan/commit/94e91199e1d700158e7931876a8253cd92b1945d))
+- Notebook ink: editable shapes, shape tool, ruler, set square and compass ([e60dc59](https://github.com/yannicschuller/flowplan/commit/e60dc59273f5e45b93d275bea34ec7f6afcbc49e))
+- Notebooks: sheet titles, bookmarks, links, contents, trash and transfer (server) ([d7244ef](https://github.com/yannicschuller/flowplan/commit/d7244eff28b9d51bedd036b209fbaf90e460339b))
+- Notebook: redesigned paper dialog and tool panels, favourite pens, eraser modes ([c24e2ba](https://github.com/yannicschuller/flowplan/commit/c24e2bae92b0a7098609ae3c2894bb38cc692b82))
+- Notebook lasso: tap select, corner scale, rotate, style, cut/paste across sheets, AI handwriting to text ([e2db2d3](https://github.com/yannicschuller/flowplan/commit/e2db2d3864aa2fbbf041501732703cb355532d18))
+- Web Push without the legacy url.parse() (#195) ([ab1e75b](https://github.com/yannicschuller/flowplan/commit/ab1e75bc8b419d540d026fd5033feef6f51315a3))
+- Server: one Yjs instance, no localStorage warning on Node.js 25+ (#194) ([5213ea4](https://github.com/yannicschuller/flowplan/commit/5213ea4d9c60fe843707c83c111acdb7aeed7315))
+- Server log: the version first, the setup link without the token (#194) ([9e5afd6](https://github.com/yannicschuller/flowplan/commit/9e5afd64186623b45f489c16b9e2fc515c16d5d2))
+- Records from databases: hidden properties stay out of the list ([b5c601c](https://github.com/yannicschuller/flowplan/commit/b5c601cd2d452c9ff2878d1dc6618b66462a2ee2))
+- My tasks: redesign records from databases; centred due pills; no overflow on board cards ([7e7bf7c](https://github.com/yannicschuller/flowplan/commit/7e7bf7c27c3bd5a01edfb496b666691214381c10))
+- Help docs: regenerated (moving from GoodNotes) ([61c8944](https://github.com/yannicschuller/flowplan/commit/61c8944501804c40ef4e3d93b72fde3b7ba89de9))
+- GoodNotes import: PDF exports become notebooks, .goodnotes refused with what to do ([62b1296](https://github.com/yannicschuller/flowplan/commit/62b1296c54dc7881839aa5fe9c5909473fe569ee))
+- Tasks widget: "My tasks" includes the records I am assigned to ([660ff5b](https://github.com/yannicschuller/flowplan/commit/660ff5be80421fc17ee9c282a3390fbc29b1ec93))
+- Notebook ink: free pen width, own colours, text size and typeface ([dd032e2](https://github.com/yannicschuller/flowplan/commit/dd032e2b60c029f63e06fda4f8854aff069e910e))
+- Ask AI: newest journal days for "the last …"; handwriting and file text reach the AI ([84ad86c](https://github.com/yannicschuller/flowplan/commit/84ad86cc403d2488364228d498a41bec2c614509))
+- Notebooks: smooth two-finger pinch zoom anchored at the fingers, two-finger pan ([0e3f258](https://github.com/yannicschuller/flowplan/commit/0e3f258c6a009ffc61837502fb000a421e4aba9d))
+- Toast in dark mode: a raised dark card, the shortcut in the toast's colour ([4750c13](https://github.com/yannicschuller/flowplan/commit/4750c13fcd325cd13abaeabc43bee9e5185c00c1))
+- Docker: PUID/PGID without user:, like linuxserver.io (#193) ([9970c6a](https://github.com/yannicschuller/flowplan/commit/9970c6a0e1975217003fa7c06fee995444d525ae))
+- Notebooks: insert a PDF before the first sheet, after any sheet or at the end ([c2ba950](https://github.com/yannicschuller/flowplan/commit/c2ba9508aab7d7bf07e22cc5eb7159f716ec1df3))
+- Help docs: PUID/PGID and user: for the data folder (#193) ([be434a2](https://github.com/yannicschuller/flowplan/commit/be434a22c36829810da0d0aeb87945c4298376d3))
+- Docker: run as any UID/GID, or as PUID/PGID when started as root (#193) ([72ceab2](https://github.com/yannicschuller/flowplan/commit/72ceab2b1526230d87eaf2bb50c0b93eda8488f3))
+- Keyboard: the filled strip below the docked toolbar takes the taps ([35b57d9](https://github.com/yannicschuller/flowplan/commit/35b57d9c59aaf4d0eae841e881e0c31d1ade8303))
+- Fill the strip between the docked toolbar and the keyboard ([a50d76f](https://github.com/yannicschuller/flowplan/commit/a50d76f2f5e465ac84389645309055853a4c7060))
+
+## v0.9.2 – 2026-11-10
+
+- Visual baselines from ubuntu-latest ([89eb007](https://github.com/yannicschuller/flowplan/commit/89eb0071bd690ded43e178c3e3bbcca3d35b4cb3))
+- Help docs: sender check, one-click deployment, typing @ ([000a703](https://github.com/yannicschuller/flowplan/commit/000a7034c2ce6e626dbe303e63b55a4b83d2cf10))
+- Editor: "@" inside a word is typed, not the mention dialog ([1ee2e5b](https://github.com/yannicschuller/flowplan/commit/1ee2e5b96224c9ca2cdbeb0ac2397fe412b90ded))
+- Render: the setup link needs no %2B any more ([0dd4675](https://github.com/yannicschuller/flowplan/commit/0dd467551d69ce844ca8e9e76c5d324f1e1e9c70))
+- Setup token: a + read back as a space still counts ([78f4aab](https://github.com/yannicschuller/flowplan/commit/78f4aabc38b7e0a8dc360b517925be5b7dcdebc7))
+- Deploy: one-click Render and DigitalOcean, cloud-init and install script ([4b512f2](https://github.com/yannicschuller/flowplan/commit/4b512f2e9bc710e946ffbb2e6a8cb09c7cd1d754))
+- pg_dump restore: refuse a COPY row psql would read as its end ([bf80436](https://github.com/yannicschuller/flowplan/commit/bf80436e5f6c0e08568bc84e3716fbd6c3c588f3))
+- Mail sender check: never trust a pass the sender could have written ([7afd319](https://github.com/yannicschuller/flowplan/commit/7afd319ddaf9593d0f4c5ef2ac54bd369f2b933f))
+- Help docs: related records, discovery panels, last workspace and security fixes ([4728ec6](https://github.com/yannicschuller/flowplan/commit/4728ec6677f15618c155e05a402f05b74fcf8277))
+- Name the grant columns in the journal PIN write tests ([3ec8358](https://github.com/yannicschuller/flowplan/commit/3ec8358fa771a5b92e635eed95e16a6f5b4a941e))
+- Type-correct read-only guards for the issue sync and workflow lease sweep ([5b5db88](https://github.com/yannicschuller/flowplan/commit/5b5db88d30f5d7d62e0c75087219ec614c98349e))
+- Guest live updates are always metered and only document changes are kept ([2f9c8e0](https://github.com/yannicschuller/flowplan/commit/2f9c8e03b1a680c6019ea7561bfefa5e34d7c3fd))
+- Comments behind a journal PIN need the PIN ([8d170c8](https://github.com/yannicschuller/flowplan/commit/8d170c8d7e3ba9b6fe6eca3d203994b93a9ba518))
+- No new, moved or bookmarked pages into a journal behind its PIN ([f89ca4a](https://github.com/yannicschuller/flowplan/commit/f89ca4aa319fa8e789e37185d5028f85db11ec57))
+- Restoring a page from the trash leaves pages the person may not edit ([d203f7b](https://github.com/yannicschuller/flowplan/commit/d203f7b5c0d7ef1bd76f66511f8018b71a93bf14))
+- Restoring one paragraph from a version asks for the journal's PIN ([171ead3](https://github.com/yannicschuller/flowplan/commit/171ead35bbce260ab8dd0b74c5d3c68227a03acb))
+- Synced blocks made on a journal day stay behind the journal's PIN ([3133611](https://github.com/yannicschuller/flowplan/commit/3133611c5d26017715818ab85efb5e6ce1d43185))
+- Grants bind to their page or space: a space can no longer rule a page with the same id ([cf7b831](https://github.com/yannicschuller/flowplan/commit/cf7b831250d76e14f998b42abb4b875e487748ee))
+- Moving, converting and saving as a template leave a hidden record's files behind ([b5d8cde](https://github.com/yannicschuller/flowplan/commit/b5d8cde84d2126436becc919985ff48a88cf29cd))
+- Mail for a full inbound address no longer blocks the shared IMAP mailbox ([56ab1af](https://github.com/yannicschuller/flowplan/commit/56ab1af403d1280bd20a1f6597922a011e30a645))
+- A read-only API token can no longer unregister the person's mobile app ([92de34a](https://github.com/yannicschuller/flowplan/commit/92de34a75c5ed0ad966843a6880e048ce6ca393a))
+- Background workers pause while the instance is read-only for a move ([5fd64e4](https://github.com/yannicschuller/flowplan/commit/5fd64e4041292d60193910413b18d448f3bfb8bd))
+- Capturing a record respects write rules on the title and URL properties ([e4fcad3](https://github.com/yannicschuller/flowplan/commit/e4fcad3c8b297a86ddaee1916a5fa0a3ddf1f725))
+- A webhook's stored Matrix or Slack token no longer follows a new address or format ([03a068b](https://github.com/yannicschuller/flowplan/commit/03a068b8dd896a8757d81e50b61537ecdf0a5706))
+- A confirmation link opened outside the sign-up browser no longer keeps the registrant's password ([0896640](https://github.com/yannicschuller/flowplan/commit/089664003e2028d98c1763791458ce41080fb242))
+- Chat webhook notices show related record titles only as the hook's owner may read them ([e60d07e](https://github.com/yannicschuller/flowplan/commit/e60d07ec5505bc57e64097fbee93913432eb7a31))
+- The clipper creates sub pages and bookmark databases only with page.create rights ([6d5e99a](https://github.com/yannicschuller/flowplan/commit/6d5e99a99ddb75e62af8befa946c6d3ea1f996c4))
+- Related records no longer compare tag properties hidden from the reader ([e88e6d5](https://github.com/yannicschuller/flowplan/commit/e88e6d553d41254a1e669f1e989b2ce38c19a497))
+- Share links and publication copies leave out properties derived from a restricted one ([5d1a6bc](https://github.com/yannicschuller/flowplan/commit/5d1a6bc6c081f8d19cea8d9a8f4dca1e6ceb5c2d))
+- Read-only API tokens no longer answer forms; form uploads count against storage limits ([cfec69a](https://github.com/yannicschuller/flowplan/commit/cfec69aeff23ecd3586ef3b9ce8364f8dc3c4560))
+- Mobile device-token routes refuse changes while the instance is moving ([b931b68](https://github.com/yannicschuller/flowplan/commit/b931b68859c930952662fb30ddc1ac012d0b41d3))
+- A workflow test from the last event shows the tester only what their field rules allow ([910ebe5](https://github.com/yannicschuller/flowplan/commit/910ebe56a8e88685c0c41e45db5b33474e2f36f3))
+- A changed address from SCIM, LDAP or SSO no longer keeps the old confirmation ([d7dd3a1](https://github.com/yannicschuller/flowplan/commit/d7dd3a1046f29b3ba10bccbd29be8ba52d0b4d99))
+- English text for the CalDAV message about unsupported repetitions ([eb74d04](https://github.com/yannicschuller/flowplan/commit/eb74d04c7c8acd341d3f1406e4eccb78287f014e))
+- A related record opens on top of the current table instead of leaving it ([b869971](https://github.com/yannicschuller/flowplan/commit/b8699716b556733ebc02e8fc6a11311f9c75f206))
+- Reload opens the workspace you were last in (#188) ([f9428f1](https://github.com/yannicschuller/flowplan/commit/f9428f113e42b44a27e7fd296a3373165c718c72))
+- Settings: option to hide related pages and backlinks (#191) ([2bdce48](https://github.com/yannicschuller/flowplan/commit/2bdce48a6a56ec14679d60c68bd90108608315f6))
+- Relation cells and the relation picker show the related record's icon ([bfd0fae](https://github.com/yannicschuller/flowplan/commit/bfd0fae9cf82f26ebcebc271319f03c4561b8998))
+- Version history: "Restore" finds and places single paragraphs reliably ([b466f82](https://github.com/yannicschuller/flowplan/commit/b466f82e1f4ff8bea648287df36b8a0e398579c5))
+- Chat paste: shell lines and source lists are pasted as they are ([8a51533](https://github.com/yannicschuller/flowplan/commit/8a51533879d3213d056e7a01c64024feb5bea932))
+- Markdown: bold and italic ending in punctuation before a letter keep their formatting ([11e6051](https://github.com/yannicschuller/flowplan/commit/11e605136d5b619041172938af836284c20a3bb9))
+- MCP: create_record and update_record can write the record's document (#189) ([35ccf54](https://github.com/yannicschuller/flowplan/commit/35ccf5459b9cf74f09328785c69e558a2d8234f8))
+- Markdown: inline code and formulas in table cells stay code and formulas ([f545b3d](https://github.com/yannicschuller/flowplan/commit/f545b3de06b23b74be3bf27d56e34f819c99fce5))
+- Markdown: headings ending in "#" and tables without a header row survive ([cf2e00f](https://github.com/yannicschuller/flowplan/commit/cf2e00fbb0dc49fcac78ee5766e06f489e59ba51))
+- Markdown: bare web addresses with "_" stay intact ([daf0ec6](https://github.com/yannicschuller/flowplan/commit/daf0ec63aa296d7792365704bd9f235cd33a3ce9))
+- SDKs: regenerated for the repeat rule's time zone ([72fdcc1](https://github.com/yannicschuller/flowplan/commit/72fdcc1d7a46450e3d5edf532574756793599b28))
+- Markdown: text ending in " ^word" is no longer taken for a block id ([0e58ddb](https://github.com/yannicschuller/flowplan/commit/0e58ddb510b9d97b0bbb91389ed93dab23590d63))
+- Markdown: nested and empty tasks import as tasks, images without an empty paragraph ([f1884cd](https://github.com/yannicschuller/flowplan/commit/f1884cdd44249ac9fa49337f0f7d9be2ca2710c0))
+- Inbound mail: unencoded UTF-8 subjects, sender names and file names are no longer garbled ([386de8d](https://github.com/yannicschuller/flowplan/commit/386de8d04bdae35cc5857798578e06c2213d9573))
+- CalDAV and calendar feed: skipped dates, month ends, backslashes and series from clients ([3ea2f99](https://github.com/yannicschuller/flowplan/commit/3ea2f99b7ec446967a6970460c06961d337c1ecb))
+- Workflows: date triggers fire on the day a date with a time falls on in the workflow's zone ([e29cb2f](https://github.com/yannicschuller/flowplan/commit/e29cb2f936efb6acd5612867352ca05d4031c476))
+- Workflows: republishing or resuming keeps the rhythm of "every N weeks" schedules ([245caee](https://github.com/yannicschuller/flowplan/commit/245caee2c5c79f451100a2c2630faf330fde799b))
+- Whiteboard: type the carried-over comment thread for the type check ([4b0ae6d](https://github.com/yannicschuller/flowplan/commit/4b0ae6d5f0ab1a5ac4d420941df7b46249e96770))
+- Repeating entries: local time across clock changes, reminders that keep firing ([6c9a321](https://github.com/yannicschuller/flowplan/commit/6c9a3217c109c19fe7d741ce9c40db54f4753a32))
+- draw.io import: children with relative geometry sit where draw.io shows them ([863d78c](https://github.com/yannicschuller/flowplan/commit/863d78ca9f6ecfb055a702412eab09dfda314967))
+- Excalidraw import: bent and closed lines keep their course ([1b8232d](https://github.com/yannicschuller/flowplan/commit/1b8232d38345a495ca2fbf9f11fed484a6485671))
+- Quick capture: "mon", "Sun", "24/7" and "2h" stay text; "heute abend" is one date ([a012858](https://github.com/yannicschuller/flowplan/commit/a012858cac8efbce5ddd4da0e38e73f803d140b9))
+- Mermaid import: one-line headers, concurrent state regions, empty subgraphs ([4e29ba9](https://github.com/yannicschuller/flowplan/commit/4e29ba9fec958550ab9c3622ad171bf910cb172d))
+- Whiteboard: resizing past the minimum size from the left or top no longer jumps ([115e205](https://github.com/yannicschuller/flowplan/commit/115e2053a8cb63fb6b3338d0c912f392313cf7fd))
+- AI ask: lines starting with "H" stay whole, headings without text are found ([8f75936](https://github.com/yannicschuller/flowplan/commit/8f75936859520f149037ee8eacc4aeb355f94166))
+- Whiteboard: Ctrl+V pastes what was copied last, not always the board's old copy ([3ee5c40](https://github.com/yannicschuller/flowplan/commit/3ee5c40c2bcbec76049fe80c4f3912183f61f8c3))
+- Google calendar sync: record documents with angle brackets are no longer overwritten ([a901a8d](https://github.com/yannicschuller/flowplan/commit/a901a8d33699b7e75a9aae1ee4b8112506ad9d6a))
+- Workflows: "1.234" and "0.500" are read as decimal numbers, not 1234 and 500 ([360d4ac](https://github.com/yannicschuller/flowplan/commit/360d4acb57daa94d2ff992e42de1e0d0b2bc859d))
+- Workflows: date and yes/no placeholders and decimal commas work as compare values ([35c8def](https://github.com/yannicschuller/flowplan/commit/35c8def9ec2c704df440206508e6eae5195e5fca))
+- Whiteboard: replies and votes on copied boards keep the earlier thread and votes ([9a8e43a](https://github.com/yannicschuller/flowplan/commit/9a8e43a41a718e63bc35273974b2bbd277a31125))
+- Whiteboard: pasting into a side-panel field goes into the field (#187) ([a734c29](https://github.com/yannicschuller/flowplan/commit/a734c29186fff607441e9da3dc5a7704f3508107))
+- Help docs: regenerated (#187) ([3c816cd](https://github.com/yannicschuller/flowplan/commit/3c816cd75fe7751d48121dbf19a698ad4d93dd5a))
+- Racks: host name, IPs, MAC and roles per device, a device card, no caret jumps (#187) ([20ec4d2](https://github.com/yannicschuller/flowplan/commit/20ec4d2a13669bd8169f609984751a6a4799b9f3))
+- Updates: an outdated page whose files all load reloads into the live build (#182) ([1e71a8f](https://github.com/yannicschuller/flowplan/commit/1e71a8f62d498cbf160b867f270b83c4977e2f14))
+- Phones: a tap on the last line of a document stays above the keyboard (#181) ([edd3f3b](https://github.com/yannicschuller/flowplan/commit/edd3f3bf0e9b9230e3a0473b9c2e297f7c5b8c6d))
+- Visual baselines from ubuntu-latest ([6356f7e](https://github.com/yannicschuller/flowplan/commit/6356f7eb947a07b9587378ea50ef7b1ea49dbdbd))
+- Help docs: regenerated (#185, #186) ([007ffa5](https://github.com/yannicschuller/flowplan/commit/007ffa5237686c69cec17ef19e886effba055c4f))
+- Sidebar 'Mehr': toolbox icon, distinct from the account menu's dots (#185) ([ffa2991](https://github.com/yannicschuller/flowplan/commit/ffa299108fad4795163390c14231fe4bddd3f33f))
+- Mobile: fold a record's properties, remembered per database (#186) ([bb40c04](https://github.com/yannicschuller/flowplan/commit/bb40c0415e4006408c68219307fd3da7fc700c0e))
+- Mobile: put the sidebar's utility shortcuts behind "Mehr" (#185) ([3801c31](https://github.com/yannicschuller/flowplan/commit/3801c31a355104cf5dc7ffc729d580366a5babfd))
+- New page sheet: fit between the status bar and the keyboard on iPhone ([7d7976d](https://github.com/yannicschuller/flowplan/commit/7d7976d70e747a8f10ca24d50dbc57ddc433ab31))
+
+## v0.9.1 – 2026-11-09
+
+- Help docs: regenerated (redesigned dialogs and admin pages) ([38168e0](https://github.com/yannicschuller/flowplan/commit/38168e0c703129f3b8d60479b9c3a05461aa46fd))
+- Share dialog: summary line and tabs for people, links and web ([7f2ca2f](https://github.com/yannicschuller/flowplan/commit/7f2ca2fc8f18672baebe0502d9a723417812dee3))
+- New page dialog: compact type tiles, name first, buttons above the keyboard ([15324f8](https://github.com/yannicschuller/flowplan/commit/15324f8a369874d86fa2b9ac2e13ce2daaae0bb2))
+- Admin users: sortable, paged table with workspaces and a side panel ([bed1498](https://github.com/yannicschuller/flowplan/commit/bed149879ad7b7f1d6d79dde8f532deb2bb8bfe6))
+- Admin monitoring: KPI tiles with trends, two-column card layout ([9eaabbd](https://github.com/yannicschuller/flowplan/commit/9eaabbd72200a2a08bee96f394debbd3c6e321d9))
+- AI help: find 'how do I create a workflow' and short verb forms ([cd69642](https://github.com/yannicschuller/flowplan/commit/cd696424d2942360f71192314535e2fe20c3f71e))
+- Revert: happy-dom stays a runtime dependency ([84e28d3](https://github.com/yannicschuller/flowplan/commit/84e28d3859595f5fbb7976a88ed7061a0c4c3175))
+- Dependencies: happy-dom is only used by tests, move it to devDependencies ([7865257](https://github.com/yannicschuller/flowplan/commit/7865257fd506a1b451e8f9dc6ebb8fcc9324f40e))
+- Help docs: regenerated (Git back-link) ([dccf8b1](https://github.com/yannicschuller/flowplan/commit/dccf8b1fcbee03b34290dea8d2d40e101e883202))
+- Git connection: back-link comment on pull/merge requests (#184) ([ec65b64](https://github.com/yannicschuller/flowplan/commit/ec65b64a93f417d7c45a853c7c1f26a26a7976cf))
+- Workflows: the filter popover closes when its placeholder is gone ([ff78e90](https://github.com/yannicschuller/flowplan/commit/ff78e90c9c24591aabed2c289062e1dd42761ec1))
+- Bump happy-dom from 20.14.6 to 21.0.4 ([5d357cd](https://github.com/yannicschuller/flowplan/commit/5d357cdd2d954c1bc15596ff83297384f6b7b2df))
+- Workflows: connection points are round dots (#168) ([6a746c3](https://github.com/yannicschuller/flowplan/commit/6a746c3cecabb08d301f8b1e5614cd1c7ca4db82))
+- Phones: typing stays above the keyboard in a new document (#181) ([c4182c6](https://github.com/yannicschuller/flowplan/commit/c4182c6c7253c234015a9f124282e828ab761c9b))
+- Issue forms with triage labels, social preview image ([4edb9ad](https://github.com/yannicschuller/flowplan/commit/4edb9ad7cc40c87dc0a970c32d234617bf66a9fe))
+- Workflows: connection points stand out in dark mode (#168) ([0dab3f0](https://github.com/yannicschuller/flowplan/commit/0dab3f0d403a93f147843b9bc1d78979f43a06ee))
+- README: contributors from merged pull requests, without bots, Claude or the release bot ([5950216](https://github.com/yannicschuller/flowplan/commit/5950216883fd33646e3aa2a41d43f4122ae7a6ed))
+
+## v0.9.0 – 2026-11-08
+
+- Safe fetch: hand every checked address to happy eyeballs ([9825f3a](https://github.com/yannicschuller/flowplan/commit/9825f3a17e4c2e01812b5ae0fa4073bb6501b6f6))
+- Visual baselines from ubuntu-latest ([7a6b8ee](https://github.com/yannicschuller/flowplan/commit/7a6b8eef7aa44d794a1082bdb72caef48dd5639d))
+- README: workflows in the feature list (#168) ([611cc5d](https://github.com/yannicschuller/flowplan/commit/611cc5d256488f3fd4227765881e604ff242bfd7))
+- README: PostgreSQL, Redis and cluster mode as options next to SQLite ([1ae674d](https://github.com/yannicschuller/flowplan/commit/1ae674d4baf43d304d270b10132d2ff7740ddb28))
+- Tests: the SFTP test server takes a host key ssh2 can parse ([43b5a4d](https://github.com/yannicschuller/flowplan/commit/43b5a4db56c063bddfb0e301701f1956181b0bb0))
+- Help docs: regenerated (draw.io maximize, diagram page) ([7f21b86](https://github.com/yannicschuller/flowplan/commit/7f21b8641168d6136ea8f7c052188443728fcff5))
+- draw.io: maximize the editor, "Diagramm-Seite" template (#110) ([d8ef189](https://github.com/yannicschuller/flowplan/commit/d8ef189345a97357124e5bc4b699a903a98d5318))
+- Workflows (#168): approve and reject from the apps' push notifications ([0f21531](https://github.com/yannicschuller/flowplan/commit/0f21531a079db83f0245302a437c0ff082c3c830))
+- Workflows (#168): wake the other instances only after the commit ([01ec17c](https://github.com/yannicschuller/flowplan/commit/01ec17c6d5931face601a90508c20084d184bf53))
+- Workflows (#168): spec – wave 3 contract (11.7) and its deliberate deviations ([c64eede](https://github.com/yannicschuller/flowplan/commit/c64eede28a440e78adcf468cc98b769695dbe3a5))
+- Workflows (#168): French "par ex." in the sender hint ([2fba5bb](https://github.com/yannicschuller/flowplan/commit/2fba5bb8f8b23b51b4e4312afe59ea2d4357448d))
+- Workflows (#168): help docs regenerated with the workflow pages; the node reference checked against the catalogue ([98afa9f](https://github.com/yannicschuller/flowplan/commit/98afa9f13f22669f605031383c1743efd6ba5ce5))
+- Workflows (#168): wave 3 texts in French and Chinese ([2ec43c1](https://github.com/yannicschuller/flowplan/commit/2ec43c1c4729363b00957ddb92b90f7c8cbfb5e1))
+- Workflows (#168): wave 3 interface – start screen with templates, AI builder, import/export, workflow button, phone fixes ([0f08ccf](https://github.com/yannicschuller/flowplan/commit/0f08ccfb99fddf29971c8ffbef04e6c3e3213289))
+- Workflows (#168): dry runs of the templates with sample data succeed ([f5c98d5](https://github.com/yannicschuller/flowplan/commit/f5c98d5b8ae4b1720c0c56c99bd38e6e7a67070d))
+- Workflows (#168): wave 3 API – REST routes, OpenAPI and SDKs, MCP tools, export/import, button rights, instance move ([a04306a](https://github.com/yannicschuller/flowplan/commit/a04306a44da843afee1e52a6273747cd3991b58f))
+- Workflows (#168): wave 3 templates and AI builder (server) ([d650651](https://github.com/yannicschuller/flowplan/commit/d650651b7a496b49b86e3fb6387530429510ac96))
+- Workflows (#168): spec – wave 2 contract (11.6) and its deliberate deviations ([651c139](https://github.com/yannicschuller/flowplan/commit/651c13928e9819948cb67b4b63f01ac1ba96a581))
+- Workflows (#168): wave 2 texts in French and Chinese, English server messages ([0abefd1](https://github.com/yannicschuller/flowplan/commit/0abefd13c3728201bab0279f3a758e92b085ab34))
+- Workflows (#168): system dark mode for the workflow colours, no clash with the global .error class, chips' filters in the flow of the panel, labels of recipients ([70fd940](https://github.com/yannicschuller/flowplan/commit/70fd940b26efbd565be330e5bcc666f2cb2b2086))
+- Workflows (#168): wave 2 editor – new node forms, approvals, versions, chips, changes, retry, tablets ([0decdf0](https://github.com/yannicschuller/flowplan/commit/0decdf070b196da06d40a5f074c2db67285f8a90))
+- Command palette: "Show introduction" uses a compass, the sparkle stays the AI sign ([d75e64d](https://github.com/yannicschuller/flowplan/commit/d75e64d3528f8eeb30f403f6d407eabbac2de662))
+- Help docs: regenerated (Ask AI sources) ([ef08a28](https://github.com/yannicschuller/flowplan/commit/ef08a281d40b704a82bb2f94019136e7681e6a28))
+- Workflows (#168): security review of wave 2 – fixes with tests ([907b1b8](https://github.com/yannicschuller/flowplan/commit/907b1b884ff23cef35d7f390f2a66ea057ca7ecb))
+- Ask AI: only the cited sources as chips, the others behind "n weitere Quellen" (#180); AI icon on "Propose actions" ([f2a8c57](https://github.com/yannicschuller/flowplan/commit/f2a8c57ba9b5b279bb192c7dd2aa17cb2206d937))
+- Workflows (#168): wave 2 node tests – logic, AI with a mock model, HTTP/SSRF, webhooks, inbound mail, e-mail, chat, journal ([056d77a](https://github.com/yannicschuller/flowplan/commit/056d77a0eb0c3f2603784441e5bc0e79664992ed))
+- Workflows (#168): wave 2 engine – switch, for each, wait, approval, AI, HTTP, e-mail, chat, inbound triggers ([f833ad3](https://github.com/yannicschuller/flowplan/commit/f833ad3de4073a8166b1c68fa309486a51ea90f1))
+- Workflows (#168): undo survives React's double effects, keyboard in the browser spec ([2d2c1cb](https://github.com/yannicschuller/flowplan/commit/2d2c1cbf8f6b0af6ee67b01b4a137c5b70533ca5))
+- Workflows (#168): rules open in the canvas, admin limits, shortcuts, French and Chinese ([6d45a6c](https://github.com/yannicschuller/flowplan/commit/6d45a6c16997dfaa75478058479929e0c8001ac7))
+- Workflows (#168): the editor – canvas, palette, panel, picker, list, runs ([c940602](https://github.com/yannicschuller/flowplan/commit/c9406024aac8dd14d0847c7133d329689205a86f))
+- Admin, accounts: the filter pills are no longer cut off at the bottom ([fe2a547](https://github.com/yannicschuller/flowplan/commit/fe2a5475124045e24f115b7a5439e926b8a9c946))
+- Workflows (#168): the instance that claimed a step is no account ([51a1a5a](https://github.com/yannicschuller/flowplan/commit/51a1a5aa59ea75273bbd8be2911f5b20320e6680))
+- Workflows (#168): API contract and decisions in the spec; snapshots of drafts; no import cycle ([4c769bb](https://github.com/yannicschuller/flowplan/commit/4c769bbea0a6f178b3d456a2ca05584f0a1dd126))
+- Workflows (#168): notification kinds, i18n (fr/zh complete), "Statusregeln und Erledigt" ([f27baaa](https://github.com/yannicschuller/flowplan/commit/f27baaa1783286b0988ca7c695055e581e20341e))
+- Workflows (#168): cluster test – three instances, one killed hard, bus wake-ups, one schedule event ([399e79c](https://github.com/yannicschuller/flowplan/commit/399e79cb3c1d0466da3e5d22495add33cab92105))
+- Workflows (#168): exactly-once test with four workers and stolen leases ([d0dd72f](https://github.com/yannicschuller/flowplan/commit/d0dd72ff604e070918fdd5b5c0247c65a4c735b4))
+- Workflows (#168): the page kind across the server – tree, search, sharing, archive, export ([9f7d5a7](https://github.com/yannicschuller/flowplan/commit/9f7d5a765673f2d304ffa8c51b6d063addfb2ed9))
+- Workflows (#168): node tests for the engine, the page kind and the pure parts ([0833a4b](https://github.com/yannicschuller/flowplan/commit/0833a4be73670bf8f83bb92fd0ae4d308a5395bd))
+- Workflows (#168): schema 97, graph format, catalogue, placeholders, engine and queue ([830f068](https://github.com/yannicschuller/flowplan/commit/830f068fdc59d5c852a0cd060652f3703cb5d4f0))
+- Quick capture (web): the preview names shorthand and links the AI changed or removed (#172) ([0200d06](https://github.com/yannicschuller/flowplan/commit/0200d06f61c44da36ec0d86d5ba333e9df14e13d))
+- Help docs: regenerated (journal completed records and AI summary, code copy, capture "Improve text", option renames, CSV of the view, date filter time zones) ([acab8d5](https://github.com/yannicschuller/flowplan/commit/acab8d5364e65b9fad26f0c081858653142c2c54))
+- French: typographic apostrophes in the journal AI summary texts ([138c5ef](https://github.com/yannicschuller/flowplan/commit/138c5efb7011e6a2acc22efa445887fea5ef4832))
+- Journal: "Alle / Nur meine" for the records completed below a day (#169) ([6e1947a](https://github.com/yannicschuller/flowplan/commit/6e1947aaa972f593a1494e5cd849e31ffa5a0f8d))
+- Option renames: versions keep the settings, linked views and subgroups follow (#173) ([dfd9cec](https://github.com/yannicschuller/flowplan/commit/dfd9cec39740349a80612b334ad2c08d010fce93))
+- Quick capture: "Text verbessern" with AI, shorthand kept (#172) ([790ae1b](https://github.com/yannicschuller/flowplan/commit/790ae1b6e79524269e7fb5d59bf8228535ffe5fb))
+- Workflows (#168): design specification, draft for review ([c9a115e](https://github.com/yannicschuller/flowplan/commit/c9a115e6edef4eb55a987973b5c4fa3bb824eaaf))
+- CSV export: write shared and empty titles by name, never as ids (#174) ([0885b87](https://github.com/yannicschuller/flowplan/commit/0885b87340fb58b104fb59620d3fc0987fcbc713))
+- Journal review: "Mit KI zusammenfassen" for the selected week or month (#170) ([e835359](https://github.com/yannicschuller/flowplan/commit/e83535936508a4c4edf5ccd66ec2035603cf352f))
+- Journal: "An diesem Tag erledigt" below each day (#169) ([666e387](https://github.com/yannicschuller/flowplan/commit/666e387df6bca5654ce81e524349f2698e08b62d))
+- AI answers: code blocks get their own copy button (#171) ([8ebd856](https://github.com/yannicschuller/flowplan/commit/8ebd85650615be1c7b570255ec53004f417bdba2))
+- /issue skill: ask the maintainer for issue images that can't be downloaded ([d6a9ef3](https://github.com/yannicschuller/flowplan/commit/d6a9ef3a5082e573402af25234fb2c56f5be9113))
+- Date filters read timestamps in the condition's time zone (#176) ([598ec7d](https://github.com/yannicschuller/flowplan/commit/598ec7dd357184295e317700cb11dc105bcd5777))
+- /issue skill: propose "won't implement", check old and closed issues for new comments ([86507ec](https://github.com/yannicschuller/flowplan/commit/86507eceec51af2ce2416f6de5347cb9257b3ca3))
+- Visual baselines from ubuntu-latest ([1a0308c](https://github.com/yannicschuller/flowplan/commit/1a0308c38f007c0d3e54bcf0b813eee547ee9e48))
+- Tests: the AFFiNE backlink spec waits for the imported page to open ([99bebe3](https://github.com/yannicschuller/flowplan/commit/99bebe3a064972ae6272be00769588a59055121d))
+- Browser specs: catch up with the current app ([498ad8a](https://github.com/yannicschuller/flowplan/commit/498ad8aaa31297c9b96025157cf117ad2e73d313))
+- Survey builder: one column on phones again ([a951242](https://github.com/yannicschuller/flowplan/commit/a951242ce6edb0b070408c0cbe67b921efa73296))
+- Databases: text cells can be edited offline again ([ee4c7ff](https://github.com/yannicschuller/flowplan/commit/ee4c7ff995fa7862a1cbdb6a6fb7f6c8043579b8))
+- Editor: a click on a page link opens it while something else is selected ([74d64ff](https://github.com/yannicschuller/flowplan/commit/74d64ff0e2a969d33ff073989031dc1836b019e6))
+- Code blocks: the language search works inside records ([cf9a67a](https://github.com/yannicschuller/flowplan/commit/cf9a67a39ece3216cf17f474033ec878cc962865))
+- Tests: on phones a page opened from the drawer comes without a view transition ([339b5b6](https://github.com/yannicschuller/flowplan/commit/339b5b66889ef0960ae528624a3e9f68eaec9778))
+- Page tree: the menu a long press opens stays open when the finger lifts ([303a51e](https://github.com/yannicschuller/flowplan/commit/303a51e7a953a53eef8ed2642b18e487fc947bb2))
+- Phones: the formatting buttons above a record's text get 44 px as well ([981a0a1](https://github.com/yannicschuller/flowplan/commit/981a0a1dc3e5c7b8b95968b9f34cc54f8c8cecd0))
+- Tests: the record's text property is a formatted-text field in the hide-keyboard spec ([7495b40](https://github.com/yannicschuller/flowplan/commit/7495b404380c45421992abc323b3fa8d1543ae21))
+- Stale-copy check: cancel the unread body of the health request ([ffda18a](https://github.com/yannicschuller/flowplan/commit/ffda18a46bf7d37b42a79cb0896eefb03f5bbd1d))
+- Database search: an empty field folds only after the press that took its focus ([3dbd95f](https://github.com/yannicschuller/flowplan/commit/3dbd95fe0a29400defb0ff6afb07cb4f818ec804))
+- Tests: open relation records through the title cell's button ([8b6a887](https://github.com/yannicschuller/flowplan/commit/8b6a887442131434a49b91a93308084da6365737))
+- Journal and settings confirmations no longer show as errors ([aef85f5](https://github.com/yannicschuller/flowplan/commit/aef85f5998a380e68feae1b6cd8384ea74d94914))
+- CSV export of a view writes its columns, and people and records by name ([4d81344](https://github.com/yannicschuller/flowplan/commit/4d81344b34f93839ba2ba38af75606c46141db93))
+- Renamed select options take their records, filters and database rules along ([65bbcc5](https://github.com/yannicschuller/flowplan/commit/65bbcc55108214647551063defb7ee168cc28102))
+- Formula and diagram dialogs: follow the node through its Yjs element; a save is an undo step of its own ([12debea](https://github.com/yannicschuller/flowplan/commit/12debea6dd818be6e0ad4eeb6f8192017c9ab301))
+- Tests: a version chosen from the history is the one restored, on both databases ([76a6a0b](https://github.com/yannicschuller/flowplan/commit/76a6a0b3c5dc1dd4b986ec86e19ffb9bb33d6b03))
+- Whiteboard: one undo step per gesture or command; frame order keys work from the current order ([b20b05e](https://github.com/yannicschuller/flowplan/commit/b20b05e6e1b3d8cc74b377e8a5fae682deb6b2ce))
+- Drags: the next press ends the swallowing of the drag's click ([d5de27a](https://github.com/yannicschuller/flowplan/commit/d5de27a1632eefedee8064cbc0a46c06b2bc28c9))
+- Formula and diagram dialogs find their node again after a remote edit redraws its block ([a1f8aa5](https://github.com/yannicschuller/flowplan/commit/a1f8aa52cbd124c0e6e3da596bd576f180b7288b))
+- Test: the cached semantic neighbours are checked by identity, not by counting event loop turns (load-dependent on PostgreSQL) ([697c65a](https://github.com/yannicschuller/flowplan/commit/697c65a4908e1c1a6b52465a9e223627c4140df9))
+- Help docs: regenerated (Windows Hello in the desktop app, long press to drag, AFFiNE nesting) ([2d2080e](https://github.com/yannicschuller/flowplan/commit/2d2080e002342a8c53b35c0a50e2662766e6f1b1))
+- AFFiNE import: documents with exactly one backlink go below the linking document (#167) ([f55d344](https://github.com/yannicschuller/flowplan/commit/f55d3444fc957ca3c14d7fce1789cebb078ac498))
+- Touch: drag handles lift only after a long press (#166) ([9eb0f3c](https://github.com/yannicschuller/flowplan/commit/9eb0f3c6d205da51c641a091c7ef63fd496d46d4))
+- PostgreSQL: published pages render again ([e688b4f](https://github.com/yannicschuller/flowplan/commit/e688b4f9ab118a77916b8b08cdee606ac174cea2))
+- Sign-in: passkeys in the Windows desktop app's window (#165) ([594f048](https://github.com/yannicschuller/flowplan/commit/594f048c85d8300c73682b11cf6d361d6a5f8227))
+- Help docs: regenerated (Forgejo issue sync, security fixes, data folder check) ([94dcc84](https://github.com/yannicschuller/flowplan/commit/94dcc845a93b3b0cb04d5f4beeb43897555d477d))
+- Security: unverified custom-domain claims expire after 7 days ([fbcb6f8](https://github.com/yannicschuller/flowplan/commit/fbcb6f8317607f2617d62d60e69b797d595f9f96))
+- Share links: a guest save keeps PDF blocks ([0b6e0fd](https://github.com/yannicschuller/flowplan/commit/0b6e0fd41fbb4263ac884abc05f42f068a362d5f))
+- Security: MCP list_pages names no page of a journal behind a PIN ([4b38de2](https://github.com/yannicschuller/flowplan/commit/4b38de2a5493dfd6bda83fc7d56aa9e10c74407b))
+- Security: membership changes and per-account limits take turns on PostgreSQL ([01c5b0a](https://github.com/yannicschuller/flowplan/commit/01c5b0ae15776ea48581a784fdbf73277ed50ab9))
+- PostgreSQL restore: run no SQL of the dump, only its rows ([6225ab2](https://github.com/yannicschuller/flowplan/commit/6225ab2be62939e1832e342d4042356694926b93))
+- Security: custom domains are verified only by their DNS TXT record ([c6d6172](https://github.com/yannicschuller/flowplan/commit/c6d6172a6f17675c754ece5e8be2b7e8f738d56d))
+- Security: the LDAP directory only for people of the organisation, attributes from an allow-list ([eadf0ec](https://github.com/yannicschuller/flowplan/commit/eadf0ecaeb95c2d29488514932650dbb5f653e5f))
+- Security: attempt limits hold under parallel requests, journal PIN failures survive the rollback, private-record files stay hidden behind references ([a240413](https://github.com/yannicschuller/flowplan/commit/a240413f3b2f02f92d64dfd549fc085c28ba522b))
+- Container start: stop with a clear message when the data folder isn't writable ([0690b76](https://github.com/yannicschuller/flowplan/commit/0690b76ce0e1e9643ce485426b5396defc2fe5cb))
+- Tests: calendar feed links are replaced and revoked ([71747a3](https://github.com/yannicschuller/flowplan/commit/71747a37e7966cae2c1ab65871197ac6b9c7553b))
+- Tests: sprint changes, saved record views and the record layout command ([6c53cc7](https://github.com/yannicschuller/flowplan/commit/6c53cc72921bc2f259f70ed31df2289346b3c546))
+- Browser tests: the Word, EPUB and print downloads against the server ([45c9b8a](https://github.com/yannicschuller/flowplan/commit/45c9b8adb05c4446cfcbd9fb4367b160b5f78d72))
+- Tests: the administration's account commands end to end ([b6c9e0c](https://github.com/yannicschuller/flowplan/commit/b6c9e0c9fa3ba269ba9cc741f07cb15df5c1c797))
+- Issue sync: codeberg.org allowed by default for Forgejo (#162) ([3591e53](https://github.com/yannicschuller/flowplan/commit/3591e53e680f3262bd3149e8436a25c3d6298169))
+- Issue sync: Forgejo/Gitea as a third provider (#162) ([5f3daae](https://github.com/yannicschuller/flowplan/commit/5f3daae24b35d1eb65ac68970031c1e1bb54d97a))
+- Version history and other insertion-ordered lists: ties go by seq ([18d1727](https://github.com/yannicschuller/flowplan/commit/18d172791e6b6e6614722fc98393edea60c72d00))
+- PostgreSQL: the last owner and the last admin stay under concurrency ([80888ec](https://github.com/yannicschuller/flowplan/commit/80888ecbe6a81fa5c5dc5864780f0f3c7ac6e6c9))
+- Security: copying records duplicates only the source database's own visible, untrashed files ([4f0cc6a](https://github.com/yannicschuller/flowplan/commit/4f0cc6a83667c0af461bc65d7c3b41c71a72db93))
+- Security events: one per activity-log entry, not one per route bundle ([dca9f17](https://github.com/yannicschuller/flowplan/commit/dca9f17783c86226ca6c0c3f6b53ddd50f4b5b82))
+- Help docs: regenerated (PostgreSQL, migration, cluster mode, sizing) ([08f11dd](https://github.com/yannicschuller/flowplan/commit/08f11dd5d610fd351f525dbd814c01b3d9a5373b))
+- CI: runs on main again (the db-refactor branch trigger was temporary) ([b93d362](https://github.com/yannicschuller/flowplan/commit/b93d362af98ae92eddb75b0fb501c8956aeff86d))
+- Help docs: regenerated (media trash, background imports) ([018f28d](https://github.com/yannicschuller/flowplan/commit/018f28d15ba718a6217debe13b6af5f810c2a892))
+- Large AFFiNE imports: bounded memory, background job, memory guard (#163) ([027bc2a](https://github.com/yannicschuller/flowplan/commit/027bc2a4630b81e3b1dde1ce7196a25d3ae6c7ba))
+- pg_dump restores with newer client tools: through the psql script, without settings the server lacks; no hang when psql stops ([caccf21](https://github.com/yannicschuller/flowplan/commit/caccf213ec8c9bc82a0f0fa7960995bfca8f6bc8))
+- Media library: delete files into the trash, mark unused files (#164) ([1d64f45](https://github.com/yannicschuller/flowplan/commit/1d64f453618b84adf54af1a86f3e53dcd21d4706))
+- Administration: restore a scheduled pg_dump backup (.dump) on PostgreSQL ([69d6d12](https://github.com/yannicschuller/flowplan/commit/69d6d125e7bb2696958ff2130cef1a4d7253c665))
+- Cluster mode requires shared keys; PgBouncer: FLOWPLAN_PG_PREPARE and DATABASE_SESSION_URL; .env.example for PostgreSQL and cluster mode ([92cfff0](https://github.com/yannicschuller/flowplan/commit/92cfff0eb354f2273b20f16e18481d2354c7ba4a))
+- Postgres CI: the failures' prefix by substr, not a text range; security events and ops counters written in order ([21d8381](https://github.com/yannicschuller/flowplan/commit/21d8381108a3ba0cab43449cfd9bf2298ab3277c))
+- Design doc: sizing on the merged branch (1 instance 30 VUs, 2 instances 40–50), test results after the merge ([5ffa53d](https://github.com/yannicschuller/flowplan/commit/5ffa53d774045bb7841fd073dec40ca0f27f5d93))
+- Helm chart test: the schema step's path in the image ([1238210](https://github.com/yannicschuller/flowplan/commit/123821072550f0599ebf503e4ea326f324c1dc70))
+- Design doc: wording ([674d91a](https://github.com/yannicschuller/flowplan/commit/674d91a7a3130ed33a56351aca62fc33438c459f))
+- Design doc: phase 3a test results ([a58c0ec](https://github.com/yannicschuller/flowplan/commit/a58c0ecfea80b446590e1c2a80f7a9b65fec2c86))
+- Design document: phase 3 results ([0987af2](https://github.com/yannicschuller/flowplan/commit/0987af292ae13be3989524dc3e91e762aac84adb))
+- Load test README: the cluster run ([eb444e2](https://github.com/yannicschuller/flowplan/commit/eb444e2df3798e6e583195a05d632e6aa7edd450))
+- Design doc: phase 3a (cluster mode) – pieces, races reviewed, health and shutdown, deployment, tests, open risks; §14 sizing from the cluster load test ([fa3d474](https://github.com/yannicschuller/flowplan/commit/fa3d47407a1a0783754c1b9e814cb9ba9dba8dd6))
+- CI: PostgreSQL with pgvector, client tools checked; the standalone check searches and backs up ([82363bc](https://github.com/yannicschuller/flowplan/commit/82363bc5c85fed8ee8872701330dd18d956feacd))
+- Relation sync writes nothing when there is nothing to sync; a staged dump waits for its tools ([51a90dd](https://github.com/yannicschuller/flowplan/commit/51a90dd2eb691d0ae204e23a420492eaf9318995))
+- Cluster load test: --pin gives each instance a core of its own ([5bc8de1](https://github.com/yannicschuller/flowplan/commit/5bc8de129f2990e08a10d337d4853b0ffe793103))
+- PostgreSQL: the offline change log's triggers upsert instead of delete-then-insert (unique violations under concurrent writes, found by the cluster load test); a changed translation at the same schema version is applied (schema_hash in flowplan_meta) ([c2be01f](https://github.com/yannicschuller/flowplan/commit/c2be01f296d1c206e4c6ed25f15156e4c351433c))
+- Design document for phase 3 (search, pgvector, pg_dump, migration procedure); translations ([833902c](https://github.com/yannicschuller/flowplan/commit/833902c73a14df85fc79f927c173fa8b272c1e9e))
+- Search rebuild command; PostgreSQL client tools and database scripts in the image ([bc48e65](https://github.com/yannicschuller/flowplan/commit/bc48e658ffda5d5400606a882b46f7597f86d4e5))
+- pg_dump backups on PostgreSQL; migration tool tested on a realistic instance ([e7da709](https://github.com/yannicschuller/flowplan/commit/e7da709562f44c7546152c763e58b5732b147061))
+- Helm chart test: one replica with Recreate by default, replicas and rolling updates only in cluster mode, secrets only as references ([e7193c2](https://github.com/yannicschuller/flowplan/commit/e7193c2ea4bbcce138fd0a1c4f32a30544b5b888))
+- Readiness: FLOWPLAN_READY_REQUIRE picks which shared services count (default all three); probe and shutdown tests; design doc §13 (phase 3a) drafted ([532e8e8](https://github.com/yannicschuller/flowplan/commit/532e8e826b9fbd70cc63f2551599c5318d7cdfd1))
+- Cluster mode: gathers on whiteboards reach every instance; restores on PostgreSQL take turns; load test of cluster mode (scripts/load-test-cluster.mjs, a balancer, the seeder on PostgreSQL) ([cf6795f](https://github.com/yannicschuller/flowplan/commit/cf6795f6be9b30d90a78e823baaee94c0d57c5bf))
+- Deployment examples for cluster mode: deploy/compose/cluster (PostgreSQL, Redis, MinIO, schema step, two instances, Caddy) and cluster mode in the Helm chart ([671993e](https://github.com/yannicschuller/flowplan/commit/671993e1538fa0941b29231967bc2aa24651ed69))
+- PostgreSQL: a new or older database gets this version's schema at the first use (advisory lock), scripts/db-schema.mjs as the deployment's migration step, in the image as /app/db-schema.mjs ([1694f8f](https://github.com/yannicschuller/flowplan/commit/1694f8faf1266260775b598ea94354688fad4150))
+- Cluster tests: configuration, Redis protocol and client, and several instances as child processes – leader election and failover, heartbeats, live updates and shared rate limits ([6c76548](https://github.com/yannicschuller/flowplan/commit/6c76548412f3efb36638e06d795538d3787891ed))
+- Search parity and pgvector tests on both databases ([e50d804](https://github.com/yannicschuller/flowplan/commit/e50d8049cb2760495407e267e80a5be554ce76a9))
+- Concurrency: locks for sign-up, shares, accepted invitations and quotas; tests with parallel clients ([7ebe9a1](https://github.com/yannicschuller/flowplan/commit/7ebe9a161bdc1f8d917f1c1ff8bec9eacb776fce))
+- Search on PostgreSQL: trigram indexes and BM25 as FTS5 ranks; pgvector for semantic search ([6bfb5d1](https://github.com/yannicschuller/flowplan/commit/6bfb5d1c3226c9e207c02e3c47f50baa07c4e84b))
+- Cluster mode: readiness and liveness probes, graceful shutdown, system view in Administration → Monitoring ([66db59b](https://github.com/yannicschuller/flowplan/commit/66db59b206a772ffbdd5017fb2143d489b2e6317))
+- Cluster mode foundation: pool limits, Redis client, bus, leader, heartbeats, shared rate limits, storage queue with LISTEN/NOTIFY and SKIP LOCKED ([6e346df](https://github.com/yannicschuller/flowplan/commit/6e346df18e3b7d6a03d4ed1f4216749a28d8be4a))
+- CI: run on the db-refactor branch while the refactor is under way (removed before merging) ([23e6cc8](https://github.com/yannicschuller/flowplan/commit/23e6cc8b1c72b76c5360fc2145e094d032ab4301))
+- Design doc: phase 2 results (SQLite 2,064/2,064; Postgres without the bridge 2,058 pass, 0 fail, 6 skipped) and what phase 3 must know ([c42cfa2](https://github.com/yannicschuller/flowplan/commit/c42cfa29b9b72469ce0722ab6296e7cc94cc8430))
+- Security events: securityWritesSettled() for writes still under way (Postgres round trips); the test waits for them ([101a704](https://github.com/yannicschuller/flowplan/commit/101a70423a653fc7b534f35789cad182e2c4abbb))
+- Data steps loaded lazily (import cycle through lib/formatted-text.ts); messenger timer catches its read ([f4b1f24](https://github.com/yannicschuller/flowplan/commit/f4b1f2403c8f56d0ce63da8f105d350c2575cb93))
+- CI: the whole suite on PostgreSQL 16, then the build and the standalone check against it ([3aeb36b](https://github.com/yannicschuller/flowplan/commit/3aeb36b573faea4f37e5572bc6ec0ea63245cca2))
+- Data steps of the migrations run on both databases (lib/data-steps.ts) ([19ab420](https://github.com/yannicschuller/flowplan/commit/19ab4205426e251f1ae43c6d8eb8c4d5658d9e94))
+- Snapshots and restores on Postgres: asynchronous and with bounded memory ([854eff5](https://github.com/yannicschuller/flowplan/commit/854eff56a20d76d0eb2858f09837481c1a5b5c69))
+- Remove the blocking Postgres bridge (lib/db-driver/pg-sync.ts and its worker) ([a75e998](https://github.com/yannicschuller/flowplan/commit/a75e9985425f431d7b4557edb2e53bb7101301ce))
+- Postgres without the bridge: statements prepared anew after a schema change; two timing tests ([0ebd261](https://github.com/yannicschuller/flowplan/commit/0ebd2610e7fe79c514d58a6bc6757b1ac7a0c259))
+- Async sweep: transaction hooks, after-commit tasks and keep callbacks awaited; tests follow ([05ad808](https://github.com/yannicschuller/flowplan/commit/05ad808961e88b23f73e77f758f2a159a5e58ccd))
+- Async sweep, step 3: what the codemod listed, by hand; tsc clean ([61f89ab](https://github.com/yannicschuller/flowplan/commit/61f89ab05eb8d61f081657ff1d1c141597ec1267))
+- Async sweep, step 2: codemod output (scripts/codemod-async-sweep.mjs) ([58dbf8f](https://github.com/yannicschuller/flowplan/commit/58dbf8fdfa293f9ca737a15ca3dda66293999a50))
+- Async sweep, step 1: the database helpers of lib/db.ts become asynchronous ([d221f6a](https://github.com/yannicschuller/flowplan/commit/d221f6a84e6a8588faaaff06eba403b945a5cf2d))
+- Design doc: results of phase 1 (SQLite 2,045/2,045; Postgres 2,036 pass, 0 fail, 9 skipped; next build) ([8221d79](https://github.com/yannicschuller/flowplan/commit/8221d79f8bb9327f12fc0618d8d840afc9e6eeac))
+- setup-restore test: wait up to a minute for the scheduled backup (a Postgres snapshot under load) ([b65f84b](https://github.com/yannicschuller/flowplan/commit/b65f84b7437bd7e083d0aa0a92d6c3afc36b5788))
+- Test schemas of a process are dropped one after the other (lock slots); doc: max_locks_per_transaction for the test server ([e38da51](https://github.com/yannicschuller/flowplan/commit/e38da51760530d5ff8f3c80ef16f7af49c8fd746))
+- Standalone check on Postgres; the schema-file test compares without the seed rows ([8988bed](https://github.com/yannicschuller/flowplan/commit/8988bedace631193f8fc93f686601601872ea7b6))
+- schemaVersion(): the schema version on either database (instance move pre-flight) ([c6251af](https://github.com/yannicschuller/flowplan/commit/c6251afb50ace3f8d0596d1d355ce78fc750cacf))
+- inSavepoint: savepoint names by depth (a fixed set of statements) ([a040575](https://github.com/yannicschuller/flowplan/commit/a040575111777d0dd095659f89caa19d45a49b83))
+- Design doc: phase 1 – dialect rules, counts before/after, schema 93, trigger decisions, search seam, backups across databases, decisions, notes for phase 2 ([54e64cd](https://github.com/yannicschuller/flowplan/commit/54e64cd4628c733ed64bbb2f1eecf03bd9491ac2))
+- lockFor(key): advisory locks for check-then-write sections on Postgres ([0740501](https://github.com/yannicschuller/flowplan/commit/07405015d1c7a54bb4f51714f35555a71d387d67))
+- sidebar-state test: the SQLite schema version only on SQLite ([edfaf7c](https://github.com/yannicschuller/flowplan/commit/edfaf7cf229853fd40a8992f8b7430a5173ab9ab))
+- Caught writes inside transactions run in savepoints (a failed statement spoils a Postgres transaction); MAX(a,b) in the merge; numbered ?N parameters refused ([c5c24f4](https://github.com/yannicschuller/flowplan/commit/c5c24f42e564c5d3270b14276b73e2663f69a3cc))
+- Formatted text conversion through one/all/run (it wrote into the SQLite file on Postgres); tests adapted where they read SQLite files or plans; restore tests switch Postgres schemas like data folders ([8bd8f04](https://github.com/yannicschuller/flowplan/commit/8bd8f041311a18860d8312efffcf38861b460219))
+- Fix the quoted alias literal ([bb46049](https://github.com/yannicschuller/flowplan/commit/bb46049ef97ef3b66d31559a88ce8223d5ff9e0d))
+- Byte length helper, quoted mixed-case alias, backend-specific trigger toggling in a test; scan finds both ([f40843a](https://github.com/yannicschuller/flowplan/commit/f40843a45a3890353b75431df6acc2710c3f191d))
+- lastInsertRowid → INSERT … RETURNING (security events, end-to-end encrypted updates) ([35fa5ee](https://github.com/yannicschuller/flowplan/commit/35fa5ee3faf07dbfb4d9d763a520677d37157e84))
+- Postgres triggers: unixepoch()*1000 in whole seconds as SQLite has it, julianday('now') in milliseconds ([3ed4264](https://github.com/yannicschuller/flowplan/commit/3ed4264bbfec088c71109cbe5bebd3335a6f76de))
+- Restore and instance move load the backup into Postgres; the bridge no longer rewrites SQL ([276947c](https://github.com/yannicschuller/flowplan/commit/276947ce50c91e52855d64440f107dbbfe9c8984))
+- Object storage queue through one/all/run on both databases; Postgres queues uploads by a PL/pgSQL trigger ([e383d9b](https://github.com/yannicschuller/flowplan/commit/e383d9b493cb027b97deeec9ffce9fe57a82327a))
+- Postgres: seed rows of the migrations, typed ? IS NULL, upsert self-references qualified, UPDATE OR IGNORE as updateIgnoringConflicts ([2df6c49](https://github.com/yannicschuller/flowplan/commit/2df6c49645afa1fe330e26d7bc5e030ac0d63eab))
+- Migration tool: key order instead of rowid, triggers after the copy, search index rebuilt ([6316d23](https://github.com/yannicschuller/flowplan/commit/6316d2381aead719b52dcf22ae9bcab7180cfc94))
+- Backups and moves on Postgres write the same SQLite file; pages get seq; char(10) → newline literal ([75b0e21](https://github.com/yannicschuller/flowplan/commit/75b0e21b86ba42c7a73bd87e81695671aa3d9233))
+- Tests and queries: no SQLite-only SQL (rowid → seq/number, json_set in JS, schema checks through helpers); "end" quoted ([ff28497](https://github.com/yannicschuller/flowplan/commit/ff28497db63989866418d580b8f24f6aa2f3ca74))
+- Spaces keep their insertion order in seq (tie-breaker of SPACE_ORDER) ([09bfd36](https://github.com/yannicschuller/flowplan/commit/09bfd36d0a97a6fafeff19058070fee431ad878f))
+- Dialect pass: upserts for INSERT OR REPLACE, schema helpers instead of PRAGMA, day helpers ([d36e9fe](https://github.com/yannicschuller/flowplan/commit/d36e9fe2e41d38cdd140d6c01d398525bf1b8b3b))
+- Help docs: regenerated (mentions, journal PIN sharing, PIN reset step-up, archive manifest) ([e638a3a](https://github.com/yannicschuller/flowplan/commit/e638a3ab4f6258b03d321fe4e87354b374ad72ca))
+- Comment mentions notify, journal PIN revokes shares, PIN reset step-up, 64 MB archive manifest ([7b94492](https://github.com/yannicschuller/flowplan/commit/7b9449245816483ee927b4b6bbe5a3e868d2dfe8))
+- Dialect pass: NOCASE as lower(), json_each/json_extract/instr/max through helpers, IS \[NOT\] DISTINCT FROM ([03251d6](https://github.com/yannicschuller/flowplan/commit/03251d6a92cac882e1e4e7eb6efe6bb2b2b49f10))
+- Schema 93: explicit insertion order (seq) instead of rowid; triggers in PL/pgSQL; search through lib/search-store.ts ([455c046](https://github.com/yannicschuller/flowplan/commit/455c0463428c2923aef3ad6352e2ac5325f6384a))
+- Dialect pass: CURRENT_TIMESTAMP as a nowText() parameter, INSERT OR IGNORE as ON CONFLICT DO NOTHING ([f3fe5fb](https://github.com/yannicschuller/flowplan/commit/f3fe5fb6964667634411278e4f02d60be8508cbd))
+- Markdown export: databases above 5,000 records export in full ([817ac13](https://github.com/yannicschuller/flowplan/commit/817ac133b0671073641b1f1592f433a87b5e0b71))
+- Database spike: design doc; read-memo stays correct on Postgres ([390bac7](https://github.com/yannicschuller/flowplan/commit/390bac7800e55cdac3523733fdda38e890ea5cf6))
+- Database spike: migration tool SQLite ⇄ Postgres, benchmark ([b3a2f8e](https://github.com/yannicschuller/flowplan/commit/b3a2f8eada07cdc5f43ae3fa01f7b1c5f56a27a6))
+- Database spike: sign-up/sign-in and tags on the async Db, Postgres tests ([5822600](https://github.com/yannicschuller/flowplan/commit/5822600d85e4f042643aaa1a52bebe9ffa76ca55))
+- Database spike: sessions and API token identity on the async Db ([e97fe2a](https://github.com/yannicschuller/flowplan/commit/e97fe2ac7b34c7441bd87635989d2595191083b9))
+- Database layer spike: async Db interface for SQLite and PostgreSQL ([8f6ae59](https://github.com/yannicschuller/flowplan/commit/8f6ae5922a8c25f95d61b832d76191188e7578de))
+- Help docs: regenerated after merges ([d39b765](https://github.com/yannicschuller/flowplan/commit/d39b765ff04d027a5bbf13d22ede1f620474f559))
+- Performance: read a database's own records once when opening it ([c086d8f](https://github.com/yannicschuller/flowplan/commit/c086d8f0f79f9e1c7ba3f806cdcf510a39aca491))
+- Performance: remember record previews by their source ([659fd71](https://github.com/yannicschuller/flowplan/commit/659fd716b88450ec54c88404ba881bedc01b78fe))
+- Help docs: who hears about comments, notification retention, content archive limits ([cf359c0](https://github.com/yannicschuller/flowplan/commit/cf359c0c87bd69221d36019b5a255962f4e05a0b))
+- Comments notify the people they concern, not the whole workspace; old notifications are pruned ([5af5d86](https://github.com/yannicschuller/flowplan/commit/5af5d86cbd8a4f11098601b6346770b54b0a00dd))
+- Content archive: large databases go out and come back (no 5,000-record cap) ([cca0594](https://github.com/yannicschuller/flowplan/commit/cca059476eb5336eba4df1db1856accbe18170eb))
+- Performance: check permissions once per request ([e55b272](https://github.com/yannicschuller/flowplan/commit/e55b272173d6738f601147cfc86b7aee8ca0ffb7))
+- Performance: index search entries without full scans and in batches ([2c4618a](https://github.com/yannicschuller/flowplan/commit/2c4618a5bf780c0509a1409d0d794cb1fe203ce7))
+- Journal PIN attempts keep counting for a day ([f9a21e6](https://github.com/yannicschuller/flowplan/commit/f9a21e662fdf96370f30347704627c4c1ebc49f9))
+- Performance: cache prepared statements of one/all/run ([47477cb](https://github.com/yannicschuller/flowplan/commit/47477cbe420939f73e2cb7249376563a68a2edb0))
+- Journal PIN: close the remaining readers of content below a locked journal ([c5d6f27](https://github.com/yannicschuller/flowplan/commit/c5d6f279c1fefe9e9cc496756a63959c47d54871))
+- Sessions: end the others when TOTP is turned on or a passkey removed; verify link respects SSO-only; demo ends the previous session ([1e49982](https://github.com/yannicschuller/flowplan/commit/1e49982a44f5801c260da78a29047bc747054213))
+- Sign-in limits: per account and address, a ceiling and growing delay per account ([6cdfe52](https://github.com/yannicschuller/flowplan/commit/6cdfe52a82f7e96c25526e3375acdac5a62cfb82))
+- CI: pin the actions of the publishing workflows to commit SHAs ([874496b](https://github.com/yannicschuller/flowplan/commit/874496b7edf34d39d38435d143f85c3da146f8c2))
+- Setup hardening: one first admin only, warn without FLOWPLAN_SETUP_TOKEN, Helm generates it ([95c8a2e](https://github.com/yannicschuller/flowplan/commit/95c8a2e345fea233cc994c43e636af3d6cbe4e8f))
+- Test: the keep-alive SSRF server listens on all local addresses (localhost is ::1 in CI) ([5e7d788](https://github.com/yannicschuller/flowplan/commit/5e7d788758a618583f4b11d5f92424a05723111a))
+- Help docs: audit fixes (document size, journal PIN, webhooks) ([2363fb1](https://github.com/yannicschuller/flowplan/commit/2363fb124159faf51f0b20872382f4de38291d11))
+- Sign-in hand-off reads its small bodies with a limit (audit follow-up) ([e10f7ea](https://github.com/yannicschuller/flowplan/commit/e10f7eaf8e9b65a0c3ff9c926f0114d5afa25f47))
+- Proxy: browser prefetches of a page get the Content-Security-Policy ([d566f16](https://github.com/yannicschuller/flowplan/commit/d566f168d9e38b5bfdc397119c0b2d9ac162d11b))
+- CSV exports: one formula guard for all of them ([4b3b48d](https://github.com/yannicschuller/flowplan/commit/4b3b48dff27b95a58af7cc7e15d3079e27214a21))
+- Image placeholders: inflate PNGs only to their pixel size, one at a time ([40ab050](https://github.com/yannicschuller/flowplan/commit/40ab0504b47705899f9446cd512df9ae062f1642))
+- Inbound mail: linear address and date parsing, capped headers (ReDoS) ([2190003](https://github.com/yannicschuller/flowplan/commit/219000397c3b428a5dd417a461b673765cbcd4e1))
+- Previews and AI fill: count only records the person sees ([e052aa3](https://github.com/yannicschuller/flowplan/commit/e052aa32a8303e8440ea92f67d9c6b0843c9fe76))
+- Time tracking: respect the read and write rules of a time property ([d152605](https://github.com/yannicschuller/flowplan/commit/d152605de014a3d0dfd6f07242bf8cc7a47e65a0))
+- NetBox import: a budget of requests, bytes and devices ([6994464](https://github.com/yannicschuller/flowplan/commit/699446460278a753c1186079264585dad7b8124d))
+- Dashboards: no definitions of properties hidden from the reader ([aa50179](https://github.com/yannicschuller/flowplan/commit/aa501796e00ed49dd6d7aa0004070802a98cce9e))
+- AI rules: no names of spaces the person cannot open ([f32b8f2](https://github.com/yannicschuller/flowplan/commit/f32b8f2942753ea1ecfae2d602b2bc746a82754d))
+- AI hardening: bound database title matching, limit link lookups ([5044d6a](https://github.com/yannicschuller/flowplan/commit/5044d6a9b651ce50f4e0fb1ee3d36ab42b6ea2cd))
+- SSRF guard: no kept-alive connections, IP check in safeSend ([e092f83](https://github.com/yannicschuller/flowplan/commit/e092f8337bad25525947e6fdeb9306c4103f162b))
+- Quick capture AI: check the AI switches for every candidate workspace ([8b326e3](https://github.com/yannicschuller/flowplan/commit/8b326e320eda95c656682264b795b55ab5fab917))
+- Journal PIN: only the creator and workspace owners set it; owners reset it ([abb032f](https://github.com/yannicschuller/flowplan/commit/abb032f55264b6ebbf31f552dd9c5addab439ae6))
+- Seal webhook secrets and addresses and Git connections at rest ([e274fd7](https://github.com/yannicschuller/flowplan/commit/e274fd70a1e270fcbc0bc7f4360c89ed1e4b3662))
+- AI actions: drop images from written text, show the whole text first ([bdd55c7](https://github.com/yannicschuller/flowplan/commit/bdd55c75cb31638282e094186dccc1fcf5ac8164))
+- Webhooks: only what the webhook's owner may read ([c967662](https://github.com/yannicschuller/flowplan/commit/c967662be1611708dcbdb11cff95d1cac1cf3523))
+- Link previews: read the page head in one pass (ReDoS) ([9838260](https://github.com/yannicschuller/flowplan/commit/9838260d79be6736c9704aa5f367a2bc9a24675b))
+- AI fill: only use inputs every reader of the target may read ([7dab442](https://github.com/yannicschuller/flowplan/commit/7dab442778d39486308e63169c32ff6c07930ddd))
+- Web clipper: read pages in one linear pass (ReDoS) ([73ae7f0](https://github.com/yannicschuller/flowplan/commit/73ae7f0cd7ae6fbc9366c3700a808345bee40f32))
+- Guests: no member names or addresses in mention choices and forms ([e8dbe3b](https://github.com/yannicschuller/flowplan/commit/e8dbe3b396f42a98f0ef2f035d48fd777f03153e))
+- Record templates: no hidden property values through templates ([bf66e50](https://github.com/yannicschuller/flowplan/commit/bf66e508f8016c5c033a3ef84b06318f0e196f0d))
+- Record templates: placeholders of formulas from hidden properties stay empty ([9f3e7e1](https://github.com/yannicschuller/flowplan/commit/9f3e7e1da46262be7bd5e791d65d81deaae683db))
+- Document FLOWPLAN_MAX_DOCUMENT_MB in .env.example ([707d623](https://github.com/yannicschuller/flowplan/commit/707d62369bfba1db48b1b86580ce4d70ab14be1d))
+- Cap the size of collaborative documents (FLOWPLAN_MAX_DOCUMENT_MB) ([90d8a85](https://github.com/yannicschuller/flowplan/commit/90d8a85e7f4d5c2828e0f2b1795630d65c722932))
+- Inbound mail and Slack replies: refuse replayed signed deliveries ([c381e92](https://github.com/yannicschuller/flowplan/commit/c381e9246b611745147e2abc2221d9a20df4d489))
+- MCP, browser extension, SCIM: instance-move freeze and address blocks ([3ba2414](https://github.com/yannicschuller/flowplan/commit/3ba24149342b85336c4899d4985872d68c205aea))
+- Charge the AI limit before preparing a question; scan vectors in slices ([d8fe745](https://github.com/yannicschuller/flowplan/commit/d8fe745576df4b1541673559c064e98f53f65e48))
+- CalDAV and calendar feeds: not from a personal API token ([ad1aa49](https://github.com/yannicschuller/flowplan/commit/ad1aa4927446ac3389c4a13d0691fe031aebd2f3))
+- Client address: X-Real-IP only behind exactly one trusted proxy ([cf6f404](https://github.com/yannicschuller/flowplan/commit/cf6f404f4b81b86ded6169dcda16517c2dacee35))
+- Journal PIN: keep databases below a locked journal closed ([0fe1a26](https://github.com/yannicschuller/flowplan/commit/0fe1a266a647ea69a723b3a6f9e0812e814a1d15))
+- Read request bodies with a limit before parsing them ([b74b267](https://github.com/yannicschuller/flowplan/commit/b74b267e4e3e4cf6425fa4295798b05ceb8532ac))
+- Security audit (sign-in): API tokens can't start an app hand-off; hand-off sessions aren't 'recent'; LDAP/SCIM link only confirmed addresses ([981830c](https://github.com/yannicschuller/flowplan/commit/981830cf86fc392210c53d2a6aacbfa49016dd52))
+- Load test: scripts/loadtest and opt-in runtime metrics ([558b1c3](https://github.com/yannicschuller/flowplan/commit/558b1c319a61334375b6a6c36563becfde4236ff))
+- Skills: build the :beta image again at the end of /ship and /issue ([84c9b3c](https://github.com/yannicschuller/flowplan/commit/84c9b3c7c11fdcd13d7a5a88fff346de6bd2e26a))
+- Scheduled backups into a folder on another file system (#161) ([4a15ed6](https://github.com/yannicschuller/flowplan/commit/4a15ed65c0905d0a74f8dde35ab0cdfd25d72c19))
+- Help docs: merged PRs #146–#160 ([16a2cfe](https://github.com/yannicschuller/flowplan/commit/16a2cfe1a800b5a6e0916b7a054c72aa650f0b83))
+- Follow-ups to #148–#160; invitation links only for the invited address; no beta build unless asked ([89ff628](https://github.com/yannicschuller/flowplan/commit/89ff628590b8a8d557c6f9e1c75d3d313de9fef5))
+- Workspace archive: no templates, tags or definitions of spaces the member cannot open ([5bcb77a](https://github.com/yannicschuller/flowplan/commit/5bcb77ac4e258af46baa0ca9e766153fab784ce6))
+- Skills: /issue categorises items without a type label; add Cloudflare's security-audit skill ([0bafba8](https://github.com/yannicschuller/flowplan/commit/0bafba86b934f2b4b8d4aba278e14be2a8e1b9fb))
+- Database confirmations show as info toasts instead of errors ([d6d971d](https://github.com/yannicschuller/flowplan/commit/d6d971d2acbd83e2f2f99f3a6ae05826544d96c9))
+- The mention dialog picks hits with the arrow keys and Enter ([8253be8](https://github.com/yannicschuller/flowplan/commit/8253be82c0f5c2c8f4d51e9a2f6ee5e9150f7e9c))
+- No scheduled backup before the instance has an account ([20265ee](https://github.com/yannicschuller/flowplan/commit/20265eecc85ba7f11bf7b9ffc58c624042fa2375))
+- Setup restore of an uploaded database backup reports its missing files ([7941cf9](https://github.com/yannicschuller/flowplan/commit/7941cf9b5b7701c93e9d91fbc95dfb33ca9a2e84))
+- Formula date functions return empty for an empty date ([4fc788c](https://github.com/yannicschuller/flowplan/commit/4fc788c1c729b3308131a13b4bcc50ad293b48e5))
+- CSV import keeps formula-like text and tags with commas as exported ([a3e8ebc](https://github.com/yannicschuller/flowplan/commit/a3e8ebcbd0127255893537fa387a13fd3a1fff63))
+- SFTP backup keeps remote files the database still lists ([7e0e50b](https://github.com/yannicschuller/flowplan/commit/7e0e50b710d65e4829cfb383aef50adcc1af0239))
+- English (US): month-first dates and weeks from Sunday ([8b19775](https://github.com/yannicschuller/flowplan/commit/8b19775a87ce628f9a873e6e15e6d3a604f887c2))
+- Invitation links let the invited person create an account while sign-ups are closed ([d042e17](https://github.com/yannicschuller/flowplan/commit/d042e177d83cb47b7c7312b5b6b5c393445018de))
+- A double-click on a table cell no longer picks a value in its editor ([9e75801](https://github.com/yannicschuller/flowplan/commit/9e758016e36bd55a2e642615bae9d3a4226b1700))
+- Column width handle and formula placeholder in the reader's language ([c809f4e](https://github.com/yannicschuller/flowplan/commit/c809f4ecbe8dde882a3483442425b856432d8390))
+- Enter saves number and plain text cells ([c8fe832](https://github.com/yannicschuller/flowplan/commit/c8fe832ea9594dbacc7c684936a33725b2d95bfe))
+- Escape in a record keeps the typed title and properties ([df0d128](https://github.com/yannicschuller/flowplan/commit/df0d12807f788aa4ec8adfca99e7d5690ba3f38d))
+- Changelog: security notes for v0.8.13 ([460c50d](https://github.com/yannicschuller/flowplan/commit/460c50da3c45b7695d107124d12de5a1e8046226))
+
+## v0.8.13 – 2026-11-06
+
+**Security**
+
+- Space permissions were not enforced in a few actions:
+  - Members without access to a private space could create pages or bookmarks there via "Share to Flowplan" and bookmark import.
+  - `page.moveCheck` and `template.dependencies` revealed another space's name and its tag and property names.
+  - `tag.save` revealed through a name clash whether a tag name exists in a private space.
+- All of these now require the same space rights as the corresponding write actions. Low to medium severity; anyone affected needed a workspace account and, for the information leaks, the space's ID.
+
+**Changes**
+
+- Space rights: share, bookmarks import, move check, template dependencies, tag clash ([f7b26bb](https://github.com/yannicschuller/flowplan/commit/f7b26bbed197fd16d93f697963f5e04b9ed24269))
+
+## v0.8.12 – 2026-11-06
+
+- Dependencies: TipTap 3.32.2, shiki 4.6.0, Trivy 0.76.1 ([5932217](https://github.com/yannicschuller/flowplan/commit/5932217db70fb0e5dd18ccb81ab889298ff93036))
+- Table toolbar sits below the caption and its Add caption button ([d82127e](https://github.com/yannicschuller/flowplan/commit/d82127efc8a2524afa38b267f333fff4d478f0ae))
+- Dialogs keep their heading at the top while the content scrolls (#139) ([cc316d5](https://github.com/yannicschuller/flowplan/commit/cc316d58df5208f1c097856752f40081bfbf059e))
+
+## v0.8.11 – 2026-11-06
+
+- Help docs: regenerated (delayed deletion, session binding) ([8cb47a5](https://github.com/yannicschuller/flowplan/commit/8cb47a50378e55a6922ddb1d1317ce687c574f18))
+- Moved blocks glide to the end; their handles stay in step ([94f9033](https://github.com/yannicschuller/flowplan/commit/94f9033b559c53ce43d13733b1b684d5f45991fa))
+- Sessions: the app lifetime needs a sign-in the app proves (#133) ([c5039ed](https://github.com/yannicschuller/flowplan/commit/c5039edb9c1908f4e606dda50e666b8e3881f675))
+- Configure view: name and column widths save on Enter and when the panel closes ([f480620](https://github.com/yannicschuller/flowplan/commit/f4806202ae30f9137599d326c150084ead18284d))
+- Created and edited time in the viewer's time zone; ISO 8601 in exports ([d4e47d3](https://github.com/yannicschuller/flowplan/commit/d4e47d3c0da97e8390f40d5e651485fb6a8333a3))
+- Backups: delayed deletion of mirrored files on SFTP and S3 ([c3c7a7f](https://github.com/yannicschuller/flowplan/commit/c3c7a7fc090a15edbcbd9c2a1403d6af5b0526dc))
+- Skills: Android ships as the APK on flowplan.org/download, not via Google Play ([d587a35](https://github.com/yannicschuller/flowplan/commit/d587a352cbf034b096212dd73a5e5f321a62f603))
+- README: Open Source Alternatives badge ([f54e14f](https://github.com/yannicschuller/flowplan/commit/f54e14ff347297aa94da58b3552af9499075f251))
+- Help docs: regenerated with toggles and block handles ([41cf6be](https://github.com/yannicschuller/flowplan/commit/41cf6be22e46171591651b9975596e39daa0174a))
+- Toggles collapse in edit mode; block handles only where wanted (#137, #138) ([700a63d](https://github.com/yannicschuller/flowplan/commit/700a63d31c6940bf26195504e7f4535cbab79f61))
+- Setup restore form posts without script; French backup texts use vous ([d9be9bd](https://github.com/yannicschuller/flowplan/commit/d9be9bd05edf954feecf68b05729c78414eb6748))
+- Help docs: regenerated after merging #128–#136 ([718b628](https://github.com/yannicschuller/flowplan/commit/718b6280d80fd630efe3ae3bf981111a6c855a26))
+- A space deleted for good keeps its templates as their creators' private ones (#136) ([c0f6c86](https://github.com/yannicschuller/flowplan/commit/c0f6c865d92090335b7bf416c5bb0e39fe0dea82))
+- Sessions (#133): shorter default label for the apps; browser spec for the setting ([b26ec67](https://github.com/yannicschuller/flowplan/commit/b26ec67d5e375b181621bd1c5d247f01f47de883))
+- AI: "This page" in Ask AI with suggested changes; links and no chatter in AI lists (#134, #135) ([50723fe](https://github.com/yannicschuller/flowplan/commit/50723fe15c98072469b60495c0126b506aab71c8))
+- Help docs: scopes of tags, properties and templates (#136) ([7eeab01](https://github.com/yannicschuller/flowplan/commit/7eeab01c9b45ac71f899dbb19460482ae71429db))
+- Scopes in the interface: badges, scope choice, move step, templates (#136) ([f0e4597](https://github.com/yannicschuller/flowplan/commit/f0e4597d6f276841994f2b63377bc07c13d2f0ea))
+- Help docs: session lifetimes and the apps staying signed in (#133) ([87ff428](https://github.com/yannicschuller/flowplan/commit/87ff428b1c1aec838739109def636a76d155d478))
+- Sessions: the apps stay signed in; session lifetimes in the administration (#133) ([e13b619](https://github.com/yannicschuller/flowplan/commit/e13b6194ff4a79cd169c0d2849f46d8f599c54e8))
+- App sign-in: hand over through the bridge, and never fail in silence (#109) ([23285fe](https://github.com/yannicschuller/flowplan/commit/23285fe9a9d68f00dcb420591820ba53b3ac7399))
+- Backups via SFTP and restore on the setup screen (#128) ([df18e7b](https://github.com/yannicschuller/flowplan/commit/df18e7b6bff07332cafa275a3d49cb100b40e1ac))
+- SDKs: scope fields and the new scope actions (#136) ([724bdb3](https://github.com/yannicschuller/flowplan/commit/724bdb3c40578a2e1fa6165c0b6c61da741adfdf))
+- Teamspace-scoped tags, properties and templates: schema and server (#136) ([1b43053](https://github.com/yannicschuller/flowplan/commit/1b4305379a4cbb9db54229bf882dabd50ca30a3a))
+- Help docs: created/edited time, card properties, My templates ([35c7f32](https://github.com/yannicschuller/flowplan/commit/35c7f32837d666e25cf6b73f640f2e9a21782f0d))
+- Template gallery: "My templates" category for saved templates (#132) ([3c20fa7](https://github.com/yannicschuller/flowplan/commit/3c20fa762e3640ca8761cf3c3c30d3f2ab808cc2))
+- Board WIP limits save on Enter and when the panel closes (#131) ([f1c34c9](https://github.com/yannicschuller/flowplan/commit/f1c34c94ec69f396685bdcfa55db038d83b20f6d))
+- Board and gallery cards show every filled property (#130) ([868c2bc](https://github.com/yannicschuller/flowplan/commit/868c2bc524b8d4fb66b654767213a37bed63c7fe))
+- Formulas and rollups read Created/Edited time as ISO instants (#129) ([b035d97](https://github.com/yannicschuller/flowplan/commit/b035d973a15136bfa8135469a58e45c934f86987))
+- Formatted text in database text properties (#126) ([e44e493](https://github.com/yannicschuller/flowplan/commit/e44e49380b103ef830411569386aadcee34865f3))
+- Back and forward in the interface (#125) ([e2fb5ff](https://github.com/yannicschuller/flowplan/commit/e2fb5ff0350788df50765a9dd9c7fd0e6871fc19))
+- Translations: two trash messages in French and Chinese ([c98145b](https://github.com/yannicschuller/flowplan/commit/c98145b0da226aaf55039136369fb1772bf00d4f))
+- Help docs: trash, permanent deletion and retention period (#123) ([915b02d](https://github.com/yannicschuller/flowplan/commit/915b02d8f9f0f759bbea71a385d032e4e2346132))
+- Trash: delete permanently, empty trash, retention period; aligned icons (#123, #124) ([09a853d](https://github.com/yannicschuller/flowplan/commit/09a853dbc9e5d509cc66fe8222297d96e3421d26))
+- Import from Microsoft Word; refuse .doc and OneNote with what to do (#122) ([bf1a02e](https://github.com/yannicschuller/flowplan/commit/bf1a02ed3619c19083a20ab33420523f4e73d5a6))
+- Hide keyboard on phones for records and every other text field (#120) ([bcb20aa](https://github.com/yannicschuller/flowplan/commit/bcb20aaa6bb548582afa9dca063e01558b72c2c8))
+- Keyboard (#120): remove the ?kbdebug diagnosis again ([791fa71](https://github.com/yannicschuller/flowplan/commit/791fa71da6c6d164271d586524353d2018f75727))
+
+## v0.8.10 – 2026-11-05
+
+- Docked toolbar placed from the top while the keyboard is open (#120) ([2fb2904](https://github.com/yannicschuller/flowplan/commit/2fb2904a05b73730c9305a88cba05799a02379e2))
+- Keyboard (#120): measure again for a second after focus; diagnosis stays in view ([ce69d10](https://github.com/yannicschuller/flowplan/commit/ce69d104fcf8b1344fc8f24123ab06a674b9cf46))
+- Keyboard diagnosis on a real device (#120) ([ee2f4ea](https://github.com/yannicschuller/flowplan/commit/ee2f4ea7816f77f96569be673542e479670a8596))
+- Help: questions in Chinese, Japanese, Korean and Thai ([e073f22](https://github.com/yannicschuller/flowplan/commit/e073f22064606ca69606a6c3ff298691ac04890a))
+- Phones: the formatting toolbar docks above the iOS keyboard (#120) ([52087bb](https://github.com/yannicschuller/flowplan/commit/52087bb3d47941d80376940fc031c0b5a306af8e))
+- Ask AI: Chinese, Japanese, Korean and Thai questions find their documents ([d83aa94](https://github.com/yannicschuller/flowplan/commit/d83aa94e4ed10ea7e23867ea2bde634fb2be6cc1))
+
+## v0.8.9 – 2026-11-05
+
+- Administration → Storage: usage parts in the page's language (#121) ([922f8d6](https://github.com/yannicschuller/flowplan/commit/922f8d667781a6b4b5568c79fe931964aae4a6a0))
+- Chinese: switching profiles is 切换账户, as in the apps ([144e10e](https://github.com/yannicschuller/flowplan/commit/144e10e61fbbebe08d0a62b142e7807e32bd5b95))
+- Add the /ship, /release, /app-release, /security, /deps and /language skills ([4bf3434](https://github.com/yannicschuller/flowplan/commit/4bf34349afa7d77f1ce6f89ae16fe495ec67ebc2))
+- Help docs: Chinese (Simplified) text recognition, desktop spell checking languages ([13477c0](https://github.com/yannicschuller/flowplan/commit/13477c011ee811ea74e9c5fbe68621f7d8ee5489))
+- Simplified Chinese text recognition for scans (opt-in) ([f250dc3](https://github.com/yannicschuller/flowplan/commit/f250dc3512fed99b4b8665c889530395ed154af2))
+- Image: Debian security updates, no npm/corepack at runtime, Litestream 0.5.18 ([9166046](https://github.com/yannicschuller/flowplan/commit/91660469c1bd76ebb8c20c78692dc2a64cf979ea))
+- Make test assertions clearer to CodeQL and cover link schemes in web clips ([ca9f6f7](https://github.com/yannicschuller/flowplan/commit/ca9f6f7182e7b23b26b442ac3d6b6eb38725a11e))
+- Find task lists and SVG roots in linear time ([049d445](https://github.com/yannicschuller/flowplan/commit/049d445b4199a054028205dd2378aeb37299a9ce))
+- Tests: markup taken from untrusted sources goes back into HTML escaped ([2074cea](https://github.com/yannicschuller/flowplan/commit/2074cea4601437fafe163daf9fa632ac4d2771a8))
+- Link the iPhone and iPad app in the App Store instead of TestFlight ([20bfbaf](https://github.com/yannicschuller/flowplan/commit/20bfbaf398f6fba9531ca5b356bbce45f77314bb))
+- SSO: the group refusal and the generic sign-in error follow the page language ([79621fa](https://github.com/yannicschuller/flowplan/commit/79621fa93e86a3f4c0a6211a9bf8666dd8934faa))
+- Help: copy records (#119), hide the keyboard (#120) ([fa55b3b](https://github.com/yannicschuller/flowplan/commit/fa55b3b962ef7b2f835d5638abd1d70cdd8fc9a7))
+- Database view: import the Copy icon after the merge (#119) ([d5ccc2f](https://github.com/yannicschuller/flowplan/commit/d5ccc2f1926c63c2a691264efccc089eab45caef))
+- Copy selected records to the clipboard as a table (#119) ([cc8147b](https://github.com/yannicschuller/flowplan/commit/cc8147b1498d6a20751f69749d26f8a53ab09e8c))
+- Editor: "Hide keyboard" at the end of the docked toolbar on touch phones (#120) ([127a591](https://github.com/yannicschuller/flowplan/commit/127a591e3e75e626de0a7c1931c422b2ab8c6b9b))
+
+## v0.8.8 – 2026-11-05
+
+- Help: convert a table to a database (#118) ([cceb5fb](https://github.com/yannicschuller/flowplan/commit/cceb5fb864028b6be1dfafc7aec9b97d9d1d73ae))
+- Tables: "In Datenbank umwandeln" turns a table into a database (#118) ([1416dbb](https://github.com/yannicschuller/flowplan/commit/1416dbb1a82a30b6b16d216db279c1a60097403b))
+- Help docs: AFFiNE templates and row databases (#116, #117) ([49705ab](https://github.com/yannicschuller/flowplan/commit/49705aba20f563b8418853217cd18c10f0856b76))
+- AFFiNE import: templates become workspace templates; row documents land in their database ([060e0c2](https://github.com/yannicschuller/flowplan/commit/060e0c289d902b0313d1833f71e1a09124b88c24))
+- Table of contents: a full-width page makes room for the open list ([bb74743](https://github.com/yannicschuller/flowplan/commit/bb747434d60640928f58ed863ffb907a1b1c1079))
+- Help docs: Ask AI panel layout ([071cb51](https://github.com/yannicschuller/flowplan/commit/071cb513023db0791e0a95de7a692ea480051c5a))
+- Ask AI panel: the page lays out for the room beside it (#59) ([f89336e](https://github.com/yannicschuller/flowplan/commit/f89336e1a714db01d4e8bb6785845a55a0221cc0))
+- Help docs: My activity widget (#114) ([b7f56f2](https://github.com/yannicschuller/flowplan/commit/b7f56f271adb93b6442c0fe4dfb2ac86ad9dd9c6))
+- Home page: "My activity" widget – own pages created and edited (#114) ([da2d468](https://github.com/yannicschuller/flowplan/commit/da2d46834cf589dfeeab88fa17d49a371ff31451))
+- New page: "From a template" opens the template gallery (#112) ([a6a4713](https://github.com/yannicschuller/flowplan/commit/a6a471362d2cd133bd3c4b60f0dbb764e12c419c))
+- Editor: no page hint over a lone code block (#113) ([0202583](https://github.com/yannicschuller/flowplan/commit/0202583b08e9123265dd6bcf130bef34ebd67950))
+- Admin live figures: response time (p95, 1 h) as the sixth number ([1770203](https://github.com/yannicschuller/flowplan/commit/1770203d40a30301939481defe5769fef9212db4))
+- Help docs: draw.io diagrams (#110) ([46cd561](https://github.com/yannicschuller/flowplan/commit/46cd561d03d04afd20a2f8e08eba7ae075a64fc1))
+- Help docs: sign in in the browser from the apps ([4e4e152](https://github.com/yannicschuller/flowplan/commit/4e4e15232cf12ef5b59a8eac419679f1c98a0bd1))
+- Documents: draw.io diagram block (#110) ([6df3cd5](https://github.com/yannicschuller/flowplan/commit/6df3cd5ba6b46c7c2f592c8fbb747dfad6c52361))
+- Sign-in: "Im Browser anmelden" in the mobile and desktop apps (flowplan-app#5) ([b083873](https://github.com/yannicschuller/flowplan/commit/b083873faef93e257a68d0f82ec3f20a738d4ee7))
+- Add the /issue skill: triage and work through issues and PRs ([e54a2fd](https://github.com/yannicschuller/flowplan/commit/e54a2fdd987253100e00f4083d65ab5aa26c7d12))
+- Racks: cables between facing ports run straight across (#111) ([48d3010](https://github.com/yannicschuller/flowplan/commit/48d3010b18ba37225e893fe49b56a58cae749f96))
+- Help docs: record versions in the API (#104) ([fd5ad32](https://github.com/yannicschuller/flowplan/commit/fd5ad32fdf36b6650aa70a02063c64c8ab144d02))
+- Database: quick edits of a new record no longer fail on a stale version (#104) ([5ee4411](https://github.com/yannicschuller/flowplan/commit/5ee4411f6caa359d9f22ae46e34d27d3e42d164c))
+- Copy images on mobile, no pinch-to-zoom in the apps ([bac55e5](https://github.com/yannicschuller/flowplan/commit/bac55e58993c27d73158958f980af3810c13112c))
+
+## v0.8.7 – 2026-11-04
+
+- Test: the row queue does not depend on timing after a failure ([24be621](https://github.com/yannicschuller/flowplan/commit/24be6217a61821b0d17bba9172112f32f2245d81))
+- Phones: a database table no longer pushes the whole page sideways (#98) ([c3629b6](https://github.com/yannicschuller/flowplan/commit/c3629b67947ce0a529490d6f49437eae51d0ebee))
+- Database: quick edits of one record no longer fail on a stale version (#104) ([012b89e](https://github.com/yannicschuller/flowplan/commit/012b89e514da39ada5fb3b8501bb7aee663eb498))
+- Help docs: the new whiteboard toolbar ([126a685](https://github.com/yannicschuller/flowplan/commit/126a68536f429c8099ca6fd779a1d9329eb1ba96))
+- Whiteboard: a short tool rail, a "+" panel, moderation top right ([e40d476](https://github.com/yannicschuller/flowplan/commit/e40d476c4144e0e5f1b7650511f12d6571038c09))
+- FLOWPLAN_SETUP_TOKEN: the first account only with the setup link; admin group matched literally ([02ea651](https://github.com/yannicschuller/flowplan/commit/02ea65149ad59e4754ebc0e54a7616a3536a88e0))
+- Visual baselines from ubuntu-latest ([5ce6bed](https://github.com/yannicschuller/flowplan/commit/5ce6bedd74f6f8b69ecbeec38eae5349f002bf7e))
+- Visual baselines: new start page shots to come from the runner ([ae733d2](https://github.com/yannicschuller/flowplan/commit/ae733d2db7832b0d3e711e1c52c0d58da75e344b))
+- Visual baselines from ubuntu-latest ([d6b17cf](https://github.com/yannicschuller/flowplan/commit/d6b17cf875a673e213a7126ba8fbb98e1bcd5739))
+- Security incidents: space below "Nichts offen"; fixed edit times in the visual seed ([890122f](https://github.com/yannicschuller/flowplan/commit/890122fc1a4805aacd1893f6d65ee1c8b6ebe3fd))
+- Browser specs: catch up with the current app, fix what they found ([6c84d9e](https://github.com/yannicschuller/flowplan/commit/6c84d9e7eccb9596724ccce550495e7b234b177e))
+
+## v0.8.6 – 2026-11-04
+
+- Tests: stable SCIM paging order and a push-status test free of same-millisecond races ([7b9f485](https://github.com/yannicschuller/flowplan/commit/7b9f48582997c8c91045f25669e0a37e8452af14))
+- README: architecture diagram as an image, so it shows in the GitHub app too ([a82237c](https://github.com/yannicschuller/flowplan/commit/a82237c0d57a03e0d80d1246cbea950dfb55a8c0))
+- Scripts to rebuild the website and docs media from a fresh instance ([2742668](https://github.com/yannicschuller/flowplan/commit/2742668b53e70e2c6821e66ba4df04165b5c51af))
+- Housekeeping: remove dead code, styles and dependencies ([a6f9e94](https://github.com/yannicschuller/flowplan/commit/a6f9e94a068e43c22db77b6dc2344e8708b0f94a))
+- Restore next-env.d.ts ([8fe108b](https://github.com/yannicschuller/flowplan/commit/8fe108b0aa3c41b188506fac5bee00493d1b1cf2))
+- Chinese: measure words for counted records and members ([71dbf03](https://github.com/yannicschuller/flowplan/commit/71dbf03acf245303e6fe8891b4380cd40b617df7))
+- README: link the move-instance guide ([1b38074](https://github.com/yannicschuller/flowplan/commit/1b380748557df1db00973c3254c412b1cf8dcb01))
+- Help docs: About Flowplan page and the new variables ([6fd6083](https://github.com/yannicschuller/flowplan/commit/6fd6083a9e8dc3ae7102f2264eaace0cfda00a29))
+- README: About Flowplan page, instance move, FLOWPLAN_SOURCE_URL and FLOWPLAN_HIDE_SPONSOR ([c700e75](https://github.com/yannicschuller/flowplan/commit/c700e75cd282b5ec5f17ccb666e25283c02daf4e))
+- README overhaul: hero GIF, screenshots, comparison, FAQ and sponsor section ([c519821](https://github.com/yannicschuller/flowplan/commit/c5198210c12bfb5d00dd4b7dfacf0d262cc76b83))
+- Settings: About Flowplan with version, licence, source and a sponsor link ([6142992](https://github.com/yannicschuller/flowplan/commit/61429920c579f293e0b27c103dfa1c57ba7caa3e))
+- Chinese: complete the catalogue and polish terms ([55ddc5b](https://github.com/yannicschuller/flowplan/commit/55ddc5bb4deb5851b1192e18004330527c8cc613))
+- Show the GitHub Sponsors button ([9e4206a](https://github.com/yannicschuller/flowplan/commit/9e4206adcb0dade8a3eea7832aeb9331a247ff8e))
+- Add a pull request template and a code of conduct ([db77c3a](https://github.com/yannicschuller/flowplan/commit/db77c3a7bafe4ccc53ffe708126388953792cb27))
+- Accept the Chinese content reference in AI property prompts ([da87388](https://github.com/yannicschuller/flowplan/commit/da87388a22eb0c8690a654a592c35b4a8114651d))
+- Visual baselines: sign-in methods in the account settings (#101) ([7b0197f](https://github.com/yannicschuller/flowplan/commit/7b0197f27b046ffc4377024cce79a5c141cbb149))
+- Administration: move a whole instance to another server ([b214e0e](https://github.com/yannicschuller/flowplan/commit/b214e0e98efb03b852e156b19d60612f419a0489))
+- Help docs: OIDC account linking and account merge (#101) ([30abb16](https://github.com/yannicschuller/flowplan/commit/30abb1600b9fa1ed0b36e920dd3c91e9bff9598f))
+- OIDC account linking: connect SSO to existing accounts, merge duplicates ([df2d8d0](https://github.com/yannicschuller/flowplan/commit/df2d8d0ee7fa7fe2bddb26ddbb065e2cf6b3e567))
+- Phones: the drawer opens over the settings again on iOS ([7df2aba](https://github.com/yannicschuller/flowplan/commit/7df2aba5d1f6087c44c41cc993b34d4138c7921d))
+- Help docs: dragging in databases (#100) ([76c5618](https://github.com/yannicschuller/flowplan/commit/76c5618d1023aab5dc47a429f98ffc8574ae92f6))
+- Database dragging with pointer events: closed hand for the whole drag ([a9c155a](https://github.com/yannicschuller/flowplan/commit/a9c155a17b26b611b360ea6b736697565ca3ca12))
+- Help docs: phone table scrolling (#98) ([a3afe76](https://github.com/yannicschuller/flowplan/commit/a3afe767d061d6f56a566b889c81d705566bb6f9))
+- Let tables scroll sideways on phones under a wide first column ([7755bf5](https://github.com/yannicschuller/flowplan/commit/7755bf55f0b5f7de97a722391c86237ab6464f8b))
+- Whiteboard: closed-hand cursor while dragging the board with the middle mouse button ([c374e0e](https://github.com/yannicschuller/flowplan/commit/c374e0e1ebb1babc9427e371f4acb301e3a22c08))
 
 ## v0.8.5 – 2026-11-03
 

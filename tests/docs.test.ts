@@ -184,10 +184,10 @@ test("links to other sites open in a new tab and say so; Flowplan's own sites do
 });
 
 test("llms.txt names every interface language from one list", () => {
-  assert.equal(languageList("de"), "Deutsch, Englisch, Französisch und vereinfachtes Chinesisch");
-  assert.equal(languageList("en"), "German, English, French and Simplified Chinese");
-  assert.match(llmsIndex("https://docs.example", "de"), /Oberfläche auf Deutsch, Englisch, Französisch und vereinfachtes Chinesisch\./);
-  assert.match(llmsIndex("https://docs.example", "en"), /Interface in German, English, French and Simplified Chinese\./);
+  assert.equal(languageList("de"), "Deutsch, Englisch, Französisch, Polnisch, europäisches Portugiesisch, vereinfachtes Chinesisch und Russisch");
+  assert.equal(languageList("en"), "German, English, French, Polish, European Portuguese, Simplified Chinese and Russian");
+  assert.match(llmsIndex("https://docs.example", "de"), /Oberfläche auf Deutsch, Englisch, Französisch, Polnisch, europäisches Portugiesisch, vereinfachtes Chinesisch und Russisch\./);
+  assert.match(llmsIndex("https://docs.example", "en"), /Interface in German, English, French, Polish, European Portuguese, Simplified Chinese and Russian\./);
 });
 
 test("pages know their source file and whether they are translated", () => {

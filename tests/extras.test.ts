@@ -30,7 +30,7 @@ test("the pages state the counts of facts.json", () => {
   assert.match(text("templates", "en"), new RegExp(`${FACTS.templates} built-in templates`));
   assert.match(text("properties-and-formulas", "de"), new RegExp(`${FACTS.fieldTypes} Eigenschaftstypen`));
   assert.match(text("forms", "en"), new RegExp(`${FACTS.questionTypes} question types`));
-  assert.match(text("views", "en"), /one of the (ten|\d+) layouts/);
+  assert.match(text("views", "en"), /one of the (ten|eleven|twelve|\d+) layouts/);
   for (const key of ["views", "fieldTypes", "questionTypes", "languages", "templates", "templateCategories"] as const)
     assert.ok(Number.isInteger(FACTS[key]) && FACTS[key] > 0, key);
 });
