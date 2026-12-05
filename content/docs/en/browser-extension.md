@@ -16,6 +16,8 @@ With the browser extension you save web pages to Flowplan in one click: the whol
 
 :::
 
+**Pin the icon** to the toolbar so the extension's window and its check mark are always one click away: in Chrome, Edge and Brave through the puzzle-piece button next to the address bar; Vivaldi, Opera and other browsers have a similar extensions button or menu where you can keep the icon visible. The context menu and the shortcuts work without the icon too. {since=0.13.2}
+
 **Sign out** in the extension's window removes the token from the browser and gives up the access to the instance. You can revoke the token in the settings at any time.
 
 ## Saving
@@ -25,6 +27,8 @@ Click the extension's icon or press **Alt+Shift+F**. Choose the target – the e
 - **Whole page:** the extension finds the actual article and leaves out navigation, ads, cookie notices, comments and sidebars. Links and images keep pointing to the original page. The link to the source sits at the top of the new page.
 - **Selection:** only the selected part of the page, with formatting and links.
 - **Bookmark only:** title, address, description and favicon go into the space's **Lesezeichen** (bookmarks) database (see [Web clipper](/import-export-versions)). Duplicate links are refused. If the bookmarks database is locked or lies below a journal whose PIN you haven't entered, the extension refuses bookmarks into that space. {since=0.11.5} [Sharing as a bookmark and the bookmarks import](/offline-and-apps#bookmarks) don't save into a locked bookmarks database either. {since=0.11.5}
+
+**From the context menu:** right-click an empty spot of a web page and choose **Save page to Flowplan** to save the whole page into the target chosen last, with the tags entered last – without opening the extension's window. If you haven't chosen a target yet, the extension's window opens where the browser allows it, and the page tells you to choose one. {since=0.13.2}
 
 Depending on the target you get:
 
@@ -36,7 +40,11 @@ Depending on the target you get:
 
 **Tags** go into a property named *Tags* (or *Schlagwörter*, *Labels*) when the database has one; new tags are added as options. In the bookmarks database the extension creates the *Tags* property the first time. On pages the tags appear as `#tag` below the source link. Tags and favicons only go into properties you may change. {since=0.11.5}
 
+The extension remembers the tags along with the target; the context menu and highlights use them too. {since=0.13.2}
+
 The server cleans the content once more: scripts, forms, embedded foreign pages and event attributes are dropped, just like when pasting into the editor.
+
+**Long pages:** Flowplan keeps up to 500,000 characters of a page's cleaned content – about a long Wikipedia article with its references. A longer page is cut after the last complete paragraph, and a note at its end says so; the link to the original is at the top. If a clip is refused, the extension names the reason, for example an address that is not a web page, instead of only "Invalid input". {since=0.13.2}
 
 ## Highlights
 
@@ -46,7 +54,13 @@ Select text on a web page and choose **Highlight in Flowplan** in the context me
 - If the target is a **space**, the first highlight of a web page creates a new page for that source; further highlights of the same web page go onto the same page.
 - If the target is a **database**, every highlight becomes a record.
 
+Highlights get the tags from the extension's window as well: on a new page below the source link, in a database in the *Tags* property. On a page that already exists, only the tags it doesn't have yet are added below the quote. {since=0.13.2}
+
+The same passage of the same web page is added only once: highlighting it again into the same page or database adds nothing, and the extension says **Already highlighted**. {since=0.13.2}
+
 A green check mark on the icon confirms the save, a red exclamation mark reports an error (such as an expired token).
+
+After every save and highlight, a short message also appears at the top right of the web page itself – with a link to the result in Flowplan, or with the error and what to do. It hides itself after a few seconds and shows even when the extension's icon is not pinned to the toolbar. The web page cannot read the message or its link. {since=0.13.2}
 
 Change the shortcuts in Chrome at `chrome://extensions/shortcuts`, in Firefox under **Add-ons → gear → Manage Extension Shortcuts**.
 
@@ -61,7 +75,7 @@ The extension lives in the source code under `extensions/browser/` and needs no 
 ## Privacy and permissions
 
 - The extension reads a page only when you call it (icon, context menu or shortcut) – it does not run in the background on every page.
-- Permissions: `activeTab` (the current page, only after your click), `scripting` (to read it then), `contextMenus`, `storage` (address, token, the target chosen last) and access to exactly your Flowplan address, asked for only when connecting.
+- Permissions: `activeTab` (the current page, only after your click), `scripting` (to read it then and to show the message in it), `contextMenus`, `storage` (address, token, the target and tags chosen last) {since=0.13.2} and access to exactly your Flowplan address, asked for only when connecting.
 - It only sends to your instance. Cookies are not sent along; the token alone signs in.
 - End-to-end encrypted spaces are not offered as targets: the server never writes plaintext into them.
 - The server allows requests from browser extensions (CORS) only for the two clipper addresses `/api/clipper/targets` and `/api/clipper/save`, and only with a token – see [API and webhooks](/api-and-webhooks).

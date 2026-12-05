@@ -16,6 +16,8 @@ Mit der Browser-Erweiterung speicherst du Webseiten mit einem Klick in Flowplan:
 
 :::
 
+**Heft das Symbol an** die Symbolleiste, damit das Fenster der Erweiterung und ihr Häkchen immer einen Klick entfernt sind: in Chrome, Edge und Brave über den Puzzle-Knopf neben der Adressleiste; Vivaldi, Opera und andere Browser haben einen ähnlichen Erweiterungs-Knopf oder ein Menü, in dem du das Symbol sichtbar hältst. Kontextmenü und Tastenkürzel funktionieren auch ohne das Symbol. {since=0.13.2}
+
 **Abmelden** im Fenster der Erweiterung löscht das Token aus dem Browser und gibt den Zugriff auf die Instanz wieder ab. Widerrufen kannst du das Token jederzeit in den Einstellungen.
 
 ## Speichern
@@ -25,6 +27,8 @@ Klicke auf das Symbol der Erweiterung oder drücke **Alt+Umschalt+F**. Wähle da
 - **Ganze Seite:** Die Erweiterung sucht den eigentlichen Artikel und lässt Navigation, Werbung, Cookie-Hinweise, Kommentare und Seitenleisten weg. Links und Bilder zeigen weiter auf die Originalseite. Oben auf der neuen Seite steht der Link zur Quelle.
 - **Auswahl:** Nur der markierte Teil der Seite, mit Formatierung und Links.
 - **Nur Lesezeichen:** Titel, Adresse, Beschreibung und Favicon landen in der Datenbank **Lesezeichen** des Bereichs (siehe [Web-Clipper](/import-export-versions)). Doppelte Links werden abgelehnt. Ist die Lesezeichen-Datenbank gesperrt oder liegt sie unter einem Journal, dessen PIN du nicht eingegeben hast, lehnt die Erweiterung Lesezeichen in diesen Bereich ab. {since=0.11.5} In eine gesperrte Lesezeichen-Datenbank speichern auch das [Teilen als Lesezeichen und der Lesezeichen-Import](/offline-and-apps#lesezeichen) nicht. {since=0.11.5}
+
+**Aus dem Kontextmenü:** Klicke mit rechts auf eine freie Stelle einer Webseite und wähle **Seite in Flowplan speichern** – die ganze Seite landet im zuletzt gewählten Ziel, mit den zuletzt eingegebenen Tags, ohne dass du das Fenster der Erweiterung öffnest. Hast du noch kein Ziel gewählt, öffnet sich das Fenster der Erweiterung, wo der Browser das erlaubt, und die Seite sagt dir, dass du eins wählen sollst. {since=0.13.2}
 
 Je nach Ziel entsteht:
 
@@ -36,7 +40,11 @@ Je nach Ziel entsteht:
 
 **Tags** landen in einer Eigenschaft namens *Tags* (oder *Schlagwörter*, *Labels*), wenn die Datenbank eine hat; neue Tags werden als Optionen ergänzt. In der Lesezeichen-Datenbank legt die Erweiterung die Eigenschaft *Tags* beim ersten Mal an. Auf Seiten stehen die Tags als `#tag` unter dem Quell-Link. Tags und Favicon landen nur in Eigenschaften, die du ändern darfst. {since=0.11.5}
 
+Die Erweiterung merkt sich die Tags zusammen mit dem Ziel; Kontextmenü und Markierungen verwenden sie ebenfalls. {since=0.13.2}
+
 Der Inhalt wird auf dem Server noch einmal bereinigt: Skripte, Formulare, eingebettete Fremdseiten und Ereignis-Attribute fallen weg, so wie beim Einfügen in den Editor.
+
+**Lange Seiten:** Flowplan speichert bis zu 500.000 Zeichen des bereinigten Inhalts einer Seite – etwa einen langen Wikipedia-Artikel mit seinen Einzelnachweisen. Eine längere Seite wird nach dem letzten vollständigen Absatz gekürzt, ein Hinweis an ihrem Ende sagt das; der Link zum Original steht oben. Lehnt der Server einen Clip ab, nennt die Erweiterung den Grund, etwa eine Adresse, die keine Webseite ist, statt nur „Ungültige Eingabe“. {since=0.13.2}
 
 ## Markierungen
 
@@ -46,7 +54,13 @@ Markiere Text auf einer Webseite und wähle im Kontextmenü **In Flowplan markie
 - Ist das Ziel ein **Bereich**, legt die erste Markierung einer Webseite eine neue Seite für diese Quelle an; weitere Markierungen derselben Webseite kommen auf dieselbe Seite.
 - Ist das Ziel eine **Datenbank**, wird jede Markierung ein Eintrag.
 
+Markierungen bekommen ebenfalls die Tags aus dem Fenster der Erweiterung: auf einer neuen Seite unter dem Quell-Link, in einer Datenbank in der Eigenschaft *Tags*. Auf einer bestehenden Seite kommen nur die Tags unter das Zitat, die dort noch fehlen. {since=0.13.2}
+
+Dieselbe Stelle derselben Webseite wird nur einmal übernommen: Markierst du sie noch einmal in dieselbe Seite oder Datenbank, kommt nichts dazu, und die Erweiterung meldet **Schon markiert**. {since=0.13.2}
+
 Ein grünes Häkchen am Symbol bestätigt das Speichern, ein rotes Ausrufezeichen meldet einen Fehler (etwa ein abgelaufenes Token).
+
+Nach jedem Speichern und Markieren erscheint außerdem oben rechts auf der Webseite selbst eine kurze Meldung – mit einem Link zum Ergebnis in Flowplan oder mit dem Fehler und was zu tun ist. Sie verschwindet nach ein paar Sekunden von selbst und erscheint auch, wenn das Symbol der Erweiterung nicht an die Symbolleiste angeheftet ist. Die Webseite kann die Meldung und ihren Link nicht lesen. {since=0.13.2}
 
 Die Tastenkürzel änderst du in Chrome unter `chrome://extensions/shortcuts`, in Firefox unter **Add-ons → Zahnrad → Tastenkombinationen für Erweiterungen verwalten**.
 
@@ -61,7 +75,7 @@ Die Erweiterung liegt im Quellcode unter `extensions/browser/` und braucht keine
 ## Datenschutz und Rechte
 
 - Die Erweiterung liest eine Seite nur, wenn du sie aufrufst (Symbol, Kontextmenü oder Tastenkürzel) – sie läuft nicht im Hintergrund auf jeder Seite mit.
-- Rechte: `activeTab` (die aktuelle Seite, nur nach deinem Klick), `scripting` (um sie dann zu lesen), `contextMenus`, `storage` (Adresse, Token, zuletzt gewähltes Ziel) und der Zugriff auf genau deine Flowplan-Adresse, erst beim Verbinden erfragt.
+- Rechte: `activeTab` (die aktuelle Seite, nur nach deinem Klick), `scripting` (um sie dann zu lesen und die Meldung darin zu zeigen), `contextMenus`, `storage` (Adresse, Token, zuletzt gewähltes Ziel und Tags) {since=0.13.2} und der Zugriff auf genau deine Flowplan-Adresse, erst beim Verbinden erfragt.
 - Sie sendet nur an deine Instanz. Cookies werden nicht mitgeschickt; die Anmeldung ist allein das Token.
 - Ende-zu-Ende-verschlüsselte Bereiche erscheinen nicht als Ziel: Der Server schreibt nie Klartext hinein.
 - Der Server erlaubt Anfragen von Browser-Erweiterungen (CORS) nur für die beiden Clipper-Adressen `/api/clipper/targets` und `/api/clipper/save` und nur mit Token – siehe [API und Webhooks](/api-and-webhooks).
