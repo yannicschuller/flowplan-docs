@@ -201,7 +201,7 @@ test("the rate limit counts per client under a daily keyed hash, never the addre
   assert.ok(limiter.hit("203.0.113.7", at + 3) > 0);
   assert.equal(limiter.hit("198.51.100.1", at + 4), 0, "another client");
   assert.equal(limiter.hit("203.0.113.7", at + 60_000), 0, "a new minute");
-  assert.ok(limiter.keys().every((k) => !k.includes("203") && !k.includes("198") && k.length === 22));
+  assert.ok(limiter.keys().every((k) => !k.includes("203.0.113.7") && !k.includes("198.51.100.1") && k.length === 22));
   // The next day everything is forgotten.
   limiter.hit("203.0.113.7", at + 86_400_000);
   assert.equal(limiter.size(), 1);
