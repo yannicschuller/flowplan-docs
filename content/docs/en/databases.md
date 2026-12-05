@@ -63,6 +63,8 @@ A record can hold pages of its own – call notes, a specification and flowchart
 - Sub-pages become [sub-pages of the record](#sub-pages-of-a-record); with a database in another space they move up one level and keep the permissions for people set on the page.
 - Sharing of only this page (permissions for people, share links, publication) ends; the record follows the database's permissions and gets its default record template. Documents and file pages go to the trash.
 
+**Several pages at once** {since=0.13.3}: dragging several selected pages onto a database, or moving a selection there **As records**, opens one dialog summing up the changes for all. Pages that cannot go (no edit rights, locked, encrypted, databases, file pages without a Files property) are named with the reason and skipped; the others move.
+
 ### Drop files onto a database {since=0.13.2}
 
 Drag files from your computer onto the empty area of a database view: each file becomes a record titled with the file name (without its extension), with the file in the Files property and the default record template. With several Files properties or none, Flowplan asks first, as above. A panel at the bottom shows the progress; **Undo** removes all new records again. Drops onto a record, a cell or a text work as before; folders are refused, packages such as Pages documents are zipped. It needs the right to create records (computers only).

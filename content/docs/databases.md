@@ -63,6 +63,8 @@ Ein Eintrag kann eigene Seiten enthalten – etwa Gesprächsnotizen, eine Spezif
 - Unterseiten werden [Unterseiten des Eintrags](#unterseiten-eines-eintrags); liegt die Datenbank in einem anderen Bereich, rücken sie eine Ebene nach oben und behalten die Rechte für Personen, die auf der Seite gesetzt waren.
 - Freigaben nur dieser Seite (Rechte für Personen, Freigabelinks, Veröffentlichung) enden; der Eintrag folgt den Rechten der Datenbank und bekommt ihre Standardvorlage. Dokumente und Dateiseiten kommen in den Papierkorb.
 
+**Mehrere Seiten auf einmal** {since=0.13.3}: Ziehst du mehrere ausgewählte Seiten auf eine Datenbank oder verschiebst du eine Auswahl **Als Einträge** in eine Datenbank, fasst ein Dialog zusammen, was sich für alle ändert. Seiten, die nicht gehen (ohne Bearbeitungsrecht, gesperrt, verschlüsselt, Datenbanken, Dateiseiten ohne Dateien-Eigenschaft), nennt er mit Grund; sie werden übersprungen, die übrigen verschoben.
+
 ### Dateien auf eine Datenbank ziehen {since=0.13.2}
 
 Zieh Dateien von deinem Computer auf die freie Fläche einer Datenbankansicht: Jede Datei wird ein Eintrag mit dem Dateinamen (ohne Endung) als Titel, der Datei in der Dateien-Eigenschaft und der Standardvorlage. Gibt es mehrere Dateien-Eigenschaften oder keine, fragt Flowplan vorher wie oben. Unten zeigt ein Feld den Fortschritt, **Rückgängig** entfernt alle neuen Einträge wieder. Auf einen Eintrag, eine Zelle oder einen Text fallen gelassen, bleibt alles wie bisher; Ordner werden abgelehnt, Pakete wie Pages-Dokumente gezippt. Du brauchst das Recht, Einträge anzulegen; das geht am Computer, nicht auf dem Telefon.
