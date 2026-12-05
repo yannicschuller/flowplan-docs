@@ -22,12 +22,10 @@
   --lift-shadow:
     0 2px 4px rgb(16 16 20 / 0.05),
     0 22px 40px -22px rgb(16 16 20 / 0.36);
-  --pill: linear-gradient(180deg, #ffffff, #ececf1);
+  /* Secondary pills: flat, a hairline instead of a gloss and a drop shadow. */
+  --pill: #ffffff;
   --pill-ink: #101014;
-  --pill-shadow:
-    inset 0 1px 0 #ffffff,
-    0 0 0 1px rgb(16 16 20 / 0.08),
-    0 6px 14px -8px rgb(16 16 20 / 0.4);
+  --pill-shadow: 0 0 0 1px rgb(16 16 20 / 0.14);
   --brand-bg: rgb(106 63 224 / 0.12);
   --brand-ink: #4338e0;
   --neutral-bg: #eeeef0;
@@ -62,9 +60,7 @@
       0 22px 40px -20px rgb(0 0 0 / 0.85);
     --pill: rgb(255 255 255 / 0.08);
     --pill-ink: #f4f4f8;
-    --pill-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.1),
-      0 0 0 1px rgb(255 255 255 / 0.14);
+    --pill-shadow: 0 0 0 1px rgb(255 255 255 / 0.16);
     --brand-bg: rgb(106 63 224 / 0.26);
     --brand-ink: #c9bdff;
     --neutral-bg: #2a2a34;
@@ -1196,6 +1192,27 @@
 .pageAi a:active,
 .pageAi button:active {
   scale: 0.96;
+}
+/* The page's AI links sit under the title: smaller and quieter, the
+   hairline only shows on hover and focus. */
+.pageAi {
+  gap: 6px;
+}
+.pageAi a,
+.pageAi button {
+  min-height: 30px;
+  padding: 0 11px;
+  background: transparent;
+  box-shadow: 0 0 0 1px var(--border);
+  color: var(--secondary);
+  font-weight: 500;
+}
+.pageAi a:hover,
+.pageAi button:hover {
+  translate: none;
+  background: var(--pill);
+  box-shadow: var(--pill-shadow);
+  color: var(--pill-ink);
 }
 .feedback details[open] summary {
   color: var(--brand-ink);
