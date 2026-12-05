@@ -54,20 +54,20 @@ A record can hold pages of its own – call notes, a specification and flowchart
 
 ### Move a page into a database
 
-**Page actions → Move into database …** turns a page into a record of a database you may write to. Dragging a page from the sidebar onto a database view (table, board, list, gallery) or onto the database in the sidebar opens the same dialog with that database chosen. {since=0.13.2} The dialog lists what changes before anything moves.
+**Page actions → Move into database …** turns a page into a record of a database you may write to; dragging the page onto a database view or the database in the sidebar opens it with that database chosen {since=0.13.2}. The dialog lists what changes first.
 
-- **Documents:** title, icon and cover become the record's, the content its document; files and images stay the same files (they then belong to the database).
-- **File pages** (a picture, PDF or other file uploaded as a page) {since=0.13.2}: the file goes into a **Files** property of the database and keeps its ID and bytes. With several Files properties you choose one; with none, **Add a Files property** creates one if you may change the database's properties.
+- **Documents:** title, icon, cover and content become the record's; files and images stay the same (they then belong to the database).
+- **File pages** (a picture, PDF or other file uploaded as a page) {since=0.13.2}: the file (same ID, no copy) goes into a **Files** property – with several you choose one; with none, **Add a Files property** creates one if you may change the database's properties. {since=0.13.3} A picture, PDF or other file the page showed also stays at the top of the record's document.
 - **Whiteboards, notebooks, journals, dashboards and workflows** {since=0.13.2} stay pages, as [sub-pages](#sub-pages-of-a-record) of a new record with the same title and icon. Databases cannot be moved.
-- The page's tags go into the database's (first) multi-select with the [workspace's tags](/database-properties#multi-select-with-the-workspace-tags), if you may change it. Comments, text comments, tasks and versions come along, favourites become record favourites, and links to the page then point to the record.
-- Sub-pages become [sub-pages of the record](#sub-pages-of-a-record); with a database in another space they move up one level and keep the permissions for people set on the page.
+- The page's tags go into the database's (first) multi-select with the [workspace's tags](/database-properties#multi-select-with-the-workspace-tags), if you may change it. Comments, text comments, tasks, versions and favourites come along; links to the page then point to the record.
+- Sub-pages become [sub-pages of the record](#sub-pages-of-a-record); with a database in another space they move up one level, keeping the page's permissions for people.
 - Sharing of only this page (permissions for people, share links, publication) ends; the record follows the database's permissions and gets its default record template. Documents and file pages go to the trash.
 
-**Several pages at once** {since=0.13.3}: dragging several selected pages onto a database, or moving a selection there **As records**, opens one dialog summing up the changes for all. Pages that cannot go (no edit rights, locked, encrypted, databases, file pages without a Files property) are named with the reason and skipped; the others move.
+**Several pages at once** {since=0.13.3}: dragging several selected pages onto a database, or moving a selection there **As records**, opens one dialog for all. Pages that cannot go (no edit rights, locked, encrypted, databases, file pages without a Files property) are skipped and named with the reason.
 
 ### Drop files onto a database {since=0.13.2}
 
-Drag files from your computer onto the empty area of a database view: each file becomes a record titled with the file name (without its extension), with the file in the Files property and the default record template. With several Files properties or none, Flowplan asks first, as above. A panel at the bottom shows the progress; **Undo** removes all new records again. Drops onto a record, a cell or a text work as before; folders are refused, packages such as Pages documents are zipped. It needs the right to create records (computers only).
+Drag files from your computer onto the empty area of a database view – or, also on phones and in the app, choose **Import → Files (one record each)** and pick them {since=0.13.3}. Each file becomes a record titled with its name, with the file in the Files property and the default record template; with several Files properties or none, Flowplan asks first. A panel shows the progress; **Undo** removes the new records again. Drops onto a record, cell or text work as before; folders are refused, packages (Pages documents) are zipped. It needs the right to create records.
 
 ### Turn a record into a page
 
