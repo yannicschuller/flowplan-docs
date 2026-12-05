@@ -108,6 +108,16 @@ Markdown shortcuts such as `##`, `-`, `[]` or ` ``` ` are listed under [Markdown
 | <kbd>⌘</kbd>-click / middle mouse button | Open in a new [tab](/tabs-and-split-view#tabs) {since=0.9.6} |
 | <kbd>⌘</kbd> <kbd>⇧</kbd>-click | Open in the [split view](#split-view) {since=0.9.6} |
 
+## Move page {since=0.13.3}
+
+In the **Move page** dialog (the `…` menu of a page) the field at the top searches all spaces, sub-spaces, pages and databases by name and path: every word has to be there, case and accents aside ("uber" finds "Über"). Each match shows its path. Without a search, **Recently used** at the top lists up to five destinations you moved pages to last – stored only in this browser, per workspace.
+
+| Shortcut | Effect |
+| --- | --- |
+| <kbd>↑</kbd> / <kbd>↓</kbd> | Move between the destinations |
+| <kbd>Enter</kbd> | Move the page there – for a database, choose the record (or none) first |
+| <kbd>Esc</kbd> | Clear the search, a second time close the dialog |
+
 ## Presentation
 
 | Shortcut | Effect |

@@ -108,6 +108,16 @@ Markdown-Kürzel wie `##`, `-`, `[]` oder ` ``` ` stehen unter [Markdown im Edit
 | <kbd>⌘</kbd>-Klick / mittlere Maustaste | In neuem [Tab](/tabs-and-split-view#tabs) öffnen {since=0.9.6} |
 | <kbd>⌘</kbd> <kbd>⇧</kbd>-Klick | In der [geteilten Ansicht](#geteilte-ansicht) öffnen {since=0.9.6} |
 
+## Seite verschieben {since=0.13.3}
+
+Im Dialog **Seite verschieben** (Menü `…` einer Seite) durchsucht das Feld oben alle Bereiche, Unterbereiche, Seiten und Datenbanken nach Name und Pfad: Jedes Wort muss vorkommen, Groß- und Kleinschreibung und Akzente zählen nicht („uber“ findet „Übergabe“). Jeder Treffer zeigt seinen Pfad. Ohne Suche stehen oben unter **Zuletzt benutzt** die bis zu fünf Ziele, in die du zuletzt verschoben hast – nur in diesem Browser gespeichert, je Arbeitsbereich.
+
+| Kürzel | Wirkung |
+| --- | --- |
+| <kbd>↑</kbd> / <kbd>↓</kbd> | Zwischen den Zielen bewegen |
+| <kbd>Enter</kbd> | Die Seite dorthin verschieben – bei einer Datenbank erst den Eintrag wählen (oder keinen) |
+| <kbd>Esc</kbd> | Die Suche leeren, ein zweites Mal den Dialog schließen |
+
 ## Präsentation
 
 | Kürzel | Wirkung |
