@@ -1,5 +1,5 @@
 ---
-keywords: Desktop, Mac, macOS, Windows, Linux, App, Profile, Fenster, Offline-Kopie, Sicherung
+keywords: Desktop, Mac, macOS, Windows, Linux, App, Profile, Fenster, Offline-Kopie, Sicherung, Speicherort, Datenordner, Laufwerk
 ---
 
 # Desktop-App für macOS, Windows und Linux
@@ -8,7 +8,7 @@ Eine schlanke Desktop-App umschließt deine Flowplan-Instanz. Beim ersten Start 
 
 - Alle Daten bleiben auf dem Server.
 - Die App merkt sich Fenstergröße und -position, bietet deutsche Menüs und öffnet externe Links im Standardbrowser. Rechtsklick-Menü mit Rechtschreibvorschlägen, [Schnell erfassen von überall](/desktop-capture), Symbol in Menüleiste oder Infobereich, Seiten in eigenen Fenstern und mehr: siehe [Mehr aus der Desktop-App](#mehr-aus-der-desktop-app).
-- Die Offline-Nutzung funktioniert auch in der Desktop-App: **Einstellungen → Offline & Geräte** in der App einschalten – die App hat eigene Offline-Kopien, getrennt von Browser oder installierter Web-App. Ohne Verbindung öffnet sie dann die gespeicherte Kopie; ihre eigene Offline-Seite (**Erneut versuchen**, **Profile**) erscheint nur, wenn auf dem Gerät keine Kopie liegt. Die App bewahrt die Kopie dauerhaft auf (Chromium löscht sie nicht, wenn die Festplatte voll wird), und das [Speicherbudget](/what-works-offline#speicherbudget) für Eintragsinhalte und Dateien liegt hier bei 2 GB. Sie ist eine Arbeitskopie, [keine Sicherung](/storage-and-backups#offline-kopien-sind-keine-sicherung) des Servers.
+- Die Offline-Nutzung funktioniert auch in der Desktop-App: **Einstellungen → Offline & Geräte** in der App einschalten – die App hat eigene Offline-Kopien, getrennt von Browser oder installierter Web-App. Ohne Verbindung öffnet sie dann die gespeicherte Kopie; ihre eigene Offline-Seite (**Erneut versuchen**, **Profile**) erscheint nur, wenn auf dem Gerät keine Kopie liegt. Die App bewahrt die Kopie dauerhaft auf (Chromium löscht sie nicht, wenn die Festplatte voll wird), und das [Speicherbudget](/what-works-offline#speicherbudget) für Eintragsinhalte und Dateien liegt hier bei 2 GB. Sie ist eine Arbeitskopie, [keine Sicherung](/storage-and-backups#offline-kopien-sind-keine-sicherung) des Servers. Ist das Systemlaufwerk knapp, legst du die Daten der App auf ein anderes Laufwerk: [Speicherort der App-Daten](#speicherort-der-app-daten).
 - **Mitteilungen:** Die App zeigt neue Benachrichtigungen aus dem Posteingang als Mitteilungen des Systems und die Zahl der ungelesenen am App-Symbol – auch bei minimiertem oder ausgeblendetem Fenster. Mehr unter [Mitteilungen in der Desktop-App](#mitteilungen-in-der-desktop-app).
 - Sie akzeptiert nur echte Flowplan-Instanzen – eine Adresse, hinter der etwas anderes läuft oder die auf eine andere Seite weiterleitet, wird abgelehnt.
 - **Handoff (Mac):** Die Seite im Fenster erscheint auf deinem iPad und iPhone (gleicher Apple Account, Handoff an) und öffnet sich dort in der Flowplan-App – ohne App im Browser. Eine Seite, die in der iPad- oder iPhone-App offen ist, erscheint im Dock des Mac und öffnet sich in der Desktop-App, im Profil ihrer Instanz. Siehe [iPad: Fenster, Tastatur und Handoff](/mobile-capture#ipad-fenster-tastatur-und-handoff).
@@ -63,6 +63,18 @@ Die Desktop-App verbindet sich wie Chrome mit deinem Server: Sie vertraut allen 
 Vertraut dein System dem Zertifikat nicht – zum Beispiel einem selbstsignierten –, zeigt dir die App beim Hinzufügen des Servers das Zertifikat: Server, ausgestellt für, ausgestellt von, Gültigkeit und SHA-256-Fingerabdruck. Vergleiche den Fingerabdruck mit dem auf deinem Server (`openssl x509 -in cert.pem -noout -fingerprint -sha256`) und wähle **Diesem Zertifikat vertrauen**. Flowplan vertraut dann genau diesem Zertifikat für genau diesen Server in diesem Profil. Abgelaufene oder widerrufene Zertifikate werden nie akzeptiert.
 
 Zeigt der Server später ein anderes Zertifikat, lädt die App nichts und warnt dich mit dem alten und dem neuen Fingerabdruck. Vertraue dem neuen nur, wenn du weißt, dass das Zertifikat erneuert wurde. Unter **Profile verwalten …** siehst du, welchem Zertifikat ein Profil vertraut, und entfernst es mit **Zertifikat nicht mehr vertrauen** (Flowplan startet dafür neu). Ab Version 1.3.9.
+
+## Speicherort der App-Daten
+
+Die Desktop-App speichert ihre Daten – Offline-Kopien, Anmeldungen, Profile und Einstellungen – im Ordner des Systems für App-Daten: `%APPDATA%\Flowplan` unter Windows (auch für die ZIP-Version), `~/Library/Application Support/Flowplan` auf dem Mac, `~/.config/Flowplan` unter Linux. Ist das Systemlaufwerk fast voll, speichert Chromium große Offline-Kopien nicht mehr. Dann legst du die Daten auf ein anderes Laufwerk:
+
+1. **Einstellungen …** → **Speicherort der App-Daten** zeigt den aktuellen Ordner.
+2. **Anderen Ordner wählen …** und einen leeren Ordner wählen, etwa `D:\Flowplan` (nicht das Hauptverzeichnis eines Laufwerks).
+3. Die App zeigt, wie viel Platz nötig und dort frei ist. **Neu starten** kopiert die Daten beim nächsten Start, prüft die Kopie und nutzt dann den neuen Ordner; bei vielen Daten dauert das eine Weile.
+
+Du bleibst angemeldet, die Offline-Kopien ziehen mit um. Den alten Ordner löscht die App erst nach einem erfolgreichen Start aus dem neuen; scheitert das Kopieren, bleibt sie beim alten Ordner und sagt dir, warum. **Standardordner** holt die Daten zurück. Einen Ordner, der schon Daten der App enthält (etwa nach einer Neuinstallation von Windows), kannst du direkt verwenden.
+
+Die Wahl steht in `data-location.json` im Standardordner. Fehlt der gewählte Ordner beim Start (externe Festplatte nicht angeschlossen), fragt die App: **Erneut versuchen**, **Standardordner nutzen** (nur dieses Mal) oder **Beenden**. Ab Desktop-App 1.4.1.
 
 ## Mehr aus der Desktop-App
 

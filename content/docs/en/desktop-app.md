@@ -1,5 +1,5 @@
 ---
-keywords: desktop, mac, macos, windows, linux, app, profiles, window, offline copy, backup
+keywords: desktop, mac, macos, windows, linux, app, profiles, window, offline copy, backup, data folder, storage location, drive
 ---
 
 # Desktop app for macOS, Windows and Linux
@@ -8,7 +8,7 @@ A slim desktop app wraps your Flowplan instance. On first start it asks for the 
 
 - All data stays on the server.
 - The app remembers the window size and position and opens external links in the default browser. Right-click menu with spelling suggestions, [quick capture from anywhere](/desktop-capture), an icon in the menu bar or notification area, pages in windows of their own and more: see [More from the desktop app](#more-from-the-desktop-app).
-- Offline use works in the desktop app too: turn on **Settings → Offline & devices** in the app – it keeps its own offline copies, separate from the browser or the installed web app. Without a connection it then opens the stored copy; its own offline page (**Try again**, **Profiles**) only appears when there is no copy on the device. The app keeps the copy for good (Chromium does not clear it when the disk fills up), and the [storage budget](/what-works-offline#storage-budget) for record contents and files is 2 GB here. It is a working copy, [not a backup](/storage-and-backups#offline-copies-are-not-a-backup) of the server.
+- Offline use works in the desktop app too: turn on **Settings → Offline & devices** in the app – it keeps its own offline copies, separate from the browser or the installed web app. Without a connection it then opens the stored copy; its own offline page (**Try again**, **Profiles**) only appears when there is no copy on the device. The app keeps the copy for good (Chromium does not clear it when the disk fills up), and the [storage budget](/what-works-offline#storage-budget) for record contents and files is 2 GB here. It is a working copy, [not a backup](/storage-and-backups#offline-copies-are-not-a-backup) of the server. If the system drive is short on space, keep the app's data on another drive: [Where the app keeps its data](#where-the-app-keeps-its-data).
 - **Notifications:** the app shows new inbox notifications as system notifications and the unread count on the app icon – also with the window minimised or hidden. See [Notifications in the desktop app](#notifications-in-the-desktop-app).
 - It only accepts real Flowplan instances – an address running something else or redirecting to another site is refused.
 - **Handoff (Mac):** the page open in the window appears on your iPad and iPhone (same Apple Account, Handoff on) and opens there in the Flowplan app – or in the browser without the app. A page open in the iPad or iPhone app appears in the Mac's Dock and opens in the desktop app, in the profile of its instance. See [iPad: windows, keyboard and Handoff](/mobile-capture#ipad-windows-keyboard-and-handoff).
@@ -63,6 +63,18 @@ The desktop app connects to your server the way Chrome does: it trusts every cer
 If your system does not trust the certificate – a self-signed one, for example –, the app shows it when you add the server: server, issued to, issued by, validity and SHA-256 fingerprint. Compare the fingerprint with the one on your server (`openssl x509 -in cert.pem -noout -fingerprint -sha256`) and choose **Trust This Certificate**. Flowplan then trusts exactly this certificate for exactly this server in this profile. Expired or revoked certificates are never accepted.
 
 If the server later presents a different certificate, the app loads nothing and warns you with the old and the new fingerprint. Only trust the new one if you know the certificate was renewed. **Manage Profiles…** shows which certificate a profile trusts, and **Stop Trusting Certificate** removes it (Flowplan restarts for this). From version 1.3.9.
+
+## Where the app keeps its data
+
+The desktop app keeps its data – offline copies, sign-ins, profiles and settings – in the system's folder for app data: `%APPDATA%\Flowplan` on Windows (the ZIP version too), `~/Library/Application Support/Flowplan` on a Mac, `~/.config/Flowplan` on Linux. When the system drive is nearly full, Chromium stops storing large offline copies. Then move the data to another drive:
+
+1. **Settings…** → **Where the app keeps its data** shows the current folder.
+2. **Choose Another Folder…** and pick an empty folder, e.g. `D:\Flowplan` (not the top of a drive).
+3. The app shows the space needed and free there. **Restart** copies the data at the next start, checks the copy and then uses the new folder; with a lot of data this takes a while.
+
+You stay signed in and keep your offline copies. The old folder is deleted only after a successful start from the new one; if copying fails, the app keeps the old folder and tells you why. **Default Folder** moves the data back. A folder that already holds the app's data (e.g. after reinstalling Windows) can be used as it is.
+
+The choice lives in `data-location.json` in the default folder. If the chosen folder is missing at start (an external drive not connected), the app asks: **Try Again**, **Use Default Folder** (this time only) or **Quit**. From desktop app 1.4.1.
 
 ## More from the desktop app
 
