@@ -32,8 +32,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fcfbf8" },
-    { media: "(prefers-color-scheme: dark)", color: "#16151b" },
+    { media: "(prefers-color-scheme: light)", color: "#fbfaf7" },
+    { media: "(prefers-color-scheme: dark)", color: "#121220" },
   ],
 };
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -44,7 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head>
         <link
           rel="preload"
-          href="/fonts/instrument-sans-latin-standard-normal.woff2"
+          href="/fonts/inter-latin-wght-normal.woff2"
           as="font"
           type="font/woff2"
           crossOrigin=""

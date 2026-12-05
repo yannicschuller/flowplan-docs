@@ -1,29 +1,33 @@
-/* Paper and ink: warm neutrals, one confident ultramarine accent (the same
-   tokens as the Flowplan app; --muted is darker here because it is used
-   for real text – 5:1 on the paper background). */
+/* Paper and ink: the website's tokens (flowplan-website app/globals.css) –
+   warm off-white ground, near-black ink, ultramarine for links and the
+   current place, the ultramarine → violet gradient only on the primary
+   button, the step numbers and a few markers. --muted is used for real
+   text: 6.2:1 on --bg. The dark theme is set in docs.module.css. */
 :root {
-  --bg: #fcfbf8;
-  --surface: #f6f4ef;
-  --sidebar: #f3f1eb;
+  --bg: #fbfaf7;
+  --surface: #f4f2ec;
+  --sidebar: #f1efe8;
   --hover: #ebe8e0;
-  --border: #e4e0d6;
-  --text: #1d1c22;
-  --muted: #6f6b77;
-  --secondary: #5e5a66;
-  --blue: #3b3fd8;
-  --blue-light: #ecebfc;
-  --accent-strong: #2c2fb5;
+  --border: #e9e7f1;
+  --text: #17172b;
+  --muted: #5b5d7a;
+  --secondary: #4b4d68;
+  --blue: #4146e6;
+  --blue-light: #ecebff;
+  --accent-strong: #2f33b8;
   --on-accent: #ffffff;
+  --violet: #6a3fe0;
+  --gradient: linear-gradient(120deg, #4146e6, #6a3fe0);
   --signal: #f0663a;
   --shadow: 0 12px 40px #1d1a1414;
   --radius: 10px;
-  --font-ui: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-ui: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-spring: cubic-bezier(0.2, 0.9, 0.3, 1.15);
   font-family: var(--font-ui);
-  font-feature-settings: "ss01", "cv05";
+  font-feature-settings: "cv11", "ss03";
   color-scheme: light;
 }
 * {

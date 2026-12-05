@@ -4,27 +4,28 @@
    the article body (next to .prose from docs.module.css). */
 
 .content {
-  --tip: #17703d;
-  --tip-bg: color-mix(in srgb, #1f8a4c 8%, var(--bg));
-  --tip-border: color-mix(in srgb, #1f8a4c 30%, transparent);
-  --warn: #b33a0b;
-  --warn-bg: color-mix(in srgb, #f0663a 9%, var(--bg));
-  --warn-border: color-mix(in srgb, #f0663a 36%, transparent);
+  /* The kinds of callouts: ink and tag ground (light, then dark). */
+  --note: var(--brand-ink);
+  --note-bg: var(--brand-bg);
+  --note-wash: #4146e6;
+  --tip: #1f7a46;
+  --tip-bg: #e2f4e8;
+  --tip-wash: #1f8a4c;
+  --warn: #b0431c;
+  --warn-bg: #fde9e0;
+  --warn-wash: #f0663a;
   --scope: #5b39b8;
-  --scope-bg: color-mix(in srgb, #7c5ce0 8%, var(--bg));
-  --scope-border: color-mix(in srgb, #7c5ce0 30%, transparent);
+  --scope-bg: #ede7fb;
+  --scope-wash: #7c5ce0;
 }
 @media (prefers-color-scheme: dark) {
   .content {
-    --tip: #74d9a0;
-    --tip-bg: color-mix(in srgb, #2fb36a 10%, var(--bg));
-    --tip-border: color-mix(in srgb, #2fb36a 32%, transparent);
-    --warn: #ff9a70;
-    --warn-bg: color-mix(in srgb, #f0663a 11%, var(--bg));
-    --warn-border: color-mix(in srgb, #f0663a 38%, transparent);
-    --scope: #c9b5ff;
-    --scope-bg: color-mix(in srgb, #8f72ff 12%, var(--bg));
-    --scope-border: color-mix(in srgb, #8f72ff 34%, transparent);
+    --tip: #6fd39a;
+    --tip-bg: #173326;
+    --warn: #ffab8a;
+    --warn-bg: #3a2018;
+    --scope: #cbb9ff;
+    --scope-bg: #2b2148;
   }
 }
 
@@ -42,43 +43,49 @@
 }
 
 /* ---------- Callouts: > [!NOTE] / [!TIP] / [!WARNING] / [!ADMIN] … ---------- */
+/* A white card with a soft ring, the kind as a coloured tag pill and a
+   faint wash of its colour from the top left. */
 .content :global(.callout) {
-  margin: 0 0 22px;
-  padding: 14px 18px 14px 16px;
-  border: 1px solid color-mix(in srgb, var(--blue) 22%, transparent);
-  border-left-width: 4px;
-  border-radius: 10px;
-  background: var(--blue-light);
-  --kind: var(--accent-strong);
+  --kind: var(--note);
+  --kind-bg: var(--note-bg);
+  --wash: var(--note-wash);
+  margin: 0 0 24px;
+  padding: 16px 20px 18px;
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--wash) 7%, transparent), transparent 55%),
+    var(--card);
+  box-shadow:
+    0 0 0 1px var(--ring),
+    var(--card-shadow);
 }
 .content :global(.callout)[data-kind="tip"] {
-  background: var(--tip-bg);
-  border-color: var(--tip-border);
   --kind: var(--tip);
+  --kind-bg: var(--tip-bg);
+  --wash: var(--tip-wash);
 }
 .content :global(.callout)[data-kind="warning"] {
-  background: var(--warn-bg);
-  border-color: var(--warn-border);
   --kind: var(--warn);
+  --kind-bg: var(--warn-bg);
+  --wash: var(--warn-wash);
 }
 .content :global(.callout)[data-kind="scope"] {
-  background: var(--scope-bg);
-  border-color: var(--scope-border);
   --kind: var(--scope);
-}
-.content :global(.callout) {
-  border-left-color: var(--kind);
+  --kind-bg: var(--scope-bg);
+  --wash: var(--scope-wash);
 }
 .content :global(.callout-label) {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  margin-bottom: 4px;
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  background: var(--kind-bg);
   color: var(--kind);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 .content :global(.callout-icon) {
   flex: none;
@@ -90,32 +97,30 @@
 }
 
 /* ---------- Version markers: {since=0.9.6} (lib/release.ts) ---------- */
-/* Not released yet: an accent pill. Released: a quiet outline. */
+/* Tag pills: the accent while the version is only in :beta, neutral once
+   it is released. */
 .content :global(.since) {
   display: inline-block;
   margin: 0 2px 0 4px;
-  padding: 0 7px;
-  border: 1px solid transparent;
+  padding: 1px 9px;
   border-radius: 999px;
   font-family: var(--font-ui);
-  font-size: 11.5px;
-  font-weight: 650;
+  font-size: 12px;
+  font-weight: 600;
   font-style: normal;
-  letter-spacing: 0.02em;
-  line-height: 1.55;
+  letter-spacing: 0;
+  line-height: 1.5;
   text-transform: none;
   vertical-align: 0.1em;
   white-space: nowrap;
 }
 .content :global(.since)[data-state="beta"] {
-  background: var(--blue-light);
-  border-color: color-mix(in srgb, var(--blue) 28%, transparent);
-  color: var(--accent-strong);
+  background: var(--brand-bg);
+  color: var(--brand-ink);
 }
 .content :global(.since)[data-state="released"] {
-  border-color: var(--border);
-  color: var(--muted);
-  font-weight: 550;
+  background: var(--neutral-bg);
+  color: var(--neutral-ink);
 }
 .content h2 :global(.since),
 .content h3 :global(.since),
@@ -126,8 +131,13 @@
 }
 
 /* ---------- Steps: ::: steps around a numbered list ---------- */
+/* A card on the paper, numbers in gradient circles joined by a line. */
 .content :global(.steps) {
-  margin: 0 0 22px;
+  margin: 0 0 24px;
+  padding: 22px 22px 22px 20px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--ring);
 }
 .content :global(.steps) > ol {
   list-style: none;
@@ -139,34 +149,37 @@
   counter-increment: step;
   position: relative;
   margin: 0;
-  padding: 2px 0 18px 46px;
+  padding: 1px 0 22px 48px;
 }
 .content :global(.steps) > ol > li::before {
   content: counter(step);
   position: absolute;
   left: 0;
-  top: 1px;
+  top: 0;
   display: grid;
   place-items: center;
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--blue-light);
-  color: var(--accent-strong);
-  border: 1px solid color-mix(in srgb, var(--blue) 28%, transparent);
-  font-size: 14px;
+  background: var(--gradient);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 6px 14px -8px #4146e6;
+  font-size: 13.5px;
   font-weight: 700;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 /* The line from one step to the next. */
 .content :global(.steps) > ol > li:not(:last-child)::after {
   content: "";
   position: absolute;
-  left: 15px;
-  top: 36px;
-  bottom: 4px;
+  left: 14.5px;
+  top: 38px;
+  bottom: 6px;
   width: 1px;
-  background: var(--border);
+  background: color-mix(in srgb, var(--blue) 25%, var(--border));
 }
 .content :global(.steps) > ol > li:last-child {
   padding-bottom: 0;
@@ -179,135 +192,134 @@
 }
 
 /* ---------- Keys: ++⌘ K++ (and plain <kbd>) ---------- */
+/* Small raised pills, like the website's secondary button. */
 .content kbd {
   display: inline-block;
-  min-width: 1.75em;
-  padding: 0.08em 0.45em;
+  min-width: 1.8em;
+  padding: 0.06em 0.5em;
   font-family: var(--font-ui);
-  font-size: 0.84em;
-  font-weight: 550;
-  line-height: 1.45;
+  font-size: 0.82em;
+  font-weight: 600;
+  line-height: 1.5;
   text-align: center;
-  color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-bottom-width: 2px;
-  border-radius: 6px;
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--border) 60%, transparent);
+  color: var(--pill-ink);
+  background: var(--pill);
+  border-radius: 7px;
+  box-shadow: var(--pill-shadow);
   white-space: nowrap;
   vertical-align: 0.06em;
 }
 .content :global(kbd.keys) {
   display: inline-flex;
-  gap: 3px;
+  gap: 4px;
   min-width: 0;
   padding: 0;
-  border: 0;
   background: none;
   box-shadow: none;
   font-size: 1em;
   vertical-align: baseline;
 }
 .content :global(kbd.keys) kbd {
-  font-size: 0.84em;
-}
-@media (prefers-color-scheme: dark) {
-  .content kbd {
-    background: var(--surface);
-    border-color: #3a3842;
-  }
-  .content :global(kbd.keys) {
-    background: none;
-  }
+  font-size: 0.82em;
 }
 
 /* ---------- Tabs: ::: tabs with == Label (public/tabs.js) ---------- */
+/* A shell around a white panel: the labels as the website's pill switch
+   above it. */
 .content :global(.tabs) {
   margin: 0 0 24px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  padding: 8px;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--ring);
 }
 /* Without JavaScript: every panel, each under its label. */
 .content :global(.tab-panel) {
-  padding: 16px 18px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px var(--ring),
+    var(--card-shadow);
 }
 .content :global(.tab-panel) + :global(.tab-panel) {
-  border-top: 1px solid var(--border);
+  margin-top: 8px;
 }
 .content :global(.tab-panel) > :last-child {
   margin-bottom: 0;
 }
 .content :global(.tab-title) {
   margin: 0 0 8px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--secondary);
+  color: var(--muted);
 }
-/* With JavaScript: a row of tabs, one panel at a time. */
+/* With JavaScript: the pill switch, one panel at a time. */
 .content :global(.tabs)[data-ready] :global(.tab-title) {
   display: none;
 }
 .content :global(.tabs)[data-ready] :global(.tab-panel) + :global(.tab-panel) {
-  border-top: 0;
+  margin-top: 0;
 }
 .content :global(.tab-panel)[hidden] {
   display: none;
 }
 .content :global(.tab-panel):focus-visible {
   outline: 2px solid var(--blue);
-  outline-offset: -2px;
-  border-radius: 0 0 12px 12px;
+  outline-offset: 2px;
 }
 .content :global(.tab-list) {
   display: flex;
+  width: fit-content;
+  max-width: 100%;
   gap: 2px;
-  padding: 0 8px;
+  margin: 0 0 8px;
+  padding: 4px;
   overflow-x: auto;
   scrollbar-width: none;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
-  border-radius: 12px 12px 0 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 5%, transparent);
 }
 .content :global(.tab-list) button {
   flex: none;
-  padding: 11px 12px 10px;
+  min-height: 36px;
+  padding: 0 16px;
   border: 0;
-  border-radius: 0;
+  border-radius: 999px;
   background: none;
   font: inherit;
   font-size: 14px;
   font-weight: 600;
   color: var(--secondary);
-  box-shadow: inset 0 -2px 0 transparent;
   cursor: pointer;
+  transition: color 0.2s ease;
 }
 .content :global(.tab-list) button:hover {
   color: var(--text);
 }
 .content :global(.tab-list) button[aria-selected="true"] {
-  color: var(--accent-strong);
-  box-shadow: inset 0 -2px 0 var(--blue);
+  background: var(--gradient);
+  color: #ffffff;
+  box-shadow: 0 6px 14px -8px #4146e6;
 }
 .content :global(.tab-list) button:focus-visible {
   outline: 2px solid var(--blue);
-  outline-offset: -4px;
-  border-radius: 6px;
+  outline-offset: 1px;
 }
 
-/* ---------- Tables: a little wider than the text, scrolling on phones ---------- */
-/* The cell padding lines the text up with the column; shadows at the edges
-   show that a wide table scrolls (they move with the content). */
+/* ---------- Tables: in their card, scrolling on phones ---------- */
+/* Shadows at the edges show that a wide table scrolls (they move with the
+   content). */
 .content :global(div.table) {
-  margin-inline: -14px;
   background:
-    linear-gradient(to right, var(--bg) 30%, transparent) left / 32px 100% no-repeat local,
-    linear-gradient(to left, var(--bg) 30%, transparent) right / 32px 100% no-repeat local,
+    linear-gradient(to right, var(--card) 30%, transparent) left / 32px 100% no-repeat local,
+    linear-gradient(to left, var(--card) 30%, transparent) right / 32px 100% no-repeat local,
     radial-gradient(farthest-side at 0 50%, #1d1a1424, transparent) left / 12px 100% no-repeat scroll,
     radial-gradient(farthest-side at 100% 50%, #1d1a1424, transparent) right / 12px 100% no-repeat scroll;
-  background-color: var(--bg);
+  background-color: var(--card);
 }
 .content table {
   font-variant-numeric: tabular-nums;
@@ -316,43 +328,28 @@
   color: var(--text);
 }
 .content tbody tr:hover td {
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
 }
 @media (prefers-color-scheme: dark) {
   .content :global(div.table) {
     background:
-      linear-gradient(to right, var(--bg) 30%, transparent) left / 32px 100% no-repeat local,
-      linear-gradient(to left, var(--bg) 30%, transparent) right / 32px 100% no-repeat local,
+      linear-gradient(to right, var(--card) 30%, transparent) left / 32px 100% no-repeat local,
+      linear-gradient(to left, var(--card) 30%, transparent) right / 32px 100% no-repeat local,
       radial-gradient(farthest-side at 0 50%, #000000a0, transparent) left / 12px 100% no-repeat scroll,
       radial-gradient(farthest-side at 100% 50%, #000000a0, transparent) right / 12px 100% no-repeat scroll;
-    background-color: var(--bg);
-  }
-  .content table th {
-    background: #1f1e26;
+    background-color: var(--card);
   }
 }
 @media (max-width: 600px) {
-  /* Edge to edge on phones: more room, and the scroll is obvious. */
-  .content :global(div.table) {
-    margin-inline: calc(-1 * var(--gutter));
-    border-radius: 0;
-    border-inline: 0;
-  }
-  .content :global(div.table) th:first-child,
-  .content :global(div.table) td:first-child {
-    padding-left: var(--gutter);
-  }
   .content td {
     min-width: 8.5em;
   }
   .content td:first-child {
     min-width: 6em;
   }
-  .content :global(.tabs) :global(.table),
-  .content :global(.callout) :global(.table) {
-    margin-inline: 0;
-    border-radius: 10px;
-    border-inline: 1px solid var(--border);
+  .content th,
+  .content td {
+    padding: 10px 12px;
   }
 }
 

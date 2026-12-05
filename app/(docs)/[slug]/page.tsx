@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight, FileText } from "@phosphor-icons/react/dist/ssr";
 import { docAnchors, docSlugs, editUrl, feedbackUrl, loadDoc, loadTranslation, pageTranslations } from "@/lib/docs";
 import { AnchorRedirect } from "@/components/docs/anchor-redirect";
 import { localePrefix, pageLocale, requestLocale } from "@/lib/i18n-server";
@@ -206,7 +207,12 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
             <ul>
               {doc.related.map((page) => (
                 <li key={page.slug}>
-                  <a href={`${prefix}/${page.slug}`}>{page.title}</a>
+                  <a href={`${prefix}/${page.slug}`}>
+                    <span className={s.cardIcon} aria-hidden="true">
+                      <FileText size={18} />
+                    </span>
+                    {page.title}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -232,16 +238,26 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
         <nav className={s.pager} aria-label={t("Weiterlesen", "Continue reading")}>
           {doc.prev ? (
             <a href={`${prefix}/${doc.prev.slug}`} data-dir="prev">
-              <small>{t("Zurück", "Previous")}</small>
-              {doc.prev.title}
+              <span className={s.cardIcon} aria-hidden="true">
+                <ArrowLeft size={18} />
+              </span>
+              <span>
+                <small>{t("Zurück", "Previous")}</small>
+                {doc.prev.title}
+              </span>
             </a>
           ) : (
             <span />
           )}
           {doc.next && (
             <a href={`${prefix}/${doc.next.slug}`} data-dir="next">
-              <small>{t("Weiter", "Next")}</small>
-              {doc.next.title}
+              <span className={s.cardIcon} aria-hidden="true">
+                <ArrowRight size={18} />
+              </span>
+              <span>
+                <small>{t("Weiter", "Next")}</small>
+                {doc.next.title}
+              </span>
             </a>
           )}
         </nav>

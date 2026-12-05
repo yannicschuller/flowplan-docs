@@ -86,7 +86,9 @@ export default async function DocsHome() {
               return (
                 <li key={task.title[0]}>
                   <a href={taskHref(task, prefix, locale)}>
-                    <Icon size={22} aria-hidden="true" />
+                    <span className={s.cardIcon} aria-hidden="true">
+                      <Icon size={20} />
+                    </span>
                     <strong>{pick(task.title)}</strong>
                     <span>{pick(task.text)}</span>
                   </a>
