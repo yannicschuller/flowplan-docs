@@ -120,3 +120,5 @@ Jede Antwort bekommt dann einen Titel wie „[Frage] Rechnungsadresse für die B
 ⚡ – kann im Sofortteil laufen: direkt beim Speichern eines Eintrags, in derselben Änderung. Einen Eintrag, den die ausführende Person nur ansehen darf, schreibt der Sofortteil nicht. {since=0.11.5}
 
 Jeder Knoten kann **Bei Fehler** wiederholen (bis 5-mal), den Lauf beenden, über den Ausgang `error` weitergehen oder den Fehler übergehen.
+
+Ein übergangener Fehler geht über `out` weiter – bei Knoten ohne diesen Ausgang über den, bei dem nichts gewählt oder getan wurde: **Wenn** über `false`, **Unterscheiden** über `default`, **Für jedes** über `done` (ohne seine Elemente) und **Freigabe** über `rejected`. {since=0.13.2}

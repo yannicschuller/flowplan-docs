@@ -112,3 +112,5 @@ This list is generated from Flowplan's node catalogue; `GET /api/workflows/catal
 ⚡ – can run in the immediate part: right when a record is saved, in the same change. The immediate part does not write a record the person the workflow runs as may only view. {since=0.11.5}
 
 Every node can **On error** retry (up to 5 times), end the run, continue through the `error` port or skip the error.
+
+A skipped error goes on through `out` – or, for nodes without one, through the port where nothing was chosen or done: **If** through `false`, **Switch** through `default`, **For each** through `done` (without its items) and **Approval** through `rejected`. {since=0.13.2}
