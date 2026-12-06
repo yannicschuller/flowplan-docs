@@ -19,6 +19,8 @@ Images, files, PDFs and embeds in documents – upload, annotate, delete again �
 - **Media** in the sidebar collects all uploads of the workspace for reuse.
 - {since=0.12.4} In **Media** every file has a menu (right-click, long-press on touch screens): **Open**, **Open page “…”**, for PDFs **Open in side panel**, for spreadsheets **As database** (see [Spreadsheets](/file-previews#spreadsheets)) and **Move to trash**.
 
+Use files from **Media** in other places without copying them, and merge duplicates: see [Media library](/media-library). {since=0.13.4}
+
 ### Upload files as pages of their own {since=0.12.1}
 
 When a file should not go into an existing page but into a space on its own, upload it straight there. Every file becomes a page of its own: a normal document titled with the file name (without its extension) that holds the file with its usual preview – picture, PDF, video, spreadsheet, presentation or text document. You can keep writing below it. The page shows up in the page tree, the search, links and shares like any other and has the same permissions.

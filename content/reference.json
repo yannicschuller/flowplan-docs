@@ -521,6 +521,30 @@
         ]
       },
       {
+        "id": "media-library",
+        "group": "media",
+        "name": [
+          "Aus der Mediathek",
+          "From the media library"
+        ],
+        "keywords": [
+          "mediathek",
+          "medien",
+          "media",
+          "library",
+          "bild",
+          "image",
+          "datei",
+          "file",
+          "vorhanden",
+          "existing"
+        ],
+        "description": [
+          "Ein Bild oder eine Datei, die schon da ist",
+          "An image or file that's already there"
+        ]
+      },
+      {
         "id": "mermaid",
         "group": "media",
         "name": [

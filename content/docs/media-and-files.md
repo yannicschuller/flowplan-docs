@@ -19,6 +19,8 @@ Bilder, Dateien, PDFs und Einbettungen in Dokumenten – hochladen, anmerken, wi
 - Die **Medien** in der Seitenleiste sammeln alle Uploads des Arbeitsbereichs zum Wiederverwenden.
 - {since=0.12.4} In den **Medien** hat jede Datei ein Menü (Rechtsklick, auf dem Touchscreen lange drücken): **Öffnen**, **Seite „…“ öffnen**, bei PDFs **Im Seitenfenster öffnen**, bei Tabellen **Als Datenbank** (siehe [Tabellen](/file-previews#tabellen)) und **In den Papierkorb**.
 
+Dateien aus den **Medien** an anderen Stellen verwenden, ohne sie zu kopieren, und Duplikate zusammenführen: siehe [Mediathek](/media-library). {since=0.13.4}
+
 ### Dateien als eigene Seiten hochladen {since=0.12.1}
 
 Soll eine Datei nicht in eine bestehende Seite, sondern für sich in einen Bereich, lädst du sie direkt dorthin hoch. Jede Datei wird eine eigene Seite: ein ganz normales Dokument mit dem Dateinamen (ohne Endung) als Titel und der Datei mit ihrer üblichen Vorschau – Bild, PDF, Video, Tabelle, Präsentation oder Textdokument. Darunter kannst du weiterschreiben. Die Seite steht im Seitenbaum, in der Suche, in Links und Freigaben wie jede andere und hat dieselben Rechte.
