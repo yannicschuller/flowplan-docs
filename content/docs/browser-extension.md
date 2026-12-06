@@ -11,7 +11,7 @@ Mit der Browser-Erweiterung speicherst du Webseiten mit einem Klick in Flowplan:
 ::: steps
 
 1. Lege in Flowplan unter **Einstellungen → API & KI-Assistenten** (oder **Einstellungen → Web-Clipper → Token anlegen**) ein [persönliches API-Token](/api-and-webhooks) an und wähle als Recht **Nur Browser-Erweiterung**. Ein solches Token kann nichts anderes: Es öffnet weder die API noch MCP und kann nichts lesen außer der Liste deiner Ziele.
-2. Installiere die Erweiterung (siehe unten) und klicke auf ihr Symbol.
+2. Installiere die Erweiterung aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/flowplan-web-clipper/nfbdggkpnbofffgknafclhiiopjdgkfc) (Chrome, Edge, Brave, Opera; Firefox siehe [unten](#installieren)) und klicke auf ihr Symbol.
 3. Trage die Adresse deiner Instanz ein, zum Beispiel `https://flowplan.example.com`, und das Token. Der Browser fragt jetzt einmal nach dem Zugriff auf genau diese Adresse – auf andere Seiten greift die Erweiterung nie zu.
 
 :::
@@ -66,9 +66,8 @@ Die Tastenkürzel änderst du in Chrome unter `chrome://extensions/shortcuts`, i
 
 ## Installieren
 
-Die Erweiterung liegt im Quellcode unter `extensions/browser/` und braucht keinen Build-Schritt.
-
-- **Chrome, Edge, Brave:** `chrome://extensions` öffnen, **Entwicklermodus** einschalten, **Entpackte Erweiterung laden** und den Ordner `extensions/browser` wählen.
+- **Chrome, Edge, Brave, Opera:** aus dem **[Chrome Web Store](https://chromewebstore.google.com/detail/flowplan-web-clipper/nfbdggkpnbofffgknafclhiiopjdgkfc)** installieren. Die Erweiterung aktualisiert sich dann selbst. In Edge erlaubst du dafür einmal **Erweiterungen aus anderen Stores**.
+- **Selbst laden** (Entwicklung, eigene Änderungen): Die Erweiterung liegt im Quellcode unter `extensions/browser/` und braucht keinen Build-Schritt. `chrome://extensions` öffnen, **Entwicklermodus** einschalten, **Entpackte Erweiterung laden** und den Ordner `extensions/browser` wählen. Eine so geladene Erweiterung aktualisiert sich nicht selbst: Für eine neue Version ersetzt du die Dateien im Ordner und klickst bei der Erweiterung auf **Neu laden**.
 - **Firefox:** `about:debugging#/runtime/this-firefox` öffnen und **Temporäres Add-on laden** → `extensions/browser/manifest.json`. Für eine dauerhafte Installation die ZIP-Datei bei addons.mozilla.org signieren lassen.
 - **Paket bauen:** `npm run extension:zip` schreibt `extensions/browser/dist/flowplan-<version>.zip` – diese Datei lädst du im Chrome Web Store, bei Edge Add-ons oder addons.mozilla.org hoch.
 

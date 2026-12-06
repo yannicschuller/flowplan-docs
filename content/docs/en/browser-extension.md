@@ -11,7 +11,7 @@ With the browser extension you save web pages to Flowplan in one click: the whol
 ::: steps
 
 1. In Flowplan, create a [personal API token](/api-and-webhooks) under **Settings → API & AI assistants** (or **Settings → Web clipper → Create token**) and choose the permission **Browser extension only**. Such a token can do nothing else: it opens neither the API nor MCP and cannot read anything but the list of your targets.
-2. Install the extension (see below) and click its icon.
+2. Install the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/flowplan-web-clipper/nfbdggkpnbofffgknafclhiiopjdgkfc) (Chrome, Edge, Brave, Opera; Firefox see [below](#installing)) and click its icon.
 3. Enter the address of your instance, for example `https://flowplan.example.com`, and the token. The browser now asks once for access to exactly this address – the extension never accesses other sites.
 
 :::
@@ -66,9 +66,8 @@ Change the shortcuts in Chrome at `chrome://extensions/shortcuts`, in Firefox un
 
 ## Installing
 
-The extension lives in the source code under `extensions/browser/` and needs no build step.
-
-- **Chrome, Edge, Brave:** open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the folder `extensions/browser`.
+- **Chrome, Edge, Brave, Opera:** install it from the **[Chrome Web Store](https://chromewebstore.google.com/detail/flowplan-web-clipper/nfbdggkpnbofffgknafclhiiopjdgkfc)**. It then updates itself. In Edge, allow **extensions from other stores** once.
+- **Loading it yourself** (development, your own changes): the extension lives in the source code under `extensions/browser/` and needs no build step. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the folder `extensions/browser`. An extension loaded this way does not update itself: for a new version, replace the files in the folder and click **Reload** on the extension.
 - **Firefox:** open `about:debugging#/runtime/this-firefox` and **Load Temporary Add-on** → `extensions/browser/manifest.json`. For a permanent installation, have the ZIP signed at addons.mozilla.org.
 - **Building the package:** `npm run extension:zip` writes `extensions/browser/dist/flowplan-<version>.zip` – upload this file to the Chrome Web Store, Edge Add-ons or addons.mozilla.org.
 
