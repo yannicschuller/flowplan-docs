@@ -108,6 +108,16 @@ Im Dokument öffnet `/` das Blockmenü: `/h2`, `/todo` oder `/tabelle` tippen un
 
 Fragen, Ideen oder einfach Hallo sagen: Im **[Flowplan-Discord](https://discord.gg/bCEdB6MPrR)** helfen sich Nutzerinnen, Nutzer und Admins gegenseitig. Fehler und Funktionswünsche am besten als [GitHub-Issue](https://github.com/yannicschuller/flowplan/issues) melden, damit nichts verloren geht.
 
+### Was zu Flowplan passt
+
+Ideen sind immer willkommen, auch große. Flowplan will ein quelloffener Arbeitsplatz für alles sein, was du schreibst, planst und lernst: Dokumente, Datenbanken, Whiteboards, Journal und Lernkarten an einem Ort. Dabei gilt:
+
+- **Deine Daten gehören dir:** selbst gehostet in einem Container oder gehostet in Deutschland, jederzeit exportierbar, ohne Bindung an einen Anbieter.
+- **Datenschutz:** kein Tracking, keine Werbung; KI ist optional und nutzt nur, was du freigibst.
+- **Für alle bedienbar:** im Browser, auf dem Handy und offline, mit Tastatur und Bildschirmleser.
+
+Passt eine Idee einmal nicht dazu, bekommst du eine ehrliche Antwort, und oft findet sich ein anderer Weg. Lieber eine Idee zu viel vorschlagen als eine zu wenig.
+
 ### Über Flowplan
 
 **Konto im Menü des Arbeitsbereichs:** Ein Klick auf den Namen des Arbeitsbereichs oben zeigt, wer angemeldet ist (Name und E-Mail), die Arbeitsbereiche zum Wechseln oder Erstellen, in der App **Instanz wechseln …** und darunter Design (hell/dunkel), **Über Flowplan**, **Was ist neu** sowie Impressum und Datenschutz, falls eingerichtet; **Abmelden** steht ganz unten. {since=0.12.0}

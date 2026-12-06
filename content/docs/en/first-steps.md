@@ -108,6 +108,16 @@ In a document, `/` opens the block menu: type `/h2`, `/todo` or `/table` and pre
 
 Questions, ideas or just saying hello: in the **[Flowplan Discord](https://discord.gg/bCEdB6MPrR)** users and admins help each other. Bugs and feature requests are best filed as [GitHub issues](https://github.com/yannicschuller/flowplan/issues), so nothing gets lost.
 
+### What fits Flowplan
+
+Ideas are always welcome, big ones too. Flowplan wants to be one open-source workspace for everything you write, plan and learn: documents, databases, whiteboards, journal and flashcards in one place. The ground rules:
+
+- **Your data is yours:** self-hosted in one container or hosted in Germany, exportable at any time, no lock-in.
+- **Privacy:** no tracking, no ads; AI is optional and only uses what you allow.
+- **Usable by everyone:** in the browser, on the phone and offline, with the keyboard and screen readers.
+
+If an idea doesn't fit, you'll get an honest answer, and often there's another way to get there. Better one idea too many than one too few.
+
 ### About Flowplan
 
 **Account in the workspace menu:** a click on the workspace name at the top shows who is signed in (name and e-mail), the workspaces to switch to or create, in the app **Switch instance …**, and below them the theme (light/dark), **About Flowplan**, **What's new** and the legal notice and privacy policy if set up; **Sign out** is last. {since=0.12.0}
