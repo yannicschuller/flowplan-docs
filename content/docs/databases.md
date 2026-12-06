@@ -67,7 +67,7 @@ Ein Eintrag kann eigene Seiten enthalten – etwa Gesprächsnotizen, eine Spezif
 
 ### Dateien auf eine Datenbank ziehen {since=0.13.2}
 
-Zieh Dateien von deinem Computer auf die freie Fläche einer Datenbankansicht – oder wähle, auch auf dem Smartphone und in der App, **Importieren → Dateien (je ein Eintrag)** und dann die Dateien {since=0.13.3}. Jede Datei wird ein Eintrag mit dem Dateinamen als Titel, der Datei in der Dateien-Eigenschaft und der Standardvorlage; gibt es mehrere Dateien-Eigenschaften oder keine, fragt Flowplan vorher. Ein Feld zeigt den Fortschritt, **Rückgängig** entfernt die neuen Einträge wieder. Auf Eintrag, Zelle oder Text fallen gelassen, bleibt alles wie bisher; Ordner werden abgelehnt, Pakete (Pages-Dokumente) gezippt. Du brauchst das Recht, Einträge anzulegen.
+Zieh Dateien von deinem Computer auf die freie Fläche einer Datenbankansicht – oder wähle **Importieren → Dateien (je ein Eintrag)**, auch auf dem Smartphone {since=0.13.3}. Jede Datei wird ein Eintrag mit dem Dateinamen als Titel, der Datei in der Dateien-Eigenschaft und der Standardvorlage; gibt es mehrere Dateien-Eigenschaften oder keine, fragt Flowplan vorher. {since=0.13.4} Bilder, PDFs und Videos zeigt auch das Dokument des Eintrags. **Rückgängig** entfernt die neuen Einträge wieder. Auf Eintrag, Zelle oder Text fallen gelassen, bleibt alles wie bisher; Ordner werden abgelehnt, Pakete (Pages-Dokumente) gezippt. Du brauchst das Recht, Einträge anzulegen.
 
 ### Eintrag in eine Seite umwandeln
 

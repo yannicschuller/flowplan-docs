@@ -67,7 +67,7 @@ A record can hold pages of its own – call notes, a specification and flowchart
 
 ### Drop files onto a database {since=0.13.2}
 
-Drag files from your computer onto the empty area of a database view – or, also on phones and in the app, choose **Import → Files (one record each)** and pick them {since=0.13.3}. Each file becomes a record titled with its name, with the file in the Files property and the default record template; with several Files properties or none, Flowplan asks first. A panel shows the progress; **Undo** removes the new records again. Drops onto a record, cell or text work as before; folders are refused, packages (Pages documents) are zipped. It needs the right to create records.
+Drag files from your computer onto the empty area of a database view – or choose **Import → Files (one record each)**, also on phones {since=0.13.3}. Each file becomes a record titled with its name, with the file in the Files property and the default template; with several Files properties or none, Flowplan asks first. {since=0.13.4} Pictures, PDFs and videos also show in the record's document. **Undo** removes the new records. Drops onto a record, cell or text work as before; folders are refused, packages (Pages documents) are zipped. It needs the right to create records.
 
 ### Turn a record into a page
 
