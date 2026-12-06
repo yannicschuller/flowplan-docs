@@ -31,6 +31,10 @@ All shapes are vector graphics, take fill, line colour and width from the bar, c
 
 **Attaching**: while you draw a connector or drag one of its ends, the board highlights the element the end will attach to, and a dot shows the exact point on its outline or port. Without a highlight the end stays loose. Ends sit on the outline – on the curve of circles, on the edges of diamonds. Elbow connectors leave and meet shapes at right angles, the arrow pointing into the shape. {since=0.13.4}
 
+**Fixed and floating ends**: let go near a side of a shape, a connector end is fixed – it keeps its point on that side when the shapes move or change size, and a side's middle catches it when it comes close (the dot is then filled, the middles are marked). Let go in the middle of a shape, the end floats and takes the point of the outline facing the other end, as before. **Attach: Fixed / Floating** in a selected connector's bar switches its ends. New connectors between flowchart and BPMN shapes are fixed to the facing sides; existing connectors stay as they are. Imported draw.io and Excalidraw diagrams keep the points their arrows are pinned to, JSON Canvas files the sides. {since=0.13.4}
+
+**Connected shapes**: a selected shape or sticky note shows small arrows on its four sides. Click one to add a shape of the same kind and size on that side, connected with fixed ends – it goes further out if something is in the way, and you can type its text right away. Drag from an arrow onto another shape to connect the two, or let go on empty space and pick a shape there: after BPMN shapes task, gateway, intermediate and end event, after flowchart shapes process, decision and start/end, otherwise the kinds used last. With the keyboard: ++⌥ →++ (or another arrow key) on the selected shape. One ++⌘ Z++ undoes it. {since=0.13.4}
+
 ## Arrange automatically
 
 Select several connected shapes → **Arrange automatically** → **Top to bottom** or **Left to right**. Flowplan arranges the diagram in layers (with as few crossings as it can), the top left corner stays where it was and connectors stay attached. One ++⌘ Z++ undoes it all at once. Locked elements stay put.
