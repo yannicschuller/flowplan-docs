@@ -57,6 +57,8 @@ Shapes, texts, arrows with their connections and labels, freehand strokes, frame
 - In the **ZIP import** (see [Import](/import-export-versions#import)) `.excalidraw` and `.drawio` files become whiteboard pages.
 - Limits: 20 MB per file (30 MB unpacked), 3,000 elements, 50 pages. Flowplan fetches nothing from the internet during import; texts are taken over as plain text.
 
+Drawings of the Obsidian plugin Excalidraw (`.excalidraw.md`, compressed ones too) also become whiteboards in the ZIP and Obsidian import, see [From Obsidian](/migrate-notes). {since=0.13.3}
+
 ## Wireframes and clickable prototypes
 
 Sketch screens with the wireframe shapes, ideally one **frame** per screen (with the smartphone frame inside, for example). Select an element – a button, a shape, a sticky note – and set **On click → frame** in the bar, or **On click → back**. A small arrow badge on the element shows the link.

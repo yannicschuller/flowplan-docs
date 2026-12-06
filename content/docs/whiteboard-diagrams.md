@@ -57,6 +57,8 @@ Formen, Texte, Pfeile mit ihren Verbindungen und Beschriftungen, Freihandstriche
 - Im **ZIP-Import** (siehe [Importieren](/import-export-versions#importieren)) werden `.excalidraw`- und `.drawio`-Dateien zu Whiteboard-Seiten.
 - Grenzen: 20 MB je Datei (30 MB entpackt), 3.000 Elemente, 50 Seiten. Flowplan lädt beim Import nichts aus dem Internet; Texte werden als reiner Text übernommen.
 
+Zeichnungen des Obsidian-Plugins Excalidraw (`.excalidraw.md`, auch komprimiert) werden im ZIP- und Obsidian-Import ebenfalls zu Whiteboards, siehe [Von Obsidian](/migrate-notes). {since=0.13.3}
+
 ## Wireframes und klickbare Prototypen
 
 Mit den Wireframe-Formen skizzierst du Bildschirme, am besten je Bildschirm einen **Rahmen** (z. B. mit dem Smartphone-Rahmen darin). Wähle ein Element aus – eine Schaltfläche, eine Form, einen Zettel – und stelle in der Leiste **Bei Klick → Rahmen** ein, oder **Bei Klick → zurück**. Ein kleines Pfeilsymbol am Element zeigt die Verknüpfung.
