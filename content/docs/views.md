@@ -138,6 +138,8 @@ Ziehe den rechten Rand der Titel, um ihre Breite festzulegen: Die Eigenschaften 
 
 Einträge samt Dokumentinhalt untereinander, wie ein Blog oder ein Protokoll. Titel, **Eintrag öffnen** oder die Kommentaranzahl öffnen den vollständigen Eintrag. Weitere Einträge laden in Schritten von 20.
 
+{since=0.13.4} **Kompakt** zeigt Dokumente formatiert – mit Codeblöcken, Tabellen und Listen –, aber auf eine feste Höhe gekürzt und unten ausgeblendet; **Vollständigen Inhalt anzeigen** klappt sie auf.
+
 ## Diagramm
 
 **Diagramm konfigurieren** (nur mit Bearbeitungsrechten) wählt Säulen, Balken, Linie oder Donut, die Gruppierung und die Berechnung – Anzahl, Summe, Mittelwert, Minimum, Maximum. Datumswerte lassen sich nach Tag, Woche, Monat oder Jahr zusammenfassen. Ein Klick auf einen Datenpunkt zeigt die zugehörigen Einträge; **Auswertung als CSV** exportiert alle Werte – auch für Leser, mit den Einträgen, die sie lesen dürfen.

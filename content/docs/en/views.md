@@ -18,7 +18,7 @@ A **right-click on a view tab** opens its menu: **Rename**, **Duplicate**, **Set
 
 ## Reordering records by dragging
 
-In tables, lists, feeds, boards and galleries, records can be dragged to another place by their **handle** (⋮⋮); cards on boards and in galleries also by the whole card with the mouse.
+In tables, lists, feeds, boards and galleries, records can be dragged by their **handle** (⋮⋮); cards also by the whole card with the mouse.
 
 - **Mouse:** dragging starts only after the pointer has moved a few pixels – a simple click still opens the record, or on the handle the **Move record** dialog. While dragging, a lifted copy follows the pointer and a blue line shows where the record lands. Over a group header it lands at the end of that group (and changes the group).
 - **Scrolling at the edges:** near the edge of the table, the board or the window the view scrolls along, sideways as well as up and down.
@@ -136,7 +136,9 @@ Drag the titles' right edge to set their width, so the properties follow right a
 
 ## Feed
 
-Records including their document content one below the other, like a blog or a log. The title, **Open record** or the comment count opens the full record. More records load in steps of 20.
+Records with their document below each other, like a blog. Title, **Open record** or comments open the record; 20 load at a time.
+
+{since=0.13.4} **Compact** shows documents formatted but cut to a fixed height; **Show full content** expands them.
 
 ## Chart
 
