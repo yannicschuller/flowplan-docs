@@ -1,5 +1,5 @@
 ---
-keywords: end-to-end, e2e, encryption, password, private
+keywords: end-to-end, e2e, encryption, password, private, protected page, protection password, lock a page
 ---
 
 # Encrypted spaces
@@ -71,6 +71,43 @@ The editor offers two ways:
 - **Encrypted archive**: all pages of the space as ciphertext, plus your encrypted space keys and your key secured with passphrase and recovery key. Without passphrase or recovery key it is unreadable.
 
 Regular instance backups also contain encrypted spaces only as ciphertext.
+
+## Protected pages {since=0.13.4}
+
+Not every confidential page needs an encrypted space. A **protected page** sits in a normal space and opens only with the space's **protection password** or a passkey – much like locked notes on the iPhone. Databases, whiteboards and everything else work there as usual.
+
+> [!WARNING]
+> Protected pages protect against prying eyes but are **not encryption**: the server stores the content in plain text, and anyone with access to the server or its backups can read it. For real encryption use an [encrypted space](#create-a-space).
+
+### Set a protection password
+
+Under **Manage space → Protection password**, whoever manages the space – its owner and the workspace's owners – sets a password of at least 8 characters. Changing and removing it needs the current password; after a change every other session is locked again. Once the password is removed, every protected page of the space is open again.
+
+### Protect a page
+
+Anyone who may edit a page chooses **Protect page** in the page menu or in the sidebar's context menu. This works for documents, databases, whiteboards, notebooks and dashboards and covers everything below: sub-pages, records and their documents. In the sidebar the page carries a lock, its title stays visible. **Remove protection** works only while the space is unlocked.
+
+Protecting a page revokes every share link and publication of the page and the pages below it and switches off public forms of its databases. New ones cannot be created – not even while the space is unlocked.
+
+### Unlock
+
+A protected page first shows **This page is protected**. With the protection password or **Unlock with passkey** the whole space opens for this session – in this browser or this app, not on your other devices. It stays open until no protected page was opened for 15 minutes, or until you choose **Lock now** in the page menu.
+
+The passkey has to recognise you: Face ID, Touch ID, Windows Hello, a fingerprint or the device PIN. A security key that only checks for a touch does not do. You add a passkey under **Settings → Account & security → Passkeys**. In the app for iPhone, iPad and Android only the password works, because its window offers no passkeys; the desktop app offers the passkey where its window can use passkeys (Windows Hello, Touch ID in newer versions for the Mac), otherwise only the password as well.
+
+After five wrong passwords there is a five-minute pause, after twenty in a day it stops until the next day. When someone enters a wrong password five times, the space's owner and the person who set the password are notified.
+
+If the password is forgotten, workspace owners remove it on the lock screen with **Reset protection password**. They confirm this once more – with their password, a code from the authenticator app, a passkey or a fresh sign-in. The reset is recorded in the activity log and the security log, and whoever set the password is notified.
+
+### What stays locked
+
+While the space is not unlocked, the server delivers none of the content: not the page, nor its sub-pages, records and files, no previews, backlinks, comments, versions or exports, no content archive and no duplicating. Always – even while unlocked:
+
+- Search finds protected pages only by their title. Text, records, comments and files never go into the search index.
+- The AI does not read them, nor do workflows; notifications about them show no text.
+- API tokens and MCP get nothing of them: they cannot unlock and receive “This page is protected”.
+- The offline copy on the device does not contain them.
+- They can only be moved to a space with a protection password, and copies of protected pages are protected again.
 
 ## Technical details
 
