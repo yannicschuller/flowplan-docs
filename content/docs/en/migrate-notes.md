@@ -66,6 +66,8 @@ Bring notebooks over from GoodNotes (5 and 6, on iPad, iPhone and Mac) as **PDF*
 
 :::
 
+{since=0.13.3} **PDFs detected automatically:** with the source left on **Detect automatically**, the preview asks how the PDF is imported – **As a file page** (the default: a page with the PDF viewer, as when you drop the PDF into the sidebar; from a ZIP one page per PDF) or **As a notebook to write on**. With the source **GoodNotes**, notebooks are created without asking.
+
 Good to know:
 
 - **Several PDFs** give several notebooks. **Folders** in the ZIP (such as the backup's folders) become parent pages; notebooks are listed in natural order ("Book 2" before "Book 10").

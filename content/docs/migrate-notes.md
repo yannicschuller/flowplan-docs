@@ -66,6 +66,8 @@ Notizbücher aus GoodNotes (5 und 6, iPad, iPhone und Mac) holst du als **PDF** 
 
 :::
 
+{since=0.13.3} **Automatisch erkannte PDFs:** Lässt du die Quelle auf **Automatisch erkennen**, fragt die Vorschau, wie das PDF übernommen wird – **Als Datei-Seite** (voreingestellt: eine Seite mit dem PDF-Viewer, wie wenn du das PDF in die Seitenleiste ziehst; aus einem ZIP eine Seite je PDF) oder **Als Notizbuch zum Beschriften**. Mit der Quelle **GoodNotes** entstehen ohne Rückfrage Notizbücher.
+
 Dabei gilt:
 
 - **Mehrere PDFs** ergeben mehrere Notizbücher. **Ordner** im ZIP (etwa die Ordner der Sicherung) werden zu übergeordneten Seiten; Notizbücher stehen in natürlicher Reihenfolge („Heft 2“ vor „Heft 10“).
