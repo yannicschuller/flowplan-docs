@@ -24,4 +24,6 @@ Sind Dateien mehrfach da, zeigt Medien einen Hinweis wie **3 Duplikate**, und de
 
 **Zusammenführen** behält eine Datei einer Gruppe gleicher Dateien – die älteste oder die, die du mit **Behalten** wählst – und lässt jede Stelle, die eine der anderen zeigt, stattdessen sie zeigen: Dokumente, Einträge und ihre Dateien-Eigenschaften, Cover, Whiteboards, Kommentare, Notizbücher und Dashboards. Die anderen kommen in den [Papierkorb](/pages-and-spaces#papierkorb), von wo du sie wiederherstellen kannst. Zusammenführen kannst du, wenn du jede betroffene Seite bearbeiten darfst; sonst nennt die Gruppe die Seiten, die es verhindern – Seiten, die du nicht lesen kannst, werden nur gezählt.
 
+Anmerkungen auf einer PDF gehören zu ihrer Datei: Hat in einer Gruppe eine Datei Anmerkungen, bleibt beim Zusammenführen immer sie; haben mehrere Dateien Anmerkungen, zeigt die Gruppe **Unterschiedliche Anmerkungen, nicht zusammenführbar** mit den Seiten, die sie zeigen – löschen kannst du eine davon weiterhin von Hand.
+
 Lädst du eine Datei hoch, die es im Arbeitsbereich mit gleichem Namen und Inhalt schon gibt und die du lesen kannst, wird sie nicht ein zweites Mal gespeichert: Die vorhandene Datei wird verwendet. Anhänge von Kommentaren und PDFs (wegen ihrer Anmerkungen) werden immer eigens gespeichert.
