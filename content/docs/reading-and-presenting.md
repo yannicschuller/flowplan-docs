@@ -27,6 +27,20 @@ Das Buch-Symbol oben in der Leiste (auf dem Telefon **Lesemodus** im Menü `⋯`
 
 Der Lesemodus gilt auch für alles, was in der Seite eingebettet ist: In **verknüpften Datenbanken** lassen sich keine Zellen bearbeiten, keine Einträge anlegen, löschen oder verschieben und keine Ansichten ändern; ein von dort geöffneter Eintrag ist ebenfalls nur lesbar. Änderungen anderer erscheinen weiter live. Synchronisierte Blöcke, Zeichnungen, Kennzahlen, Funktionsgraphen und Erweiterungsblöcke sind im Lesemodus ebenfalls gesperrt.
 
+### Standardmäßig zum Lesen öffnen {since=0.13.4}
+
+Liest du in einem Bereich viel öfter, als du schreibst – etwa in einem Wiki –, müssen Seiten nicht erst einzeln in den Lesemodus. Unter **Einstellungen → Darstellung & Sprache → Seiten öffnen zum** wählst du **Bearbeiten** (wie bisher) oder **Lesen**. Die Wahl gehört zu deinem Konto und gilt auf allen Geräten, für Dokumente und Datenbank-Einträge.
+
+Wer einen Bereich verwaltet, legt in den Bereichseinstellungen unter **Seiten in diesem Bereich öffnen zum** fest, was dort für alle gilt: **Wie in den persönlichen Einstellungen** (Standard), **Lesen** oder **Bearbeiten**. So öffnet ein Wiki zum Lesen und ein Projektbereich zum Bearbeiten. Ein neuer Unterbereich übernimmt die Wahl des übergeordneten Bereichs; Einträge folgen dem Bereich ihrer Datenbank.
+
+In dieser Reihenfolge entscheidet Flowplan:
+
+1. Hast du eine Seite oder einen Eintrag auf diesem Gerät selbst umgeschaltet (Buch-Symbol, Stift oder ++⌘ ⌥ E++), bleibt es dabei – auch **Bearbeiten**, wenn der Bereich zum Lesen öffnet.
+2. Sonst gilt die Wahl des Bereichs,
+3. sonst deine persönliche Einstellung.
+
+Seiten und Einträge, die du gerade in diesem Tab angelegt hast, öffnen immer zum Bearbeiten – eine neue Seite im Wiki ist also sofort beschreibbar. Gesperrte Seiten und Seiten, die du nur lesen darfst, bleiben wie bisher nur lesbar; an den Rechten, an der API und an MCP ändert die Einstellung nichts.
+
 ## Fokusmodus
 
 **Fokusmodus** (Schnellsuche → `> fokus`) blendet Seitenleiste, Werkzeugleiste und Seitenrand aus; die obere Leiste erscheint erst beim Darüberfahren. Unten zählt eine Leiste die Wörter der Seite und die in dieser Sitzung hinzugekommenen. Mit einem **Ziel** (z. B. 500 Wörter) zeigt ein Balken den Fortschritt; das Ziel merkt sich das Gerät pro Seite. <kbd>Esc</kbd> beendet den Modus.

@@ -27,6 +27,20 @@ The book icon in the top bar (on a phone **Reading mode** in the `⋯` menu, or 
 
 Reading mode also covers everything embedded in the page: in **linked databases** you can't edit cells, add, delete or move records, or change views; a record opened from there is read-only too. Other people's changes keep showing up live. Synced blocks, drawings, metrics, function graphs and extension blocks are locked in reading mode as well.
 
+### Open for reading by default {since=0.13.4}
+
+If you read in a space far more often than you write – a wiki, say – pages don't have to be switched to reading mode one by one. Under **Settings → Appearance & language → Open pages for** you choose **Editing** (as before) or **Reading**. The choice belongs to your account and applies on all devices, to documents and database records.
+
+Whoever manages a space sets what applies there for everyone, in the space settings under **Open pages in this space for**: **As in the personal settings** (the default), **Reading** or **Editing**. That way a wiki opens for reading and a project space for editing. A new sub-space takes over its parent's choice; records follow the space of their database.
+
+Flowplan decides in this order:
+
+1. If you switched a page or record yourself on this device (book icon, pencil or ++⌘ ⌥ E++), that stays – **Editing** too, when the space opens for reading.
+2. Otherwise the space's choice applies,
+3. otherwise your personal setting.
+
+Pages and records you have just created in this tab always open for editing – so a new page in the wiki is ready to write in. Locked pages and pages you may only read stay read-only as before; the setting changes nothing about permissions, the API or MCP.
+
 ## Focus mode
 
 **Focus mode** (quick search → `> focus`) hides the sidebar, toolbar and page margins; the top bar only appears on hover. At the bottom, a bar counts the words of the page and those added in this session. With a **goal** (e.g. 500 words) a bar shows the progress; the device remembers the goal per page. <kbd>Esc</kbd> ends the mode.
