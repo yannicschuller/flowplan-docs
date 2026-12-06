@@ -86,6 +86,8 @@ Innerhalb des Boards führen Links auf Elemente per Kamerafahrt dorthin: im Link
 - Mehrere Elemente auswählen → **Anordnen**: links, mittig, rechts, oben, mittig oder unten ausrichten, gleichmäßig verteilen oder als Zeile bzw. Spalte stapeln.
 - Für Workshops: **Nach Farbe gruppieren**, **Nach Person gruppieren** (mit Überschriften), **Nach Stimmen sortieren** oder **Als Raster anordnen**.
 
+**Einrasten** (im Menü **…** unten, **Ansicht und Aktionen**) schaltet das Einrasten an anderen Elementen ein und aus; das Board merkt es sich auf diesem Gerät. Auch beim Ändern der Größe rasten die gezogenen Kanten ein. <kbd>⌥</kbd> gedrückt halten schaltet Einrasten und Raster für einen Zug ab. Eine BPMN-Lane rastet an der Innenkante eines Pools ein und füllt seine Breite. {since=0.13.4}
+
 ## Stift und Formerkennung
 
 Mit einem Tablet-Stift (etwa Apple Pencil) folgt die Strichstärke dem Druck. Im Stiftmenü wählst du die Farbe; mit **Formen erkennen** werden gezeichnete Linien, Rechtecke, Kreise, Dreiecke und Rauten zu sauberen Formen (<kbd>⌥</kbd> beim Loslassen behält den Strich).
@@ -131,6 +133,8 @@ Exporte zeigen statt des Players eine Karte mit Anbieter und Link; Videos von Yo
 - **Dunkle Fläche** (im Menü **…** der Leiste unten, **Ansicht und Aktionen**, nur im Dunkelmodus): Im Dunkelmodus liegt das Board auf einer dunklen Fläche. Schwarze Striche, Texte und Umrisse erscheinen hell, helle Notizen und Formen gedämpft, Text darauf bleibt gut lesbar; Bilder, Einbettungen und PDFs bleiben unverändert. Nur die Anzeige ändert sich: die Farben werden unverändert gespeichert, andere sehen das Board nach ihrer Einstellung, Exporte sind immer hell. Ausgeschaltet bleiben deine Boards hell (dieselbe Einstellung wie **Einstellungen → Darstellung & Sprache → Whiteboard-Fläche**). {since=0.11.0}
 - **Minikarte** (im Menü **…** der Leiste unten, **Ansicht und Aktionen**): eine kleine Übersicht aller Elemente mit dem sichtbaren Ausschnitt. Klicken oder Ziehen springt dorthin; mit dem Fokus auf der Minikarte verschieben die Pfeiltasten die Ansicht. Ob sie offen ist, merkt sich der Browser.
 - **Auf dem Board suchen** (++⌘ F++ auf dem Board, oder im Menü **…** unten): durchsucht Zettel, Formen, Texte, Tabellen, Rahmen, Kommentare, Einbettungen sowie Seiten- und Eintragskarten. <kbd>Enter</kbd> und ++⇧ Enter++ (oder die Pfeile) springen zum nächsten bzw. vorigen Treffer, der hervorgehoben wird; <kbd>Esc</kbd> schließt die Suche.
+
+Weit herausgezoomt bleibt das Punktraster sichtbar: Es zeigt dann nur jeden 5. (später jeden 25.) Punkt und blendet weich zwischen den Stufen über. {since=0.13.4}
 
 ## Einbetten und exportieren
 

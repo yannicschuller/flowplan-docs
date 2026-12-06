@@ -86,6 +86,8 @@ Inside the board, links to elements fly there: in an element's link field or in 
 - Select several elements → **Arrange**: align left, centre, right, top, middle or bottom, distribute evenly or stack as a row or column.
 - For workshops: **Group by colour**, **Group by person** (with headings), **Sort by votes** or **Arrange as a grid**.
 
+**Snapping** (in the **…** menu at the bottom, **View and actions**) turns snapping to other elements on and off; the board remembers it on this device. Resizing snaps the dragged edges too. Hold <kbd>⌥</kbd> to turn snapping and the grid off for one drag. A BPMN lane snaps to the inner edge of a pool and fills its width. {since=0.13.4}
+
 ## Pen and shape recognition
 
 With a tablet pen (such as an Apple Pencil) the stroke width follows the pressure. Choose the colour in the pen menu; with **Recognise shapes**, drawn lines, rectangles, circles, triangles and diamonds turn into clean shapes (<kbd>⌥</kbd> on release keeps the stroke).
@@ -131,6 +133,8 @@ Exports show a card with the provider and link instead of the player; YouTube an
 - **Dark canvas** (in the **…** menu of the bottom bar, **View and actions**, only in dark mode): in dark mode the board sits on a dark canvas. Black strokes, text and outlines appear light, light notes and shapes toned down, and text on them stays readable; images, embeds and PDFs stay as they are. Only the display changes: colours are stored unchanged, others see the board by their own setting, and exports are always light. Turned off, your boards stay light (the same setting as **Settings → Appearance & language → Whiteboard canvas**). {since=0.11.0}
 - **Minimap** (in the **…** menu of the bottom bar, **View and actions**): a small overview of all elements with the visible part. Click or drag to go there; with the focus on the minimap the arrow keys move the view. The browser remembers whether it is open.
 - **Search the board** (++⌘ F++ on the board, or in the **…** menu at the bottom): searches sticky notes, shapes, texts, tables, frames, comments, embeds and page and record cards. <kbd>Enter</kbd> and ++⇧ Enter++ (or the arrows) jump to the next or previous match, which is highlighted; <kbd>Esc</kbd> closes the search.
+
+Zoomed far out, the dot grid stays visible: it then shows only every 5th (later every 25th) dot and fades smoothly between the steps. {since=0.13.4}
 
 ## Embed and export
 

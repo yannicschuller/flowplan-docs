@@ -29,6 +29,8 @@ All shapes are vector graphics, take fill, line colour and width from the bar, c
 
 **Line ends**: for selected connectors you choose the start and end separately: arrow, open arrow, triangle (inheritance), diamond (aggregation), filled diamond (composition), circle, dot, cross and the crow's-foot ends for ER diagrams (one, exactly one, zero or one, many, one or many, zero or many).
 
+**Attaching**: while you draw a connector or drag one of its ends, the board highlights the element the end will attach to, and a dot shows the exact point on its outline or port. Without a highlight the end stays loose. Ends sit on the outline – on the curve of circles, on the edges of diamonds. Elbow connectors leave and meet shapes at right angles, the arrow pointing into the shape. {since=0.13.4}
+
 ## Arrange automatically
 
 Select several connected shapes → **Arrange automatically** → **Top to bottom** or **Left to right**. Flowplan arranges the diagram in layers (with as few crossings as it can), the top left corner stays where it was and connectors stay attached. One ++⌘ Z++ undoes it all at once. Locked elements stay put.

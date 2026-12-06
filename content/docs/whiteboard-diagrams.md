@@ -29,6 +29,8 @@ Alle Formen sind Vektorgrafiken, übernehmen Füllung, Linienfarbe und -stärke 
 
 **Linienenden**: Bei ausgewählten Verbindungslinien wählst du Anfang und Ende getrennt: Pfeil, offener Pfeil, Dreieck (Vererbung), Raute (Aggregation), gefüllte Raute (Komposition), Kreis, Punkt, Kreuz und die Krähenfuß-Enden für ER-Diagramme (eins, genau eins, null oder eins, viele, eins oder viele, null oder viele).
 
+**Andocken**: Während du eine Verbindungslinie oder eines ihrer Enden ziehst, hebt das Board das Element hervor, an dem das Ende haften wird, und ein Punkt zeigt die genaue Stelle auf seinem Rand oder Port. Ohne Hervorhebung bleibt das Ende frei liegen. Enden sitzen auf dem Umriss – bei Kreisen und Rauten auf der Rundung bzw. Kante. Gewinkelte Linien verlassen und treffen Formen rechtwinklig, der Pfeil zeigt in die Form. {since=0.13.4}
+
 ## Automatisch anordnen
 
 Mehrere verbundene Formen auswählen → **Automatisch anordnen** → **Von oben nach unten** oder **Von links nach rechts**. Flowplan ordnet das Diagramm in Ebenen an (mit möglichst wenig Kreuzungen), die linke obere Ecke bleibt, wo sie war, und die Verbindungslinien bleiben angeheftet. Ein ++⌘ Z++ macht alles auf einmal rückgängig. Gesperrte Elemente bleiben stehen.
