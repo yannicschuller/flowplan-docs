@@ -100,6 +100,17 @@ Neue Tags und Eigenschaften gehören **zum Bereich**, in dem du sie anlegst; was
 
 **Tags** (Etikett-Symbol unten in der Seitenleiste oder `> tags` in der Schnellsuche) zeigt alle Tags mit der Zahl ihrer Seiten und Einträge. Ein Tag öffnet die Liste seiner Seiten, die zuletzt geänderte zuerst, und darunter die **Einträge** aus Datenbanken, deren Mehrfachauswahl die [Tags des Arbeitsbereichs](/database-properties#mehrfachauswahl-mit-den-tags-des-arbeitsbereichs) als Optionen hat (mit Datenbank und Bereich; ein Klick öffnet den Eintrag). Es erscheinen nur Einträge, die du lesen darfst – keine privaten Einträge anderer, keine Eigenschaften, die für dich ausgeblendet sind, nichts hinter einer Journal-PIN oder im Papierkorb. Darüber engst du die Liste mit Text oder weiteren Tags ein („Und: + Angebot“). Ein Tag ist genau dieser Tag: Haben andere Bereiche einen gleichnamigen, nimmt **Auch den gleichnamigen Tag eines anderen Bereichs** dessen Seiten und Einträge dazu. Eigentümer kommen über **Tags verwalten** zu den Einstellungen. Die Ansicht hat eine eigene Adresse (`#tags/<id>`), die du teilen oder als Lesezeichen speichern kannst. In der Suche findet `#Tag` dasselbe, siehe [Nach Tags und Eigenschaften filtern](/search-and-notifications#nach-tags-und-eigenschaften-filtern).
 
+### Farbe und Symbol eines Tags {since=0.13.4}
+
+Jeder Tag hat eine der neun Farben, die auch die Optionen von Auswahl-Eigenschaften haben – im hellen und im dunklen Design gut lesbar. Dazu kann er ein **Symbol** bekommen: ein Emoji oder ein Symbol aus derselben Auswahl wie bei Seiten-Icons. Symbole erscheinen im Tag in seiner Farbe, überall, wo Tags stehen: unter dem Seitentitel, in Datenbanken, in der Tag-Ansicht, in der Suche. Eigene Bilder gibt es für Tags nicht; ohne Symbol sieht ein Tag aus wie bisher.
+
+- **Beim Anlegen:** Unter **+ Tag** wählst du unter der Liste die Farbe des neuen Tags, in **Einstellungen → Tags & Eigenschaften** neben dem Namen. **Automatisch** ist die Voreinstellung.
+- **Später:** **Farbe und Symbol** in der Tag-Ansicht (neben dem Namen) oder das Smiley-Symbol in der Zeile des Tags in den Einstellungen. Jede Wahl gilt sofort; **Symbol entfernen** nimmt das Symbol wieder weg. Das dürfen dieselben wie beim Umbenennen.
+- **Automatische Farbe:** Heißt ein Tag wie eine Farbe – „Blau“, „blue“, „Rot“, „grün“, „Lila“, „grau“ und dieselben Wörter in den anderen Sprachen der Oberfläche –, bekommt er diese Farbe, auch beim Import (z. B. aus Obsidian oder Notion). „Braun“ wird Orange. Andere Tags bekommen die Farben reihum.
+- **Gewählte Farben bleiben:** Eine Farbe, die jemand gewählt hat, ändert Flowplan nie – auch nicht beim Umbenennen. Bestehende Tags mit automatischer Farbe und einem Farbnamen bekamen ihre Farbe einmalig beim Update.
+
+Der Markdown-Export schreibt Tags weiter als `#Tag`, ohne Farbe und Symbol; Restore-Archive nehmen beides mit. Über die API nimmt `tag.save` `color` und `icon` (ein Emoji oder `icon:<Name>`; leer entfernt es), `GET /api/tags` liefert `icon`.
+
 ### Tags in Datenbanken
 
 Einträge einer Datenbank können dieselben Tags tragen wie Seiten: Gib einer Mehrfachauswahl die **Tags des Arbeitsbereichs** als Optionen – siehe [Mehrfachauswahl mit den Tags des Arbeitsbereichs](/database-properties#mehrfachauswahl-mit-den-tags-des-arbeitsbereichs). Die Eigenschaften von Einträgen selbst gehören zu einer Datenbank; Eigenschaften, die sich mehrere Datenbanken teilen, gibt es nicht ([Eigenschaften pro Datenbank](/database-properties#eigenschaften-pro-datenbank)).

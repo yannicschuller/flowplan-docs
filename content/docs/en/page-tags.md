@@ -100,6 +100,17 @@ New tags and properties belong **to the space** you create them in; what existed
 
 **Tags** (the tag icon at the bottom of the sidebar, or `> tags` in quick search) shows all tags with the number of their pages and records. A tag opens the list of its pages, most recently changed first, and below them the **records** of databases whose multi-select has the [workspace's tags](/database-properties#multi-select-with-the-workspace-tags) as options (with database and space; a click opens the record). Only records you may read appear – no private records of others, no properties hidden from you, nothing behind a journal PIN or in the trash. Above it you narrow the list with text or further tags (“And: + Offer”). A tag is exactly that tag: if other spaces have one of the same name, **Also the tag of the same name in another space** adds its pages and records. Owners reach the settings through **Manage tags**. The view has its own address (`#tags/<id>`) to share or bookmark. In the search, `#tag` finds the same, see [Filter by tags and properties](/search-and-notifications#filter-by-tags-and-properties).
 
+### A tag's colour and icon {since=0.13.4}
+
+Every tag has one of the nine colours that the options of select properties have too – readable in the light and the dark theme. It can also get an **icon**: an emoji or a symbol from the same choice as page icons. Icons show inside the tag in its colour, wherever tags appear: under the page title, in databases, in the tag view, in the search. Tags take no images of their own; without an icon a tag looks as before.
+
+- **When creating:** under **+ Tag** you choose the new tag's colour below the list, in **Settings → Tags & properties** next to the name. **Automatic** is the default.
+- **Later:** **Colour and icon** in the tag view (next to the name) or the smiley icon in the tag's row in the settings. Every choice applies at once; **Remove icon** takes the icon away again. Whoever may rename the tag may do this.
+- **Automatic colour:** a tag named like a colour – “blue”, “Blau”, “red”, “green”, “purple”, “grey” and the same words in the other interface languages – gets that colour, also on import (e.g. from Obsidian or Notion). “Brown” becomes orange. Other tags take the colours in turn.
+- **Chosen colours stay:** Flowplan never changes a colour someone chose – not on renaming either. Existing tags with an automatic colour and a colour name got their colour once with the update.
+
+The Markdown export still writes tags as `#tag`, without colour and icon; restore archives keep both. Through the API, `tag.save` takes `color` and `icon` (an emoji or `icon:<Name>`; empty removes it), and `GET /api/tags` returns `icon`.
+
 ### Tags in databases
 
 Database records can carry the same tags as pages: give a multi-select property the **workspace's tags** as its options – see [Multi-select with the workspace tags](/database-properties#multi-select-with-the-workspace-tags). Record properties themselves belong to one database; there are no properties shared across databases ([Properties per database](/database-properties#properties-per-database)).
