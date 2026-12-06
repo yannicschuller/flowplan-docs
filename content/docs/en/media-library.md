@@ -13,7 +13,7 @@ keywords: media library, media, reuse, existing image, existing file, duplicate,
 - **With @**: the [mention dialog](/links-and-mentions) also finds files by name and inserts a link to the file.
 - **From Media**: every file's menu (right-click, long-press on touch screens) has **As a record in a database…** – a new record named after the file, with the file in a Files property, as when you [drop files onto a database](/databases#drop-files-onto-a-database) – and **Insert into page…**, which adds the file's block at the end of a page.
 
-The file is not copied: it stays a file of its page, takes up storage once and keeps its address. Whoever can read the page you inserted it into sees it there – as long as that page shows it. Nobody else gets access this way: a file of a private page stays hidden from people who can read neither that page nor one that shows it. In [encrypted spaces](/encrypted-spaces) files can't be reused. A file moved to the trash is missing everywhere it is shown.
+The file is not copied: it stays a file of its page, takes up storage once and keeps its address. Whoever can read the page you inserted it into sees it there – as long as that page shows it, also through a share link or a publication of that page. Nobody else gets access this way: a file of a private page stays hidden from people who can read neither that page nor one that shows it. In [encrypted spaces](/encrypted-spaces) files can't be reused. A file moved to the trash is missing everywhere it is shown.
 
 ## Duplicates {since=0.13.4}
 
@@ -24,4 +24,4 @@ When files are there more than once, Media shows a hint such as **3 duplicates**
 
 **Merge** keeps one file of an identical group – the oldest, or the one you pick with **Keep** – and changes every place that shows one of the others to show it instead: documents, records and their Files properties, covers, whiteboards, comments, notebooks and dashboards. The others go to the [trash](/pages-and-spaces#trash), from where you can restore them. You can merge if you may edit every page involved; otherwise the group names the pages that block it – pages you can't read are only counted.
 
-If you upload a file that already exists in the workspace with the same name and content and that you can read, it isn't stored a second time: the existing file is used. Attachments of comments are always stored on their own.
+If you upload a file that already exists in the workspace with the same name and content and that you can read, it isn't stored a second time: the existing file is used. Attachments of comments and PDFs (because of their annotations) are always stored on their own.
