@@ -112,6 +112,10 @@ Auf dem Handy kann Flowplan gleich mit dem Erfassen starten: [Beim Öffnen gleic
 
 **Als Standard zum Erfassen verwenden** (im Fenster) oder **Einstellungen → Web-Clipper → Erfassen** legt die Datenbank fest, die Teilen, Web-Clipper und Schnell erfassen vorwählen – je Person und Arbeitsbereich. Die Standardvorlage der Datenbank wird übernommen, so landen neue Einträge zum Beispiel direkt in der Ansicht „Eingang“.
 
+#### Eingang sortieren {since=0.13.4}
+
+In deinem Eingang zum Erfassen zeigt **Sortieren** einen Eintrag nach dem anderen mit einem Zielvorschlag – nach deinen Regeln, wie zuletzt oder per KI –, und die Seitenleiste zählt, was noch ungeordnet ist. Wie das geht: [Den Eingang sortieren](/mobile-capture#den-eingang-sortieren).
+
 ### Lesezeichen
 
 Lesezeichen landen in der Datenbank **Lesezeichen** des gewählten Bereichs; sie entsteht beim ersten Mal von selbst, mit Link, Website, Ordner, Notiz, Datum und „Gelesen“ sowie den Ansichten Alle, Karten und Ungelesen. Der mitgenommene Artikeltext steht im Eintrag. **Lesezeichen-Datei wählen** importiert die HTML-Datei, die Chrome, Edge, Firefox und Safari beim Exportieren der Lesezeichen erzeugen – samt Ordnern und Datum; Links, die schon da sind, werden übersprungen.

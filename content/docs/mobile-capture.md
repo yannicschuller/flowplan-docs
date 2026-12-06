@@ -62,6 +62,19 @@ Das Teilen-Fenster auf iPhone und iPad sowie Fotos und PDFs auf Android brauchen
 
 Scanner und Spotlight brauchen einen Flowplan-Server ab 0.7.0.
 
+## Den Eingang sortieren {since=0.13.4}
+
+Was du erfasst – in der App, mit Siri, über Teilen, den Web-Clipper oder **Schnell erfassen** –, landet in deinem Eingang: der Datenbank mit **Als Standard zum Erfassen verwenden** ([Erfassen in eine Datenbank](/offline-and-apps#erfassen-in-eine-datenbank)). Die Seitenleiste zeigt daneben, wie viele Einträge noch **ungeordnet** sind. In dieser Datenbank öffnet **Sortieren** – nur für dich und wenn du sie bearbeiten darfst – einen Eintrag nach dem anderen: Titel, Text (bei Sprachnotizen die Abschrift) und Anhänge, dazu ein Ziel mit seinem Pfad. Woher der Vorschlag kommt, steht daneben:
+
+- **Regel**: deine Regeln unter **Regeln** – „Wenn Titel / Inhalt / Titel oder Inhalt … enthält → Ziel“, mehrere Wörter mit Komma getrennt. Die erste passende Regel gilt; die Reihenfolge änderst du mit den Pfeilen.
+- **Wie zuletzt**: gelernt, wohin du ähnliche Einträge verschoben hast – über gemeinsame Stichwörter, ohne KI.
+- **KI**: wenn KI für dich eingeschaltet ist, ein Ziel aus deiner Struktur (etwa Projekte, Bereiche, Ressourcen und Archiv nach PARA), mit deinem Modell und deinem [KI-Kontingent](/ai-quotas).
+- **Zuletzt benutzt**: sonst das Ziel, das du zuletzt gewählt hast.
+
+**Einsortieren** (++Enter++) verschiebt den Eintrag – in eine andere Datenbank als Eintrag, auf eine Seite als Unterseite, in einen Bereich auf dessen oberste Ebene. **Ziel ändern** (++E++) öffnet die Zielsuche wie beim Verschieben, **Überspringen** (++→++) geht weiter, **Löschen** (++Entf++) legt den Eintrag in den Papierkorb, ++Esc++ schließt. **Rückgängig** holt den zuletzt sortierten oder gelöschten Eintrag zurück. Ziele, in die du nicht schreiben darfst, gesperrte Seiten und Ende-zu-Ende-verschlüsselte Bereiche sind nicht wählbar.
+
+Mit KI kommen ein besserer Titel und ein aufgeräumter Text dazu – etwa eine Sprachnotiz als Stichpunkte oder Aufgaben –, alt und neu nebeneinander. Übernommen wird nur, was du ankreuzt, und erst mit **Einsortieren**; der bisherige Text bleibt als Version des Eintrags erhalten, Anhänge bleiben darunter.
+
 ## Sprachnotizen in Seiten
 
 In der App nimmt **Sprachnotiz** (`/sprachnotiz`) in einem Dokument mit dem Mikrofon des Telefons auf – bis zu 30 Minuten, auch bei gesperrtem Bildschirm. **Einfügen** legt die Aufnahme als Audio in die Seite:

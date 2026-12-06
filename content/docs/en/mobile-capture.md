@@ -62,6 +62,19 @@ The share sheet on iPhone and iPad as well as photos and PDFs on Android need a 
 
 The scanner and Spotlight need a Flowplan server 0.7.0 or newer.
 
+## Sorting the inbox {since=0.13.4}
+
+What you capture – in the app, with Siri, by sharing, with the web clipper or **Quick capture** – lands in your inbox: the database set with **Use as default for capturing** ([Capture into a database](/offline-and-apps#capture-into-a-database)). The sidebar shows next to it how many records are still **unsorted**. In that database, **Sort** – only for you and when you may edit it – shows one item at a time: title, text (the transcript of a voice note) and attachments, with a suggested destination and its path. Where the suggestion comes from is shown next to it:
+
+- **Rule**: your rules under **Rules** – "If title / content / title or content contains … → destination", several words separated by commas. The first matching rule counts; the arrows change the order.
+- **Like last time**: learned from where you moved similar items – by shared keywords, without AI.
+- **AI**: when AI is on for you, a destination from your structure (such as projects, areas, resources and archive in PARA), with your model and your [AI quota](/ai-quotas).
+- **Recently used**: otherwise the destination you chose last.
+
+**Sort in** (++Enter++) moves the item – into another database as a record, onto a page as a sub-page, into a space at its top level. **Change destination** (++E++) opens the destination search as when moving, **Skip** (++→++) goes on, **Delete** (++Del++) puts the record in the trash, ++Esc++ closes. **Undo** brings back the item sorted or deleted last. Destinations you may not write to, locked pages and end-to-end encrypted spaces cannot be chosen.
+
+With AI, a better title and a cleaned-up text are offered as well – a voice note as notes or tasks, for example – old and new side by side. Only what you tick is taken, and only with **Sort in**; the previous text stays as a version of the record, attachments stay below it.
+
 ## Voice notes in pages
 
 In the app, **Voice note** (`/voice`) in a document records with the phone's microphone – up to 30 minutes, also with the screen locked. **Insert** puts the recording into the page as audio:

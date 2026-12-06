@@ -112,6 +112,10 @@ Phones can open straight into capturing: [Capture right on opening](/mobile-capt
 
 **Use as default for capturing** (in the window) or **Settings → Web clipper → Capture** sets the database that share, the web clipper and quick capture preselect – per person and workspace. The database's default record template applies, so new records land e.g. straight in the "Inbox" view.
 
+#### Sort the inbox {since=0.13.4}
+
+In your capture inbox, **Sort** shows one item at a time with a suggested destination – from your rules, like last time or by AI –, and the sidebar counts what is still unsorted. How it works: [Sorting the inbox](/mobile-capture#sorting-the-inbox).
+
 ### Bookmarks
 
 Bookmarks land in the **Bookmarks** database of the chosen space; it is created the first time, with link, website, folder, note, date and "read" as well as the views All, Cards and Unread. The article text that was taken along is in the record. **Choose bookmarks file** imports the HTML file that Chrome, Edge, Firefox and Safari create when exporting bookmarks – including folders and dates; links that already exist are skipped.
