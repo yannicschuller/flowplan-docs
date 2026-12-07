@@ -61,7 +61,7 @@ LIVEKIT_EGRESS_DIR=/app/call-recordings
 docker compose --profile calls --profile recording up -d
 ```
 
-- **Consent:** only the call's moderators can record; recording starts only when everyone in the call has agreed – a meeting's guests too; whoever joins later agrees first ([Recording](/calls#recording)). {since=0.14.0}
+- **Consent:** only the call's moderators can record; recording starts only when everyone in the call has agreed – a meeting's guests too; whoever joins later agrees first ([Recording](/media-server#recording)). {since=0.14.0}
 - **Retention:** under **Settings → Instance → Name & version → Calls → Keep recordings** (30 days by default, 0 = until someone deletes them). Then Flowplan deletes the file; a transcript stays.
 - **Storage:** the recording counts against the storage of the person who asked for it and the workspace's quota.
 
@@ -171,3 +171,52 @@ Flowplan never hands out the secret: everyone gets credentials when joining that
 | `STUN_URLS` | *empty* | STUN servers, comma-separated. Empty: the TURN server's address when one is set, else `stun:stun.l.google.com:19302`. `none` switches STUN off – then only browsers in the same network connect. |
 | `TURN_EXTERNAL_IP` | *empty* | Only for the Compose profile `calls`: the public address browsers reach coturn on when the host is behind NAT (coturn's `external-ip`). |
 | `TURN_REALM` | `flowplan` | Only for the Compose profile `calls`: coturn's `realm`. |
+
+## In the call {since=0.14.0}
+
+
+When the instance has a [media server](/media-server) (LiveKit), every browser sends its picture only once, to the media server, which passes it on. The call itself stays the same – the same buttons, the same rights – but:
+
+- **Size:** up to 100 people (the administrators can change that), video at any size. Many people are spread over pages of tiles (**‹** and **›**); whoever is speaking shows large above them.
+- **More tools:** **⋯** holds recording, moderating, breakout rooms and webinar. What needs a media server is greyed out without one, with a hint for the administrators.
+
+### Moderating
+
+Whoever started a call moderates it – on a page, everyone with edit rights does as well. Under **⋯ → Moderate**:
+
+- **Mute everyone:** switches every microphone off. Everyone can switch theirs on again.
+- **Lower all hands.**
+- **Remove** (next to a name): the person is out at once and cannot join this call again while it runs.
+
+### Recording
+
+Under **⋯ → Record**, whoever moderates the call (started it, organises the meeting or may edit the page) {since=0.14.0} chooses **Video and audio (MP4)** or **Audio only** and optionally **With transcript and summary**, then **Ask everyone to agree**.
+
+- **Everyone must agree:** everyone in the call sees the request with **Agree** and **Decline**. Recording starts only when all have agreed. If someone declines, or not everyone answers within two minutes, nothing is recorded – nobody learns who declined.
+- **Whoever comes later** sees before joining that the call is being recorded, and joins only with **Agree and join**.
+- **Guests** of a [guest link](/scheduled-meetings#guest-links-and-the-waiting-room) are asked on their guest page like members and join a recorded call only by agreeing; declining stays anonymous. {since=0.14.0}
+- **Visible:** while recording, **Recording** shows in the call and in the small bar. Anyone in the call can **Stop recording**.
+- **Where it goes:** the recording becomes a file of the call's page – with its rights, in the instance's storage. In a channel's or direct message's call it is posted as a message in the conversation. After the instance's retention time (30 days by default) it is deleted.
+- **Transcript and summary:** with a transcript, a page **Call – … – date** appears below the page, with the AI's summary, a link to the recording and the transcript with time stamps (in a conversation, as a Markdown file). This needs speech recognition on the instance and the AI switched on in the workspace; the summary runs through the instance's AI with your AI rights.
+- **Not recorded** in end-to-end encrypted spaces – the server would store what it must not read.
+
+### Breakout rooms
+
+Under **⋯ → Breakout rooms**, a moderator splits everyone into several rooms: the number of rooms, optionally a time in minutes and a task, then **Split evenly**. Moderators stay in the main room and can then move anyone into another room with the choice next to their name – themselves too, to look into a room.
+
+- In each room, only the people of that room hear and see each other; chat, reactions and pointers stay in the room too. At the top it says which room you are in, with the time left.
+- **Message to all rooms** shows in every room.
+- **Bring everyone back** – or the end of the time – brings everyone into the main room.
+
+**A whiteboard area per room:** when the call runs on a whiteboard, **Each room gets a frame on this whiteboard** is ticked: Flowplan adds a frame per room in a free area, named after the room, and everyone's whiteboard jumps to their room's frame; pointers from other rooms do not show there. On a page without a whiteboard, or in a channel of a space, **Create a whiteboard for the rooms** creates a new whiteboard with the same rights – below the page or in the channel's space (**To your room's frame** in the call). Frames are created by moderators who may edit the whiteboard; anyone who may edit it draws, the others watch. After **Bring everyone back** the whiteboard shows what it showed before; the frames stay. {since=0.14.0}
+
+Breakout rooms work without a media server too: each room is then a small call from browser to browser, with the same limits.
+
+### Webinar
+
+For large audiences (about 100 people and more), a moderator switches under **⋯ → Webinar**: only the people on stage send video and audio – whoever started the call and whoever the moderators bring up. Everyone else watches and listens; the tiles show only the stage and, below, how many are in the audience.
+
+- **Questions:** everyone asks in the **Questions** list and upvotes others with **↑**. Open questions with the most votes come first. Moderators mark them as answered or delete them; everyone deletes their own. The list goes with the call.
+- **Chat in the call:** stays for everyone who may comment.
+- **On stage:** moderators bring a raised hand up with **Bring on stage**; **Back to listening** takes it back.
+- **Registration through a meeting's guest link**, **recording** and **transcript** work as above.

@@ -69,7 +69,7 @@ With the **Guest links** block, the organiser and whoever manages the meeting cr
 
 - **Waiting room:** whoever opens the link enters a name and waits. The person appears under **Waiting room** in the meeting, and the organiser gets a notification. **Admit** lets them in, **Refuse** sends them away, **Remove** takes them out even in the middle of the call.
 - **Only the call:** guests speak, show their camera and share their screen once someone from the meeting has started the call. They do not write in the call's chat, do not point at shared screens and see nothing else of the workspace.
-- **Recording only with consent:** when a moderator wants to [record](/calls#recording) the call, the guest page asks the guests too; recording starts only when everyone has agreed. While a recording runs, guests join the call only by agreeing. {since=0.14.0}
+- **Recording only with consent:** when a moderator wants to [record](/media-server#recording) the call, the guest page asks the guests too; recording starts only when everyone has agreed. While a recording runs, guests join the call only by agreeing. {since=0.14.0}
 - **A shared page:** when a page is shared through a [share link](/sharing), **Show to guests** puts it beside the call – with that link's rules (password, end date, role).
 - **No traces:** guests have no account and get no cookie. Only the name they enter is kept, while the meeting exists; requests are limited per address and meeting, and addresses are used only in memory and only hashed for that.
 - **New link** makes every earlier link invalid, **Withdraw link** closes the waiting room.
