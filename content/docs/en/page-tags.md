@@ -1,5 +1,5 @@
 ---
-keywords: tags, labels, properties, alias, review date, owner, verification, wiki, tags in databases, tag property, record tags
+keywords: tags, labels, properties, alias, review date, owner, verification, wiki, tags in databases, tag property, record tags, hashtag, tags in text
 ---
 
 # Tags, properties and aliases
@@ -110,6 +110,17 @@ Every tag has one of the nine colours that the options of select properties have
 - **Chosen colours stay:** Flowplan never changes a colour someone chose – not on renaming either. Existing tags with an automatic colour and a colour name got their colour once with the update.
 
 The Markdown export still writes tags as `#tag`, without colour and icon; restore archives keep both. Through the API, `tag.save` takes `color` and `icon` (an emoji or `icon:<Name>`; empty removes it), and `GET /api/tags` returns `icon`.
+
+### Tags in the text {since=0.13.5}
+
+You can also mention a tag right in your text: type `#` and the first letters in the editor – a list shows the tags that apply to the page (the workspace's and those of its space), the best match first. <kbd>↑</kbd>/<kbd>↓</kbd> choose, <kbd>Enter</kbd>, <kbd>Tab</kbd> or a click put the tag in, <kbd>Esc</kbd> leaves the text as it is. The tag then sits in the text as a chip in its colour and with its icon; clicking it opens the [tag view](#tag-view) with all pages that carry it. A renamed tag shows its new name in the text right away.
+
+- **New name:** if the tag does not exist yet, **Create tag “name”** creates it for the page's space – with the same rights as under **+ Tag**. Type names with spaces in quotes: `#"Customer A`. Plain numbers like `#42` never become new tags.
+- **The chip does not tag the page:** it only mentions the tag; the page's tags stay those in the bar under the title.
+- **Where `#` stays what it was:** `# ` at the start of a line still makes a heading, code, links and addresses open no list, and `#` followed by <kbd>Enter</kbd> is a line break.
+- **Readable everywhere:** search finds the name, copy and paste takes the chip along. The Markdown export writes `#tag` (`#"Two words"`), and so do Word, Confluence and Jira; over MCP it becomes `:mention[Tag]{tag=<id>}`. Public pages show the name in gray, without a link.
+
+Text that already contains `#word` does not turn into chips afterwards.
 
 ### Tags in databases
 

@@ -1,5 +1,5 @@
 ---
-keywords: Tags, Schlagwörter, Etiketten, Eigenschaften, Alias, Prüfdatum, Besitzer, Wiki, Tags in Datenbanken, Tag-Eigenschaft, Einträge mit Tags
+keywords: Tags, Schlagwörter, Etiketten, Eigenschaften, Alias, Prüfdatum, Besitzer, Wiki, Tags in Datenbanken, Tag-Eigenschaft, Einträge mit Tags, hashtag, Tags im Text
 ---
 
 # Tags, Eigenschaften und Aliasse
@@ -110,6 +110,17 @@ Jeder Tag hat eine der neun Farben, die auch die Optionen von Auswahl-Eigenschaf
 - **Gewählte Farben bleiben:** Eine Farbe, die jemand gewählt hat, ändert Flowplan nie – auch nicht beim Umbenennen. Bestehende Tags mit automatischer Farbe und einem Farbnamen bekamen ihre Farbe einmalig beim Update.
 
 Der Markdown-Export schreibt Tags weiter als `#Tag`, ohne Farbe und Symbol; Restore-Archive nehmen beides mit. Über die API nimmt `tag.save` `color` und `icon` (ein Emoji oder `icon:<Name>`; leer entfernt es), `GET /api/tags` liefert `icon`.
+
+### Tags im Text {since=0.13.5}
+
+Einen Tag kannst du auch mitten im Text erwähnen: Tipp im Editor `#` und die ersten Buchstaben – eine Liste zeigt die passenden Tags der Seite (die des Arbeitsbereichs und ihres Bereichs), der beste zuerst. <kbd>↑</kbd>/<kbd>↓</kbd> wählen, <kbd>Enter</kbd>, <kbd>Tab</kbd> oder ein Klick setzen den Tag ein, <kbd>Esc</kbd> lässt den Text stehen. Der Tag steht dann als Chip in seiner Farbe und mit seinem Symbol im Text; ein Klick darauf öffnet die [Tag-Ansicht](#tag-ansicht) mit allen Seiten, die ihn tragen. Ein umbenannter Tag zeigt im Text gleich den neuen Namen.
+
+- **Neuer Name:** Gibt es den Tag noch nicht, legt **Tag „Name“ anlegen** ihn für den Bereich der Seite an – mit denselben Rechten wie unter **+ Tag**. Namen mit Leerzeichen tippst du in Anführungszeichen: `#"Kunde A`. Reine Zahlen wie `#42` werden nie zu neuen Tags.
+- **Der Chip ist kein Tag der Seite:** Er erwähnt den Tag nur; die Tags der Seite bleiben die in der Leiste unter dem Titel.
+- **Wo `#` bleibt, was es war:** `# ` am Zeilenanfang macht weiter eine Überschrift, in Code, Links und Adressen öffnet sich keine Liste, und `#` gefolgt von <kbd>Enter</kbd> ist ein Zeilenumbruch.
+- **Überall lesbar:** Die Suche findet den Namen, Kopieren und Einfügen nimmt den Chip mit. Der Markdown-Export schreibt `#Tag` (`#"Zwei Wörter"`), Word, Confluence und Jira ebenso; über MCP wird daraus `:mention[Tag]{tag=<id>}`. Auf öffentlichen Seiten steht der Name grau und ohne Link.
+
+Text, der schon `#Wort` enthält, wird nicht nachträglich zum Chip.
 
 ### Tags in Datenbanken
 
