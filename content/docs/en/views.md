@@ -73,7 +73,7 @@ Month, week and day view by a date field.
 In the same dialog, **Set up access** sets up sync with Apple Calendar, Thunderbird or DAVx⁵ (Android). Events you add, move, rename or delete there land in the database. {since=0.13.0} New events get the values the view's filters require (e.g. the assignee), here and with calendar sync.
 
 - **Credentials**: you get a server, a username and a password that is shown only once.
-- **Apple**: **Set up in Apple Calendar** (in the app, in Safari or on a Mac) downloads a configuration profile with the account – install it under Settings → **Profile Downloaded**. Several calendars at once: **Settings → Calendars & issues → Calendars on iPhone, iPad and Mac**. By hand: Add account → Other → CalDAV account, type “Manual”.
+- **Apple**: **Set up in Apple Calendar** downloads a configuration profile with the account – install it under Settings → **Profile Downloaded**. Several calendars at once: **Settings → Calendars & issues → Calendars on iPhone, iPad and Mac**. By hand: Add account → Other → CalDAV account, type “Manual”.
 - **Thunderbird and DAVx⁵**: they take the calendar address directly.
 - **Several devices**: each profile gets its own access, so a calendar set up on the Mac keeps working when you install the profile on the iPhone. **End access** or **Create new password** ends all accesses to this calendar, those of profiles included.
 - **Permissions**: your own rights apply – whoever can only read the database cannot change anything from the calendar. Workflow and automations apply as for any change.
@@ -91,7 +91,7 @@ Contacts databases can be subscribed to as a read-only address book in the same 
 ::: steps
 
 1. **Settings → Calendars & issues → Connect calendar** → **Connect Google Calendar** or **Connect Microsoft Outlook / 365**. You sign in with the provider and allow access to your calendars.
-   Or **Connect CalDAV** {since=0.11.5}: server address (usually the server is enough, e.g. `caldav.icloud.com`, `caldav.fastmail.com`, `dav.mailbox.org` or your Nextcloud), username and an **app password** (required for iCloud: appleid.apple.com → Sign-In and Security → App-Specific Passwords). Flowplan looks up your calendars, offers only those it may write to and stores the password encrypted. Series arrive – as with Google and Microsoft – as single records, one per occurrence in the period; changing or deleting one affects only that occurrence, and the rule itself is changed in the calendar. Reminders, attendees and location of an event stay when Flowplan changes it.
+   Or **Connect CalDAV** {since=0.11.5}: server address (usually the server is enough, e.g. `caldav.icloud.com` or your Nextcloud), username and an **app password** (required for iCloud). Flowplan looks up your calendars, offers only those it may write to and stores the password encrypted. Series arrive – as with Google and Microsoft – as single records, one per occurrence in the period; changing or deleting one affects only that occurrence, and the rule itself is changed in the calendar. Reminders, attendees and location stay.
 2. In the database, open **Calendar sync** in the **…** menu {since=0.12.1}, pick the view, the account and the calendar, and **Connect**.
 
 :::
@@ -106,6 +106,7 @@ What is synced:
 Good to know:
 
 - Flowplan syncs **every ten minutes** and only fetches changes; **Sync now** in the dialog syncs right away.
+- {since=0.13.5} Mixed times go out all-day; the dialog lists every sync with **Sync now**, **Stop syncing** and **Move here**.
 - **Conflicts**: when both sides change the same event, the later change wins. The audit log records every conflict.
 - **Permissions**: only records you may see and edit go to the calendar and are changed by it. Workflow and automations apply as for any change.
 - **Range**: events from 90 days back to one year ahead. Recurring events from the calendar arrive as single records; a recurring record goes to the calendar with its first date.
