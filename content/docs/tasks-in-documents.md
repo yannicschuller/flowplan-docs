@@ -45,6 +45,8 @@ Flowplan merkt sich die Filter auf diesem Gerät. Datenbank-Auswahl, Suche und *
 
 **Neue Aufgaben:** Gibt dir jemand eine Aufgabe, steht neben „Meine Aufgaben“ in der Seitenleiste eine blaue Zahl (auf dem Handy auf **Navigation**), bis du „Meine Aufgaben“ öffnest; dort tragen die neuen Aufgaben ein kleines **Neu**, solange die Ansicht offen ist. Die helle Zahl daneben zählt wie bisher, was heute fällig oder überfällig ist.
 
+**Abhaken mit Klang:** {since=0.13.5} Hakst du unter **Meine Aufgaben** (Liste und Board) oder im Aufgaben-Widget der Startseite eine Aufgabe ab, hüpft das Kästchen kurz und ein kurzer, leiser Klang ertönt – nicht beim Zurücknehmen und nicht in Dokumenten oder Datenbanken. Den Klang schaltest du unter **Einstellungen → Benachrichtigungen → Ton** mit **Ton beim Abhaken von Aufgaben** ab; die Animation folgt deiner Einstellung **Animationen** und der „Bewegung reduzieren“ des Systems.
+
 ## Status einer Aufgabe
 
 Eine Aufgabe hat einen von fünf Status, wie in Obsidian: **Offen** `[ ]`, **In Arbeit** `[/]` (halb gefülltes Kästchen), **Erledigt** `[x]`, **Abgebrochen** `[-]` (graues Kästchen mit ×, durchgestrichen) und **Verschoben** `[>]` (Kästchen mit →).

@@ -45,6 +45,8 @@ Flowplan remembers the filters on this device. The database picker, search and *
 
 **New tasks:** When someone gives you a task, a blue number appears next to "My tasks" in the sidebar (on a phone on **Navigation**) until you open My tasks; there the new tasks carry a small **New** while that view is open. The light number next to it still counts what is due today or overdue.
 
+**A chime when ticking off:** {since=0.13.5} When you tick a task off under **My tasks** (list and board) or in the start page's task widget, the box gives a little bounce and a short, quiet chime plays – not when unticking, and not in documents or databases. Turn the chime off under **Settings → Notifications → Sound** with **Sound when ticking off tasks**; the animation follows your **Animations** setting and the system's “reduce motion”.
+
 ## Task status
 
 A task has one of five statuses, as in Obsidian: **Open** `[ ]`, **In progress** `[/]` (a half-filled box), **Done** `[x]`, **Cancelled** `[-]` (a grey box with ×, struck through) and **Deferred** `[>]` (a box with →).
