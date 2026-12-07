@@ -12,7 +12,7 @@ Einen Zettel, eine Form oder einen Text auswählen und <kbd>Tab</kbd> drücken: 
 
 ## Diagramme: Formenbibliotheken
 
-**Formenbibliothek** unter **+** (oder **Weitere Formen …** im Formmenü) öffnet ein durchsuchbares Seitenfeld, auf dem Telefon als Blatt von unten. Ein Klick oder <kbd>Enter</kbd> legt die Form in die Mitte der Ansicht, oder du ziehst sie an die gewünschte Stelle; Pfeiltasten wandern durch die Formen. Gesucht wird auf Deutsch und Englisch („Raute“, „decision“, „Gateway“ …).
+**Formenbibliothek** unter **+** (oder **Weitere Formen …** im Formmenü) öffnet ein durchsuchbares Seitenfeld, auf dem Telefon als Blatt von unten. Ein Klick oder <kbd>Enter</kbd> legt die Form in die Mitte der Ansicht, oder du ziehst sie an die gewünschte Stelle; Pfeiltasten wandern durch die Formen. Gesucht wird auf Deutsch und Englisch („Raute“, „decision“, „Gateway“ …). Die Bibliothek bleibt offen, wenn du zu einer anderen Seite wechselst und zurückkommst – mit der gewählten Kategorie und an derselben Stelle; die Suche beginnt leer. Auf dem Telefon öffnet sie sich nicht von selbst. {since=0.13.5}
 
 | Bibliothek | Formen |
 | --- | --- |
@@ -29,7 +29,7 @@ Alle Formen sind Vektorgrafiken, übernehmen Füllung, Linienfarbe und -stärke 
 
 **Linienenden**: Bei ausgewählten Verbindungslinien wählst du Anfang und Ende getrennt: Pfeil, offener Pfeil, Dreieck (Vererbung), Raute (Aggregation), gefüllte Raute (Komposition), Kreis, Punkt, Kreuz und die Krähenfuß-Enden für ER-Diagramme (eins, genau eins, null oder eins, viele, eins oder viele, null oder viele).
 
-**Andocken**: Während du eine Verbindungslinie oder eines ihrer Enden ziehst, hebt das Board das Element hervor, an dem das Ende haften wird, und ein Punkt zeigt die genaue Stelle auf seinem Rand oder Port. Ohne Hervorhebung bleibt das Ende frei liegen. Enden sitzen auf dem Umriss – bei Kreisen und Rauten auf der Rundung bzw. Kante. Gewinkelte Linien verlassen und treffen Formen rechtwinklig, der Pfeil zeigt in die Form. {since=0.13.4}
+**Andocken**: Während du eine Verbindungslinie oder eines ihrer Enden ziehst, hebt das Board das Element hervor, an dem das Ende haften wird, und ein Punkt zeigt die genaue Stelle auf seinem Rand oder Port. Ohne Hervorhebung bleibt das Ende frei liegen. Enden sitzen auf dem Umriss – bei Kreisen und Rauten auf der Rundung bzw. Kante. Gewinkelte Linien verlassen und treffen Formen rechtwinklig, der Pfeil zeigt in die Form. {since=0.13.4} Mit dem Werkzeug **Verbindungslinie** siehst du das schon vor dem Drücken: Über einer Form zeigt das Board, wo der Anfang andocken wird – ein gefüllter Punkt an einer Seite (fest) oder ein leerer Punkt in der Mitte (schwebend). {since=0.13.5}
 
 **Feste und schwebende Enden**: Lässt du ein Linienende nahe einer Seite einer Form los, dockt es fest an – es behält seine Stelle auf dieser Seite, wenn du Formen verschiebst oder ihre Größe änderst, und die Mitte einer Seite fängt es, sobald es in ihre Nähe kommt (der Punkt ist dann gefüllt, die Mitten sind markiert). Lässt du es in der Mitte der Form los, schwebt das Ende und nimmt wie bisher die Stelle des Umrisses, die zum anderen Ende zeigt. **Andocken: Fest / Schwebend** in der Leiste einer ausgewählten Verbindungslinie schaltet ihre Enden um. Neue Linien zwischen Flussdiagramm- und BPMN-Formen docken fest an den zugewandten Seiten an; bestehende Linien bleiben, wie sie sind. Importierte draw.io- und Excalidraw-Diagramme behalten die Stellen, an die ihre Pfeile geheftet sind, JSON-Canvas-Dateien die Seiten. {since=0.13.4}
 
