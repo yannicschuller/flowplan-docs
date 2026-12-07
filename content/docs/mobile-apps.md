@@ -79,7 +79,7 @@ Instanzen im eigenen Netz ohne HTTPS und eigene Zertifikate stehen unter [Apps: 
 
 Sind [Anrufe](/calls) eingeschaltet, führt die App die Anrufe von Seiten, Chat-Unterhaltungen und Besprechungen selbst (App 1.2.3 oder neuer). **Beitreten** öffnet den Anrufbildschirm: Stummschalten, Kamera, Kamera wechseln, Telefon, Lautsprecher, Kopfhörer oder Bluetooth, Hand heben, Reaktionen und **Bildschirm teilen**. **Zurück zu Flowplan** lässt den Anruf mit einer Leiste oben weiterlaufen. Anrufe laufen bei gesperrtem Bildschirm weiter – auf iPhone und iPad wie ein Telefonanruf – und als Bild im Bild.
 
-Eingehende Anrufe klingeln wie Telefonanrufe, auch bei geschlossener App, bis zu 45 Sekunden; [Nicht stören](/chat#anwesenheit-und-status) hält sie still. Nimmst du anderswo an, hören die anderen sofort auf (App 1.3). **Android 14 und neuer:** Eine App von außerhalb des Play Store braucht unter Umständen einmal dein OK für **Vollbildbenachrichtigungen** – die App fragt nach dem ersten Anruf (auch unter **Anrufe** in den App-Einstellungen).
+Eingehende Anrufe klingeln wie Telefonanrufe, auch bei geschlossener App, bis zu 45 Sekunden; [Nicht stören](/chat#anwesenheit-und-status) hält sie still. Nimmst du anderswo an, hören die anderen sofort auf (App 1.3). **Android 14 und neuer:** Eine App von außerhalb des Play Store braucht unter Umständen einmal dein OK für **Vollbildbenachrichtigungen** – die App fragt nach dem ersten Anruf (auch unter **Anrufe im Vollbild** in den App-Einstellungen).
 
 ## Mitteilungen ohne Google-Dienste (Android)
 
