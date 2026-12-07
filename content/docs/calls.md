@@ -73,7 +73,7 @@ Gut zu wissen:
 
 - Du kannst mit höchstens **3 Geräten** im selben Anruf sein. Jedes Gerät zählt für die Höchstzahl des Anrufs mit (ohne Medienserver 12); für die Bildqualität zählt ein hinzugefügtes Gerät nur, solange es Mikrofon, Kamera oder Bildschirm sendet.
 - Deine Rechte gelten auf allen Geräten gleich. Wer moderiert und dich entfernt, nimmt dich auf allen Geräten aus dem Anruf.
-- Legst du auf dem Hauptgerät auf, verlassen auch die hinzugefügten Geräte den Anruf. Willst du auf dem zweiten Gerät weitermachen, wähle dort vorher **Hierher übertragen**.
+- Legst du auf dem Hauptgerät auf – oder reißt seine Verbindung ab –, übernimmt dein zuletzt aktives hinzugefügtes Gerät: Du bleibst im Anruf, die anderen sehen dich weder gehen noch kommen. Mikrofon und Ton bleiben dort, wie sie waren; das Gerät fragt **Du bist jetzt hier im Anruf – Ton an?**. Erst wenn dein letztes Gerät auflegt, verlässt du den Anruf. {since=0.14.0}
 - Klingelt ein Anruf auf mehreren Geräten und du nimmst ihn auf einem an, hört er auf den anderen auf zu klingeln.
 
 ## Anrufe in den Apps
@@ -97,7 +97,7 @@ Mehr als 12 Personen passen nicht in einen Anruf. Größere Anrufe mit Video tr�
 
 Hat die Instanz einen [Medienserver](/media-server) (LiveKit), schickt jeder Browser sein Bild nur einmal dorthin, und der Medienserver verteilt es. Am Anruf selbst ändert sich nichts – dieselben Schaltflächen, dieselben Rechte –, aber:
 
-- **Größe:** bis zu 100 Personen (die Administration kann das ändern), Video bei jeder Größe. Viele Personen verteilen sich auf Seiten mit Kacheln (**‹** und **›**); wer gerade spricht, erscheint groß darüber. Dein Browser empfängt nur die Kameras, die er gerade zeigt – so bleibt der Anruf auch mit wenig Bandbreite flüssig.
+- **Größe:** bis zu 100 Personen (die Administration kann das ändern), Video bei jeder Größe. Viele Personen verteilen sich auf Seiten mit Kacheln (**‹** und **›**); wer gerade spricht, erscheint groß darüber.
 - **Weitere Werkzeuge:** Hinter **⋯** liegen Aufzeichnen, Moderieren, Breakout-Räume und Webinar. Was einen Medienserver braucht, ist ohne ihn ausgegraut, mit einem Hinweis für die Administration.
 
 ### Moderieren
@@ -127,6 +127,8 @@ Unter **⋯ → Breakout-Räume** teilt, wer moderiert, alle auf mehrere Räume 
 - In jedem Raum hören und sehen sich nur die Personen dieses Raums; auch Chat, Reaktionen und Zeiger bleiben im Raum. Oben steht, in welchem Raum du bist, mit der verbleibenden Zeit.
 - **Nachricht an alle Räume** erscheint in jedem Raum.
 - **Alle zurückholen** – oder das Ende der Zeit – bringt alle in den Hauptraum.
+
+**Ein Whiteboard-Bereich je Raum:** Läuft der Anruf auf einem Whiteboard, ist **Jeder Raum bekommt einen Rahmen auf diesem Whiteboard** angehakt: Flowplan legt in einem freien Bereich je Raum einen Rahmen an, benannt nach dem Raum, und das Whiteboard jeder Person springt zum Rahmen ihres Raums; Zeiger aus anderen Räumen siehst du dort nicht. Auf einer Seite ohne Whiteboard oder in einem Kanal eines Bereichs legt **Whiteboard für die Räume anlegen** ein neues Whiteboard mit denselben Rechten an – unter der Seite oder im Bereich des Kanals (**Zum Rahmen deines Raums** im Anruf). Rahmen anlegen kann, wer moderiert und das Whiteboard bearbeiten darf; zeichnen kann, wer es bearbeiten darf, die anderen schauen zu. Nach **Alle zurückholen** zeigt das Whiteboard wieder, was vorher zu sehen war; die Rahmen bleiben. {since=0.14.0}
 
 Breakout-Räume gehen auch ohne Medienserver: Dann ist jeder Raum ein kleiner Anruf von Browser zu Browser, mit denselben Grenzen.
 

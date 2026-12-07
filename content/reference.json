@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@9427df28",
+  "source": "github.com/yannicschuller/flowplan@92ecec2c",
   "slash": {
     "groups": {
       "recent": [
@@ -2217,6 +2217,9 @@
     ]
   },
   "env": [
+    "APP_LINKS_ANDROID_PACKAGE",
+    "APP_LINKS_ANDROID_SHA256",
+    "APP_LINKS_IOS_APP_ID",
     "APP_URL",
     "AUTH_PROXY_ADMIN_USERS",
     "AUTH_PROXY_AUTO_CREATE",

@@ -73,7 +73,7 @@ Good to know:
 
 - You can be in the same call with at most **3 devices**. Every device counts towards the call's maximum (12 without a media server); for the picture quality an added device counts only while it sends its microphone, camera or screen.
 - Your rights are the same on all devices. A moderator who removes you takes you out of the call on all of them.
-- Leaving on the main device also takes the added devices out of the call. To carry on on the second device, choose **Transfer here** there first.
+- If you hang up on the main device – or its connection drops – your most recently active added device takes over: you stay in the call, and the others see you neither leave nor join. Its microphone and sound stay as they were; the device asks **You're now in the call on this device – turn the sound on?**. Only when your last device hangs up do you leave the call. {since=0.14.0}
 - When a call rings on several devices and you answer on one, it stops ringing on the others.
 
 ## Calls in the apps
@@ -97,7 +97,7 @@ A call holds at most 12 people. A [media server](/media-server) carries larger c
 
 When the instance has a [media server](/media-server) (LiveKit), every browser sends its picture only once, to the media server, which passes it on. The call itself stays the same – the same buttons, the same rights – but:
 
-- **Size:** up to 100 people (the administrators can change that), video at any size. Many people are spread over pages of tiles (**‹** and **›**); whoever is speaking shows large above them. Your browser receives only the cameras it shows right now – so the call stays smooth even with little bandwidth.
+- **Size:** up to 100 people (the administrators can change that), video at any size. Many people are spread over pages of tiles (**‹** and **›**); whoever is speaking shows large above them.
 - **More tools:** **⋯** holds recording, moderating, breakout rooms and webinar. What needs a media server is greyed out without one, with a hint for the administrators.
 
 ### Moderating
@@ -127,6 +127,8 @@ Under **⋯ → Breakout rooms**, a moderator splits everyone into several rooms
 - In each room, only the people of that room hear and see each other; chat, reactions and pointers stay in the room too. At the top it says which room you are in, with the time left.
 - **Message to all rooms** shows in every room.
 - **Bring everyone back** – or the end of the time – brings everyone into the main room.
+
+**A whiteboard area per room:** when the call runs on a whiteboard, **Each room gets a frame on this whiteboard** is ticked: Flowplan adds a frame per room in a free area, named after the room, and everyone's whiteboard jumps to their room's frame; pointers from other rooms do not show there. On a page without a whiteboard, or in a channel of a space, **Create a whiteboard for the rooms** creates a new whiteboard with the same rights – below the page or in the channel's space (**To your room's frame** in the call). Frames are created by moderators who may edit the whiteboard; anyone who may edit it draws, the others watch. After **Bring everyone back** the whiteboard shows what it showed before; the frames stay. {since=0.14.0}
 
 Breakout rooms work without a media server too: each room is then a small call from browser to browser, with the same limits.
 

@@ -8,10 +8,11 @@ Ohne Medienserver gehen [Anrufe](/calls) direkt von Browser zu Browser – bis 1
 
 ## Was sich mit dem Medienserver ändert {since=0.14.0}
 
-- **Große Anrufe:** bis zu `CALLS_MAX_PARTICIPANTS` Personen (Standard 100), Video bei jeder Größe. Jeder Browser sendet einmal (in mehreren Qualitätsstufen) und empfängt nur, was er zeigt.
+- **Große Anrufe:** bis zu `CALLS_MAX_PARTICIPANTS` Personen (Standard 100), Video bei jeder Größe. Jeder Browser sendet einmal (in mehreren Qualitätsstufen) und empfängt nur, was er zeigt – so bleibt ein Anruf auch mit wenig Bandbreite flüssig.
 - **Aufzeichnung** mit der Zustimmung aller, als MP4 oder nur Ton (mit LiveKit Egress), gespeichert als Datei der Seite oder Unterhaltung des Anrufs; **Transkript und Zusammenfassung** daneben.
 - **Webinare** mit Bühne, Publikum und Fragenliste; **Moderieren** (alle stummschalten, Hände senken, entfernen).
 - **Die Rechte bleiben in Flowplan:** Flowplan stellt für jede Person einen Zugangsschlüssel für genau einen Raum aus, fünf Minuten gültig zum Verbinden, mit genau den Rechten aus dem Anruf – wer zuhört, darf nur empfangen. Niemand bekommt Verwaltungs-, Aufnahme- oder Datenkanal-Rechte bei LiveKit.
+- **Mehrere Geräte einer Person:** Jedes hinzugefügte Gerät verbindet sich unter einer eigenen Kennung (Konto und Gerät), das Hauptgerät unter der des Kontos. Übernimmt ein hinzugefügtes Gerät, weil das Hauptgerät auflegt oder die Verbindung verliert, holt es sich einen neuen Schlüssel und verbindet sich kurz neu unter der Kennung des Kontos; die anderen sehen die Person dabei nicht gehen. {since=0.14.0}
 
 Ohne Medienserver sind diese Werkzeuge im Anruf ausgegraut, mit einem Hinweis für die Administration. Breakout-Räume gehen auch ohne ihn.
 

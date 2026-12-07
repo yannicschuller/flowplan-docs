@@ -8,10 +8,11 @@ Without a media server, [calls](/calls) go straight from browser to browser – 
 
 ## What changes with the media server {since=0.14.0}
 
-- **Large calls:** up to `CALLS_MAX_PARTICIPANTS` people (100 by default), video at any size. Every browser sends once (in several quality layers) and receives only what it shows.
+- **Large calls:** up to `CALLS_MAX_PARTICIPANTS` people (100 by default), video at any size. Every browser sends once (in several quality layers) and receives only what it shows – so a call stays smooth even with little bandwidth.
 - **Recording** with everyone's consent, as MP4 or audio only (with LiveKit Egress), stored as a file of the call's page or conversation; **transcript and summary** next to it.
 - **Webinars** with a stage, an audience and a questions list; **moderating** (mute everyone, lower hands, remove).
 - **Rights stay in Flowplan:** Flowplan issues every person an access key for exactly one room, valid for five minutes to connect, with exactly the rights from the call – a listener may only receive. Nobody gets administration, recording or data channel rights on LiveKit.
+- **Several devices of one person:** every added device connects under an identity of its own (account and device), the main device under the account's. When an added device takes over because the main device hangs up or loses its connection, it fetches a new key and briefly reconnects under the account's identity; the others do not see the person leave. {since=0.14.0}
 
 Without a media server, these tools are greyed out in the call, with a hint for the administrators. Breakout rooms work without it as well.
 

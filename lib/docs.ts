@@ -102,8 +102,8 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
       },
       {
         title: ["Apps und Geräte", "Apps and devices"],
-        intro: ["Offline, Desktop-App, Apps für iPhone, iPad und Android, Browser-Erweiterung.", "Offline, desktop app, apps for iPhone, iPad and Android, browser extension."],
-        pages: ["offline-and-apps", "what-works-offline", "desktop-app", "mobile-apps", "mobile-widgets", "mobile-capture", "desktop-capture", "browser-extension"],
+        intro: ["Offline, Desktop-App, Apps für iPhone, iPad und Android, Links in der App öffnen.", "Offline, desktop app, apps for iPhone, iPad and Android, opening links in the app."],
+        pages: ["offline-and-apps", "what-works-offline", "desktop-app", "mobile-apps", "mobile-widgets", "mobile-capture", "desktop-capture", "open-in-app"],
       },
       {
         title: ["Nachschlagen", "Reference"],
@@ -125,8 +125,8 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
     groups: [
       {
         title: ["API und Integrationen", "API and integrations"],
-        intro: ["API, Webhooks, SDKs, E-Mail-Eingang, Chat und Block-Erweiterungen.", "API, webhooks, SDKs, inbound e-mail, chat and block extensions."],
-        pages: ["api-and-webhooks", "openapi", "inbound-email", "chat-notifications", "plugins"],
+        intro: ["API, Webhooks, SDKs, E-Mail-Eingang, Chat, Block-Erweiterungen und Browser-Erweiterung.", "API, webhooks, SDKs, inbound e-mail, chat, block extensions and the browser extension."],
+        pages: ["api-and-webhooks", "openapi", "inbound-email", "chat-notifications", "plugins", "browser-extension"],
       },
       {
         title: ["KI-Assistenten", "AI assistants"],
