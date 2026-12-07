@@ -313,9 +313,15 @@ export default function FloPanel({
               <p>{t("Antwortet aus dieser Dokumentation", "Answers from these docs")}</p>
             </div>
             {turns.length > 0 && (
-              <button type="button" className={s.restart} onClick={restart} disabled={busy}>
-                <Icon path={ARROW_CLOCKWISE} size={15} aria-hidden="true" />
-                {t("Neu anfangen", "Start over")}
+              <button
+                type="button"
+                className={s.restart}
+                onClick={restart}
+                disabled={busy}
+                aria-label={t("Neu anfangen", "Start over")}
+                title={t("Neu anfangen", "Start over")}
+              >
+                <Icon path={ARROW_CLOCKWISE} size={17} aria-hidden="true" />
               </button>
             )}
             <button type="button" className={s.close} onClick={onClose} aria-label={t("Flo schließen", "Close Flo")}>

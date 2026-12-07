@@ -525,7 +525,7 @@
   background: var(--blue-light);
 }
 .hits a[aria-selected="true"] .crumb,
-.hits a[aria-selected="true"] .crumb > * + *::before {
+.hits a[aria-selected="true"] .crumb > :not(:last-child)::after {
   color: var(--secondary);
 }
 /* „Flo fragen: …“ – the question to Flo as the last option (flo.tsx). */
@@ -547,9 +547,11 @@
   font-size: 13px;
   color: var(--muted);
 }
-.crumb > * + *::before {
+/* The separator ends the parent crumb, so a wrapped title never starts
+   its line with a lone "›". */
+.crumb > :not(:last-child)::after {
   content: "›";
-  margin-right: 6px;
+  margin-left: 6px;
   font-weight: 400;
   color: var(--muted);
 }

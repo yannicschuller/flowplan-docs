@@ -186,8 +186,11 @@
 }
 .headText p {
   margin: 0;
+  overflow: hidden;
   font-size: 13px;
   color: var(--secondary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .restart,
 .close {
@@ -199,7 +202,11 @@
   font-size: 13px;
   font-weight: 550;
 }
+/* „Neu anfangen“ is an icon button like close, so the subtitle keeps its line. */
+.restart,
 .close {
+  display: inline-grid;
+  place-items: center;
   min-width: 36px;
   padding: 6px;
 }
