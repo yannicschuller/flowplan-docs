@@ -1,5 +1,5 @@
 ---
-keywords: Link, Links, in der App öffnen, Universal Links, App Links, Kalender, Browser, Weiterleitung, well-known, assetlinks.json
+keywords: Link, Links, in der App öffnen, Universal Links, App Links, Kalender, Browser, Weiterleitung, well-known, assetlinks.json, Deep Link, App öffnen
 ---
 
 # Links in der App öffnen
@@ -20,7 +20,7 @@ Das **×** blendet den Hinweis für 30 Tage aus.
 - dein Konto in der App fürs Handy (auf Telefon und Tablet) bzw. in der Desktop-App (am Computer) angemeldet ist – die Instanz kennt diese Anmeldungen ohnehin, gespeichert wird dafür nichts Neues –, oder
 - du in diesem Browser schon einmal **In der App öffnen** gewählt hast.
 
-In der App selbst, in der Desktop-App und in Chrome OS erscheint er nie. Was der Browser sich merkt, liegt in seinem lokalen Speicher, nicht in einem Cookie, und verlässt das Gerät nicht. Der Hinweis gilt für Seiten des Arbeitsbereichs, nicht für Anmeldung, Formulare, Freigaben oder Gastlinks von Besprechungen. Die Instanz muss über HTTPS erreichbar sein.
+In der App selbst, in der Desktop-App und in Chrome OS erscheint er nie. Was der Browser sich merkt, liegt in seinem lokalen Speicher, nicht in einem Cookie, und verlässt das Gerät nicht. Der Hinweis gilt für Seiten des Arbeitsbereichs, nicht für Anmeldung, Formulare, Freigaben oder [Gastlinks](/scheduled-meetings#gastlinks-und-warteraum) von Meetings und Anrufen. Die Instanz muss über HTTPS erreichbar sein.
 
 **Was die App braucht.** Die App fürs iPhone, iPad und Android ab Version 1.3.0; die Desktop-App öffnet den Link in jeder Version mit Links auf Seiten. Kennt die App die Instanz noch nicht, fragt sie zuerst: **Hinzufügen** öffnet die Profile mit der Adresse schon ausgefüllt, danach die Seite; **Im Browser öffnen** zeigt sie stattdessen im Browser. Siehe [Profile in den Apps](/mobile-apps#profile-in-den-mobilen-apps) und [Mehrere Instanzen in der Desktop-App](/desktop-app#mehrere-instanzen-profile).
 

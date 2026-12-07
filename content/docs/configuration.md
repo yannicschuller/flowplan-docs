@@ -8,6 +8,8 @@ Alle Umgebungsvariablen auf einen Blick. Viele Werte lassen sich zusätzlich in 
 
 **Mehr zum Thema:** [Konfiguration: Speicher, Datenbank und Sicherheit](/configuration-storage) · [Konfiguration: E-Mail, Integrationen und Workflows](/configuration-integrations) · [Konfiguration: KI, Sprachnotizen und Push](/configuration-ai-push)
 
+Die Variablen für Anrufe – STUN, TURN und den Medienserver – stehen unter [Medienserver](/media-server#variablen). {since=0.14.0}
+
 ## Pflicht
 
 | Variable | Beispiel | Bedeutung |

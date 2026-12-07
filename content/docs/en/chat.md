@@ -1,5 +1,5 @@
 ---
-keywords: chat, channel, channels, direct message, DM, thread, mention, @channel, reaction, emoji, pinned, send later, remind me, read receipts, upload file, presence, online, away, status, do not disturb, quiet hours, call, retention, typing indicator, is typing, Teams, Slack, Slack import, Slack export
+keywords: chat, channel, channels, direct message, DM, thread, mention, @channel, reaction, emoji, pinned, send later, remind me, read receipts, upload file, presence, online, away, status, do not disturb, quiet hours, call, retention, typing indicator, is typing, Teams, Slack, Slack import, Slack export, message, messages, messenger, Mattermost, Rocket.Chat
 ---
 
 # Chat
@@ -101,6 +101,8 @@ Only members of the same workspace see this, and only the state – no times, no
 ## Calls in conversations {since=0.14.0}
 
 With the [Calls](/calls) building block on as well, the phone in the header of a channel or direct message starts a call ([Calls in the chat](/calls#calls-in-the-chat)). In a direct message it rings for everyone else; in a channel there is only a notice, and it rings for the people you mention with **@** in the announcement. While the call runs, **Call running** with **Join** shows above the messages. The call's chat writes into the conversation.
+
+A call at a set time with an invitation, an agenda and minutes is a [scheduled meeting](/scheduled-meetings); calls with more than twelve people, recordings and webinars need a [media server](/media-server). {since=0.14.0}
 
 ## Read receipts {since=0.14.0}
 

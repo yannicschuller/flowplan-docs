@@ -8,6 +8,8 @@ All environment variables at a glance. Many values can also be set in the interf
 
 **More on this topic:** [Configuration: storage, database and security](/configuration-storage) · [Configuration: e-mail, integrations and workflows](/configuration-integrations) · [Configuration: AI, voice notes and push](/configuration-ai-push)
 
+The variables for calls – STUN, TURN and the media server – are under [Media server](/media-server#variables). {since=0.14.0}
+
 ## Required
 
 | Variable | Example | Meaning |

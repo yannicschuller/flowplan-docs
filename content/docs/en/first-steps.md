@@ -41,7 +41,7 @@ On a computer, drag the sidebar's right edge to make it wider or narrower (200 t
 
 ### Back and forward
 
-At the top left, next to the sidebar icon, the arrows **←** and **→** take you to the page opened before and forward again. Every place with an address of its own is a step: pages, databases, journal days, whiteboards, a record opened from a database (as a dialog and as a full page, one step each), home, inbox, My tasks, tags, collections, media, trash and the sections of the settings. Dialogs, menus and the search do not count, and closing a record you opened in its database takes you back there without an extra step. When there is nothing in one direction, its arrow is greyed out. Every page and view opens at its top; back and forward take you to where you left it. {since=0.9.6}
+At the top left, next to the sidebar icon, the arrows **←** and **→** take you to the page opened before and forward again. Every place with an address of its own is a step: pages, databases, journal days, whiteboards, a record opened from a database, home, inbox, My tasks, tags, collections, media, trash and the sections of the settings. Dialogs, menus and the search do not count, and closing a record you opened in its database takes you back there without an extra step. Every page and view opens at its top; back and forward take you to where you left it. {since=0.9.6}
 
 - **List:** a right click or a long press on **→** shows the next (up to ten) pages ahead with their icon and title – a click jumps straight there.
 - **Recently visited:** {since=0.12.3} a right click or a long press on **←** – on the keyboard the context menu key, ++Shift F10++ or ++↓++ – lists the places visited in this tab – pages, records, settings sections – most recent first, the current one marked. A click goes there through the history, or opens it anew if it left the history. Nothing goes to the server; the [quick search](/search-and-notifications#order-path-and-recently-viewed) shows recently viewed pages too.
@@ -103,6 +103,7 @@ In a document, `/` opens the block menu: type `/h2`, `/todo` or `/table` and pre
 - [Pages and spaces](/pages-and-spaces): page tree, favourites, moving and trash.
 - [Databases](/databases): tables, boards, calendars and more from the same records.
 - [Collaboration and comments](/collaboration): write together, comment, mention.
+- [Chat](/chat), [Calls](/calls) and [Scheduled meetings](/scheduled-meetings): working together as a team. {since=0.14.0}
 
 ## Help and community
 
@@ -110,7 +111,7 @@ Questions, ideas or just saying hello: in the **[Flowplan Discord](https://disco
 
 ### What fits Flowplan
 
-Ideas are always welcome, big ones too. Flowplan wants to be one open-source workspace for everything you write, plan and learn: documents, databases, whiteboards, journal and flashcards in one place. The ground rules:
+Ideas are always welcome, big ones too. Flowplan wants to be one open-source workspace for everything you write, plan, learn and talk about: documents, databases, whiteboards, journal, flashcards, chat and calls in one place. The ground rules:
 
 - **Your data is yours:** self-hosted in one container or hosted in Germany, exportable at any time, no lock-in.
 - **Privacy:** no tracking, no ads; AI is optional and only uses what you allow.

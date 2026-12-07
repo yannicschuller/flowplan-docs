@@ -14,11 +14,13 @@ Unter **Einstellungen → Funktionen** stehen die Funktionen als 24 Karten in f�
 | --- | --- |
 | **Schreiben** | **Dokumente** (immer an), **Notizbücher & Handschrift**, **PDF-Anmerkungen**, **Whiteboards**, **draw.io-Diagramme** |
 | **Ordnen** | **Datenbanken** (immer an), **Weitere Ansichten** (Board, Kalender, Zeitleiste, Galerie, Diagramm, Feed und Sprints), **Formulare & Umfragen**, **Dashboards**, **Journal** |
-| **Planen & Team** | **Aufgaben & Erinnerungen** (immer an), **Besprechungen & Transkription**, **Kommentare**, **Kalender-Abgleich**, **Zeiterfassung**, **Meetings planen** und **Gastlinks** ([Meetings planen](/scheduled-meetings)) |
+| **Planen & Team** | **Aufgaben & Erinnerungen** (immer an), **Besprechungen & Transkription**, **Kommentare**, **Kalender-Abgleich**, **Zeiterfassung**, **Chat**, **Anrufe**, **Meetings planen** und **Gastlinks** ([Chat](/chat), [Anrufe](/calls), [Meetings planen](/scheduled-meetings)) {since=0.14.0} |
 | **Lernen** | **Lernkarten** |
 | **Teilen & Erweitern** | **Veröffentlichen & öffentliche Links**, **Workflows**, **Marketplace & Erweiterungen**, **KI** |
 
-**Dokumente**, **Datenbanken** und **Aufgaben & Erinnerungen** sind das, was Flowplan ausmacht: Sie haben keinen Schalter. Manche Bausteine brauchen andere: **Kalender-Abgleich** braucht **Weitere Ansichten**. Schaltest du einen Baustein aus, geht mit, was ihn braucht (**Damit geht auch: „Kalender-Abgleich“**); schaltest du einen ein, kommt mit, was er braucht.
+**Dokumente**, **Datenbanken** und **Aufgaben & Erinnerungen** sind das, was Flowplan ausmacht: Sie haben keinen Schalter. Manche Bausteine brauchen andere: **Kalender-Abgleich** braucht **Weitere Ansichten**, **Gastlinks** brauchen **Meetings planen** und **Anrufe**. {since=0.14.0} Schaltest du einen Baustein aus, geht mit, was ihn braucht (**Damit geht auch: „Kalender-Abgleich“**); schaltest du einen ein, kommt mit, was er braucht.
+
+**Chat**, **Anrufe**, **Meetings planen** und **Gastlinks** sind in jedem Arbeitsbereich zuerst aus, bis die Eigentümer sie unter **Einstellungen → Arbeitsbereich → Funktionen** einschalten ([Funktionen des Arbeitsbereichs](/workspace-appearance#funktionen-des-arbeitsbereichs)). {since=0.14.0}
 
 ## Drei Ebenen {since=0.13.0}
 
@@ -47,7 +49,7 @@ Eine Frage nach der anderen, als große Kacheln; die Punkte oben zeigen, wo du b
 ::: steps
 
 1. **Wofür nutzt du Flowplan?** Persönliches, Arbeit & Projekte, Lernen, Verein & Gemeinschaft (mehrere möglich).
-2. **Allein oder im Team?** Allein, mit wenigen Leuten oder mit einem Team.
+2. **Allein oder im Team?** Allein, mit wenigen Leuten oder mit einem Team. Mit einem Team schlägt der Assistent auch Chat, Anrufe, Meetings planen und Gastlinks vor, mit wenigen Leuten Meetings planen. {since=0.14.0}
 3. **Wie schreibst du?** Tippen, mit Stift, Diagramme & Skizzen, PDFs lesen und anmerken (mehrere möglich).
 4. **Was planst du?** Wenig, Aufgaben, Projekte, Termine, Arbeitszeit (mehrere möglich).
 5. **Soll Flowplan Abläufe für dich erledigen?** Nein, ein paar oder möglichst viele.

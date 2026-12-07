@@ -29,6 +29,12 @@ export const SYNONYMS: string[][] = [
   ["proxy", "reverse proxy", "nginx", "traefik", "caddy"],
   ["update", "updates", "aktualisieren", "aktualisierung", "upgrade"],
   ["papierkorb", "trash", "geloscht", "deleted", "wiederherstellen", "restore"],
+  // Calls and meetings (0.14.0). Not "call"/"calls": they would also hit
+  // "callout" and "API calls".
+  ["anruf", "videoanruf", "videocall", "video call", "videokonferenz", "video conference", "videotelefonie"],
+  ["gastlink", "gastlinks", "guest link", "guest links"],
+  ["breakout", "breakout-raum", "breakout-raume", "breakout room", "breakout rooms", "gruppenraum", "gruppenraume"],
+  ["direktnachricht", "direktnachrichten", "direct message", "direct messages", "dm"],
 ];
 
 // Lower case without accents; ß becomes "ss", ä/ö/ü their bare letters.

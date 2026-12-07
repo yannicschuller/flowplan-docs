@@ -1,5 +1,5 @@
 ---
-keywords: meeting, scheduled meetings, appointment, invitation, calendar invitation, ICS, iCalendar, accept, decline, reminder, join link, agenda, minutes, minutes page, series, recurring, find a time, free/busy, poll, Doodle, guest link, guest, waiting room, in a meeting, Zoom, Teams
+keywords: meeting, scheduled meetings, appointment, invitation, calendar invitation, ICS, iCalendar, accept, decline, reminder, join link, agenda, minutes, minutes page, series, recurring, find a time, free/busy, poll, Doodle, guest link, guest, waiting room, in a meeting, Zoom, Teams, video conference, Google Meet, Calendly, scheduling, meeting link
 ---
 
 # Scheduled meetings
@@ -40,7 +40,7 @@ The organiser and everyone who may edit the meeting's space change and cancel it
 - **People without an account** use the **Respond** button in their e-mail. The page shows the title, the time, the agenda and the organiser's name – nothing about the others invited – and takes the answer only with a click, so a mail program that opens links in advance answers nothing. The link is signed, lasts until a week after the meeting and stops working once the person is uninvited or the meeting is deleted.
 - **Join** opens the meeting's call ([Calls](/calls)): the organiser, everyone invited who did not decline and whoever manages the meeting speak with audio, video and screen.
 
-While a meeting you accepted (or organise) runs, Flowplan shows you as **in a meeting** – only that, never which meeting.
+While a meeting you accepted (or organise) runs, Flowplan shows you as **in a meeting** ([presence](/chat#presence-and-status)) – only that, never which meeting.
 
 ## Agenda and minutes {since=0.14.0}
 

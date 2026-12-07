@@ -106,13 +106,19 @@ If you don't need something, hide it under **Settings → Features**. There is a
 
 ### Building blocks as cards {since=0.13.0}
 
-The features show as 22 cards in five groups ([The building blocks](/feature-assistant#the-building-blocks)). Each card has a picture, one sentence and its switch. **Documents**, **Databases** and **Tasks & reminders** are **always on** and have no switch. New switches:
+The features show as 24 cards in five groups ([The building blocks](/feature-assistant#the-building-blocks)). Each card has a picture, one sentence and its switch. **Documents**, **Databases** and **Tasks & reminders** are **always on** and have no switch. New switches:
 
 - **PDF annotation** – **Annotate** in the PDF viewer and the PDF side panel; PDFs that already have annotations stay editable.
 - **Calendar sync** – **Subscribe** and **Calendar sync** of calendar views. Needs **More views**.
 - **Time tracking** – the **Time** property type and **Time report**.
 - **Publishing & public links** – **Publish on the web** and **New link** when sharing.
 - **Marketplace & plugins** – templates from the marketplace and **Block extensions**.
+- **Chat** – the **Chat** section in the sidebar with channels and direct messages ([Chat](/chat)). {since=0.14.0}
+- **Calls** – **Start a call** on pages, whiteboards and in conversations ([Calls](/calls)). {since=0.14.0}
+- **Scheduled meetings** – **Meetings** in the sidebar and **Plan a meeting** in calendar views ([Scheduled meetings](/scheduled-meetings)). {since=0.14.0}
+- **Guest links** – links through which people without an account join a meeting or a running call. Needs **Scheduled meetings** and **Calls**. {since=0.14.0}
+
+These four are off in every workspace until its owners switch them on ([Workspace features](/workspace-appearance#workspace-features)). {since=0.14.0}
 
 If you already have something of it, Flowplan asks first, such as "You have 3 decks – hide “Flashcards” anyway?". A block that needs the one you hide goes with it; switching a block on brings what it needs.
 

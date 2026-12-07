@@ -6,6 +6,8 @@ keywords: Kommentare, gemeinsam, Live, Echtzeit, Erwähnung, Vorschläge, Kommen
 
 Mehrere Personen schreiben gleichzeitig in derselben Seite, ohne sich zu überschreiben. Kommentare, Erwähnungen und der Posteingang halten Gespräche beim Inhalt.
 
+**Mehr zum Thema:** [Chat](/chat) · [Anrufe](/calls) · [Meetings planen](/scheduled-meetings) {since=0.14.0}
+
 ## Gleichzeitig bearbeiten
 
 - Dokumente und Eintragsinhalte werden über Yjs (CRDT) zusammengeführt: Jede Änderung bleibt erhalten, auch wenn zwei Personen im selben Absatz tippen.

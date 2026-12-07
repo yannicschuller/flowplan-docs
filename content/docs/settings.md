@@ -106,13 +106,19 @@ Brauchst du etwas nicht, blendest du es unter **Einstellungen → Funktionen** a
 
 ### Bausteine als Karten {since=0.13.0}
 
-Die Funktionen stehen als 22 Karten in fünf Gruppen ([Die Bausteine](/feature-assistant#die-bausteine)). Jede Karte zeigt ein Bild, einen Satz dazu und ihren Schalter. **Dokumente**, **Datenbanken** und **Aufgaben & Erinnerungen** sind **immer an** und haben keinen Schalter. Neu schaltbar sind:
+Die Funktionen stehen als 24 Karten in fünf Gruppen ([Die Bausteine](/feature-assistant#die-bausteine)). Jede Karte zeigt ein Bild, einen Satz dazu und ihren Schalter. **Dokumente**, **Datenbanken** und **Aufgaben & Erinnerungen** sind **immer an** und haben keinen Schalter. Neu schaltbar sind:
 
 - **PDF-Anmerkungen** – **Anmerken** im PDF-Betrachter und in der PDF-Seitenleiste; PDFs, die schon Anmerkungen haben, bearbeitest du weiter.
 - **Kalender-Abgleich** – **Abonnieren** und **Kalender-Sync** bei Kalenderansichten. Braucht **Weitere Ansichten**.
 - **Zeiterfassung** – der Eigenschaftstyp **Zeit** und **Zeiten auswerten**.
 - **Veröffentlichen & öffentliche Links** – **Im Web veröffentlichen** und **Neuer Link** beim Teilen.
 - **Marketplace & Erweiterungen** – Vorlagen aus dem Marketplace und **Block-Erweiterungen**.
+- **Chat** – der Bereich **Chat** in der Seitenleiste mit Kanälen und Direktnachrichten ([Chat](/chat)). {since=0.14.0}
+- **Anrufe** – **Anruf starten** auf Seiten, Whiteboards und in Unterhaltungen ([Anrufe](/calls)). {since=0.14.0}
+- **Meetings planen** – **Meetings** in der Seitenleiste und **Meeting planen** in Kalenderansichten ([Meetings planen](/scheduled-meetings)). {since=0.14.0}
+- **Gastlinks** – Links, über die Menschen ohne Konto an einem Meeting oder laufenden Anruf teilnehmen. Braucht **Meetings planen** und **Anrufe**. {since=0.14.0}
+
+Diese vier sind in jedem Arbeitsbereich aus, bis die Eigentümer sie einschalten ([Funktionen des Arbeitsbereichs](/workspace-appearance#funktionen-des-arbeitsbereichs)). {since=0.14.0}
 
 Hast du schon etwas davon, fragt Flowplan vor dem Ausblenden nach, etwa „Du hast 3 Stapel – „Lernkarten“ trotzdem ausblenden?“. Braucht ein anderer Baustein den ausgeblendeten, geht er mit; schaltest du einen Baustein ein, kommt mit, was er braucht.
 

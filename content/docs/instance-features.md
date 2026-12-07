@@ -32,8 +32,21 @@ Schaltest du die Funktion wieder ein, ist alles wie vorher: Es wurde nichts gel�
 | Zeiterfassung | Keine Zeiteinträge und keine Auswertungen; vorhandene Zeiten bleiben in den Einträgen. {since=0.13.0} |
 | Veröffentlichen & öffentliche Links | Nichts Neues wird veröffentlicht oder per Link geteilt; veröffentlichte Seiten, geschützte Links und öffentliche Formulare sind nicht erreichbar, bis du es wieder einschaltest. Interne Formulare bleiben. {since=0.13.0} |
 | Marketplace & Erweiterungen | Kein Marketplace und keine neuen Block-Erweiterungen; vorhandene Erweiterungen werden nicht geladen. {since=0.13.0} |
+| Chat | Keine Nachrichten, Kanäle und Direktnachrichten mehr, auch nicht über die API und MCP; Vorhandenes bleibt lesbar. {since=0.14.0} |
+| Anrufe | Niemand startet einen Anruf oder tritt einem bei – der Server lehnt jeden Beitritt ab. Gastlinks gehen mit aus. {since=0.14.0} |
+| Meetings planen | Es werden keine Meetings geplant oder geändert, auch nicht über die API und MCP; die Antwortlinks in Einladungen gelten nicht mehr. Gastlinks gehen mit aus. {since=0.14.0} |
+| Gastlinks | Keine Gastlinks; vorhandene führen nicht mehr in einen Anruf. {since=0.14.0} |
 
 Die Karten gibt es für die Instanz wie in den eigenen Einstellungen ([Bausteine als Karten](/settings#bausteine-als-karten)); gibt es auf der Instanz schon etwas davon, nennt die Nachfrage die Zahl. {since=0.13.0}
+
+## Chat in neuen Arbeitsbereichen {since=0.14.0}
+
+Chat, Anrufe, Meetings planen und Gastlinks sind in jedem Arbeitsbereich aus, bis dessen Eigentümer sie einschalten ([Funktionen des Arbeitsbereichs](/workspace-appearance#funktionen-des-arbeitsbereichs)). Für den Chat gibt es unter der Liste zwei Abkürzungen:
+
+- **Chat in neuen Arbeitsbereichen:** Neue Arbeitsbereiche haben den Chat gleich eingeschaltet.
+- **Chat überall einschalten → Jetzt einschalten** schaltet ihn in allen bestehenden Arbeitsbereichen ein. Die Eigentümer können ihn danach wieder ausschalten.
+
+Für Anrufe mit mehr als zwölf Personen, Aufzeichnungen und Webinare braucht die Instanz einen [Medienserver](/media-server); STUN und TURN für Anrufe hinter strengen Firewalls stehen dort unter [Für Admins: STUN und TURN](/media-server#fuer-admins-stun-und-turn).
 
 ## Mit dem Assistenten {since=0.13.0}
 

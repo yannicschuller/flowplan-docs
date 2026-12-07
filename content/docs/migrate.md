@@ -1,5 +1,5 @@
 ---
-keywords: Umzug, Import, Notion, AppFlowy, AFFiNE, Obsidian, Evernote, Confluence, BookStack, wechseln, Migration, Notion-API, Importbericht
+keywords: Umzug, Import, Notion, AppFlowy, AFFiNE, Obsidian, Evernote, Confluence, BookStack, wechseln, Migration, Notion-API, Importbericht, Slack, Teams, Zoom
 ---
 
 # Umzug zu Flowplan
@@ -109,6 +109,10 @@ Antwortet Notion nicht oder mit einem Fehler, versucht Flowplan es mehrmals, bei
 :::
 
 Markdown wird zu Seiten, CSV zu Datenbanken; verlinkte Bilder und Dateien werden mitgenommen.
+
+## Von Slack, Teams oder Zoom {since=0.14.0}
+
+Der [Chat](/chat) übernimmt einen Slack-Arbeitsbereich aus dessen Export – Kanäle, Threads, Reaktionen und Dateien ([Aus Slack importieren](/chat#aus-slack-importieren)). Für Microsoft Teams gibt es keinen Import. Statt eines eigenen Videowerkzeugs laufen [Anrufe](/calls) direkt auf der Seite, im Kanal oder in der Direktnachricht, [Meetings planen](/scheduled-meetings) verschickt Einladungen mit Agenda und Protokollseite, und Gäste ohne Konto kommen über einen Link dazu. Für große Runden, Webinare und Aufzeichnungen braucht die Instanz einen [Medienserver](/media-server).
 
 ## Importbericht {since=0.9.7}
 

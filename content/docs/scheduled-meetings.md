@@ -1,5 +1,5 @@
 ---
-keywords: Meeting, Meetings planen, Termin, Einladung, Kalendereinladung, ICS, iCalendar, Zusagen, Absagen, Erinnerung, Beitrittslink, Agenda, Protokoll, Protokollseite, Serie, wiederkehrend, Terminsuche, frei/belegt, Free/Busy, Terminabstimmung, Umfrage, Doodle, Gastlink, Gast, Warteraum, im Meeting, Zoom, Teams
+keywords: Meeting, Meetings planen, Termin, Einladung, Kalendereinladung, ICS, iCalendar, Zusagen, Absagen, Erinnerung, Beitrittslink, Agenda, Protokoll, Protokollseite, Serie, wiederkehrend, Terminsuche, frei/belegt, Free/Busy, Terminabstimmung, Umfrage, Doodle, Gastlink, Gast, Warteraum, im Meeting, Zoom, Teams, Videokonferenz, Google Meet, Calendly, Terminplanung, Meeting-Link
 ---
 
 # Meetings planen
@@ -40,7 +40,7 @@ Organisatorin oder Organisator und alle, die den Bereich des Meetings bearbeiten
 - **Eingeladene ohne Konto** öffnen den Knopf **Antworten** in ihrer E-Mail. Die Seite zeigt Titel, Zeit, Agenda und den Namen der Organisatorin – nichts über die anderen Eingeladenen – und nimmt die Antwort erst mit einem Klick an; ein Mailprogramm, das Links vorab öffnet, antwortet also nicht. Der Link ist signiert, gilt bis eine Woche nach dem Meeting und hört auf zu gelten, sobald die Person ausgeladen oder das Meeting gelöscht wird.
 - **Beitreten** öffnet den Anruf des Meetings ([Anrufe](/calls)): Organisatorin, Eingeladene, die nicht abgesagt haben, und wer das Meeting verwaltet, sprechen mit Audio, Video und Bildschirm.
 
-Läuft ein Meeting, dem du zugesagt hast (oder das du organisierst), zeigt Flowplan dich als **im Meeting** – nur das, nie welches Meeting.
+Läuft ein Meeting, dem du zugesagt hast (oder das du organisierst), zeigt Flowplan dich als **im Meeting** ([Anwesenheit](/chat#anwesenheit-und-status)) – nur das, nie welches Meeting.
 
 ## Agenda und Protokoll {since=0.14.0}
 

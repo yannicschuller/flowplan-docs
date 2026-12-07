@@ -41,7 +41,7 @@ Am Computer ziehst du den rechten Rand der Seitenleiste, um sie breiter oder sch
 
 ### Zurück und vorwärts
 
-Oben links, neben dem Symbol der Seitenleiste, führen die Pfeile **←** und **→** zur zuvor geöffneten Seite und wieder vor. Jeder Ort mit eigener Adresse ist ein Schritt: Seiten, Datenbanken, Journal-Tage, Whiteboards, ein geöffneter Eintrag einer Datenbank (als Dialog und als ganze Seite je ein Schritt), die Startseite, Posteingang, Meine Aufgaben, Tags, Sammlungen, Medien, Papierkorb und die Bereiche der Einstellungen. Dialoge, Menüs und die Suche zählen nicht mit, und wer einen Eintrag schließt, den er in seiner Datenbank geöffnet hat, ist wieder dort, ohne einen Schritt mehr. Gibt es in einer Richtung nichts, ist der Pfeil ausgegraut. Jede Seite und Ansicht öffnet sich oben; mit Zurück und Vorwärts kommst du an die Stelle zurück, an der du sie verlassen hast. {since=0.9.6}
+Oben links, neben dem Symbol der Seitenleiste, führen die Pfeile **←** und **→** zur zuvor geöffneten Seite und wieder vor. Jeder Ort mit eigener Adresse ist ein Schritt: Seiten, Datenbanken, Journal-Tage, Whiteboards, ein geöffneter Eintrag einer Datenbank, die Startseite, Posteingang, Meine Aufgaben, Tags, Sammlungen, Medien, Papierkorb und die Bereiche der Einstellungen. Dialoge, Menüs und die Suche zählen nicht mit, und wer einen Eintrag schließt, den er in seiner Datenbank geöffnet hat, ist wieder dort, ohne einen Schritt mehr. Jede Seite und Ansicht öffnet sich oben; mit Zurück und Vorwärts kommst du an die Stelle zurück, an der du sie verlassen hast. {since=0.9.6}
 
 - **Liste:** Ein Rechtsklick oder langes Drücken auf **→** zeigt die nächsten (bis zu zehn) Seiten vorwärts mit Symbol und Titel – ein Klick springt direkt dorthin.
 - **Zuletzt besucht:** {since=0.12.3} Ein Rechtsklick oder langes Drücken auf **←** – mit der Tastatur die Kontextmenü-Taste, ++Umschalt F10++ oder ++↓++ – zeigt die Orte, die du in diesem Tab besucht hast: Seiten, Datenbanken, Einträge und Bereiche der Einstellungen mit Symbol und Titel, der zuletzt besuchte oben, der aktuelle markiert. Ein Klick geht durch den Verlauf dorthin; ist ein Ort nicht mehr darin (du bist zurück und dann woanders hin), öffnet er als neuer Schritt. Die Liste bleibt in diesem Tab, nichts davon geht an den Server. Die Seiten und Einträge, die du zuletzt angesehen hast, zeigt auch die [Schnellsuche](/search-and-notifications#reihenfolge-pfad-und-zuletzt-angesehen) ohne Eingabe.
@@ -103,6 +103,7 @@ Im Dokument öffnet `/` das Blockmenü: `/h2`, `/todo` oder `/tabelle` tippen un
 - [Seiten und Bereiche](/pages-and-spaces): Seitenbaum, Favoriten, Verschieben und Papierkorb.
 - [Datenbanken](/databases): Tabellen, Boards, Kalender und mehr aus denselben Einträgen.
 - [Zusammenarbeit und Kommentare](/collaboration): gemeinsam schreiben, kommentieren, erwähnen.
+- [Chat](/chat), [Anrufe](/calls) und [Meetings planen](/scheduled-meetings): im Team zusammenarbeiten. {since=0.14.0}
 
 ## Hilfe und Community
 
@@ -110,7 +111,7 @@ Fragen, Ideen oder einfach Hallo sagen: Im **[Flowplan-Discord](https://discord.
 
 ### Was zu Flowplan passt
 
-Ideen sind immer willkommen, auch große. Flowplan will ein quelloffener Arbeitsplatz für alles sein, was du schreibst, planst und lernst: Dokumente, Datenbanken, Whiteboards, Journal und Lernkarten an einem Ort. Dabei gilt:
+Ideen sind immer willkommen, auch große. Flowplan will ein quelloffener Arbeitsplatz für alles sein, was du schreibst, planst, lernst und besprichst: Dokumente, Datenbanken, Whiteboards, Journal, Lernkarten, Chat und Anrufe an einem Ort. Dabei gilt:
 
 - **Deine Daten gehören dir:** selbst gehostet in einem Container oder gehostet in Deutschland, jederzeit exportierbar, ohne Bindung an einen Anbieter.
 - **Datenschutz:** kein Tracking, keine Werbung; KI ist optional und nutzt nur, was du freigibst.
