@@ -51,6 +51,10 @@ Two letters one after the other – first <kbd>G</kbd>, then the second – take
 | <kbd>G</kbd> <kbd>H</kbd> | Go to the home page |
 | <kbd>G</kbd> <kbd>I</kbd> | Open the [inbox](/notifications#inbox) |
 
+### Switch workspaces {since=0.13.5}
+
+++⌘ ⇧ 1++ … ++⌘ ⇧ 9++ open the 1st … 9th workspace in [your order](/workspaces-and-permissions#your-own-order); holding ++⌘ ⇧++ shows the numbers. On the Mac also ++⌃ ⇧++ (macOS keeps ++⌘ ⇧ 3++ to ++5++ for screenshots).
+
 ## Your own shortcuts
 
 <kbd>?</kbd> (outside text fields), <kbd>⌘</kbd> <kbd>/</kbd>, **Keyboard shortcuts** in the help menu of the <kbd>?</kbd> at the bottom of the sidebar {since=0.13.0} or **Show keyboard shortcuts** under **Settings → Appearance & language** open the overview. Under **Everywhere**, every action has a **Change** button: press the new combination after it – <kbd>Esc</kbd> cancels. The combination applies at once and for your account on all devices and browsers.
@@ -163,6 +167,7 @@ In the [focus mode](/flashcards#studying-in-focus-mode) of a study session. A sh
 | ++⌘ ⌥ PageDown++ / ++⌘ ⌥ PageUp++ (desktop app also ++⌃ Tab++ / ++⌃ ⇧ Tab++) | Next / previous tab |
 | ++⌘ ⌥ ⇧ PageDown++ / ++⌘ ⌥ ⇧ PageUp++ (desktop app also ++⌃ ⇧ PageDown++ / ++⌃ ⇧ PageUp++) | Move the tab right / left |
 | ++⌘ 1++ … ++⌘ 9++ (desktop app only) | Tab 1–8 / last tab |
+| Hold ++⌘++ (desktop app) | Show the tabs' numbers {since=0.13.5} |
 | <kbd>←</kbd> <kbd>→</kbd> <kbd>Home</kbd> <kbd>End</kbd> (tab focused) | Move between tabs; <kbd>Enter</kbd> opens, <kbd>Delete</kbd> closes, ++⌥ ⇧ ←++/++⌥ ⇧ →++ moves |
 
 In a browser, ++⌘ W++, ++⌃ Tab++ and ++⌘ 1++ … ++⌘ 9++ belong to the browser's own tabs – Flowplan uses them only in the desktop app. The tab shortcuts only act from two tabs on.

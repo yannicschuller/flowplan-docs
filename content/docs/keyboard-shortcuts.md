@@ -51,6 +51,10 @@ Zwei Buchstaben nacheinander – erst <kbd>G</kbd>, dann den zweiten – bringen
 | <kbd>G</kbd> <kbd>H</kbd> | Zur Startseite |
 | <kbd>G</kbd> <kbd>I</kbd> | [Posteingang](/notifications#posteingang) öffnen |
 
+### Arbeitsbereiche wechseln {since=0.13.5}
+
+++⌘ ⇧ 1++ … ++⌘ ⇧ 9++ öffnet den 1. … 9. Arbeitsbereich in [deiner Reihenfolge](/workspaces-and-permissions#eigene-reihenfolge); hältst du ++⌘ ⇧++, siehst du die Nummern. Das klappt mit jeder Tastaturbelegung. Auf dem Mac geht auch ++⌃ ⇧++ (macOS nimmt ++⌘ ⇧ 3++ bis ++5++ für Bildschirmfotos).
+
 ## Eigene Tastenkürzel
 
 <kbd>?</kbd> (außerhalb von Textfeldern), <kbd>⌘</kbd> <kbd>/</kbd>, **Tastenkürzel** im Hilfe-Menü des <kbd>?</kbd> unten in der Seitenleiste {since=0.13.0} oder **Tastenkürzel anzeigen** unter **Einstellungen → Darstellung & Sprache** öffnen die Übersicht. Unter **Überall** hat jede Aktion den Knopf **Ändern**: Danach die neue Kombination drücken – <kbd>Esc</kbd> bricht ab. Die Kombination gilt sofort und für dein Konto auf allen Geräten und Browsern.
@@ -163,6 +167,7 @@ Im [Fokusmodus](/flashcards#lernen-im-fokusmodus) einer Lernsitzung. Eine eigene
 | ++⌘ ⌥ Bild↓++ / ++⌘ ⌥ Bild↑++ (Desktop-App auch ++⌃ Tab++ / ++⌃ ⇧ Tab++) | Nächster / vorheriger Tab |
 | ++⌘ ⌥ ⇧ Bild↓++ / ++⌘ ⌥ ⇧ Bild↑++ (Desktop-App auch ++⌃ ⇧ Bild↓++ / ++⌃ ⇧ Bild↑++) | Tab nach rechts / links verschieben |
 | ++⌘ 1++ … ++⌘ 9++ (nur Desktop-App) | Tab 1–8 / letzter Tab |
+| ++⌘++ halten (nur Desktop-App) | Nummern der Tabs zeigen {since=0.13.5} |
 | <kbd>←</kbd> <kbd>→</kbd> <kbd>Pos1</kbd> <kbd>Ende</kbd> (Tab fokussiert) | Zwischen Tabs bewegen; <kbd>Enter</kbd> öffnet, <kbd>Entf</kbd> schließt, ++⌥ ⇧ ←++/++⌥ ⇧ →++ verschiebt |
 
 Im Browser gehören ++⌘ W++, ++⌃ Tab++ und ++⌘ 1++ … ++⌘ 9++ den Tabs des Browsers – Flowplan nutzt sie nur in der Desktop-App. Die Tab-Kürzel wirken erst ab zwei Tabs.

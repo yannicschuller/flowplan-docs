@@ -16,6 +16,14 @@ Ein Arbeitsbereich gehört einem Team: eigene Mitglieder, Gruppen, Bereiche und 
 
 Beim **Verlassen** muss ein letzter Eigentümer vorher unter **Einstellungen → Mitglieder** jemand anderen zum Eigentümer machen; eigene Bereiche gehen an einen gewählten verbleibenden Eigentümer über. **Löschen** geht erst, wenn du einen weiteren Arbeitsbereich hast, entfernt alle Inhalte, Vorlagen, Dateien und Freigaben für alle Mitglieder und lässt sich nicht rückgängig machen. Beides bestätigst du mit dem Namen des Arbeitsbereichs.
 
+### Eigene Reihenfolge {since=0.13.5}
+
+Das Arbeitsbereich-Menü zeigt deine Arbeitsbereiche in der Reihenfolge, die du wählst – auf all deinen Geräten und in den Apps gleich; die Reihenfolge der anderen ändert sich nicht. Neue Arbeitsbereiche kommen ans Ende.
+
+- **Ziehen**: Zieh einen Arbeitsbereich im Menü an seinen Platz oder verschieb den fokussierten Eintrag mit <kbd>⌥</kbd> <kbd>↑</kbd> / <kbd>⌥</kbd> <kbd>↓</kbd> (<kbd>Alt</kbd> unter Windows und Linux).
+- **Auf Handy und Tablet** tippst du im Menü auf **Anordnen**: Jeder Arbeitsbereich bekommt einen Griff zum Ziehen; **Fertig** beendet es.
+- **Tastatur**: <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>1</kbd> … <kbd>9</kbd> (<kbd>Strg</kbd> <kbd>Umschalt</kbd> unter Windows und Linux) öffnet den 1. … 9. Arbeitsbereich dieser Reihenfolge. Hältst du <kbd>⌘</kbd> <kbd>⇧</kbd> kurz gedrückt, stehen die Nummern neben dem aktuellen Arbeitsbereich und im offenen Menü ([Tastenkürzel](/keyboard-shortcuts#arbeitsbereiche-wechseln)).
+
 ## Arbeitsbereich, Bereich oder Unterseite?
 
 Angenommen, du baust Websites für die Kunden A, B und C. Wohin kommt was?

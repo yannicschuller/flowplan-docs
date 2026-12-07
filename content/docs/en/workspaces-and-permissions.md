@@ -16,6 +16,14 @@ A workspace belongs to a team: its own members, groups, spaces and templates. Pe
 
 When **leaving**, a last owner has to make someone else an owner first under **Settings → Members**; your own spaces are handed over to a remaining owner of your choice. **Deleting** is only possible once you have another workspace; it removes all content, templates, files and shares for all members and cannot be undone. Both are confirmed with the workspace's name.
 
+### Your own order {since=0.13.5}
+
+The workspace menu lists your workspaces in the order you choose – the same on all your devices and in the apps; nobody else's order changes. New workspaces go to the end.
+
+- **Drag** a workspace in the menu to its place, or move the focused entry with <kbd>⌥</kbd> <kbd>↑</kbd> / <kbd>⌥</kbd> <kbd>↓</kbd> (<kbd>Alt</kbd> on Windows and Linux).
+- **On phones and tablets**, tap **Arrange** in the menu: each workspace gets a handle to drag it by; **Done** ends it.
+- **Keyboard**: <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>1</kbd> … <kbd>9</kbd> (<kbd>Ctrl</kbd> <kbd>Shift</kbd> on Windows and Linux) open the 1st … 9th workspace of this order. Hold <kbd>⌘</kbd> <kbd>⇧</kbd> for a moment to see the numbers next to the current workspace and in the open menu ([Keyboard shortcuts](/keyboard-shortcuts#switch-workspaces)).
+
 ## Workspace, space or sub-page?
 
 Say you build websites for clients A, B and C. Where does each one go?
