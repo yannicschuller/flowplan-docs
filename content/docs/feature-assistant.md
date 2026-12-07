@@ -50,12 +50,17 @@ Eine Frage nach der anderen, als große Kacheln; die Punkte oben zeigen, wo du b
 
 1. **Wofür nutzt du Flowplan?** Persönliches, Arbeit & Projekte, Lernen, Verein & Gemeinschaft (mehrere möglich).
 2. **Allein oder im Team?** Allein, mit wenigen Leuten oder mit einem Team. Mit einem Team schlägt der Assistent auch Chat, Anrufe, Meetings planen und Gastlinks vor, mit wenigen Leuten Meetings planen. {since=0.14.0}
-3. **Wie schreibst du?** Tippen, mit Stift, Diagramme & Skizzen, PDFs lesen und anmerken (mehrere möglich).
-4. **Was planst du?** Wenig, Aufgaben, Projekte, Termine, Arbeitszeit (mehrere möglich).
-5. **Soll Flowplan Abläufe für dich erledigen?** Nein, ein paar oder möglichst viele.
-6. **Möchtest du KI nutzen?** Ja oder Nein.
+3. **Wie sprecht ihr euch im Team ab?** Im Chat von Flowplan, mit einem anderen Tool wie Slack oder Teams oder gar nicht. Ein anderes Tool oder „gar nicht“ schaltet **Chat** aus – auch mit einem Team. {since=0.14.0}
+4. **Telefoniert oder trefft ihr euch per Video?** Oft (**Anrufe** und **Meetings planen**), manchmal (**Anrufe**) oder nie (**Anrufe** aus und damit **Gastlinks**). {since=0.14.0}
+5. **Ladet ihr Externe zu Terminen ein?** Ja (**Gastlinks**, mit **Anrufe** und **Meetings planen**) oder Nein (**Gastlinks** aus). {since=0.14.0}
+6. **Wie schreibst du?** Tippen, mit Stift, Diagramme & Skizzen, PDFs lesen und anmerken (mehrere möglich).
+7. **Was planst du?** Wenig, Aufgaben, Projekte, Termine, Arbeitszeit (mehrere möglich).
+8. **Soll Flowplan Abläufe für dich erledigen?** Nein, ein paar oder möglichst viele.
+9. **Möchtest du KI nutzen?** Ja oder Nein.
 
 :::
+
+Wählst du **Allein**, entfallen die Fragen 3 bis 5, und Antworten darauf zählen nicht mehr. Ein Nein dort wiegt wie ein Nein zur KI: Der Baustein bleibt aus, auch wenn **Mit einem Team** ihn vorschlagen würde. {since=0.14.0}
 
 Mit der Tastatur: ++tab++ erreicht die Antworten, ++space++ wählt eine; **Weiter** und **Zurück** wechseln die Frage. Nach der letzten zeigt **Vorschlag ansehen** das Ergebnis.
 
@@ -75,7 +80,7 @@ Admins schalten die Funktion unter **Einstellungen → Instanz → KI** ab, du s
 
 ## Für die ganze Instanz {since=0.13.0}
 
-Admins sehen in der Einführung nach **Instanz einrichten** den Schritt **Was braucht deine Instanz?**; jederzeit geht es unter **Einstellungen → Instanz → Name & Version → Funktionen dieser Instanz → Assistent öffnen**. Zu den sechs Fragen kommen zwei:
+Admins sehen in der Einführung nach **Instanz einrichten** den Schritt **Was braucht deine Instanz?**; jederzeit geht es unter **Einstellungen → Instanz → Name & Version → Funktionen dieser Instanz → Assistent öffnen**. Zu den Fragen kommen zwei:
 
 - **Wer kann sich auf deiner Instanz registrieren?** Nur eingeladene Personen oder jeder.
 - **Wie viele Personen werden sie ungefähr nutzen?** Bis 10, bis 100 oder mehr als 100.
@@ -123,7 +128,7 @@ Nach dem Öffnen verschwindet der Link aus der Adresszeile, damit er nicht verse
 
 ## Der Konfigurator auf flowplan.org {since=0.13.0}
 
-Schon vor der Installation stellt der Konfigurator unter [flowplan.org/konfigurator](https://flowplan.org/konfigurator) dieselben Fragen im Browser – die sechs und die zwei zur Instanz – und zeigt den Vorschlag als Karten mit Bild, Grund und Schalter. Deine Antworten bleiben in deinem Browser: keine Cookies, nichts wird gespeichert oder verschickt.
+Schon vor der Installation stellt der Konfigurator unter [flowplan.org/konfigurator](https://flowplan.org/konfigurator) dieselben Fragen im Browser – auch die zwei zur Instanz – und zeigt den Vorschlag als Karten mit Bild, Grund und Schalter. Deine Antworten bleiben in deinem Browser: keine Cookies, nichts wird gespeichert oder verschickt.
 
 Freiwillig kannst du mit **Beschreib es mit eigenen Worten** eine KI aus einem kurzen Text (bis 1.000 Zeichen) Funktionen vorschlagen lassen, über Frag Flo auf ask.flowplan.org. Geschickt werden nur der Text, die Sprache und deine Antworten – Links, E-Mail-Adressen und Nummern im Text werden unkenntlich gemacht, gespeichert wird nichts. Ist der Dienst nicht erreichbar, fehlt der Schritt; **Ohne KI zum Vorschlag** überspringt ihn.
 

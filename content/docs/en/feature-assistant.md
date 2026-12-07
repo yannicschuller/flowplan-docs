@@ -50,12 +50,17 @@ One question after the other, as large tiles; the dots at the top show where you
 
 1. **What do you use Flowplan for?** Personal things, work & projects, learning, club & community (several possible).
 2. **On your own or as a team?** On my own, with a few people or as a team. As a team, the assistant also proposes chat, calls, scheduled meetings and guest links, with a few people scheduled meetings. {since=0.14.0}
-3. **How do you write?** Typing, with a pen, diagrams & sketches, reading and marking up PDFs (several possible).
-4. **What do you plan?** Not much, tasks, projects, dates and events, working hours (several possible).
-5. **Should Flowplan run routines for you?** No, a few or as many as possible.
-6. **Do you want to use AI?** Yes or No.
+3. **How does your team keep in touch?** In Flowplan's chat, with another tool such as Slack or Teams, or not at all. Another tool or "not at all" switches **Chat** off – also as a team. {since=0.14.0}
+4. **Do you talk on calls or meet by video?** Often (**Calls** and **Scheduled meetings**), sometimes (**Calls**) or never (**Calls** off, and with it **Guest links**). {since=0.14.0}
+5. **Do you invite people from outside to meetings?** Yes (**Guest links**, with **Calls** and **Scheduled meetings**) or No (**Guest links** off). {since=0.14.0}
+6. **How do you write?** Typing, with a pen, diagrams & sketches, reading and marking up PDFs (several possible).
+7. **What do you plan?** Not much, tasks, projects, dates and events, working hours (several possible).
+8. **Should Flowplan run routines for you?** No, a few or as many as possible.
+9. **Do you want to use AI?** Yes or No.
 
 :::
+
+If you choose **On my own**, questions 3 to 5 are skipped, and answers to them no longer count. A no there weighs like a no to AI: the block stays off even when **As a team** would propose it. {since=0.14.0}
 
 With the keyboard: ++tab++ reaches the answers, ++space++ picks one; **Continue** and **Back** change the question. After the last one, **Show proposal** shows the result.
 
@@ -75,7 +80,7 @@ Admins switch the feature off under **Settings → Instance → AI**, you yourse
 
 ## For the whole instance {since=0.13.0}
 
-In the introduction, admins see the step **What does your instance need?** after **Set up the instance**; any time it is under **Settings → Instance → Name & version → Features of this instance → Open assistant**. Two questions join the six:
+In the introduction, admins see the step **What does your instance need?** after **Set up the instance**; any time it is under **Settings → Instance → Name & version → Features of this instance → Open assistant**. Two questions join them:
 
 - **Who can sign up on your instance?** Invited people only, or anyone.
 - **Roughly how many people will use it?** Up to 10, up to 100 or more than 100.
@@ -123,7 +128,7 @@ Through [MCP](/mcp-tools#features), an AI assistant can read and change your own
 
 ## The configurator on flowplan.org {since=0.13.0}
 
-Before installing, the configurator at [flowplan.org/configurator](https://flowplan.org/configurator) asks the same questions in the browser – the six plus the two about the instance – and shows the proposal as cards with pictures, reasons and switches. Your answers stay in your browser: no cookies, nothing is stored or sent.
+Before installing, the configurator at [flowplan.org/configurator](https://flowplan.org/configurator) asks the same questions in the browser – the two about the instance as well – and shows the proposal as cards with pictures, reasons and switches. Your answers stay in your browser: no cookies, nothing is stored or sent.
 
 Optionally, **Describe it in your own words** lets an AI propose features from a short text (up to 1,000 characters), through Frag Flo at ask.flowplan.org. Only the text, the language and your answers are sent – links, e-mail addresses and numbers in the text are masked, nothing is stored. If the service is not available, the step is missing; **To the proposal without AI** skips it.
 
