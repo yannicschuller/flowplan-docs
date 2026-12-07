@@ -14,11 +14,13 @@ Under **Settings → Features** the features show as 24 cards in five groups, ea
 | --- | --- |
 | **Writing** | **Documents** (always on), **Notebooks & handwriting**, **PDF annotation**, **Whiteboards**, **draw.io diagrams** |
 | **Organising** | **Databases** (always on), **More views** (board, calendar, timeline, gallery, chart, feed and sprints), **Forms & surveys**, **Dashboards**, **Journal** |
-| **Planning & team** | **Tasks & reminders** (always on), **Meetings & transcription**, **Comments**, **Calendar sync**, **Time tracking**, **Scheduled meetings** and **Guest links** ([Scheduled meetings](/scheduled-meetings)) |
+| **Planning & team** | **Tasks & reminders** (always on), **Meetings & transcription**, **Comments**, **Calendar sync**, **Time tracking**, **Chat**, **Calls**, **Scheduled meetings** and **Guest links** ([Chat](/chat), [Calls](/calls), [Scheduled meetings](/scheduled-meetings)) {since=0.14.0} |
 | **Learning** | **Flashcards** |
 | **Sharing & extending** | **Publishing & public links**, **Workflows**, **Marketplace & plugins**, **AI** |
 
-**Documents**, **Databases** and **Tasks & reminders** are what Flowplan is: they have no switch. Some blocks need others: **Calendar sync** needs **More views**. Switching a block off takes along what needs it (**This also takes: “Calendar sync”**); switching one on brings what it needs.
+**Documents**, **Databases** and **Tasks & reminders** are what Flowplan is: they have no switch. Some blocks need others: **Calendar sync** needs **More views**, **Guest links** need **Scheduled meetings** and **Calls**. {since=0.14.0} Switching a block off takes along what needs it (**This also takes: “Calendar sync”**); switching one on brings what it needs.
+
+**Chat**, **Calls**, **Scheduled meetings** and **Guest links** start switched off in every workspace until its owners switch them on under **Settings → Workspace → Features** ([Workspace features](/workspace-appearance#workspace-features)). {since=0.14.0}
 
 ## Three levels {since=0.13.0}
 
@@ -47,7 +49,7 @@ One question after the other, as large tiles; the dots at the top show where you
 ::: steps
 
 1. **What do you use Flowplan for?** Personal things, work & projects, learning, club & community (several possible).
-2. **On your own or as a team?** On my own, with a few people or as a team.
+2. **On your own or as a team?** On my own, with a few people or as a team. As a team, the assistant also proposes chat, calls, scheduled meetings and guest links, with a few people scheduled meetings. {since=0.14.0}
 3. **How do you write?** Typing, with a pen, diagrams & sketches, reading and marking up PDFs (several possible).
 4. **What do you plan?** Not much, tasks, projects, dates and events, working hours (several possible).
 5. **Should Flowplan run routines for you?** No, a few or as many as possible.

@@ -15,7 +15,7 @@ export const TASKS: Task[] = [
   { icon: "DeviceMobile", title: ["App installieren", "Install the app"], text: ["iPhone, iPad und Android", "iPhone, iPad and Android"], slug: "mobile-apps" },
   { icon: "Sparkle", title: ["KI einrichten", "Set up AI"], text: ["Lokal mit Ollama oder eigenem Schlüssel", "Local with Ollama or your own key"], slug: "ai" },
   { icon: "HardDrives", title: ["Selbst hosten", "Self-host"], text: ["Ein Docker-Container", "One Docker container"], slug: "installation" },
-  { icon: "Key", title: ["SSO einrichten", "Set up single sign-on"], text: ["Keycloak, Entra ID, Okta …", "Keycloak, Entra ID, Okta …"], slug: "sso-oidc" },
+  { icon: "ChatsCircle", title: ["Chatten und telefonieren", "Chat and call"], text: ["Kanäle, Anrufe, Meetings", "Channels, calls, meetings"], slug: "chat" },
   { icon: "CloudArrowUp", title: ["Sicherungen einrichten", "Set up backups"], text: ["S3, SFTP und Wiederherstellen", "S3, SFTP and restoring"], slug: "storage-and-backups", hash: ["sicherungen", "backups"] },
 ];
 

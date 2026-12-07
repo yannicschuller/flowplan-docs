@@ -1,5 +1,5 @@
 ---
-keywords: media server, LiveKit, SFU, large calls, webinar, recording, egress, transcript, Whisper, faster-whisper, speaches, speech recognition, sizing, bandwidth, UDP, ports, Helm, Docker Compose, webhook
+keywords: media server, LiveKit, SFU, large calls, webinar, recording, egress, transcript, Whisper, faster-whisper, speaches, speech recognition, sizing, bandwidth, UDP, ports, Helm, Docker Compose, webhook, breakout, breakout rooms, video conference, large meetings, Zoom, Teams, STUN, TURN, coturn, Google STUN, Compose profile calls
 ---
 
 # Media server
@@ -19,7 +19,7 @@ Without a media server, these tools are greyed out in the call, with a hint for 
 ## Setting it up with Docker Compose {since=0.14.0}
 
 > [!ADMIN]
-> Next to coturn ([STUN and TURN](/calls)), the Compose profile `calls` starts LiveKit, Valkey (Redis-compatible) for LiveKit and local speech recognition (Whisper). The profile `recording` adds LiveKit Egress for recordings.
+> Next to coturn ([STUN and TURN](#for-admins-stun-and-turn)), the Compose profile `calls` starts LiveKit, Valkey (Redis-compatible) for LiveKit and local speech recognition (Whisper). The profile `recording` adds LiveKit Egress for recordings.
 
 ::: steps
 

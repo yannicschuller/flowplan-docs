@@ -1,5 +1,5 @@
 ---
-keywords: Medienserver, LiveKit, SFU, große Anrufe, Webinar, Aufzeichnung, Egress, Transkript, Whisper, faster-whisper, speaches, Spracherkennung, Dimensionierung, Bandbreite, UDP, Ports, Helm, Docker Compose, Webhook
+keywords: Medienserver, LiveKit, SFU, große Anrufe, Webinar, Aufzeichnung, Egress, Transkript, Whisper, faster-whisper, speaches, Spracherkennung, Dimensionierung, Bandbreite, UDP, Ports, Helm, Docker Compose, Webhook, Breakout, Breakout-Räume, Videokonferenz, große Meetings, Zoom, Teams, STUN, TURN, coturn, Google STUN, Compose-Profil calls
 ---
 
 # Medienserver
@@ -19,7 +19,7 @@ Ohne Medienserver sind diese Werkzeuge im Anruf ausgegraut, mit einem Hinweis f�
 ## Mit Docker Compose einrichten {since=0.14.0}
 
 > [!ADMIN]
-> Das Compose-Profil `calls` startet neben coturn ([STUN und TURN](/calls)) auch LiveKit, das Redis-kompatible Valkey für LiveKit und eine lokale Spracherkennung (Whisper). Das Profil `recording` fügt LiveKit Egress für Aufzeichnungen hinzu.
+> Das Compose-Profil `calls` startet neben coturn ([STUN und TURN](#fuer-admins-stun-und-turn)) auch LiveKit, das Redis-kompatible Valkey für LiveKit und eine lokale Spracherkennung (Whisper). Das Profil `recording` fügt LiveKit Egress für Aufzeichnungen hinzu.
 
 ::: steps
 

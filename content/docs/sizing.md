@@ -52,6 +52,8 @@ Richtwerte für gleichzeitig aktive Personen in der Spitze. Plane Arbeitsspeiche
 
 **Reserve einplanen:** Im Cluster mindestens eine Instanz mehr, als die Last braucht – bei einem Update oder dem Ausfall eines Knotens tragen die übrigen weiter.
 
+**Anrufe:** Ohne Medienserver gehen Ton und Bild direkt von Browser zu Browser; die Instanz vermittelt nur. Ein [Medienserver](/media-server) für große Anrufe braucht eigene CPU und vor allem Bandbreite – siehe [Größe planen](/media-server#groesse-planen). {since=0.14.0}
+
 ## Mehrere Prozesse auf einem Server {since=0.11.1}
 
 Ein Prozess nutzt für Anfragen im Wesentlichen einen Kern. Mit `FLOWPLAN_PROCESSES=auto` (oder einer Zahl) laufen im Container mehrere Prozesse hinter demselben Port; die Hintergrundaufgaben laufen einmal, in Prozess 1. Gemessen auf 4 vCPU mit 200 dauerhaft aktiven Testnutzern sanken die langsamsten 5 % der Lesezugriffe von 1,6 s auf 0,5 s, der Durchsatz stieg von 174 auf 245 Anfragen pro Sekunde; bis etwa 100 Nutzer ist ein Prozess genauso schnell.

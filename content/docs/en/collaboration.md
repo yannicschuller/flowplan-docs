@@ -6,6 +6,8 @@ keywords: comments, together, live, real time, mention, suggestions, hide commen
 
 Several people write on the same page at the same time without overwriting each other. Comments, mentions and the inbox keep conversations next to the content.
 
+**More on this topic:** [Chat](/chat) · [Calls](/calls) · [Scheduled meetings](/scheduled-meetings) {since=0.14.0}
+
 ## Edit at the same time
 
 - Documents and record contents are merged with Yjs (CRDT): every change is kept, even when two people type in the same paragraph.

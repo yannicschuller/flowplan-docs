@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   ArrowsLeftRight,
+  ChatsCircle,
   CheckSquare,
   CloudArrowUp,
   Database,
@@ -8,7 +9,6 @@ import {
   FlowArrow,
   HardDrives,
   Kanban,
-  Key,
   ShareNetwork,
   Sparkle,
   UsersThree,
@@ -25,15 +25,15 @@ import s from "@/components/docs/docs.module.css";
 
 // Entries about the docs or translation catalogues say little on the start page.
 const NOT_NEWS = /^(Help( docs| for)|Visual baselines|Sidebar state|SDK and help docs)|catalogue/i;
-const ICONS = { ArrowsLeftRight, CheckSquare, CloudArrowUp, Database, DeviceMobile, FlowArrow, HardDrives, Kanban, Key, ShareNetwork, Sparkle, UsersThree };
+const ICONS = { ArrowsLeftRight, ChatsCircle, CheckSquare, CloudArrowUp, Database, DeviceMobile, FlowArrow, HardDrives, Kanban, ShareNetwork, Sparkle, UsersThree };
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await requestLocale();
   const t = translate(locale);
   const title = t("Flowplan-Dokumentation", "Flowplan documentation");
   const description = t(
-    "Anleitung für Flowplan, den Open-Source-Arbeitsbereich (AGPL-3.0) für Dokumente, Datenbanken, Whiteboards und Journal – eine Alternative zu Notion und AppFlowy: jede Funktion, der Umzug und das Selbst-Hosten mit Docker.",
-    "Guide to Flowplan, the open-source workspace (AGPL-3.0) for documents, databases, whiteboards and a journal – an alternative to Notion and AppFlowy: every feature, moving over and self-hosting with Docker.",
+    "Anleitung für Flowplan, den Open-Source-Arbeitsbereich (AGPL-3.0) für Dokumente, Datenbanken, Whiteboards, Journal, Chat und Anrufe – eine Alternative zu Notion und AppFlowy: jede Funktion, der Umzug und das Selbst-Hosten mit Docker.",
+    "Guide to Flowplan, the open-source workspace (AGPL-3.0) for documents, databases, whiteboards, a journal, chat and calls – an alternative to Notion and AppFlowy: every feature, moving over and self-hosting with Docker.",
   );
   return {
     title: { absolute: title },
@@ -71,8 +71,8 @@ export default async function DocsHome() {
         <h1 className={s.title}>{t("Flowplan Schritt für Schritt.", "Flowplan, step by step.")}</h1>
         <p className={s.lead}>
           {t(
-            "Flowplan ist ein Arbeitsbereich für Dokumente, Datenbanken, Whiteboards und ein tägliches Journal – Open Source, gehostet in Deutschland oder auf deinem eigenen Server. Diese Dokumentation erklärt jede Funktion und den Betrieb einer eigenen Instanz.",
-            "Flowplan is a workspace for documents, databases, whiteboards and a daily journal – open source, hosted in Germany or on your own server. This documentation explains every feature and how to run your own instance.",
+            "Flowplan ist ein Arbeitsbereich für Dokumente, Datenbanken, Whiteboards, ein tägliches Journal sowie Chat und Anrufe im Team – Open Source, gehostet in Deutschland oder auf deinem eigenen Server. Diese Dokumentation erklärt jede Funktion und den Betrieb einer eigenen Instanz.",
+            "Flowplan is a workspace for documents, databases, whiteboards, a daily journal, and chat and calls for teams – open source, hosted in Germany or on your own server. This documentation explains every feature and how to run your own instance.",
           )}{" "}
           {t("Du kommst von Notion, AFFiNE, Obsidian oder Evernote?", "Coming from Notion, AFFiNE, Obsidian or Evernote?")}{" "}
           <a href={`${prefix}/migrate`}>{t("So ziehst du um.", "Here is how to move.")}</a>

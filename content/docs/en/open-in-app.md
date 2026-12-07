@@ -1,5 +1,5 @@
 ---
-keywords: link, links, open in the app, universal links, app links, calendar, browser, redirect, well-known, assetlinks.json
+keywords: link, links, open in the app, universal links, app links, calendar, browser, redirect, well-known, assetlinks.json, deep link, open app
 ---
 
 # Opening links in the app
@@ -20,7 +20,7 @@ The **×** hides the notice for 30 days.
 - your account is signed in to the phone app (on phones and tablets) or the desktop app (on computers) – the instance knows these sign-ins anyway, nothing new is stored for it –, or
 - you chose **Open in the app** in this browser before.
 
-It never shows inside the app, the desktop app or on Chrome OS. What the browser remembers stays in its local storage, not in a cookie, and never leaves the device. The notice is for pages of the workspace, not for sign-in, forms, shares or meeting guest links. The instance must be reachable over HTTPS.
+It never shows inside the app, the desktop app or on Chrome OS. What the browser remembers stays in its local storage, not in a cookie, and never leaves the device. The notice is for pages of the workspace, not for sign-in, forms, shares or [guest links](/scheduled-meetings#guest-links-and-the-waiting-room) of meetings and calls. The instance must be reachable over HTTPS.
 
 **What the app needs.** The iPhone, iPad and Android app 1.3.0 or newer; the desktop app opens the link in every version with links to pages. If the app does not know the instance yet, it asks first: **Add** opens the profiles with the address filled in, then the page; **Open in browser** shows it in the browser instead. See [Profiles in the mobile apps](/mobile-apps#profiles-in-the-mobile-apps) and [Several instances in the desktop app](/desktop-app#several-instances-profiles).
 

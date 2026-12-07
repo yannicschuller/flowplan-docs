@@ -1,5 +1,5 @@
 ---
-keywords: move, import, Notion, AppFlowy, AFFiNE, Obsidian, Evernote, Confluence, BookStack, switch, migration, Notion API, import report
+keywords: move, import, Notion, AppFlowy, AFFiNE, Obsidian, Evernote, Confluence, BookStack, switch, migration, Notion API, import report, Slack, Teams, Zoom
 ---
 
 # Moving to Flowplan
@@ -109,6 +109,10 @@ If Notion does not answer or answers with an error, Flowplan tries again several
 :::
 
 Markdown becomes pages, CSV becomes databases; linked images and files come along.
+
+## From Slack, Teams or Zoom {since=0.14.0}
+
+[Chat](/chat) takes over a Slack workspace from its export – channels, threads, reactions and files ([Importing from Slack](/chat#importing-from-slack)). There is no import from Microsoft Teams. Instead of a separate video tool, [calls](/calls) run right on the page, in the channel or in the direct message, [scheduled meetings](/scheduled-meetings) send invitations with an agenda and a minutes page, and guests without an account join through a link. Large rounds, webinars and recordings need a [media server](/media-server) on the instance.
 
 ## Import report {since=0.9.7}
 

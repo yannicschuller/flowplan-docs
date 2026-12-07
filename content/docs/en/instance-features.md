@@ -32,8 +32,21 @@ Switch the feature on again and everything is as before: nothing was deleted or 
 | Time tracking | No time entries and no time reports; existing times stay in the records. {since=0.13.0} |
 | Publishing & public links | Nothing new is published or shared by link; published pages, protected links and public forms are not reachable until you switch it on again. Internal forms stay. {since=0.13.0} |
 | Marketplace & plugins | No marketplace and no new block extensions; existing extensions are not loaded. {since=0.13.0} |
+| Chat | No new messages, channels or direct messages, also through the API and MCP; what exists stays readable. {since=0.14.0} |
+| Calls | Nobody starts or joins a call – the server refuses every join. Guest links go off with it. {since=0.14.0} |
+| Scheduled meetings | No meetings are planned or changed, also through the API and MCP; the response links in invitations stop working. Guest links go off with it. {since=0.14.0} |
+| Guest links | No guest links; existing ones no longer lead into a call. {since=0.14.0} |
 
 The instance has the same cards as your own settings ([Building blocks as cards](/settings#building-blocks-as-cards)); if something of a block exists on the instance, the question names how much. {since=0.13.0}
+
+## Chat in new workspaces {since=0.14.0}
+
+Chat, calls, scheduled meetings and guest links are off in every workspace until its owners switch them on ([Workspace features](/workspace-appearance#workspace-features)). For chat there are two shortcuts below the list:
+
+- **Chat in new workspaces:** new workspaces have chat switched on from the start.
+- **Switch chat on everywhere → Switch on now** switches it on in all existing workspaces. Owners can switch it off again afterwards.
+
+Calls with more than twelve people, recordings and webinars need a [media server](/media-server) on the instance; STUN and TURN for calls behind strict firewalls are there under [For admins: STUN and TURN](/media-server#for-admins-stun-and-turn).
 
 ## With the assistant {since=0.13.0}
 

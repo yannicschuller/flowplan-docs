@@ -30,6 +30,7 @@ GitHub hosts Flowplan's source code and releases, not running instances.
 - Optionally an OpenID Connect provider for single sign-on. Without one, people sign in with e-mail and password or a passkey, see [Sign-in](/sign-in).
 - Optionally an S3-compatible storage for files and the continuous database backup, see [Storage, S3 and backups](/storage-and-backups).
 - Optionally a PostgreSQL database instead of SQLite, see [PostgreSQL](/en/postgresql). How much hardware you need for how many people is under [Sizing](/en/sizing).
+- Optionally for [calls](/calls): your own STUN and TURN server for strict firewalls and a media server (LiveKit) with speech recognition (Whisper) for large calls, recordings and webinars – the Compose profile `calls` starts both, see [Media server](/media-server). Without them, calls go from browser to browser. {since=0.14.0}
 
 ## With Docker Compose
 
