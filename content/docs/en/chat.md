@@ -1,5 +1,5 @@
 ---
-keywords: chat, channel, channels, direct message, DM, thread, mention, @channel, reaction, emoji, pinned, send later, remind me, read receipts, upload file, presence, online, away, status, do not disturb, quiet hours, call, retention, Teams, Slack
+keywords: chat, channel, channels, direct message, DM, thread, mention, @channel, reaction, emoji, pinned, send later, remind me, read receipts, upload file, presence, online, away, status, do not disturb, quiet hours, call, retention, typing indicator, is typing, Teams, Slack, Slack import, Slack export
 ---
 
 # Chat
@@ -44,6 +44,8 @@ A conversation's draft stays in the tab while you look elsewhere.
 Older messages load as you scroll up. On opening, a **New** line sits above the first unread message; what you saw down to the end counts as read. New messages, edits and reactions appear at once, without reloading.
 
 The sidebar shows what waits for you per conversation: a number for mentions (in direct messages and channels set to **All messages** for every new message), a dot for new messages without a mention. With the **Chat** section folded, the total shows at its title.
+
+While someone is writing, "Olga is typing …" shows under the conversation (and in the thread) – only names, never text; if you'd rather not show it, switch off **Show when I'm typing** in a conversation's gear. {since=0.14.0}
 
 ## Working with messages {since=0.14.0}
 
@@ -120,3 +122,22 @@ In [end-to-end encrypted spaces](/encrypted-spaces) your browser encrypts messag
 ## Retention {since=0.14.0}
 
 Owners set under **Settings → Workspace → Features** with **Keep chat messages** how long the workspace keeps chat messages: unlimited (the default), 30 or 90 days, half a year, one, two or five years – through the API any other number of days too (command `chat.retention`). The other members see the setting. Older messages are deleted automatically, with the files uploaded into them; a thread only once its last reply is that old too. The workspace's archive export contains the readable channels with their uploaded files, not the direct messages and nothing of encrypted spaces.
+
+## Importing from Slack {since=0.14.0}
+
+Owners bring in a Slack workspace under **Settings → Workspace → Import & export → Import a Slack export**. You create the export in Slack under **Workspace settings → Import/Export Data → Export**. The ZIP may be at most 500 MB; the operator changes that with `FLOWPLAN_SLACK_IMPORT_MAX_MB`.
+
+1. **Choose ZIP**: Flowplan checks the export and shows its conversations and people.
+2. Pick the **target space** (not an encrypted one) and tick the conversations to bring along.
+3. Under **Match people** Flowplan matches Slack people to members by e-mail address. You can pick another member or **No account**.
+4. **Import**: the import runs in the background and ends with a summary.
+
+What it becomes:
+
+- Public channels become channels in the target space, private channels private channels with their matched members. If the name is taken there, the channel is called "Name (Slack)".
+- Direct and group messages (only in an export of all conversations) become direct messages when everyone in them is matched – otherwise they are skipped.
+- Messages keep their time and order, threads stay threads, reactions of matched people stay reactions. Formatting, mentions, links and emoji are carried over.
+- Whoever has no account shows as "Name (Slack)" – Flowplan creates no accounts.
+- Files sit behind a sign-in at Slack and come as links. If the ZIP contains the files, they become files of the conversation.
+- Nobody is notified, the imported history counts as read. What the [retention](#retention) would delete at once is not imported.
+- A second import of the same or a newer export brings in only what is new.

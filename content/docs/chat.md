@@ -1,5 +1,5 @@
 ---
-keywords: Chat, Kanal, Kanäle, Direktnachricht, DM, Thread, Erwähnung, @channel, Reaktion, Emoji, angeheftet, später senden, erinnern, Lesebestätigung, Datei hochladen, Anwesenheit, online, abwesend, Status, nicht stören, Ruhezeit, Anruf, Aufbewahrung, Teams, Slack
+keywords: Chat, Kanal, Kanäle, Direktnachricht, DM, Thread, Erwähnung, @channel, Reaktion, Emoji, angeheftet, später senden, erinnern, Lesebestätigung, Datei hochladen, Anwesenheit, online, abwesend, Status, nicht stören, Ruhezeit, Anruf, Aufbewahrung, schreibt, tippt, Teams, Slack, Slack-Import, Slack-Export
 ---
 
 # Chat
@@ -44,6 +44,8 @@ Der Entwurf einer Unterhaltung bleibt im Tab erhalten, wenn du zwischendurch woa
 Ältere Nachrichten laden beim Hochscrollen nach. Beim Öffnen steht eine Linie **Neu** über der ersten ungelesenen Nachricht; gelesen ist, was du bis zum Ende gesehen hast. Neue Nachrichten, Änderungen und Reaktionen erscheinen sofort, ohne neu zu laden.
 
 Die Seitenleiste zeigt pro Unterhaltung, was auf dich wartet: eine Zahl für Erwähnungen (in Direktnachrichten und Kanälen auf **Alle Nachrichten** für jede neue Nachricht), einen Punkt für neue Nachrichten ohne Erwähnung. Ist der Abschnitt **Chat** eingeklappt, steht die Summe an seinem Titel.
+
+Während jemand schreibt, steht unter der Unterhaltung (und im Thread) „Olga schreibt …“ – nur die Namen, nie Text; wer das nicht möchte, schaltet im Zahnrad einer Unterhaltung **Anzeigen, wenn ich schreibe** aus. {since=0.14.0}
 
 ## Nachrichten bearbeiten {since=0.14.0}
 
@@ -120,3 +122,22 @@ In [Ende-zu-Ende verschlüsselten Bereichen](/encrypted-spaces) verschlüsselt d
 ## Aufbewahrung {since=0.14.0}
 
 Eigentümer legen unter **Einstellungen → Arbeitsbereich → Funktionen** bei **Chatnachrichten aufbewahren** fest, wie lange der Arbeitsbereich Chatnachrichten behält: unbegrenzt (Standard), 30 oder 90 Tage, ein halbes Jahr, ein, zwei oder fünf Jahre – über die API auch jede andere Zahl von Tagen (Befehl `chat.retention`). Die anderen Mitglieder sehen die Einstellung. Ältere Nachrichten werden automatisch gelöscht, mit den in sie hochgeladenen Dateien; ein Thread erst, wenn auch seine letzte Antwort so alt ist. Der Archivexport des Arbeitsbereichs enthält die lesbaren Kanäle samt ihrer hochgeladenen Dateien, nicht die Direktnachrichten und nichts aus verschlüsselten Bereichen.
+
+## Aus Slack importieren {since=0.14.0}
+
+Eigentümer übernehmen einen Slack-Workspace unter **Einstellungen → Arbeitsbereich → Import & Export → Slack-Export importieren**. Den Export erstellst du in Slack unter **Workspace-Einstellungen → Daten importieren/exportieren → Exportieren**. Der ZIP darf höchstens 500 MB groß sein; der Betreiber ändert das mit `FLOWPLAN_SLACK_IMPORT_MAX_MB`.
+
+1. **ZIP auswählen**: Flowplan prüft den Export und zeigt seine Unterhaltungen und Personen.
+2. Wähle den **Zielbereich** (keinen verschlüsselten) und hake die Unterhaltungen ab, die mitkommen sollen.
+3. Unter **Personen zuordnen** ordnet Flowplan Slack-Personen über ihre E-Mail-Adresse Mitgliedern zu. Du kannst ein anderes Mitglied wählen oder **Ohne Konto**.
+4. **Importieren**: Der Import läuft im Hintergrund und endet mit einer Zusammenfassung.
+
+Was daraus wird:
+
+- Öffentliche Kanäle werden Kanäle im Zielbereich, private Kanäle private Kanäle mit ihren zugeordneten Mitgliedern. Gibt es den Namen dort schon, heißt der Kanal „Name (Slack)“.
+- Direkt- und Gruppennachrichten (nur in einem Export aller Unterhaltungen) werden Direktnachrichten, wenn alle Beteiligten zugeordnet sind – sonst werden sie übersprungen.
+- Nachrichten behalten Zeit und Reihenfolge, Threads bleiben Threads, Reaktionen zugeordneter Personen bleiben Reaktionen. Formatierung, Erwähnungen, Links und Emoji werden übernommen.
+- Wer kein Konto hat, erscheint als „Name (Slack)“ – Flowplan legt keine Konten an.
+- Dateien liegen bei Slack hinter einer Anmeldung und kommen als Links. Enthält der ZIP die Dateien, werden sie Dateien der Unterhaltung.
+- Niemand wird benachrichtigt, der importierte Verlauf gilt als gelesen. Was die [Aufbewahrung](#aufbewahrung) sofort löschen würde, wird nicht importiert.
+- Ein zweiter Import desselben oder eines neueren Exports bringt nur, was neu ist.

@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@646b7c0c",
+  "source": "github.com/yannicschuller/flowplan@9427df28",
   "slash": {
     "groups": {
       "recent": [
@@ -2339,6 +2339,7 @@
     "FLOWPLAN_SHEET_PREVIEW_MB",
     "FLOWPLAN_SHUTDOWN_SECONDS",
     "FLOWPLAN_SKIP_TYPECHECK",
+    "FLOWPLAN_SLACK_IMPORT_MAX_MB",
     "FLOWPLAN_SNAPSHOT_RETENTION_DAYS",
     "FLOWPLAN_SOURCE_URL",
     "FLOWPLAN_TELEGRAM_API_URL",
