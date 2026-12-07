@@ -41,6 +41,16 @@ Every shortcut in this table except <kbd>Esc</kbd> and <kbd>⌘</kbd> <kbd>Z</kb
 > [!DESKTOP]
 > In the desktop app, <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>P</kbd> or <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>P</kbd> switches to the next [profile](/desktop-app#several-instances-profiles) once more than one is saved.
 
+### Go to: key sequences {since=0.13.5}
+
+Two letters one after the other – first <kbd>G</kbd>, then the second – take you to a place. After the <kbd>G</kbd> a small hint shows “G …”; the second key has to follow within about a second. Like all shortcuts without <kbd>⌘</kbd>, <kbd>Ctrl</kbd> or <kbd>⌥</kbd>, they only work outside text fields, the editor and open menus, on the Mac as on Windows and Linux.
+
+| Shortcut | Effect |
+| --- | --- |
+| <kbd>G</kbd> <kbd>T</kbd> | Open **My tasks** |
+| <kbd>G</kbd> <kbd>H</kbd> | Go to the home page |
+| <kbd>G</kbd> <kbd>I</kbd> | Open the [inbox](/notifications#inbox) |
+
 ## Your own shortcuts
 
 <kbd>?</kbd> (outside text fields), <kbd>⌘</kbd> <kbd>/</kbd>, **Keyboard shortcuts** in the help menu of the <kbd>?</kbd> at the bottom of the sidebar {since=0.13.0} or **Show keyboard shortcuts** under **Settings → Appearance & language** open the overview. Under **Everywhere**, every action has a **Change** button: press the new combination after it – <kbd>Esc</kbd> cancels. The combination applies at once and for your account on all devices and browsers.
@@ -51,6 +61,8 @@ The search field at the top of the overview filters as you type, by action name 
 - The arrow resets an action to its default, **×** removes its shortcut altogether, **Reset all** restores every default. Your own shortcuts are marked **Custom**.
 - Combinations without <kbd>⌘</kbd>, <kbd>Ctrl</kbd> or <kbd>⌥</kbd> (like <kbd>?</kbd>) only work outside text fields and the editor.
 - The shortcuts of the editor, the page tree, presentations and the split view are fixed; the overview lists them for reference.
+
+When changing a shortcut, a letter or digit becomes a [key sequence](#go-to-key-sequences) if you press a second key right away; otherwise it counts on its own. {since=0.13.5}
 
 In the [iPad app](/mobile-capture#ipad-windows-keyboard-and-handoff) with a hardware keyboard, holding <kbd>⌘</kbd> lists the shortcuts with <kbd>⌘</kbd>, <kbd>⌃</kbd> or <kbd>⌥</kbd> – your own combinations included – in the iPad's overlay.
 

@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@871732ad",
+  "source": "github.com/yannicschuller/flowplan@646b7c0c",
   "slash": {
     "groups": {
       "recent": [
@@ -1380,6 +1380,36 @@
           "Study: open the due cards"
         ],
         "combos": []
+      },
+      {
+        "id": "goTasks",
+        "name": [
+          "Gehe zu: Meine Aufgaben",
+          "Go to: My tasks"
+        ],
+        "combos": [
+          "G T"
+        ]
+      },
+      {
+        "id": "goHome",
+        "name": [
+          "Gehe zu: Startseite",
+          "Go to: Home"
+        ],
+        "combos": [
+          "G H"
+        ]
+      },
+      {
+        "id": "goInbox",
+        "name": [
+          "Gehe zu: Posteingang",
+          "Go to: Inbox"
+        ],
+        "combos": [
+          "G I"
+        ]
       }
     ],
     "editor": [

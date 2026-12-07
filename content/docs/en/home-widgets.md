@@ -31,7 +31,7 @@ How to add, move and set up widgets is described under [Customize your home page
 | **Pinned page** | One page with a preview and its sub pages. |
 | **Quick capture** | Write an idea into the capture database. |
 | **Scratchpad** | A small note just for you, on all devices. |
-| **Focus & time** | Start a focus session, the running timer and this week's hours (see below). |
+| **Focus & time** | Start a focus session, track time on a record, the running timer and this week's hours (see below). |
 | **Links** | Your bookmarks in one place. |
 | **Instance status** | Backups, error rate, background workers and storage – for administrators only. |
 
@@ -54,6 +54,7 @@ There is one focus session per person: start it on the home page and you also se
 ### Time tracking and hours
 
 - **Running timer**: when [time tracking](/projects-and-tickets#time-tracking) is running on a record, the widget shows its title and the time elapsed. A click on the title opens the record, **Stop time tracking** (the stop symbol) stops it.
+- **Track time on…** {since=0.13.5}: start up to three suggestions with one click – what is scheduled right now (**Now**: a record whose time range is running or whose time was a moment ago), what comes next today (with its time, all-day ones after) and what you tracked recently (**Recent**). Scheduled means today in the date of the database's calendar or timeline (else its first date property); done records are left out. For anything else, **Track time on…** opens a search over the records. Only records of this workspace are offered, from databases with time tracking that you may edit and whose time tracking you may change. Only one timer runs at a time: start a new one and the old one stops, with a notice naming both.
 - **Today · This week**: at the bottom are your hours tracked today and this week (Monday to today, in your time zone) – from all your time tracking, a running timer included. A session past midnight counts for both days.
 
-The focus session itself tracks no time: only what runs through time tracking goes into the hours.
+While a timer runs, a newly started focus session books to the same record – the widget says so below the buttons – and the timer stops with the focus time. {since=0.13.5} Without a running timer the focus session tracks no time: only what runs through time tracking goes into the hours.

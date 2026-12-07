@@ -31,7 +31,7 @@ Wie du Widgets hinzufügst, verschiebst und einstellst, steht unter [Startseite 
 | **Angeheftete Seite** | Eine Seite mit Vorschau und Unterseiten. |
 | **Schnell erfassen** | Eine Idee in die Erfassungsdatenbank schreiben. |
 | **Notizzettel** | Ein kleiner Zettel nur für dich, auf allen Geräten. |
-| **Fokus & Zeit** | Fokuszeit starten, laufende Zeiterfassung und Stunden dieser Woche (siehe unten). |
+| **Fokus & Zeit** | Fokuszeit starten, Zeit auf einen Eintrag buchen, laufende Zeiterfassung und Stunden dieser Woche (siehe unten). |
 | **Links** | Deine Lesezeichen an einem Ort. |
 | **Instanz-Status** | Sicherungen, Fehlerquote, Hintergrunddienste und Speicher – nur für Admins. |
 
@@ -54,6 +54,7 @@ Es gibt eine Fokuszeit pro Person: Startest du sie auf der Startseite, siehst du
 ### Zeiterfassung und Stunden
 
 - **Laufende Zeiterfassung**: Läuft gerade eine [Zeiterfassung](/projects-and-tickets#zeiterfassung) an einem Eintrag, zeigt das Widget ihren Titel und die vergangene Zeit. Ein Klick auf den Titel öffnet den Eintrag, **Zeiterfassung stoppen** (das Stopp-Symbol) hält sie an.
+- **Worauf buchen?** {since=0.13.5}: Bis zu drei Vorschläge startest du mit einem Klick – was gerade geplant ist (**Jetzt**: ein Eintrag, dessen Zeitraum jetzt läuft oder dessen Uhrzeit vor Kurzem war), was heute als Nächstes kommt (mit Uhrzeit, ganztägige danach) und worauf du zuletzt gebucht hast (**Zuletzt**). Geplant ist, was heute im Datum des Kalenders oder der Timeline der Datenbank steht (sonst ihrer ersten Datumseigenschaft); erledigte Einträge fallen weg. Für alles andere öffnet **Worauf buchen?** eine Suche über die Einträge. Angeboten werden nur Einträge dieses Arbeitsbereichs aus Datenbanken mit Zeiterfassung, die du bearbeiten und deren Zeiterfassung du ändern darfst. Es läuft immer nur eine Zeiterfassung: Startest du eine neue, endet die alte, und ein Hinweis nennt beide.
 - **Heute · Diese Woche**: Unten stehen deine erfassten Stunden von heute und dieser Woche (Montag bis heute, in deiner Zeitzone) – aus allen deinen Zeiterfassungen, eine laufende eingerechnet. Eine Sitzung über Mitternacht zählt für beide Tage.
 
-Die Fokuszeit selbst erfasst keine Zeit: In die Stunden geht nur ein, was über eine Zeiterfassung läuft.
+Läuft eine Zeiterfassung, bucht eine neu gestartete Fokuszeit auf denselben Eintrag – das Widget sagt es unter den Knöpfen – und die Zeiterfassung endet mit der Fokuszeit. {since=0.13.5} Ohne laufende Zeiterfassung erfasst die Fokuszeit keine Zeit: In die Stunden geht nur ein, was über eine Zeiterfassung läuft.
