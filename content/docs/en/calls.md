@@ -1,10 +1,10 @@
 ---
-keywords: call, calls, video call, phone, huddle, channel, direct message, ring, accept, decline, do not disturb, meeting, share screen, screen sharing, microphone, camera, mute, raise hand, reactions, blur background, background blur, pointer, WebRTC, peer to peer, STUN, TURN, coturn
+keywords: call, calls, video call, phone, huddle, channel, direct message, ring, accept, decline, do not disturb, meeting, share screen, screen sharing, microphone, camera, mute, raise hand, reactions, blur background, background blur, pointer, WebRTC, peer to peer, STUN, TURN, coturn, media server, LiveKit, recording, record, consent, transcript, summary, breakout rooms, webinar, stage, questions, Q&A, moderate, mute everyone
 ---
 
 # Calls
 
-Talk with audio, video and a shared screen right on a page or a whiteboard, in a channel or a direct message – from browser to browser, without a media server.
+Talk with audio, video and a shared screen right on a page or a whiteboard, in a channel or a direct message – from browser to browser, or with a [media server](/media-server) in large groups too, with recording, breakout rooms and webinars.
 
 ## Switching calls on {since=0.14.0}
 
@@ -72,7 +72,52 @@ Without a media server, every browser sends its picture to every other one. So t
 | 4 to 6 | Smaller video (up to 360p, 15 frames per second) |
 | 7 to 12 | Audio only – cameras and the shared screen go off |
 
-A call holds at most 12 people. A media server for larger calls with video is planned; from 7 people on, admins see a hint about it.
+A call holds at most 12 people. A [media server](/media-server) carries larger calls with video; from 7 people on, admins see a hint about it.
+
+## With a media server {since=0.14.0}
+
+When the instance has a [media server](/media-server) (LiveKit), every browser sends its picture only once, to the media server, which passes it on. The call itself stays the same – the same buttons, the same rights – but:
+
+- **Size:** up to 100 people (the administrators can change that), video at any size. Many people are spread over pages of tiles (**‹** and **›**); whoever is speaking shows large above them. Your browser receives only the cameras it shows right now – so the call stays smooth even with little bandwidth.
+- **More tools:** **⋯** holds recording, moderating, breakout rooms and webinar. What needs a media server is greyed out without one, with a hint for the administrators.
+
+### Moderating
+
+Whoever started a call moderates it – on a page, everyone with edit rights does as well. Under **⋯ → Moderate**:
+
+- **Mute everyone:** switches every microphone off. Everyone can switch theirs on again.
+- **Lower all hands.**
+- **Remove** (next to a name): the person is out at once and cannot join this call again while it runs.
+
+### Recording
+
+Under **⋯ → Record**, whoever may speak chooses **Video and audio (MP4)** or **Audio only** and optionally **With transcript and summary**, then **Ask everyone to agree**.
+
+- **Everyone must agree:** everyone in the call sees the request with **Agree** and **Decline**. Recording starts only when all have agreed. If someone declines, or not everyone answers within two minutes, nothing is recorded – nobody learns who declined.
+- **Whoever comes later** sees before joining that the call is being recorded, and joins only with **Agree and join**.
+- **Visible:** while recording, **Recording** shows in the call and in the small bar. Anyone in the call can **Stop recording**.
+- **Where it goes:** the recording becomes a file of the call's page – with its rights, in the instance's storage. In a channel's or direct message's call it is posted as a message in the conversation. After the instance's retention time (30 days by default) it is deleted.
+- **Transcript and summary:** with a transcript, a page **Call – … – date** appears below the page, with the AI's summary, a link to the recording and the transcript with time stamps (in a conversation, as a Markdown file). This needs speech recognition on the instance and the AI switched on in the workspace; the summary runs through the instance's AI with your AI rights.
+- **Not recorded** in end-to-end encrypted spaces – the server would store what it must not read.
+
+### Breakout rooms
+
+Under **⋯ → Breakout rooms**, a moderator splits everyone into several rooms: the number of rooms, optionally a time in minutes and a task, then **Split evenly**. Moderators stay in the main room and can then move anyone into another room with the choice next to their name – themselves too, to look into a room.
+
+- In each room, only the people of that room hear and see each other; chat, reactions and pointers stay in the room too. At the top it says which room you are in, with the time left.
+- **Message to all rooms** shows in every room.
+- **Bring everyone back** – or the end of the time – brings everyone into the main room.
+
+Breakout rooms work without a media server too: each room is then a small call from browser to browser, with the same limits.
+
+### Webinar
+
+For large audiences (about 100 people and more), a moderator switches under **⋯ → Webinar**: only the people on stage send video and audio – whoever started the call and whoever the moderators bring up. Everyone else watches and listens; the tiles show only the stage and, below, how many are in the audience.
+
+- **Questions:** everyone asks in the **Questions** list and upvotes others with **↑**. Open questions with the most votes come first. Moderators mark them as answered or delete them; everyone deletes their own. The list goes with the call.
+- **Chat in the call:** stays for everyone who may comment.
+- **On stage:** moderators bring a raised hand up with **Bring on stage**; **Back to listening** takes it back.
+- **Registration through a meeting's guest link**, **recording** and **transcript** work as above.
 
 ## Privacy and security {since=0.14.0}
 
@@ -81,6 +126,7 @@ A call holds at most 12 people. A media server for larger calls with video is pl
 - **Rights at every step:** when you join, with every message between the browsers and every 15 seconds, the server checks that you may still read the page (or the conversation). Whoever loses the right is out of the call within 15 seconds. Whoever closes the tab is out at once; when the connection breaks off, after about a minute.
 - **What the browsers learn about each other:** for the direct connection the browsers exchange their network addresses – as in any browser-to-browser call. When the connection goes through a TURN server, the others only see its address.
 - **Flowplan only:** only Flowplan itself may ask for camera, microphone and screen sharing, never an embedded video or a block extension.
+- **With a media server:** sound and picture go encrypted to the instance's media server, which passes them on; it stores nothing itself. Flowplan grants access with a key that is valid for five minutes to connect and allows only what your right in the call allows – a listener cannot send anything. Only a recording everyone agreed to is stored, and a webinar's questions while it runs. {since=0.14.0}
 
 ## For admins: STUN and TURN {since=0.14.0}
 

@@ -1,0 +1,134 @@
+---
+keywords: media server, LiveKit, SFU, large calls, webinar, recording, egress, transcript, Whisper, faster-whisper, speaches, speech recognition, sizing, bandwidth, UDP, ports, Helm, Docker Compose, webhook
+---
+
+# Media server
+
+Without a media server, [calls](/calls) go straight from browser to browser – up to 12 people, video up to 6. A media server (LiveKit) carries larger calls with video, webinars, breakout rooms in rooms of their own, and recordings with a transcript and an AI summary. It is optional; without it everything stays as it is.
+
+## What changes with the media server {since=0.14.0}
+
+- **Large calls:** up to `CALLS_MAX_PARTICIPANTS` people (100 by default), video at any size. Every browser sends once (in several quality layers) and receives only what it shows.
+- **Recording** with everyone's consent, as MP4 or audio only (with LiveKit Egress), stored as a file of the call's page or conversation; **transcript and summary** next to it.
+- **Webinars** with a stage, an audience and a questions list; **moderating** (mute everyone, lower hands, remove).
+- **Rights stay in Flowplan:** Flowplan issues every person an access key for exactly one room, valid for five minutes to connect, with exactly the rights from the call – a listener may only receive. Nobody gets administration, recording or data channel rights on LiveKit.
+
+Without a media server, these tools are greyed out in the call, with a hint for the administrators. Breakout rooms work without it as well.
+
+## Setting it up with Docker Compose {since=0.14.0}
+
+> [!ADMIN]
+> Next to coturn ([STUN and TURN](/calls)), the Compose profile `calls` starts LiveKit, Valkey (Redis-compatible) for LiveKit and local speech recognition (Whisper). The profile `recording` adds LiveKit Egress for recordings.
+
+::: steps
+
+1. Create a key and a secret (at least 32 characters) and write them with the address into `.env`:
+
+   ```bash
+   LIVEKIT_URL=wss://livekit.example.org
+   LIVEKIT_API_KEY=flowplan
+   LIVEKIT_API_SECRET=$(openssl rand -hex 32)
+   LIVEKIT_API_URL=http://livekit:7880
+   ```
+
+2. In the reverse proxy, forward `livekit.example.org` to `127.0.0.1:7880`, with WebSockets (with Caddy: `livekit.example.org { reverse_proxy 127.0.0.1:7880 }`).
+3. Open **7882/UDP** (sound and picture of all calls through one port) and **7881/TCP** (the fallback behind strict firewalls) in the firewall. When the server is behind NAT, set `LIVEKIT_NODE_IP` to its public address.
+4. Start:
+
+   ```bash
+   docker compose --profile calls up -d
+   ```
+
+:::
+
+LiveKit reports rooms, people and recordings by webhook to `http://flowplan:3000/api/webhooks/livekit`; Flowplan checks the signature of every report with the secret. An own LiveKit server (or LiveKit Cloud) is connected the same way: set the three variables and point its webhook at `https://<your-domain>/api/webhooks/livekit`.
+
+Flowplan adds the address of `LIVEKIT_URL` to the content security policy (`connect-src`) only when the media server is set up.
+
+## Recordings {since=0.14.0}
+
+> [!ADMIN]
+> LiveKit Egress composes a room into a video (a grid) with a windowless browser and writes it as MP4 – or only the sound as OGG – into a folder Egress and Flowplan share. Flowplan takes every finished file into its storage (local or S3) and deletes it from the shared folder.
+
+```bash
+# in .env
+LIVEKIT_EGRESS=on
+LIVEKIT_EGRESS_DIR=/app/call-recordings
+```
+
+```bash
+docker compose --profile calls --profile recording up -d
+```
+
+- **Consent:** recording starts only when everyone in the call has agreed; whoever joins later agrees first ([Recording](/calls)).
+- **Retention:** under **Settings → Instance → Name & version → Calls → Keep recordings** (30 days by default, 0 = until someone deletes them). Then Flowplan deletes the file; a transcript stays.
+- **Storage:** the recording counts against the storage of the person who asked for it and the workspace's quota.
+
+## Transcript and summary {since=0.14.0}
+
+> [!ADMIN]
+> Under **Settings → Instance → Name & version → Calls → Speech recognition for transcripts** you choose who transcribes the recording:
+>
+> - **Local (Whisper):** faster-whisper on your own server – nothing leaves it. The profile `calls` brings the service `whisper` (speaches, model `small`): set `CALLS_WHISPER_URL=http://whisper:8000`. Without that variable, Flowplan uses `WHISPER_URL` when it needs no API key.
+> - **External service:** an OpenAI-compatible service (`POST /v1/audio/transcriptions`) with `CALLS_TRANSCRIBE_URL` (`https://` only), `CALLS_TRANSCRIBE_API_KEY` and `CALLS_TRANSCRIBE_MODEL`. Only the sound goes there – with the model, the language and the format, without names, titles or a word list.
+> - **Off.**
+
+Newer speaches versions do not download models by themselves; download it once, e.g. from the Flowplan container:
+
+```sh
+node -e "fetch('http://whisper:8000/v1/models/Systran/faster-whisper-small',{method:'POST'}).then(r=>console.log(r.status))"
+```
+
+A transcript is made only where the workspace has the AI switched on. The summary is written by the instance's AI with the AI rights of the person who asked for the recording – its switches, access rules and quotas apply. Without an AI, the transcript stays without a summary.
+
+## Kubernetes (Helm) {since=0.14.0}
+
+> [!ADMIN]
+> LiveKit runs with its own charts ([livekit-helm](https://github.com/livekit/livekit-helm): `livekit-server`, and `egress` for recordings). Flowplan's chart connects to it: `calls.livekit.url` (the address for browsers), `calls.livekit.apiUrl` (the API inside the cluster), `LIVEKIT_API_KEY` and `LIVEKIT_API_SECRET` in `existingSecret`. For recordings, `calls.egress.enabled` with a ReadWriteMany volume (`calls.egress.existingClaim`) the egress pods write into; `calls.whisper.enabled` starts local speech recognition, `calls.transcribe.url` names an external service ([Kubernetes](/kubernetes)).
+
+## Planning the size {since=0.14.0}
+
+A media server needs CPU of its own and above all bandwidth. Rough values for one call at a time with video (audio-only calls need a fraction):
+
+| Meeting | CPU | RAM | Bandwidth |
+| --- | --- | --- | --- |
+| 10 people | 2 cores | 2 GB | ~20 Mbit/s |
+| 25 people | 2–4 cores | 4 GB | 50–75 Mbit/s |
+| 50 people | 4 cores | 8 GB | 100–150 Mbit/s |
+| 100 people | 8 cores | 16 GB | 250–300 Mbit/s |
+| 150+ people | 16 cores | 16+ GB | 400+ Mbit/s |
+
+| Webinar (few presenters) | CPU | Bandwidth |
+| --- | --- | --- |
+| 100 viewers | 2–4 cores | 150–250 Mbit/s |
+| 500 viewers | 8 cores | 0.8–1.2 Gbit/s |
+| 1,000 viewers | 16 cores | 1.5–2.5 Gbit/s |
+| 3,000+ viewers | several LiveKit nodes | |
+
+- **Recording:** every running recording needs 2–4 cores for Egress.
+- **Speech recognition:** Whisper with the model `small` transcribes an hour of sound in about 15–30 minutes on 4 cores.
+- More on the size of the instance itself: [Sizing](/sizing).
+
+## Monitoring {since=0.14.0}
+
+The [monitoring](/monitoring) shows a **Media server** tile: reachable (LiveKit's API answers), how many rooms are running, the version (as browsers learn it when they connect) and whether recordings are on. The admin API's answer carries it as the field `health.mediaServer`.
+
+## Variables {since=0.14.0}
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `LIVEKIT_URL` | *empty* | The address browsers reach (`wss://…`; `ws://` only for `localhost`). With key and secret it switches the media server on. |
+| `LIVEKIT_API_KEY` | *empty* | A key of LiveKit's `keys`. |
+| `LIVEKIT_API_SECRET` | *empty* | Its secret (at least 32 characters). Environment only, never stored. |
+| `LIVEKIT_API_URL` | from `LIVEKIT_URL` | How Flowplan reaches LiveKit's API, e.g. `http://livekit:7880`. |
+| `LIVEKIT_NODE_IP` | *empty* | Compose profile `calls` only: LiveKit's public address behind NAT. |
+| `CALLS_MAX_PARTICIPANTS` | `100` | People per call with the media server (2 to 5000). Without one it stays at 12. |
+| `LIVEKIT_EGRESS` | *off* | `on`: recordings with LiveKit Egress. |
+| `LIVEKIT_EGRESS_DIR` | *empty* | The shared folder as Flowplan sees it (Compose: `/app/call-recordings`). |
+| `LIVEKIT_EGRESS_PATH` | `/out` | The same folder as Egress sees it. |
+| `CALLS_WHISPER_URL` | *empty* | Local speech recognition (OpenAI-compatible), e.g. `http://whisper:8000`. |
+| `CALLS_WHISPER_MODEL` | `Systran/faster-whisper-small` | Its model. |
+| `CALLS_TRANSCRIBE_URL` | *empty* | An external OpenAI-compatible service (`https://`). |
+| `CALLS_TRANSCRIBE_API_KEY` | *empty* | Its key – a secret, environment only. |
+| `CALLS_TRANSCRIBE_MODEL` | `whisper-1` | Its model. |
+| `CALLS_TRANSCRIBE_UPLOAD_MAX_MB` | `25` | The largest file the service takes; longer recordings go in parts. |

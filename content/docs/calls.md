@@ -1,10 +1,10 @@
 ---
-keywords: Anruf, Anrufe, Videoanruf, Telefonieren, Huddle, Kanal, Direktnachricht, klingeln, annehmen, ablehnen, nicht stören, Besprechung, Bildschirm teilen, Bildschirmfreigabe, Mikrofon, Kamera, stummschalten, Hand heben, Reaktionen, Hintergrund weichzeichnen, Hintergrund unscharf, Zeiger, WebRTC, Peer-to-Peer, STUN, TURN, coturn
+keywords: Anruf, Anrufe, Videoanruf, Telefonieren, Huddle, Kanal, Direktnachricht, klingeln, annehmen, ablehnen, nicht stören, Besprechung, Bildschirm teilen, Bildschirmfreigabe, Mikrofon, Kamera, stummschalten, Hand heben, Reaktionen, Hintergrund weichzeichnen, Hintergrund unscharf, Zeiger, WebRTC, Peer-to-Peer, STUN, TURN, coturn, Medienserver, LiveKit, Aufzeichnung, aufzeichnen, Einwilligung, Transkript, Zusammenfassung, Breakout-Räume, Gruppenräume, Webinar, Bühne, Fragen, Q&A, moderieren, alle stummschalten
 ---
 
 # Anrufe
 
-Sprich mit Audio, Video und geteiltem Bildschirm direkt auf einer Seite oder einem Whiteboard, in einem Kanal oder einer Direktnachricht – von Browser zu Browser, ohne Medienserver.
+Sprich mit Audio, Video und geteiltem Bildschirm direkt auf einer Seite oder einem Whiteboard, in einem Kanal oder einer Direktnachricht – von Browser zu Browser, oder mit einem [Medienserver](/media-server) auch in großer Runde, mit Aufzeichnung, Breakout-Räumen und Webinaren.
 
 ## Anrufe einschalten {since=0.14.0}
 
@@ -72,7 +72,52 @@ Ohne Medienserver schickt jeder Browser sein Bild an jeden anderen. Damit alle v
 | 4 bis 6 | Video kleiner (bis 360p, 15 Bilder pro Sekunde) |
 | 7 bis 12 | Nur Audio – Kamera und geteilter Bildschirm gehen aus |
 
-Mehr als 12 Personen passen nicht in einen Anruf. Für größere Anrufe mit Video ist ein Medienserver geplant; Admins sehen ab 7 Personen einen Hinweis darauf.
+Mehr als 12 Personen passen nicht in einen Anruf. Größere Anrufe mit Video trägt ein [Medienserver](/media-server); Admins sehen ab 7 Personen einen Hinweis darauf.
+
+## Mit Medienserver {since=0.14.0}
+
+Hat die Instanz einen [Medienserver](/media-server) (LiveKit), schickt jeder Browser sein Bild nur einmal dorthin, und der Medienserver verteilt es. Am Anruf selbst ändert sich nichts – dieselben Schaltflächen, dieselben Rechte –, aber:
+
+- **Größe:** bis zu 100 Personen (die Administration kann das ändern), Video bei jeder Größe. Viele Personen verteilen sich auf Seiten mit Kacheln (**‹** und **›**); wer gerade spricht, erscheint groß darüber. Dein Browser empfängt nur die Kameras, die er gerade zeigt – so bleibt der Anruf auch mit wenig Bandbreite flüssig.
+- **Weitere Werkzeuge:** Hinter **⋯** liegen Aufzeichnen, Moderieren, Breakout-Räume und Webinar. Was einen Medienserver braucht, ist ohne ihn ausgegraut, mit einem Hinweis für die Administration.
+
+### Moderieren
+
+Wer einen Anruf gestartet hat, moderiert ihn – auf einer Seite auch alle mit Bearbeitungsrechten. Unter **⋯ → Moderieren**:
+
+- **Alle stummschalten:** schaltet jedes Mikrofon aus. Jede Person kann sich danach wieder einschalten.
+- **Alle Hände senken.**
+- **Entfernen** (neben dem Namen): Die Person ist sofort draußen und kann diesem Anruf nicht wieder beitreten, solange er läuft.
+
+### Aufzeichnen
+
+Unter **⋯ → Aufzeichnen** wählt, wer sprechen darf, **Bild und Ton (MP4)** oder **Nur Ton** und optional **Mit Transkript und Zusammenfassung**, dann **Alle um Zustimmung bitten**.
+
+- **Alle müssen zustimmen:** Jede Person im Anruf sieht die Bitte mit **Zustimmen** und **Ablehnen**. Aufgezeichnet wird erst, wenn alle zugestimmt haben. Lehnt jemand ab oder antworten nicht alle innerhalb von zwei Minuten, wird nicht aufgezeichnet – wer abgelehnt hat, erfährt niemand.
+- **Wer später kommt,** sieht vor dem Beitreten, dass aufgezeichnet wird, und tritt nur mit **Zustimmen und beitreten** bei.
+- **Sichtbar:** Solange aufgezeichnet wird, steht **Wird aufgezeichnet** im Anruf und in der kleinen Leiste. **Aufzeichnung beenden** kann jede Person im Anruf.
+- **Wohin:** Die Aufnahme wird eine Datei der Seite des Anrufs – mit deren Rechten, im Speicher der Instanz. Im Anruf eines Kanals oder einer Direktnachricht kommt sie als Nachricht in die Unterhaltung. Nach der Aufbewahrungszeit der Instanz (Standard 30 Tage) wird sie gelöscht.
+- **Transkript und Zusammenfassung:** Mit Transkript entsteht unter der Seite eine Seite **Anruf – … – Datum** mit der Zusammenfassung der KI, einem Link zur Aufnahme und dem Transkript mit Zeitmarken (in einer Unterhaltung als Markdown-Datei). Das braucht eine Spracherkennung der Instanz und die KI im Arbeitsbereich; die Zusammenfassung läuft über die KI der Instanz mit deinen KI-Rechten.
+- **Nicht aufgezeichnet** wird in Ende-zu-Ende-verschlüsselten Bereichen – der Server würde speichern, was er nicht lesen darf.
+
+### Breakout-Räume
+
+Unter **⋯ → Breakout-Räume** teilt, wer moderiert, alle auf mehrere Räume auf: Anzahl der Räume, optional eine Zeit in Minuten und eine Aufgabe, dann **Gleichmäßig aufteilen**. Wer moderiert, bleibt im Hauptraum und kann danach jede Person über die Auswahl neben ihrem Namen in einen anderen Raum schieben – auch sich selbst, um in einen Raum hineinzuschauen.
+
+- In jedem Raum hören und sehen sich nur die Personen dieses Raums; auch Chat, Reaktionen und Zeiger bleiben im Raum. Oben steht, in welchem Raum du bist, mit der verbleibenden Zeit.
+- **Nachricht an alle Räume** erscheint in jedem Raum.
+- **Alle zurückholen** – oder das Ende der Zeit – bringt alle in den Hauptraum.
+
+Breakout-Räume gehen auch ohne Medienserver: Dann ist jeder Raum ein kleiner Anruf von Browser zu Browser, mit denselben Grenzen.
+
+### Webinar
+
+Für große Runden (etwa ab 100 Personen) schaltet, wer moderiert, unter **⋯ → Webinar** um: Dann senden nur die Personen auf der Bühne Bild und Ton – wer den Anruf gestartet hat und wen die Moderation dazuholt. Alle anderen sehen und hören zu; die Kacheln zeigen nur die Bühne und darunter, wie viele im Publikum sind.
+
+- **Fragen:** Alle stellen Fragen in der Liste **Fragen** und unterstützen andere mit **↑**. Offene Fragen mit den meisten Stimmen stehen oben. Wer moderiert, markiert sie als beantwortet oder löscht sie; eigene Fragen löscht jede Person selbst. Die Liste verschwindet mit dem Anruf.
+- **Chat im Anruf:** bleibt für alle, die kommentieren dürfen.
+- **Auf die Bühne:** Eine gehobene Hand holt die Moderation mit **Auf die Bühne holen** dazu; **Wieder zuhören lassen** nimmt es zurück.
+- **Anmeldung über den Gastlink** einer Besprechung, **Aufzeichnung** und **Transkript** funktionieren wie oben.
 
 ## Datenschutz und Sicherheit {since=0.14.0}
 
@@ -81,6 +126,7 @@ Mehr als 12 Personen passen nicht in einen Anruf. Für größere Anrufe mit Vide
 - **Rechte bei jedem Schritt:** Beim Beitreten, bei jeder Nachricht zwischen den Browsern und alle 15 Sekunden prüft der Server, ob du die Seite (oder die Unterhaltung) noch lesen darfst. Wer das Recht verliert, ist nach spätestens 15 Sekunden aus dem Anruf. Wer den Tab schließt, ist sofort draußen; bricht die Verbindung ab, nach gut einer Minute.
 - **Was die Browser voneinander erfahren:** Für die direkte Verbindung tauschen die Browser ihre Netzadressen aus – wie bei jedem Anruf von Browser zu Browser. Läuft die Verbindung über einen TURN-Server, sehen die anderen nur dessen Adresse.
 - **Nur Flowplan selbst:** Kamera, Mikrofon und Bildschirmfreigabe darf nur Flowplan selbst anfragen, nie ein eingebettetes Video oder eine Block-Erweiterung.
+- **Mit Medienserver:** Ton und Bild gehen verschlüsselt zum Medienserver der Instanz, der sie weiterleitet; er selbst speichert nichts. Zugang gibt Flowplan mit einem Schlüssel, der nur fünf Minuten zum Verbinden gilt und nur erlaubt, was dein Recht im Anruf erlaubt – wer zuhört, kann nichts senden. Gespeichert wird nur eine Aufzeichnung, der alle zugestimmt haben, und die Fragen eines Webinars, solange es läuft. {since=0.14.0}
 
 ## Für Admins: STUN und TURN {since=0.14.0}
 

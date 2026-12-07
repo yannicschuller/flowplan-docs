@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@e440fd97",
+  "source": "github.com/yannicschuller/flowplan@b8cf227c",
   "slash": {
     "groups": {
       "recent": [
@@ -2200,6 +2200,13 @@
     "AUTH_PROXY_ONLY",
     "AUTH_PROXY_TRUSTED_PROXIES",
     "AUTH_PROXY_USER_HEADER",
+    "CALLS_MAX_PARTICIPANTS",
+    "CALLS_TRANSCRIBE_API_KEY",
+    "CALLS_TRANSCRIBE_MODEL",
+    "CALLS_TRANSCRIBE_UPLOAD_MAX_MB",
+    "CALLS_TRANSCRIBE_URL",
+    "CALLS_WHISPER_MODEL",
+    "CALLS_WHISPER_URL",
     "DATABASE_SESSION_URL",
     "DATABASE_URL",
     "DRAWIO_URL",
@@ -2368,6 +2375,14 @@
     "LDAP_URL",
     "LDAP_USER_FILTER",
     "LITESTREAM_SSE_C_KEY",
+    "LIVEKIT_API_KEY",
+    "LIVEKIT_API_SECRET",
+    "LIVEKIT_API_URL",
+    "LIVEKIT_EGRESS",
+    "LIVEKIT_EGRESS_DIR",
+    "LIVEKIT_EGRESS_PATH",
+    "LIVEKIT_NODE_IP",
+    "LIVEKIT_URL",
     "MALLOC_ARENA_MAX",
     "MEETING_HOSTS",
     "MEETING_LIVE_TRANSCRIPTION",

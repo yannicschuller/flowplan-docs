@@ -169,10 +169,10 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
       {
         title: ["Skalieren", "Scaling"],
         intro: [
-          "PostgreSQL statt SQLite, der Wechsel zwischen beiden, mehrere Instanzen und die passende Größe.",
-          "PostgreSQL instead of SQLite, switching between them, several instances and the right size.",
+          "PostgreSQL statt SQLite, der Wechsel zwischen beiden, mehrere Instanzen, die passende Größe und der Medienserver für große Anrufe.",
+          "PostgreSQL instead of SQLite, switching between them, several instances, the right size and the media server for large calls.",
         ],
-        pages: ["postgresql", "database-migration", "cluster", "high-availability", "sizing"],
+        pages: ["postgresql", "database-migration", "cluster", "high-availability", "sizing", "media-server"],
       },
     ],
   },
