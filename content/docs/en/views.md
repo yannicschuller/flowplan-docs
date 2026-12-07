@@ -6,9 +6,9 @@ keywords: view, kanban, board, group by, grouping, swimlanes, columns, calendar,
 
 A database can have as many views as you like. Every view shows the same records with its own layout, filters, sorting and groups.
 
-{since=0.12.0} When sorting, records without a value always come last – ascending and descending, e.g. records without a date when sorted by due date.
+{since=0.12.0} Records without a value sort last, even descending.
 
-![The "Projects" database in the calendar view: the tabs Table, Board, Calendar, Timeline, Gallery at the top, below them filter, sort and properties and the month of November 2026 with entries such as "Weekly planning" and "Speed up search"](/screenshots/calendar.webp "A database in the calendar view, with the tabs of the other views.")
+![The "Projects" database in the calendar view: the tabs Table, Board, Calendar, Timeline, Gallery at the top and November 2026](/screenshots/calendar.webp "A database in the calendar view, with the tabs of the other views.")
 
 New view: **+** next to the view tabs, then choose one of the {{facts.views|word}} layouts. **View and properties** controls which properties are visible and in which order.
 
@@ -78,7 +78,7 @@ In the same dialog, **Set up access** sets up sync with Apple Calendar, Thunderb
 - **Several devices**: each profile gets its own access, so a calendar set up on the Mac keeps working when you install the profile on the iPhone. **End access** or **Create new password** ends all accesses to this calendar, those of profiles included.
 - **Permissions**: your own rights apply – whoever can only read the database cannot change anything from the calendar. Workflow and automations apply as for any change.
 
-Google Calendar does not support CalDAV accounts; use the calendar sync with Google below for it.
+Google Calendar has no CalDAV; use the calendar sync below.
 
 ### Contacts as an address book (CardDAV)
 
@@ -129,6 +129,8 @@ The [timeline](/timeline) shows records with a date range as bars on a time axis
 
 Cards with a preview image and every ticked property that has a value (as on the board). The image comes from the record's content, its cover or a files property, filling the card or fitted in.
 
+{since=0.13.5} New galleries start with **Cover, else first image**.
+
 ## List
 
 Compact rows with the title and up to three filled-in properties, good for long collections.
@@ -140,6 +142,8 @@ Drag the titles' right edge to set their width, so the properties follow right a
 Records with their document below each other, like a blog. Title, **Open record** or comments open the record; 20 load at a time.
 
 {since=0.13.4} **Compact** shows documents formatted but cut to a fixed height; **Show full content** expands them.
+
+{since=0.13.5} A record's arrow folds it to title and properties, **Collapse all** folds all – kept per view across devices.
 
 ## Chart
 

@@ -6,9 +6,9 @@ keywords: Gruppieren nach, Gruppierung, Swimlanes, Spalten, Ansicht, Kanban, Boa
 
 Eine Datenbank kann beliebig viele Ansichten haben. Jede Ansicht zeigt dieselben Einträge mit eigener Darstellung, eigenen Filtern, Sortierungen und Gruppen.
 
-{since=0.12.0} Beim Sortieren stehen Einträge ohne Wert immer am Ende – auf- wie absteigend, etwa Einträge ohne Datum bei einer Sortierung nach Fälligkeit.
+{since=0.12.0} Einträge ohne Wert stehen beim Sortieren immer am Ende, auf- wie absteigend.
 
-![Die Datenbank „Projects“ in der Kalenderansicht: oben die Reiter Table, Board, Calendar, Timeline, Gallery, darunter Filter, Sortierung und Eigenschaften und ein Monat November 2026 mit Einträgen wie „Weekly planning“ und „Speed up search“](/screenshots/calendar.webp "Eine Datenbank in der Kalenderansicht, mit den Reitern der anderen Ansichten.")
+![Die Datenbank „Projects“ in der Kalenderansicht: oben die Reiter Table, Board, Calendar, Timeline, Gallery, darunter der November 2026 mit Einträgen](/screenshots/calendar.webp "Eine Datenbank in der Kalenderansicht, mit den Reitern der anderen Ansichten.")
 
 Neue Ansicht: **+** neben den Ansichtsreitern, dann eine der {{facts.views|word}} Darstellungen wählen. **Ansicht und Eigenschaften** steuert, welche Eigenschaften sichtbar sind und in welcher Reihenfolge.
 
@@ -78,7 +78,7 @@ Im selben Dialog richtet **Zugang einrichten** eine Synchronisation für Apple K
 - **Mehrere Geräte**: Jedes Profil bekommt einen eigenen Zugang, ein auf dem Mac eingerichteter Kalender läuft also weiter, wenn du das Profil auf dem iPhone installierst. **Zugang beenden** oder **Neues Passwort erzeugen** beendet alle Zugänge zu diesem Kalender, auch die der Profile.
 - **Rechte**: Es gelten deine Rechte – wer die Datenbank nur lesen darf, kann im Kalender nichts ändern. Workflow und Automationen gelten wie bei jeder Änderung.
 
-Google Kalender unterstützt keine CalDAV-Konten; dafür gibt es den Kalender-Sync mit Google unten.
+Google Kalender kennt keine CalDAV-Konten; dafür gibt es den Kalender-Sync unten.
 
 ### Kontakte als Adressbuch (CardDAV)
 
@@ -129,6 +129,8 @@ Die [Timeline](/timeline) zeigt Einträge mit Zeitraum als Balken auf einer Zeit
 
 Karten mit Vorschaubild und allen angehakten Eigenschaften, die einen Wert haben (wie im Board). Das Bild kommt wahlweise aus dem Inhalt des Eintrags, seinem Cover oder einer Dateien-Eigenschaft, füllend oder eingepasst.
 
+{since=0.13.5} Neue Galerien starten mit **Cover, sonst erstes Bild**.
+
 ## Liste
 
 Kompakte Zeilen mit Titel und bis zu drei ausgefüllten Eigenschaften, gut für lange Sammlungen.
@@ -140,6 +142,8 @@ Ziehe den rechten Rand der Titel, um ihre Breite festzulegen: Die Eigenschaften 
 Einträge samt Dokumentinhalt untereinander, wie ein Blog oder ein Protokoll. Titel, **Eintrag öffnen** oder die Kommentaranzahl öffnen den vollständigen Eintrag. Weitere Einträge laden in Schritten von 20.
 
 {since=0.13.4} **Kompakt** zeigt Dokumente formatiert – mit Codeblöcken, Tabellen und Listen –, aber auf eine feste Höhe gekürzt und unten ausgeblendet; **Vollständigen Inhalt anzeigen** klappt sie auf.
+
+{since=0.13.5} Der Pfeil eines Eintrags klappt ihn auf Titel und Eigenschaften ein, **Alle einklappen** / **Alle ausklappen** gilt für alle – gemerkt je Ansicht, auf allen Geräten.
 
 ## Diagramm
 
