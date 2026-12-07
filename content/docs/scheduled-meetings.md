@@ -1,0 +1,78 @@
+---
+keywords: Meeting, Meetings planen, Termin, Einladung, Kalendereinladung, ICS, iCalendar, Zusagen, Absagen, Erinnerung, Beitrittslink, Agenda, Protokoll, Protokollseite, Serie, wiederkehrend, Terminsuche, frei/belegt, Free/Busy, Terminabstimmung, Umfrage, Doodle, Gastlink, Gast, Warteraum, im Meeting, Zoom, Teams
+---
+
+# Meetings planen
+
+Plane Termine mit Einladung, Agenda und Protokollseite, finde eine Zeit, die allen passt, und lass Gäste ohne Konto über einen Link in den Anruf. Für Besprechungs-Aufnahmen und Transkripte gibt es den Block [Besprechungen](/meetings).
+
+## Meetings einschalten {since=0.14.0}
+
+**Meetings planen** und **Gastlinks** sind zwei eigene Bausteine und in jedem Arbeitsbereich zunächst aus. Die Eigentümer schalten sie unter **Einstellungen → Arbeitsbereich → Funktionen** ein ([Funktionen des Arbeitsbereichs](/workspace-appearance#funktionen-des-arbeitsbereichs)). Gastlinks brauchen außerdem [Anrufe](/calls); ohne Anrufe ist ein Meeting eine Einladung mit Protokollseite, ohne Beitrittslink. Admins können beide für die ganze Instanz abschalten ([Funktionen dieser Instanz](/instance-features)).
+
+Meetings sind für Mitglieder des Arbeitsbereichs; Gäste des Arbeitsbereichs können nicht eingeladen werden. Personen ohne Konto lädst du per E-Mail ein.
+
+## Ein Meeting planen {since=0.14.0}
+
+Öffne **Meetings** in der Seitenleiste und klicke **Planen** – oder **Meeting planen** in der Werkzeugleiste einer Kalenderansicht. Dann bekommt das Meeting dort auch einen Eintrag, der sich mit dem Meeting verschiebt.
+
+| Feld | Was es bewirkt |
+| --- | --- |
+| **Titel**, **Beginn**, **Dauer**, **Zeitzone** | Wann das Meeting stattfindet. Die Zeit gilt in der gewählten Zeitzone; jede Person sieht sie in ihrer eigenen. |
+| **Wiederholen** | Täglich, wöchentlich, monatlich oder jährlich, mit Intervall, bis zu einem Datum oder eine Anzahl lang. Eine Serie bleibt bei ihrer Uhrzeit, auch über die Zeitumstellung. |
+| **Eingeladen** | Mitglieder des Arbeitsbereichs. **Weitere Personen per E-Mail** lädt Adressen ohne Konto ein (eine pro Zeile, `Name <adresse@example.org>` geht auch) – nur wenn die Instanz E-Mails verschicken kann. |
+| **Agenda- und Protokollseite in** | Ein Bereich, in dem du Seiten anlegen darfst. Dort entsteht die Protokollseite ([unten](#agenda-und-protokoll)). |
+| **Agenda** | Ein Punkt pro Zeile; er erscheint in der Einladung und auf der Protokollseite. |
+| **Erinnerung** | Wie lange vor dem Beginn alle eine Benachrichtigung bekommen (Standard 10 Minuten). |
+| **Gastlink erstellen** | Mit dem Baustein Gastlinks: ein Link, über den Menschen ohne Konto teilnehmen ([unten](#gastlinks-und-warteraum)). |
+
+**Einladen** schickt allen Eingeladenen eine Benachrichtigung und eine E-Mail mit einer Kalenderdatei (`.ics`), die Kalender-Apps als Einladung erkennen. Als Absender steht die Adresse der Instanz mit deinem Namen – deine eigene Adresse geht an niemanden, und jede Person sieht in ihrer Datei nur sich selbst.
+
+### Ändern und absagen
+
+Organisatorin oder Organisator und alle, die den Bereich des Meetings bearbeiten dürfen, ändern und sagen ab (ohne Bereich: Eigentümer und Bearbeiter des Arbeitsbereichs). Eine neue Zeit, ein neuer Titel oder eine neue Agenda gehen als Änderung derselben Einladung hinaus – Kalender-Apps ersetzen den Termin, statt einen zweiten anzulegen; bei einer neuen Zeit fragt Flowplan alle noch einmal nach ihrer Antwort. Wer von der Liste genommen wird, bekommt eine Absage.
+
+**Absagen** schickt allen eine Absage und löscht das Meeting mit allen eingeladenen Adressen; die Protokollseiten bleiben. In einer Serie sagt **Nächsten Termin absagen** nur diesen einen Termin ab.
+
+## Zusagen, absagen, beitreten {since=0.14.0}
+
+- **Mitglieder** antworten im Meeting mit **Zusagen**, **Vielleicht** oder **Absagen**. Die Erinnerung kommt als Benachrichtigung; ein Klick öffnet das Meeting.
+- **Eingeladene ohne Konto** öffnen den Knopf **Antworten** in ihrer E-Mail. Die Seite zeigt Titel, Zeit, Agenda und den Namen der Organisatorin – nichts über die anderen Eingeladenen – und nimmt die Antwort erst mit einem Klick an; ein Mailprogramm, das Links vorab öffnet, antwortet also nicht. Der Link ist signiert, gilt bis eine Woche nach dem Meeting und hört auf zu gelten, sobald die Person ausgeladen oder das Meeting gelöscht wird.
+- **Beitreten** öffnet den Anruf des Meetings ([Anrufe](/calls)): Organisatorin, Eingeladene, die nicht abgesagt haben, und wer das Meeting verwaltet, sprechen mit Audio, Video und Bildschirm.
+
+Läuft ein Meeting, dem du zugesagt hast (oder das du organisierst), zeigt Flowplan dich als **im Meeting** – nur das, nie welches Meeting.
+
+## Agenda und Protokoll {since=0.14.0}
+
+Mit einem Bereich entsteht beim Planen eine Seite aus einer Vorlage: ein Link zum Meeting, die **Agenda**, die **Teilnehmenden**, **Notizen**, **Beschlüsse** und **Aufgaben** als Aufgabenliste. Das Meeting verlinkt die Seite (**Protokoll**), die Seite das Meeting. Eingeladene, die den Bereich nicht lesen dürfen, bekommen die Seite zum Bearbeiten geteilt.
+
+- **Serien:** Die Serie bekommt eine Übersichtsseite, und jeder Termin eine eigene Protokollseite darunter – angelegt, sobald der Termin beginnt oder jemand sein **Protokoll** öffnet.
+- **Aufgaben übernehmen:** Offene Aufgaben der Protokollseite werden mit einem Klick Einträge einer Datenbank, in die du Einträge anlegen darfst – jede Aufgabe einmal, mit einem Link zurück zum Meeting.
+
+## Eine Zeit finden {since=0.14.0}
+
+**Zeit finden** im Planungsdialog fragt für dich und alle Eingeladenen ab, wann sie in den nächsten zwei Wochen beschäftigt sind, und schlägt freie Zeiten an Werktagen zwischen 8 und 18 Uhr vor. Gezählt werden:
+
+- Meetings, die jemand organisiert oder zu denen er eingeladen ist und nicht abgesagt hat,
+- Einträge der Kalender, die jemand verbunden hat (Google, Microsoft 365, CalDAV – über den [Kalender-Abgleich](/views#kalender)),
+- Einträge mit Uhrzeit in Kalenderansichten des Arbeitsbereichs, deren Personen-Eigenschaft die Person nennt.
+
+Sichtbar sind nur **belegte Zeiten** – nie Titel, Inhalte, Kalender oder Datenbanken. Ganztägige Einträge zählen nicht als belegt. Wer das nicht möchte, schaltet unter **Einstellungen → Benachrichtigungen → Meetings** den Schalter **In der Terminsuche zeigen, wann ich beschäftigt bin** aus; dann sieht niemand etwas, nicht einmal, ob die Person frei ist.
+
+### Termin abstimmen lassen
+
+Statt einer Zeit schlägst du mit **Termin abstimmen lassen** mehrere Zeiten vor (bis zu 20). Alle Eingeladenen stimmen mit **Ja**, **Vielleicht** oder **Nein** ab – Mitglieder im Meeting, Eingeladene ohne Konto über den Link in ihrer E-Mail, ohne die Stimmen der anderen zu sehen. Wer das Meeting verwaltet, sieht die Summen und klickt **Diese Zeit nehmen**: Dann gehen die Einladungen mit Kalenderdatei hinaus.
+
+## Gastlinks und Warteraum {since=0.14.0}
+
+Mit dem Baustein **Gastlinks** erstellen Organisatorin und wer das Meeting verwaltet im Meeting einen **Gastlink**. Eingeladene ohne Konto bekommen ihn in der E-Mail.
+
+- **Warteraum:** Wer den Link öffnet, gibt einen Namen ein und wartet. Im Meeting erscheint die Person unter **Warteraum**, die Organisatorin bekommt eine Benachrichtigung. **Hereinlassen** lässt sie herein, **Ablehnen** schickt sie weg, **Entfernen** nimmt sie auch mitten im Anruf heraus.
+- **Nur der Anruf:** Gäste sprechen, zeigen ihre Kamera und teilen ihren Bildschirm, sobald jemand aus dem Meeting den Anruf gestartet hat. Sie schreiben nicht im Chat des Anrufs, zeigen nicht auf geteilte Bildschirme und sehen nichts sonst aus dem Arbeitsbereich.
+- **Eine geteilte Seite:** Ist eine Seite über einen [Freigabelink](/sharing) geteilt, kann sie unter **Für Gäste zeigen** neben dem Anruf erscheinen – mit den Regeln dieses Links (Passwort, Ablauf, Rolle).
+- **Ohne Spuren:** Gäste haben kein Konto und bekommen kein Cookie. Gespeichert wird nur der eingegebene Name, solange das Meeting besteht; Anfragen sind je Adresse und Meeting begrenzt, Adressen werden dafür nur im Speicher und nur verschlüsselt verwendet.
+- **Neuer Link** macht alle bisherigen Links ungültig, **Link aufheben** schließt den Warteraum.
+
+## Über die API und MCP {since=0.14.0}
+
+Über die [API](/api-and-webhooks) planst und änderst du Meetings mit den Befehlen `scheduling.*`; `GET /api/scheduling/meetings`, `/meeting` und `/freebusy` lesen. Ein KI-Assistent liest mit `list_scheduled_meetings` deine Meetings und plant mit `create_scheduled_meeting` eines ([MCP-Werkzeuge](/mcp-tools)).
