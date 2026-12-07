@@ -1,10 +1,10 @@
 ---
-keywords: call, calls, video call, phone, huddle, meeting, share screen, screen sharing, microphone, camera, mute, raise hand, reactions, blur background, background blur, pointer, WebRTC, peer to peer, STUN, TURN, coturn
+keywords: call, calls, video call, phone, huddle, channel, direct message, ring, accept, decline, do not disturb, meeting, share screen, screen sharing, microphone, camera, mute, raise hand, reactions, blur background, background blur, pointer, WebRTC, peer to peer, STUN, TURN, coturn
 ---
 
 # Calls
 
-Talk with audio, video and a shared screen right on a page or a whiteboard – from browser to browser, without a media server.
+Talk with audio, video and a shared screen right on a page or a whiteboard, in a channel or a direct message – from browser to browser, without a media server.
 
 ## Switching calls on {since=0.14.0}
 
@@ -18,6 +18,17 @@ Calls are a building block of their own and start switched off in every workspac
 - **As a small bar:** × or ++Esc++ turn the call into a small bar at the bottom right; the call goes on, also while you open other pages or the column is needed for a record or a PDF. **Open** brings it back, **To the page** goes to the call's page.
 - **Muted at first:** you join with microphone and camera off and switch them on when you want to speak. The browser asks for permission the first time.
 - **One place per person:** join in a second tab and the first one leaves the call.
+- **In the chat:** channels and direct messages have their own call ([below](#calls-in-the-chat)).
+
+## Calls in the chat {since=0.14.0}
+
+With [Chat](/chat) on as well, the phone **Start a call** is also in the header of a channel and a direct message. Whoever may read the conversation takes part; whoever may write there starts and speaks.
+
+- **Direct message:** the call starts at once and rings for everyone else in the conversation.
+- **Channel:** Flowplan first asks for an announcement (optional). Nothing rings in the channel – everyone just sees that a call is running. The people you mention with **@** in the announcement are rung; **@channel** rings nobody.
+- **Announcement:** the start shows as a message “started a call” in the conversation, and **Call running · 2** with **Join** sits above the messages while it runs.
+- **It rings:** “… is calling you” appears at the bottom with **Decline** and **Accept**, for half a minute, with your notification sound (a bell when it is off). **Accept** opens the conversation and joins. In the app the call arrives as a push.
+- **Do not disturb:** with [do not disturb or quiet hours](/chat#presence-and-status) on, it rings without a sound and without a push.
 
 ## In the call {since=0.14.0}
 
@@ -47,7 +58,9 @@ If the camera offers a blur of its own (such as the studio effects on Windows or
 
 ### Chat in the call
 
-Messages in the call go to everyone in the call right now. They are stored nowhere: whoever joins later does not see earlier messages, and with the call they are gone. Listeners read along and write once they may speak.
+On pages and whiteboards, messages in the call go to everyone in the call right now. They are stored nowhere: whoever joins later does not see earlier messages, and with the call they are gone. Listeners read along and write once they may speak.
+
+In the call of a channel or direct message the chat writes into the conversation: the messages stay there like any other, for everyone who may read the conversation. In encrypted spaces the call's chat stays ephemeral.
 
 ## How big a call can get {since=0.14.0}
 
@@ -63,9 +76,9 @@ A call holds at most 12 people. A media server for larger calls with video is pl
 
 ## Privacy and security {since=0.14.0}
 
-- **Direct and encrypted:** sound, picture and screen go directly between the browsers, encrypted (DTLS-SRTP). The server sees none of it – not the call's chat either, which it only passes on.
+- **Direct and encrypted:** sound, picture and screen go directly between the browsers, encrypted (DTLS-SRTP). The server sees none of it – not the chat of a page's call either, which it only passes on.
 - **Hardly any data:** stored only while the call runs: who is in it, whether microphone, camera and screen are on, and raised hands. With the call it is deleted. Flowplan does not store IP addresses.
-- **Rights at every step:** when you join, with every message between the browsers and every 15 seconds, the server checks that you may still read the page. Whoever loses the right is out of the call within 15 seconds. Whoever closes the tab is out at once; when the connection breaks off, after about a minute.
+- **Rights at every step:** when you join, with every message between the browsers and every 15 seconds, the server checks that you may still read the page (or the conversation). Whoever loses the right is out of the call within 15 seconds. Whoever closes the tab is out at once; when the connection breaks off, after about a minute.
 - **What the browsers learn about each other:** for the direct connection the browsers exchange their network addresses – as in any browser-to-browser call. When the connection goes through a TURN server, the others only see its address.
 - **Flowplan only:** only Flowplan itself may ask for camera, microphone and screen sharing, never an embedded video or a block extension.
 

@@ -1,5 +1,5 @@
 ---
-keywords: Chat, Kanal, Kanäle, Direktnachricht, DM, Thread, Erwähnung, @channel, Reaktion, Emoji, angeheftet, später senden, erinnern, Lesebestätigung, Teams, Slack
+keywords: Chat, Kanal, Kanäle, Direktnachricht, DM, Thread, Erwähnung, @channel, Reaktion, Emoji, angeheftet, später senden, erinnern, Lesebestätigung, Datei hochladen, Anwesenheit, online, abwesend, Status, nicht stören, Ruhezeit, Anruf, Aufbewahrung, Teams, Slack
 ---
 
 # Chat
@@ -34,6 +34,7 @@ Das Eingabefeld versteht Markdown wie der Editor: `**fett**`, `_kursiv_`, `` `Co
 - **@** öffnet die Liste der Personen der Unterhaltung; **@channel** erreicht alle, die den Kanal lesen.
 - **#** verlinkt eine Seite oder einen Eintrag. Wer die Seite nicht lesen darf, sieht statt des Titels nur „Kein Zugriff“ – ein Link verrät nie den Titel einer Seite, die jemand nicht öffnen darf.
 - Die Büroklammer hängt Dateien aus der Mediathek an. Die Datei wird nicht kopiert: Wer die Unterhaltung lesen darf, sieht sie darin.
+- **Hochladen** im selben Fenster lädt Dateien von deinem Gerät direkt in die Unterhaltung. Sie gehören zur Unterhaltung: Bis du die Nachricht sendest, siehst nur du sie, danach alle, die die Unterhaltung lesen dürfen – sonst niemand. Löschst du die Nachricht, ist auch die Datei gelöscht. Hochgeladene Dateien zählen zum Speicher des Arbeitsbereichs und erscheinen in der [Mediathek](/media-library) mit dem Namen ihrer Unterhaltung; ein Klick führt zur Nachricht.
 - Die Uhr neben **Senden** schickt die Nachricht später: Wähle einen Zeitpunkt bis zu einem Jahr voraus. Geplante Nachrichten stehen über dem Eingabefeld und lassen sich bis dahin zurücknehmen. Sie gehen in deinem Namen und nur, wenn du dann noch schreiben darfst.
 
 Der Entwurf einer Unterhaltung bleibt im Tab erhalten, wenn du zwischendurch woanders hinwechselst.
@@ -74,6 +75,29 @@ Direktnachrichten und Erwähnungen melden sich; Kanäle sind standardmäßig sti
 
 Wie Benachrichtigungen dich erreichen (Posteingang, Push, E-Mail), stellst du wie gewohnt unter [Benachrichtigungen](/notifications) ein. Chatnachrichten kommen standardmäßig nur per Push, Erwähnungen auch in den Posteingang.
 
+## Anwesenheit und Status {since=0.14.0}
+
+Ein Punkt neben dem Namen zeigt, wer gerade da ist – in den Direktnachrichten der Seitenleiste, im Kopf einer Direktnachricht, in den Personenlisten und in der Auswahl nach **@**:
+
+| Punkt | Bedeutung |
+|---|---|
+| grün | **Online** – Flowplan ist offen und die Person arbeitet gerade darin. |
+| orange Ring | **Abwesend** – Flowplan ist offen, aber seit ein paar Minuten unberührt, oder die Person war vor Kurzem da. |
+| rot | **Im Anruf** (oder im Meeting). |
+| leerer Ring | **Offline**. |
+| roter Rand | **Bitte nicht stören**. |
+
+Das sehen nur Mitglieder desselben Arbeitsbereichs, und nur den Zustand – keine Uhrzeiten, keine Seiten, keine Anrufe. Gespeichert wird die Anwesenheit nicht.
+
+**Dein Status** (das Smiley im Abschnitt **Chat** oder **Status** auf der Übersicht) setzt ein Emoji mit kurzem Text, etwa „🌴 Im Urlaub“, auf Wunsch mit einem Ende. Dort stellst du auch ein:
+
+- **Bitte nicht stören** für 30 Minuten bis morgen früh: Keine Push-Benachrichtigungen, Anrufe klingeln ohne Ton und ohne Push. Der Posteingang sammelt weiter alles.
+- **Ruhezeit jeden Tag**, etwa von 22 bis 7 Uhr in deiner Zeitzone – solange gilt „Bitte nicht stören“ von selbst.
+
+## Anrufe in Unterhaltungen {since=0.14.0}
+
+Ist auch der Baustein [Anrufe](/calls) eingeschaltet, startet das Telefon im Kopf eines Kanals oder einer Direktnachricht einen Anruf ([Anrufe im Chat](/calls#anrufe-im-chat)). In einer Direktnachricht klingelt es bei allen anderen; in einem Kanal steht nur ein Hinweis, und es klingelt bei den Personen, die du in der Ankündigung mit **@** erwähnst. Solange der Anruf läuft, steht über den Nachrichten **Anruf läuft** mit **Beitreten**. Der Chat des Anrufs schreibt in die Unterhaltung.
+
 ## Lesebestätigungen {since=0.14.0}
 
 In Direktnachrichten steht unter deiner letzten Nachricht **Gesehen**, sobald die anderen sie gelesen haben. Im Zahnrad einer Direktnachricht schaltest du **Lesebestätigungen** aus – für alle deine Direktnachrichten und in beide Richtungen: Dann sehen die anderen nicht, was du gelesen hast, und du siehst es von ihnen auch nicht.
@@ -87,9 +111,10 @@ Die Schnellsuche (⌘/Strg+K) zeigt Treffer in Chatnachrichten als eigene Gruppe
 In [Ende-zu-Ende verschlüsselten Bereichen](/encrypted-spaces) verschlüsselt dein Browser Nachrichten und Kanalnamen mit dem Schlüssel des Bereichs; der Server sieht nur Chiffretext. Entsperre den Bereich, um zu lesen und zu schreiben. Dort gilt:
 
 - keine Suche, keine Aufgaben oder Seiten aus Nachrichten, kein Zugriff über MCP;
-- keine Dateien aus der Mediathek und kein Thema des Kanals;
+- keine Dateien aus der Mediathek, kein Hochladen in den Chat und kein Thema des Kanals;
+- der Chat eines Anrufs bleibt dort flüchtig, wie auf Seiten;
 - Benachrichtigungen sagen nur „Neue Nachricht“.
 
 ## Aufbewahrung {since=0.14.0}
 
-Eigentümer legen über die API (Befehl `chat.retention`) fest, wie lange der Arbeitsbereich Chatnachrichten behält (Standard: unbegrenzt). Ältere Nachrichten werden automatisch gelöscht, ein Thread erst, wenn auch seine letzte Antwort so alt ist. Der Archivexport des Arbeitsbereichs enthält die lesbaren Kanäle, nicht die Direktnachrichten.
+Eigentümer legen unter **Einstellungen → Arbeitsbereich → Funktionen** bei **Chatnachrichten aufbewahren** fest, wie lange der Arbeitsbereich Chatnachrichten behält: unbegrenzt (Standard), 30 oder 90 Tage, ein halbes Jahr, ein, zwei oder fünf Jahre – über die API auch jede andere Zahl von Tagen (Befehl `chat.retention`). Die anderen Mitglieder sehen die Einstellung. Ältere Nachrichten werden automatisch gelöscht, mit den in sie hochgeladenen Dateien; ein Thread erst, wenn auch seine letzte Antwort so alt ist. Der Archivexport des Arbeitsbereichs enthält die lesbaren Kanäle samt ihrer hochgeladenen Dateien, nicht die Direktnachrichten und nichts aus verschlüsselten Bereichen.

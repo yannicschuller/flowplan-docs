@@ -1,5 +1,5 @@
 ---
-keywords: chat, channel, channels, direct message, DM, thread, mention, @channel, reaction, emoji, pinned, send later, remind me, read receipts, Teams, Slack
+keywords: chat, channel, channels, direct message, DM, thread, mention, @channel, reaction, emoji, pinned, send later, remind me, read receipts, upload file, presence, online, away, status, do not disturb, quiet hours, call, retention, Teams, Slack
 ---
 
 # Chat
@@ -34,6 +34,7 @@ The field understands Markdown like the editor: `**bold**`, `_italic_`, `` `code
 - **@** opens the list of the conversation's people; **@channel** reaches everyone who reads the channel.
 - **#** links a page or a record. Whoever may not read the page sees "No access" instead of its title – a link never gives away the title of a page someone can't open.
 - The paper clip attaches files from the media library. The file isn't copied: whoever may read the conversation sees it there.
+- **Upload** in the same window uploads files from your device straight into the conversation. They belong to the conversation: until you send the message only you see them, afterwards everyone who may read the conversation – nobody else. Delete the message and the file is deleted too. Uploaded files count towards the workspace's storage and show in the [media library](/media-library) with the name of their conversation; a click leads to the message.
 - The clock next to **Send** sends the message later: pick a time up to a year ahead. Scheduled messages are listed above the field and can be taken back until then. They go out in your name, and only if you may still write there then.
 
 A conversation's draft stays in the tab while you look elsewhere.
@@ -74,6 +75,29 @@ Direct messages and mentions notify you; channels are quiet by default. The bell
 
 How notifications reach you (inbox, push, e-mail) is set as usual under [Notifications](/notifications). Chat messages come by push only by default, mentions also into the inbox.
 
+## Presence and status {since=0.14.0}
+
+A dot next to a name shows who is around – in the sidebar's direct messages, in the header of a direct message, in the people lists and in the picker after **@**:
+
+| Dot | Meaning |
+|---|---|
+| green | **Online** – Flowplan is open and the person is working in it. |
+| orange ring | **Away** – Flowplan is open but untouched for a few minutes, or the person was here recently. |
+| red | **In a call** (or in a meeting). |
+| empty ring | **Offline**. |
+| red edge | **Do not disturb**. |
+
+Only members of the same workspace see this, and only the state – no times, no pages, no calls. Presence is not stored.
+
+**Your status** (the smiley in the **Chat** section, or **Status** on the overview) sets an emoji with a short text, such as “🌴 On holiday”, with an end if you like. There you also set:
+
+- **Do not disturb** from 30 minutes until tomorrow morning: no push notifications, calls ring without a sound and without a push. Your inbox still collects everything.
+- **Quiet hours every day**, say from 22:00 to 7:00 in your time zone – do not disturb applies by itself then.
+
+## Calls in conversations {since=0.14.0}
+
+With the [Calls](/calls) building block on as well, the phone in the header of a channel or direct message starts a call ([Calls in the chat](/calls#calls-in-the-chat)). In a direct message it rings for everyone else; in a channel there is only a notice, and it rings for the people you mention with **@** in the announcement. While the call runs, **Call running** with **Join** shows above the messages. The call's chat writes into the conversation.
+
 ## Read receipts {since=0.14.0}
 
 In direct messages, **Seen** shows below your last message once the others have read it. The gear of a direct message switches **Read receipts** off – for all your direct messages and both ways: the others don't see what you read, and you don't see it of them either.
@@ -87,9 +111,10 @@ The quick search (⌘/Ctrl+K) shows hits in chat messages as their own **Chat** 
 In [end-to-end encrypted spaces](/encrypted-spaces) your browser encrypts messages and channel names with the space's key; the server only sees ciphertext. Unlock the space to read and write. There:
 
 - no search, no tasks or pages made of messages, no access through MCP;
-- no files from the media library and no channel topic;
+- no files from the media library, no uploads into the chat and no channel topic;
+- a call's chat stays ephemeral there, as on pages;
 - notifications only say "New message".
 
 ## Retention {since=0.14.0}
 
-Owners set through the API (command `chat.retention`) how long the workspace keeps chat messages (default: for good). Older messages are deleted automatically, a thread only once its last reply is that old too. The workspace's archive export contains the readable channels, not the direct messages.
+Owners set under **Settings → Workspace → Features** with **Keep chat messages** how long the workspace keeps chat messages: unlimited (the default), 30 or 90 days, half a year, one, two or five years – through the API any other number of days too (command `chat.retention`). The other members see the setting. Older messages are deleted automatically, with the files uploaded into them; a thread only once its last reply is that old too. The workspace's archive export contains the readable channels with their uploaded files, not the direct messages and nothing of encrypted spaces.
