@@ -62,6 +62,11 @@ Auf Seiten und Whiteboards gehen Nachrichten im Anruf an alle, die gerade im Anr
 
 Im Anruf eines Kanals oder einer Direktnachricht schreibt der Chat in die Unterhaltung: Die Nachrichten bleiben dort wie jede andere, für alle, die die Unterhaltung lesen dürfen. In verschlüsselten Bereichen bleibt der Chat des Anrufs flüchtig.
 
+## Anrufe in den Apps
+
+- **iPhone, iPad und Android:** Die [App](/mobile-apps#anrufe-in-der-app) führt Anrufe selbst – im Hintergrund bei gesperrtem Bildschirm wie ein Telefonanruf, mit Bild im Bild und Bluetooth; eingehende Anrufe klingeln auch bei geschlossener App.
+- **Desktop-App:** Anrufe laufen im Fenster wie im Browser. Für **Bildschirm teilen** fragt die App, welchen Bildschirm oder welches Fenster sie zeigen soll; eingehende Anrufe erscheinen als Mitteilung mit **Annehmen** und **Ablehnen**, solange das Fenster nicht vorn ist ([Desktop-App](/desktop-app#anrufe-in-der-desktop-app)).
+
 ## Wie groß ein Anruf werden kann {since=0.14.0}
 
 Ohne Medienserver schickt jeder Browser sein Bild an jeden anderen. Damit alle verbunden bleiben, passt sich der Anruf seiner Größe an:

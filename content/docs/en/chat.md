@@ -75,6 +75,8 @@ Direct messages and mentions notify you; channels are quiet by default. The bell
 
 How notifications reach you (inbox, push, e-mail) is set as usual under [Notifications](/notifications). Chat messages come by push only by default, mentions also into the inbox.
 
+In the [apps for iPhone, iPad and Android](/mobile-apps), **Reply** answers a message right from its notification – into its thread if it was a reply there. On Android, **Share** in another app also offers your conversations: text, links and files become a message there. The [desktop app](/desktop-app#calls-in-the-desktop-app) shows chat messages and mentions as notifications, except during do not disturb and quiet hours.
+
 ## Presence and status {since=0.14.0}
 
 A dot next to a name shows who is around – in the sidebar's direct messages, in the header of a direct message, in the people lists and in the picker after **@**:

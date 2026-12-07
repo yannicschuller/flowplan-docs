@@ -52,6 +52,10 @@ On a Mac the app keeps running in the Dock after closing the window and keeps no
 
 This needs a Flowplan server 0.7.0 or newer and desktop app 1.0.7 or newer. The app only asks the profile's own instance, with its sign-in; nothing is stored on the server for it.
 
+## Calls in the desktop app
+
+[Calls](/calls) run in the window, with camera and microphone. **Share screen** asks which screen or window to share, with a preview. While the window is not in front, an incoming call shows as a notification with **Accept** and **Decline**, and in the menu bar or notification area icon. Chat messages and mentions arrive as notifications too. Needs desktop app 1.4.4 or newer.
+
 ## Self-signed certificates
 
 The desktop app connects to your server the way Chrome does: it trusts every certificate your system trusts. If your server uses its own certificate authority (CA), install it once in your system's certificate store and everything works without asking:

@@ -43,7 +43,7 @@ You can also do without the Android app: Flowplan can be installed on Android as
 
 Like the desktop app, the mobile apps show your Flowplan instance; all data stays on the server and new features arrive without an app update. On top comes what only an app can do:
 
-- **Notifications:** mentions, comments, tasks and reminders arrive as notifications, the number of unread ones shows on the app icon. The app asks for permission once after the first sign-in; a tap opens the page concerned. Which kinds arrive is set as in the browser under **Settings → Notifications**; there, **Send test notification** checks whether notifications reach all your devices and otherwise says why ([more](/notifications#test-notification)). [Buttons](/mobile-widgets#buttons-on-notifications) tick off a task, postpone it to tomorrow, answer a comment or mark it read – without opening the app.
+- **Notifications:** mentions, comments, tasks and reminders arrive as notifications, the number of unread ones shows on the app icon. The app asks for permission once after the first sign-in; a tap opens the page concerned. Which kinds arrive is set as in the browser under **Settings → Notifications**; there, **Send test notification** checks whether notifications reach all your devices and otherwise says why ([more](/notifications#test-notification)). [Buttons](/mobile-widgets#buttons-on-notifications) tick off a task, postpone it to tomorrow, answer a comment or mark it read – without opening the app. Chat messages too.
 - **[Widgets](/mobile-widgets#widgets)** for the home screen (on the iPhone also for the lock screen), each with settings of its own – tasks to check off, appointments, counters, time tracking and more; plus [widgets for administrators](/mobile-widgets#widgets-for-administrators).
 - **[Live Activities](/mobile-widgets#live-activities-and-ongoing-notifications):** the timer, focus, the meeting, imports/exports and voice memos on the lock screen and in the Dynamic Island, or as an ongoing notification.
 - **[Capture, Siri, Control Center](/mobile-capture#capture-siri-control-center):** notes, tasks, voice memos and photos from widgets, Siri, Control Center, the app icon and Android tiles; ask Siri what is due, open a page or search.
@@ -74,6 +74,16 @@ Also:
 - Flowplan appears in other apps' **Share** menu – as **Flowplan** on iPhone and iPad, as **Save to Flowplan** on Android, see [Share from other apps](/mobile-capture#share-from-other-apps).
 
 Instances on your own network without HTTPS and certificates of your own are under [Apps: own network and certificates](/app-network).
+
+## Calls in the app
+
+With [Calls](/calls) on, the app runs the calls of pages, chat conversations and meetings itself (app 1.2.3 or newer). **Join** opens the call screen: mute, camera, switch camera, phone, speaker, headphones or Bluetooth, raise hand and reactions; on Android also **Share screen**. **Back to Flowplan** keeps the call running with a bar at the top. Calls go on with the screen locked, on iPhone and iPad like a phone call.
+
+Incoming calls ring like phone calls, also with the app closed, for up to 45 seconds; [do not disturb](/chat#presence-and-status) keeps them silent. **Android 14 and newer:** an app from outside the Play Store may need your OK once for **Full-screen notifications** – the app asks after the first call.
+
+## Notifications without Google services (Android)
+
+Phones without Google services (GrapheneOS, /e/OS …) get notifications through **UnifiedPush**: install a distributor such as [ntfy](https://ntfy.sh), then choose **UnifiedPush** under **Push service** in the app settings. **Automatic** uses Google where it is there, otherwise UnifiedPush. Content stays end-to-end encrypted.
 
 ## Profiles in the mobile apps
 

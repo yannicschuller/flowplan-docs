@@ -62,6 +62,11 @@ On pages and whiteboards, messages in the call go to everyone in the call right 
 
 In the call of a channel or direct message the chat writes into the conversation: the messages stay there like any other, for everyone who may read the conversation. In encrypted spaces the call's chat stays ephemeral.
 
+## Calls in the apps
+
+- **iPhone, iPad and Android:** the [app](/mobile-apps#calls-in-the-app) runs calls itself – in the background with the screen locked, like a phone call, with picture in picture and Bluetooth; incoming calls ring also with the app closed.
+- **Desktop app:** calls run in the window as in a browser. For **Share screen** the app asks which screen or window to show; incoming calls appear as a notification with **Accept** and **Decline** while the window is not in front ([Desktop app](/desktop-app#calls-in-the-desktop-app)).
+
 ## How big a call can get {since=0.14.0}
 
 Without a media server, every browser sends its picture to every other one. So that everyone stays connected, the call adapts to its size:

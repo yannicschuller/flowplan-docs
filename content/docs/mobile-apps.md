@@ -43,7 +43,7 @@ Die Android-App lässt sich auch weiterhin weglassen: Flowplan lässt sich auf A
 
 Wie die Desktop-App zeigen die mobilen Apps deine Flowplan-Instanz; alle Daten bleiben auf dem Server, neue Funktionen kommen ohne App-Update. Dazu kommt, was nur eine App kann:
 
-- **Mitteilungen:** Erwähnungen, Kommentare, Aufgaben und Erinnerungen kommen als Mitteilung, die Zahl der ungelesenen steht am App-Symbol. Die App fragt nach dem ersten Anmelden einmal nach der Erlaubnis; ein Tipp öffnet die betroffene Seite. Welche Arten kommen, regelst du wie im Browser unter **Einstellungen → Benachrichtigungen**; dort prüft **Testbenachrichtigung senden**, ob Mitteilungen auf allen deinen Geräten ankommen, und sagt sonst, woran es liegt ([mehr](/notifications#testbenachrichtigung)). [Knöpfe](/mobile-widgets#knoepfe-an-mitteilungen) haken eine Aufgabe ab, schieben sie auf morgen, beantworten einen Kommentar oder markieren ihn als gelesen – ohne die App zu öffnen.
+- **Mitteilungen:** Erwähnungen, Kommentare, Aufgaben und Erinnerungen kommen als Mitteilung, die Zahl der ungelesenen steht am App-Symbol. Die App fragt nach dem ersten Anmelden einmal nach der Erlaubnis; ein Tipp öffnet die betroffene Seite. Welche Arten kommen, regelst du wie im Browser unter **Einstellungen → Benachrichtigungen**; dort prüft **Testbenachrichtigung senden**, ob Mitteilungen auf allen deinen Geräten ankommen, und sagt sonst, woran es liegt ([mehr](/notifications#testbenachrichtigung)). [Knöpfe](/mobile-widgets#knoepfe-an-mitteilungen) haken eine Aufgabe ab, schieben sie auf morgen, beantworten einen Kommentar oder markieren ihn als gelesen – ohne die App zu öffnen. Auch Chatnachrichten.
 - **[Widgets](/mobile-widgets#widgets)** für den Home-Bildschirm (auf dem iPhone auch für den Sperrbildschirm), jedes mit eigenen Einstellungen – Aufgaben zum Abhaken, Termine, Zähler, Zeiterfassung und mehr; dazu [Widgets für Administratoren](/mobile-widgets#widgets-fuer-administratoren).
 - **[Live-Aktivitäten](/mobile-widgets#live-aktivitaeten-und-laufende-mitteilungen):** Zeiterfassung, Fokus, Besprechung, Import/Export und Sprachnotiz auf dem Sperrbildschirm und in der Dynamic Island bzw. als laufende Mitteilung.
 - **[Erfassen, Siri, Kontrollzentrum](/mobile-capture#erfassen-siri-kontrollzentrum):** Notizen, Aufgaben, Sprachnotizen und Fotos aus Widgets, Siri, Kontrollzentrum, App-Symbol und Android-Kacheln; Siri fragen, was fällig ist, eine Seite öffnen oder suchen.
@@ -74,6 +74,16 @@ Außerdem:
 - Flowplan erscheint im **Teilen**-Menü anderer Apps – auf iPhone und iPad als **Flowplan**, auf Android als **In Flowplan speichern**, siehe [Teilen aus anderen Apps](/mobile-capture#teilen-aus-anderen-apps).
 
 Instanzen im eigenen Netz ohne HTTPS und eigene Zertifikate stehen unter [Apps: eigenes Netz und Zertifikate](/app-network).
+
+## Anrufe in der App
+
+Sind [Anrufe](/calls) eingeschaltet, führt die App die Anrufe von Seiten, Chat-Unterhaltungen und Besprechungen selbst (App 1.2.3 oder neuer). **Beitreten** öffnet den Anrufbildschirm: Stummschalten, Kamera, Kamera wechseln, Telefon, Lautsprecher, Kopfhörer oder Bluetooth, Hand heben und Reaktionen; auf Android auch **Bildschirm teilen**. **Zurück zu Flowplan** lässt den Anruf mit einer Leiste oben weiterlaufen. Anrufe laufen bei gesperrtem Bildschirm weiter – auf iPhone und iPad wie ein Telefonanruf – und als Bild im Bild.
+
+Eingehende Anrufe klingeln wie Telefonanrufe, auch bei geschlossener App, bis zu 45 Sekunden; [Nicht stören](/chat#anwesenheit-und-status) hält sie still. **Android 14 und neuer:** Eine App von außerhalb des Play Store braucht unter Umständen einmal dein OK für **Vollbildbenachrichtigungen** – die App fragt nach dem ersten Anruf (auch unter **Anrufe** in den App-Einstellungen).
+
+## Mitteilungen ohne Google-Dienste (Android)
+
+Telefone ohne Google-Dienste (GrapheneOS, /e/OS …) bekommen Mitteilungen über **UnifiedPush**: Installiere einen Verteiler wie [ntfy](https://ntfy.sh) und wähle in den App-Einstellungen unter **Push-Dienst** **UnifiedPush**. **Automatisch** nutzt Google, wo es da ist, sonst UnifiedPush. Der Inhalt bleibt Ende-zu-Ende-verschlüsselt; auch Anrufe klingeln so.
 
 ## Profile in den mobilen Apps
 

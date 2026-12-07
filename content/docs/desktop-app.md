@@ -52,6 +52,10 @@ Auf dem Mac läuft die App nach dem Schließen des Fensters im Dock weiter und m
 
 Das braucht einen Flowplan-Server ab 0.7.0 und die Desktop-App 1.0.7 oder neuer. Die App fragt nur die eigene Instanz des Profils, mit dessen Anmeldung; auf dem Server wird dafür nichts hinterlegt.
 
+## Anrufe in der Desktop-App
+
+[Anrufe](/calls) laufen im Fenster, mit Kamera und Mikrofon. **Bildschirm teilen** fragt mit einer Vorschau, welcher Bildschirm oder welches Fenster geteilt wird. Solange das Fenster nicht vorn ist, erscheint ein eingehender Anruf als Mitteilung mit **Annehmen** und **Ablehnen** und im Symbol in der Menüleiste bzw. im Infobereich. Auch Chatnachrichten und Erwähnungen kommen als Mitteilung. Braucht Desktop-App 1.4.4 oder neuer.
+
 ## Selbstsignierte Zertifikate
 
 Die Desktop-App verbindet sich wie Chrome mit deinem Server: Sie vertraut allen Zertifikaten, denen dein System vertraut. Nutzt dein Server eine eigene Zertifizierungsstelle (CA), installiere sie einmal in der Zertifikatsverwaltung deines Systems – dann funktioniert alles ohne Rückfrage:
