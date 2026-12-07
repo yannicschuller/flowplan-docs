@@ -70,6 +70,8 @@ In **Create invite link** and **Invite member** you can pick one or more [groups
 
 Existing members can be turned into guests with **Make guest** and back with **Make member**.
 
+**Change name** sets a member's display name, say when they entered only their first name. Since the name applies to the whole account, this works only for people who belong to no workspace you don't own; otherwise the button is greyed out and gives the reason – then the person themselves or the [administrators](/user-management) change the name. Names from SSO, LDAP or SCIM stay locked too. The person gets a notification and can change their name back at any time under **Account & security**; the change is recorded in the activity log. {since=0.13.5}
+
 ## Guests
 
 Guests are people outside the team, such as customers or freelancers. They only see pages and spaces shared with them, including sub-pages, and cannot create pages, invite anyone or change settings. They do not see the workspace's templates, only their own. For people without any account there are [links with their own permissions](/sharing#links-with-their-own-permissions) instead.

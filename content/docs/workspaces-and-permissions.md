@@ -70,6 +70,8 @@ Beim **Einladungslink erstellen** und beim **Mitglied einladen** wählst du unte
 
 Bestehende Mitglieder lassen sich **Zum Gast machen** und umgekehrt **Zum Mitglied machen**.
 
+**Namen ändern** setzt den Anzeigenamen eines Mitglieds, etwa wenn es nur den Vornamen eingetragen hat. Weil der Name im ganzen Konto gilt, geht das nur bei Personen, die zu keinem Arbeitsbereich gehören, dessen Eigentümer du nicht bist; sonst ist der Knopf ausgegraut und nennt den Grund – dann ändern die Person selbst oder die [Administration](/user-management) den Namen. Auch Namen aus SSO, LDAP oder SCIM bleiben gesperrt. Die Person bekommt eine Benachrichtigung und kann ihren Namen jederzeit unter **Konto & Sicherheit** wieder ändern; die Änderung steht im Aktivitätsprotokoll. {since=0.13.5}
+
 ## Gäste
 
 Gäste sind Personen außerhalb des Teams, etwa Kunden oder Freelancer. Sie sehen nur Seiten und Bereiche, die für sie freigegeben wurden, samt Unterseiten, und können keine Seiten anlegen, niemanden einladen und keine Einstellungen ändern. Vorlagen des Arbeitsbereichs sehen sie nicht, nur eigene. Für Personen ganz ohne Konto gibt es stattdessen [Links mit eigenen Berechtigungen](/sharing#links-mit-eigenen-berechtigungen).
