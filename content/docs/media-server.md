@@ -150,6 +150,7 @@ Mit Docker Compose bringt Flowplan coturn im Profil `calls` mit:
    ```bash
    TURN_SECRET=$(openssl rand -hex 32)
    TURN_URLS=turn:turn.example.org:3478?transport=udp,turn:turn.example.org:3478?transport=tcp
+   TURN_RELAY_IP=203.0.113.7,2001:db8::7
    ```
 
 2. In der Firewall 3478 (UDP und TCP) und die Weiterleitungs-Ports 49160–49200/UDP öffnen.
@@ -170,6 +171,7 @@ Flowplan gibt das Geheimnis nie heraus: Jede Person bekommt beim Beitreten Zugan
 | `TURN_TTL` | `43200` | Wie lange die Zugangsdaten gelten, in Sekunden (600 bis 172800). |
 | `STUN_URLS` | *leer* | STUN-Server, durch Komma getrennt. Leer: die Adresse des TURN-Servers, wenn einer gesetzt ist, sonst `stun:stun.l.google.com:19302`. `none` schaltet STUN ab – dann verbinden sich nur Browser im selben Netz. |
 | `TURN_EXTERNAL_IP` | *leer* | Nur für das Compose-Profil `calls`: die öffentliche Adresse, unter der Browser coturn erreichen, wenn der Host hinter NAT steht (`external-ip` von coturn). |
+| `TURN_RELAY_IP` | *leer* | Nur für das Compose-Profil `calls`: die öffentlichen Adressen des Hosts, auf denen coturn lauscht und weiterleitet, durch Komma getrennt, IPv4 und/oder IPv6 (`relay-ip`, `listening-ip`). Ohne sie leitet coturn auch über Docker-Bridges weiter, und solche Anrufe scheitern. Hinter NAT: die private, dazu `TURN_EXTERNAL_IP=<öffentlich>/<privat>`. {since=0.14.0} |
 | `TURN_REALM` | `flowplan` | Nur für das Compose-Profil `calls`: der `realm` von coturn. |
 
 ## Im Anruf {since=0.14.0}
