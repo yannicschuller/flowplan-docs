@@ -90,8 +90,8 @@ Contacts databases can be subscribed to as a read-only address book in the same 
 
 ::: steps
 
-1. **Settings → Calendars & issues → Connect calendar** → **Connect Google Calendar** or **Connect Microsoft Outlook / 365**. You sign in with the provider and allow access to your calendars.
-   Or **Connect CalDAV** {since=0.11.5}: server address (usually the server is enough, e.g. `caldav.icloud.com` or your Nextcloud), username and an **app password** (required for iCloud). Flowplan looks up your calendars, offers only those it may write to and stores the password encrypted. Series arrive – as with Google and Microsoft – as single records, one per occurrence in the period; changing or deleting one affects only that occurrence, and the rule itself is changed in the calendar. Reminders, attendees and location stay.
+1. **Settings → Calendars & issues → Connect calendar** → **Connect Google Calendar** or **Connect Microsoft Outlook / 365**. You sign in and allow access to your calendars.
+   Or **Connect CalDAV** {since=0.11.5}: server address (usually the server is enough, e.g. `caldav.icloud.com` or your Nextcloud), username and an **app password** (required for iCloud). Flowplan looks up your calendars, offers only those it may write to and stores the password encrypted. Series arrive as single records, one per occurrence in the period; changing or deleting one affects only that occurrence, and the rule itself is changed in the calendar. Reminders, attendees and location stay.
 2. In the database, open **Calendar sync** in the **…** menu {since=0.12.1}, pick the view, the account and the calendar, and **Connect**.
 
 :::
@@ -99,15 +99,15 @@ Contacts databases can be subscribed to as a read-only address book in the same 
 What is synced:
 
 - **Title** ↔ event title.
-- **Date** ↔ start and end: a date without a time becomes an all-day event, a date with a time a timed event. The view decides which date properties are start and end; the time zone of the calendar view applies to dates without their own time zone.
-- **The record's document** ↔ description, as plain text. The description ends with a link back to the record.
+- **Date** ↔ start and end: a date without a time becomes an all-day event, a date with a time a timed event. The view decides which date properties are start and end; dates without a time zone use the calendar view's.
+- **The record's document** → description, as plain text with a link back to the record. One way: calendar edits to the description never reach the document; only a new event brings its own. {since=0.13.5}
 - **New, changed, deleted** – both ways. Events deleted in the calendar move their records to the database's trash.
 
 Good to know:
 
-- Flowplan syncs **every ten minutes** and only fetches changes; **Sync now** in the dialog syncs right away.
+- Flowplan fetches changes **every ten minutes**; **Sync now** in the dialog syncs right away.
 - {since=0.13.5} Mixed times go out all-day; the dialog lists every sync with **Sync now**, **Stop syncing** and **Move here**.
-- **Conflicts**: when both sides change the same event, the later change wins. The audit log records every conflict.
+- **Conflicts**: when both sides change the same event, the later change wins, noted in the audit log.
 - **Permissions**: only records you may see and edit go to the calendar and are changed by it. Workflow and automations apply as for any change.
 - **Range**: events from 90 days back to one year ahead. Recurring events from the calendar arrive as single records; a recurring record goes to the calendar with its first date.
 - **Disconnect** under **Settings → Calendars & issues** ends every sync of that connection. You can also revoke access in your Google or Microsoft account.
