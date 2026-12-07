@@ -1,5 +1,5 @@
 ---
-keywords: chat, channel, channels, direct message, DM, thread, mention, @channel, reaction, emoji, pinned, send later, remind me, read receipts, upload file, presence, online, away, status, do not disturb, quiet hours, call, retention, typing indicator, is typing, Teams, Slack, Slack import, Slack export, message, messages, messenger, Mattermost, Rocket.Chat
+keywords: chat, channel, channels, channel settings, channel admin, announcement channel, slow mode, threads only, export, direct message, DM, thread, mention, @channel, reaction, emoji, pinned, send later, remind me, read receipts, upload file, presence, online, away, status, do not disturb, quiet hours, call, retention, typing indicator, is typing, Teams, Slack, Slack import, Slack export, message, messages, messenger, Mattermost, Rocket.Chat
 ---
 
 # Chat
@@ -19,9 +19,25 @@ Every space has its **General** channel. Whoever may edit the space creates more
 
 - **Public channels** can be read by everyone who may read the space. Whoever may comment may write – in Flowplan that is everyone who reads the space.
 - **Private channels** are seen by their members only. Members add more people who may read the space; whoever may edit the space removes people. Everyone can leave a private channel.
-- The gear in the channel's header renames it, changes its topic, archives or restores it. Deleting it – with all its messages – is for whoever manages the space. **General** can't be renamed, archived or deleted.
+- The gear in the channel's header opens its [settings](#channel-settings). Deleting it – with all its messages – is for whoever manages the space. **General** can't be renamed, archived, made private, left or deleted.
 
 A channel opens like a page: in the main area, with ⌘/Ctrl+Shift-click in the split view, with the middle mouse button in a new tab.
+
+## Channel settings {since=0.14.0}
+
+The gear in a conversation's header opens its settings in five sections; on a phone they are tabs at the top. What you may not change, you only see. Single settings save at once ("Saved"); name, topic and description together with **Save**.
+
+**Channel admins** are the people who manage the space, whoever created the channel, and anyone a channel admin promotes under **Members → Make admin**. They set the permissions, the visibility and the retention, and may always write.
+
+| Section | What you set there |
+|---|---|
+| **General** | Name, icon (an emoji instead of #), topic and a longer description – people who may edit the space and channel admins. **Public** or **Private** (channel admins): when a channel turns private, everyone who has opened it becomes a member. A **linked page** shows as a bookmark in the channel's header – only for people who may read the page. At the bottom the danger zone with **Archive** and **Delete**. |
+| **Members** | Who is in the channel and who is a channel admin. In private channels, add and remove people. **Leave** a public channel: it disappears from your sidebar and only notifies you of personal mentions; you join it again from the **Chat** overview. |
+| **Permissions** | Who writes new posts: **Everyone with access**, **Editors only** or **Channel admins only** (an announcement channel – the others read and react). **Replies in threads only**: replies go only into threads, never also to the channel; then everyone replies in threads, even when new posts are limited. **Slow mode**: at most one message per person in 10 seconds to one hour. Who uses **@channel** and who **starts calls** (everyone, editors or nobody) – whoever reads the channel can still join a running call. |
+| **Notifications** | Your level (see [Notifications](#notifications)), muted for **1 hour** or **Until 8:00 tomorrow**, **Show when I'm typing** and, in direct messages, read receipts. |
+| **History** | The channel's [retention](#retention) and the **export** of its history as Markdown or JSON. |
+
+The composer tells you when you may not write new posts or slow mode applies. The same rules hold for the API, for MCP and for messages sent later.
 
 ## Direct messages {since=0.14.0}
 
@@ -75,6 +91,8 @@ Direct messages and mentions notify you; channels are quiet by default. The bell
 - **Mentions only** – the default for channels.
 - **Muted** – nothing at all, not even mentions.
 
+In the [channel settings](#channel-settings) you can also mute a conversation for an hour or until 8:00 tomorrow; afterwards your level applies again.
+
 How notifications reach you (inbox, push, e-mail) is set as usual under [Notifications](/notifications). Chat messages come by push only by default, mentions also into the inbox.
 
 In the [apps for iPhone, iPad and Android](/mobile-apps), **Reply** answers a message right from its notification – into its thread if it was a reply there. On Android, **Share** in another app also offers your conversations: text, links and files become a message there. The [desktop app](/desktop-app#calls-in-the-desktop-app) shows chat messages and mentions as notifications, except during do not disturb and quiet hours.
@@ -117,13 +135,15 @@ The quick search (⌘/Ctrl+K) shows hits in chat messages as their own **Chat** 
 In [end-to-end encrypted spaces](/encrypted-spaces) your browser encrypts messages and channel names with the space's key; the server only sees ciphertext. Unlock the space to read and write. There:
 
 - no search, no tasks or pages made of messages, no access through MCP;
-- no files from the media library, no uploads into the chat and no channel topic;
+- no files from the media library, no uploads into the chat, no channel topic, description or icon, no export;
 - a call's chat stays ephemeral there, as on pages;
 - notifications only say "New message".
 
 ## Retention {since=0.14.0}
 
-Owners set under **Settings → Workspace → Features** with **Keep chat messages** how long the workspace keeps chat messages: unlimited (the default), 30 or 90 days, half a year, one, two or five years – through the API any other number of days too (command `chat.retention`). The other members see the setting. Older messages are deleted automatically, with the files uploaded into them; a thread only once its last reply is that old too. The workspace's archive export contains the readable channels with their uploaded files, not the direct messages and nothing of encrypted spaces.
+Owners set under **Settings → Workspace → Features** with **Keep chat messages** how long the workspace keeps chat messages: unlimited (the default), 30 or 90 days, half a year, one, two or five years – through the API any other number of days too (command `chat.retention`). The other members see the setting. Channel admins set a single channel shorter under **History**, never longer than the workspace. Older messages are deleted automatically, with the files uploaded into them; a thread only once its last reply is that old too. The workspace's archive export contains the readable channels with their uploaded files, not the direct messages and nothing of encrypted spaces.
+
+**History → Export** downloads a conversation's history – as Markdown for reading (replies quoted under their message) or as JSON with people, times, threads, file names and reactions. Everyone who may read the conversation may do so; mentions and page links appear as they may see them. Conversations of encrypted spaces can't be exported, since the server can't read their messages.
 
 ## Importing from Slack {since=0.14.0}
 

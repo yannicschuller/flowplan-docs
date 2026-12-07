@@ -1,5 +1,5 @@
 ---
-keywords: Chat, Kanal, Kanäle, Direktnachricht, DM, Thread, Erwähnung, @channel, Reaktion, Emoji, angeheftet, später senden, erinnern, Lesebestätigung, Datei hochladen, Anwesenheit, online, abwesend, Status, nicht stören, Ruhezeit, Anruf, Aufbewahrung, schreibt, tippt, Teams, Slack, Slack-Import, Slack-Export, Nachricht, Nachrichten, Messenger, Mattermost, Rocket.Chat
+keywords: Chat, Kanal, Kanäle, Kanaleinstellungen, Kanal-Admin, Ankündigungskanal, langsamer Modus, Threads erzwingen, Export, Direktnachricht, DM, Thread, Erwähnung, @channel, Reaktion, Emoji, angeheftet, später senden, erinnern, Lesebestätigung, Datei hochladen, Anwesenheit, online, abwesend, Status, nicht stören, Ruhezeit, Anruf, Aufbewahrung, schreibt, tippt, Teams, Slack, Slack-Import, Slack-Export, Nachricht, Nachrichten, Messenger, Mattermost, Rocket.Chat
 ---
 
 # Chat
@@ -19,9 +19,25 @@ Jeder Bereich hat seinen Kanal **Allgemein**. Wer den Bereich bearbeiten darf, l
 
 - **Öffentliche Kanäle** liest jede Person, die den Bereich lesen darf. Schreiben darf, wer kommentieren darf – in Flowplan sind das alle, die den Bereich lesen.
 - **Private Kanäle** sehen nur ihre Mitglieder. Mitglieder fügen weitere Personen hinzu, die den Bereich lesen dürfen; wer den Bereich bearbeiten darf, entfernt Personen. Jede Person kann einen privaten Kanal verlassen.
-- Über das Zahnrad im Kopf des Kanals benennst du ihn um, änderst das Thema, archivierst ihn oder stellst ihn wieder her. Löschen – mit allen Nachrichten – darf, wer den Bereich verwaltet. **Allgemein** lässt sich weder umbenennen noch archivieren oder löschen.
+- Das Zahnrad im Kopf des Kanals öffnet seine [Einstellungen](#kanaleinstellungen). Löschen – mit allen Nachrichten – darf, wer den Bereich verwaltet. **Allgemein** lässt sich weder umbenennen noch archivieren, privat machen, verlassen oder löschen.
 
 Ein Kanal öffnet sich wie eine Seite: im Hauptbereich oder mit ⌘/Strg+Umschalt-Klick in der geteilten Ansicht, mit der mittleren Maustaste in einem neuen Tab.
+
+## Kanaleinstellungen {since=0.14.0}
+
+Das Zahnrad im Kopf einer Unterhaltung öffnet ihre Einstellungen in fünf Abschnitten; auf dem Telefon stehen sie als Reiter oben. Was du nicht ändern darfst, siehst du nur. Einzelne Einstellungen speichern sofort („Gespeichert“), Name, Thema und Beschreibung gemeinsam mit **Speichern**.
+
+**Kanal-Admins** sind, wer den Bereich verwaltet, wer den Kanal angelegt hat, und wen ein Kanal-Admin unter **Mitglieder → Zum Admin machen** dazu macht. Sie legen die Rechte, die Sichtbarkeit und die Aufbewahrung fest und schreiben immer.
+
+| Abschnitt | Was du dort einstellst |
+|---|---|
+| **Allgemein** | Name, Symbol (ein Emoji statt #), Thema und eine längere Beschreibung – wer den Bereich bearbeiten darf und Kanal-Admins. **Öffentlich** oder **Privat** (Kanal-Admins): Wird ein Kanal privat, werden alle Mitglied, die ihn schon geöffnet haben. Eine **verknüpfte Seite** erscheint als Lesezeichen im Kopf des Kanals – nur für alle, die die Seite lesen dürfen. Unten die Gefahrenzone mit **Archivieren** und **Löschen**. |
+| **Mitglieder** | Wer im Kanal ist und wer Kanal-Admin ist. In privaten Kanälen Personen hinzufügen und entfernen. Einen öffentlichen Kanal **verlassen**: Er verschwindet aus deiner Seitenleiste und meldet nur noch persönliche Erwähnungen; auf der Übersicht **Chat** trittst du ihm wieder bei. |
+| **Rechte** | Wer neue Beiträge schreibt: **Alle mit Zugriff**, **Nur Bearbeiter** oder **Nur Kanal-Admins** (ein Ankündigungskanal – die anderen lesen und reagieren). **Threads erzwingen**: Antworten nur in Threads, nie zusätzlich im Kanal; in Threads antworten dann alle, auch wenn neue Beiträge eingeschränkt sind. **Langsamer Modus**: höchstens eine Nachricht pro Person in 10 Sekunden bis einer Stunde. Wer **@channel** verwendet und wer **Anrufe startet** (alle, Bearbeiter oder niemand) – an einem laufenden Anruf nimmt trotzdem teil, wer den Kanal liest. |
+| **Benachrichtigungen** | Deine Stufe (siehe [Benachrichtigungen](#benachrichtigungen)), **1 Stunde** oder **Bis morgen 8:00** stumm, **Anzeigen, wenn ich schreibe** und in Direktnachrichten die Lesebestätigungen. |
+| **Verlauf** | Die [Aufbewahrung](#aufbewahrung) des Kanals und der **Export** des Verlaufs als Markdown oder JSON. |
+
+Das Eingabefeld sagt, wenn du keine neuen Beiträge schreiben darfst oder der langsame Modus gilt. Dieselben Regeln gelten für die API, für MCP und für später gesendete Nachrichten.
 
 ## Direktnachrichten {since=0.14.0}
 
@@ -75,6 +91,8 @@ Direktnachrichten und Erwähnungen melden sich; Kanäle sind standardmäßig sti
 - **Nur Erwähnungen** – der Standard für Kanäle.
 - **Stumm** – gar nichts, auch keine Erwähnungen.
 
+In den [Kanaleinstellungen](#kanaleinstellungen) schaltest du eine Unterhaltung außerdem für eine Stunde oder bis morgen 8:00 stumm; danach gilt wieder deine Stufe.
+
 Wie Benachrichtigungen dich erreichen (Posteingang, Push, E-Mail), stellst du wie gewohnt unter [Benachrichtigungen](/notifications) ein. Chatnachrichten kommen standardmäßig nur per Push, Erwähnungen auch in den Posteingang.
 
 In den [Apps für iPhone, iPad und Android](/mobile-apps) beantwortet **Antworten** eine Nachricht direkt aus ihrer Mitteilung – in ihren Thread, wenn sie dort eine Antwort war. Auf Android bietet **Teilen** in einer anderen App auch deine Unterhaltungen an: Text, Links und Dateien werden dort zu einer Nachricht. Die [Desktop-App](/desktop-app#anrufe-in-der-desktop-app) zeigt Chatnachrichten und Erwähnungen als Mitteilung, außer bei Nicht stören und in Ruhezeiten.
@@ -117,13 +135,15 @@ Die Schnellsuche (⌘/Strg+K) zeigt Treffer in Chatnachrichten als eigene Gruppe
 In [Ende-zu-Ende verschlüsselten Bereichen](/encrypted-spaces) verschlüsselt dein Browser Nachrichten und Kanalnamen mit dem Schlüssel des Bereichs; der Server sieht nur Chiffretext. Entsperre den Bereich, um zu lesen und zu schreiben. Dort gilt:
 
 - keine Suche, keine Aufgaben oder Seiten aus Nachrichten, kein Zugriff über MCP;
-- keine Dateien aus der Mediathek, kein Hochladen in den Chat und kein Thema des Kanals;
+- keine Dateien aus der Mediathek, kein Hochladen in den Chat, kein Thema, keine Beschreibung und kein Symbol des Kanals, kein Export;
 - der Chat eines Anrufs bleibt dort flüchtig, wie auf Seiten;
 - Benachrichtigungen sagen nur „Neue Nachricht“.
 
 ## Aufbewahrung {since=0.14.0}
 
-Eigentümer legen unter **Einstellungen → Arbeitsbereich → Funktionen** bei **Chatnachrichten aufbewahren** fest, wie lange der Arbeitsbereich Chatnachrichten behält: unbegrenzt (Standard), 30 oder 90 Tage, ein halbes Jahr, ein, zwei oder fünf Jahre – über die API auch jede andere Zahl von Tagen (Befehl `chat.retention`). Die anderen Mitglieder sehen die Einstellung. Ältere Nachrichten werden automatisch gelöscht, mit den in sie hochgeladenen Dateien; ein Thread erst, wenn auch seine letzte Antwort so alt ist. Der Archivexport des Arbeitsbereichs enthält die lesbaren Kanäle samt ihrer hochgeladenen Dateien, nicht die Direktnachrichten und nichts aus verschlüsselten Bereichen.
+Eigentümer legen unter **Einstellungen → Arbeitsbereich → Funktionen** bei **Chatnachrichten aufbewahren** fest, wie lange der Arbeitsbereich Chatnachrichten behält: unbegrenzt (Standard), 30 oder 90 Tage, ein halbes Jahr, ein, zwei oder fünf Jahre – über die API auch jede andere Zahl von Tagen (Befehl `chat.retention`). Die anderen Mitglieder sehen die Einstellung. Kanal-Admins stellen einen einzelnen Kanal unter **Verlauf** kürzer ein, nie länger als den Arbeitsbereich. Ältere Nachrichten werden automatisch gelöscht, mit den in sie hochgeladenen Dateien; ein Thread erst, wenn auch seine letzte Antwort so alt ist. Der Archivexport des Arbeitsbereichs enthält die lesbaren Kanäle samt ihrer hochgeladenen Dateien, nicht die Direktnachrichten und nichts aus verschlüsselten Bereichen.
+
+**Verlauf → Exportieren** lädt den Verlauf einer Unterhaltung herunter – als Markdown zum Lesen (Antworten als Zitat unter ihrer Nachricht) oder als JSON mit Personen, Zeiten, Threads, Dateinamen und Reaktionen. Das darf jede Person, die die Unterhaltung lesen darf; Erwähnungen und Seitenlinks erscheinen so, wie sie sie sehen darf. Unterhaltungen verschlüsselter Bereiche lassen sich nicht exportieren, weil der Server ihre Nachrichten nicht lesen kann.
 
 ## Aus Slack importieren {since=0.14.0}
 
