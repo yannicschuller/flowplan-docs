@@ -50,11 +50,11 @@ A double click edits an element's text. Copy and paste work within and between w
 
 ## Group
 
-Select several elements and press ++⌘ G++ (or **Group** in the bar): from then on they behave like one. A click selects the whole group, and it is moved, scaled at the corners, duplicated, copied, locked and deleted together. Groups can be combined into larger groups.
+Select several elements and press ++⌘ G++ (or **Group** in the bar): from then on they behave like one. A click selects the whole group, and it is moved, scaled at the corners, duplicated and copied (as a new group), locked and deleted together. Groups can be combined into larger groups.
 
 - A **double click** on a grouped element enters the group: a dashed outline shows it, and clicks now select single elements inside (in nested groups, the next level). <kbd>Esc</kbd> or a click elsewhere leaves the group.
 - ++⇧ ⌘ G++ or **Ungroup** dissolves the outermost group of the selection.
-- Copies of a group are a new group of their own. Like every change, grouping is shared live and can be undone with ++⌘ Z++.
+- Any selection of two or more elements scales together at its corners, by finger too. **Ungroup all** removes every group level. {since=0.13.5}
 
 ## Lists, links and tags
 

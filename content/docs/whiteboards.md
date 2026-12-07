@@ -50,11 +50,11 @@ Doppelklick bearbeitet den Text eines Elements. Kopieren und Einfügen funktioni
 
 ## Gruppieren
 
-Mehrere Elemente auswählen und ++⌘ G++ drücken (oder **Gruppieren** in der Leiste): Die Elemente verhalten sich danach wie eines. Ein Klick wählt die ganze Gruppe, und sie wird gemeinsam verschoben, an den Ecken skaliert, dupliziert, kopiert, gesperrt und gelöscht. Gruppen lassen sich wieder zu größeren Gruppen zusammenfassen.
+Mehrere Elemente auswählen und ++⌘ G++ drücken (oder **Gruppieren** in der Leiste): Die Elemente verhalten sich danach wie eines. Ein Klick wählt die ganze Gruppe, und sie wird gemeinsam verschoben, an den Ecken skaliert, dupliziert und kopiert (als neue Gruppe), gesperrt und gelöscht. Gruppen lassen sich wieder zu größeren Gruppen zusammenfassen.
 
 - **Doppelklick** auf ein gruppiertes Element betritt die Gruppe: Eine gestrichelte Linie zeigt sie, und Klicks wählen nun einzelne Elemente darin (bei verschachtelten Gruppen die nächste Ebene). <kbd>Esc</kbd> oder ein Klick daneben verlässt die Gruppe.
 - ++⇧ ⌘ G++ oder **Gruppierung aufheben** löst die äußerste Gruppe der Auswahl auf.
-- Kopien einer Gruppe sind eine eigene, neue Gruppe. Wie jede Änderung wird das Gruppieren live geteilt und lässt sich mit ++⌘ Z++ zurücknehmen.
+- Jede Auswahl aus zwei oder mehr Elementen, ob gruppiert oder nicht, lässt sich an ihren Ecken gemeinsam skalieren, auch mit dem Finger. **Alle Gruppen auflösen** entfernt jede Gruppenebene der ausgewählten Elemente. {since=0.13.5}
 
 ## Listen, Links und Schlagwörter
 
