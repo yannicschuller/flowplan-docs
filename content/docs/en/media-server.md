@@ -132,3 +132,41 @@ The [monitoring](/monitoring) shows a **Media server** tile: reachable (LiveKit'
 | `CALLS_TRANSCRIBE_API_KEY` | *empty* | Its key – a secret, environment only. |
 | `CALLS_TRANSCRIBE_MODEL` | `whisper-1` | Its model. |
 | `CALLS_TRANSCRIBE_UPLOAD_MAX_MB` | `25` | The largest file the service takes; longer recordings go in parts. |
+
+## For admins: STUN and TURN {since=0.14.0}
+
+> [!ADMIN]
+> To find each other, two browsers ask a STUN server for their public address. Without further settings that is `stun:stun.l.google.com:19302`. That is enough behind most routers. Behind strict firewalls (some company and hotel networks) a direct connection does not come about; then a **TURN server** relays the encrypted data. Without TURN the call shows "No connection to …" with the hint that the administrators can set up a TURN server. Flowplan counts such failures per day (only the number); without TURN, the [monitoring](/monitoring) then recommends setting one up. Flowplan itself never relays sound or picture.
+>
+> Google's STUN server sees the participants' IP addresses: then the calls settings show a hint, and the [monitoring](/monitoring) recommends your own TURN/STUN (Compose profile `calls`) or `STUN_URLS=none`. {since=0.14.0}
+
+With Docker Compose, Flowplan brings coturn in the profile `calls`:
+
+::: steps
+
+1. Create a secret and write it, with the server's address, into `.env`:
+
+   ```bash
+   TURN_SECRET=$(openssl rand -hex 32)
+   TURN_URLS=turn:turn.example.org:3478?transport=udp,turn:turn.example.org:3478?transport=tcp
+   ```
+
+2. Open 3478 (UDP and TCP) and the relay ports 49160–49200/UDP in the firewall.
+3. Start it:
+
+   ```bash
+   docker compose --profile calls up -d
+   ```
+
+:::
+
+Flowplan never hands out the secret: everyone gets credentials when joining that expire after 12 hours (`TURN_TTL`), in coturn's REST format. The username contains no account, so coturn's log does not learn who is calling. coturn runs in the host's network and never relays to private addresses (`denied-peer-ip` for 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 127.0.0.0/8, 100.64.0.0/10, 169.254.0.0/16 and the private IPv6 networks) – so nothing in the server's network can be reached through it. Your own TURN server instead of the profile works the same way – with `use-auth-secret` and the same `static-auth-secret`.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `TURN_URLS` | *empty* | Addresses of the TURN server, comma-separated, e.g. `turn:turn.example.org:3478?transport=udp,turn:turn.example.org:3478?transport=tcp` (also `turns:`). Only together with `TURN_SECRET`; without it, calls stay with STUN. |
+| `TURN_SECRET` | *empty* | coturn's `static-auth-secret`, e.g. from `openssl rand -hex 32`. |
+| `TURN_TTL` | `43200` | How long the credentials hold, in seconds (600 to 172800). |
+| `STUN_URLS` | *empty* | STUN servers, comma-separated. Empty: the TURN server's address when one is set, else `stun:stun.l.google.com:19302`. `none` switches STUN off – then only browsers in the same network connect. |
+| `TURN_EXTERNAL_IP` | *empty* | Only for the Compose profile `calls`: the public address browsers reach coturn on when the host is behind NAT (coturn's `external-ip`). |
+| `TURN_REALM` | `flowplan` | Only for the Compose profile `calls`: coturn's `realm`. |

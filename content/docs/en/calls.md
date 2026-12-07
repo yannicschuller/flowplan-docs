@@ -62,6 +62,20 @@ On pages and whiteboards, messages in the call go to everyone in the call right 
 
 In the call of a channel or direct message the chat writes into the conversation: the messages stay there like any other, for everyone who may read the conversation. In encrypted spaces the call's chat stays ephemeral.
 
+## On more than one device {since=0.14.0}
+
+If you are already in a call and join it with the same account on another device or in another tab, Flowplan asks there: **You are already in this call on another device.**
+
+- **Add this device:** both devices stay in the call. The added device comes in muted, without camera and without sound – so there is no echo when both are in the same room. It is handy for sharing a screen or for the whiteboard; switch its microphone and sound on there when you need them (**Sound on on this device**). The list shows you once, for example as "Yannic (2 devices)"; microphone, screen and a raised hand are per device.
+- **Transfer here:** the call moves to the new device. The old one shows **Transferred to another device.** and offers **Bring it back here**.
+
+Good to know:
+
+- You can be in the same call with at most **3 devices**. Every device counts towards the call's maximum (12 without a media server); for the picture quality an added device counts only while it sends its microphone, camera or screen.
+- Your rights are the same on all devices. A moderator who removes you takes you out of the call on all of them.
+- Leaving on the main device also takes the added devices out of the call. To carry on on the second device, choose **Transfer here** there first.
+- When a call rings on several devices and you answer on one, it stops ringing on the others.
+
 ## Calls in the apps
 
 - **iPhone, iPad and Android:** the [app](/mobile-apps#calls-in-the-app) runs calls itself – in the background with the screen locked, like a phone call, with picture in picture and Bluetooth; incoming calls ring also with the app closed.
@@ -134,41 +148,3 @@ For large audiences (about 100 people and more), a moderator switches under **�
 - **Google's STUN server:** without the instance's own STUN or TURN server, the browsers find each other through Google's STUN server, which sees your IP address – the call says so under **Devices**. {since=0.14.0}
 - **Flowplan only:** only Flowplan itself may ask for camera, microphone and screen sharing, never an embedded video or a block extension.
 - **With a media server:** sound and picture go encrypted to the instance's media server, which passes them on; it stores nothing itself. Flowplan grants access with a key that is valid for five minutes to connect and allows only what your right in the call allows – a listener cannot send anything. Only a recording everyone agreed to is stored, and a webinar's questions while it runs. {since=0.14.0}
-
-## For admins: STUN and TURN {since=0.14.0}
-
-> [!ADMIN]
-> To find each other, two browsers ask a STUN server for their public address. Without further settings that is `stun:stun.l.google.com:19302`. That is enough behind most routers. Behind strict firewalls (some company and hotel networks) a direct connection does not come about; then a **TURN server** relays the encrypted data. Without TURN the call shows "No connection to …" with the hint that the administrators can set up a TURN server. Flowplan counts such failures per day (only the number); without TURN, the [monitoring](/monitoring) then recommends setting one up. Flowplan itself never relays sound or picture.
->
-> Google's STUN server sees the participants' IP addresses: then the calls settings show a hint, and the [monitoring](/monitoring) recommends your own TURN/STUN (Compose profile `calls`) or `STUN_URLS=none`. {since=0.14.0}
-
-With Docker Compose, Flowplan brings coturn in the profile `calls`:
-
-::: steps
-
-1. Create a secret and write it, with the server's address, into `.env`:
-
-   ```bash
-   TURN_SECRET=$(openssl rand -hex 32)
-   TURN_URLS=turn:turn.example.org:3478?transport=udp,turn:turn.example.org:3478?transport=tcp
-   ```
-
-2. Open 3478 (UDP and TCP) and the relay ports 49160–49200/UDP in the firewall.
-3. Start it:
-
-   ```bash
-   docker compose --profile calls up -d
-   ```
-
-:::
-
-Flowplan never hands out the secret: everyone gets credentials when joining that expire after 12 hours (`TURN_TTL`), in coturn's REST format. The username contains no account, so coturn's log does not learn who is calling. coturn runs in the host's network and never relays to private addresses (`denied-peer-ip` for 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 127.0.0.0/8, 100.64.0.0/10, 169.254.0.0/16 and the private IPv6 networks) – so nothing in the server's network can be reached through it. Your own TURN server instead of the profile works the same way – with `use-auth-secret` and the same `static-auth-secret`.
-
-| Variable | Default | Meaning |
-| --- | --- | --- |
-| `TURN_URLS` | *empty* | Addresses of the TURN server, comma-separated, e.g. `turn:turn.example.org:3478?transport=udp,turn:turn.example.org:3478?transport=tcp` (also `turns:`). Only together with `TURN_SECRET`; without it, calls stay with STUN. |
-| `TURN_SECRET` | *empty* | coturn's `static-auth-secret`, e.g. from `openssl rand -hex 32`. |
-| `TURN_TTL` | `43200` | How long the credentials hold, in seconds (600 to 172800). |
-| `STUN_URLS` | *empty* | STUN servers, comma-separated. Empty: the TURN server's address when one is set, else `stun:stun.l.google.com:19302`. `none` switches STUN off – then only browsers in the same network connect. |
-| `TURN_EXTERNAL_IP` | *empty* | Only for the Compose profile `calls`: the public address browsers reach coturn on when the host is behind NAT (coturn's `external-ip`). |
-| `TURN_REALM` | `flowplan` | Only for the Compose profile `calls`: coturn's `realm`. |

@@ -62,6 +62,20 @@ Auf Seiten und Whiteboards gehen Nachrichten im Anruf an alle, die gerade im Anr
 
 Im Anruf eines Kanals oder einer Direktnachricht schreibt der Chat in die Unterhaltung: Die Nachrichten bleiben dort wie jede andere, für alle, die die Unterhaltung lesen dürfen. In verschlüsselten Bereichen bleibt der Chat des Anrufs flüchtig.
 
+## Auf mehreren Geräten {since=0.14.0}
+
+Bist du schon in einem Anruf und trittst ihm mit demselben Konto auf einem anderen Gerät oder in einem anderen Tab bei, fragt Flowplan dort: **Du bist schon auf einem anderen Gerät in diesem Anruf.**
+
+- **Dieses Gerät hinzufügen:** Beide Geräte bleiben im Anruf. Das hinzugefügte Gerät kommt stumm, ohne Kamera und ohne Ton herein – so gibt es kein Echo, wenn beide im selben Raum stehen. Es eignet sich zum Bildschirm teilen oder fürs Whiteboard; Mikrofon und Ton schaltest du dort bei Bedarf an (**Ton auf diesem Gerät an**). In der Liste erscheinst du einmal, etwa als „Yannic (2 Geräte)“; Mikrofon, Bildschirm und gehobene Hand gelten je Gerät.
+- **Hierher übertragen:** Der Anruf wechselt auf das neue Gerät. Das alte zeigt **Auf ein anderes Gerät übertragen.** und bietet **Hierher zurückholen** an.
+
+Gut zu wissen:
+
+- Du kannst mit höchstens **3 Geräten** im selben Anruf sein. Jedes Gerät zählt für die Höchstzahl des Anrufs mit (ohne Medienserver 12); für die Bildqualität zählt ein hinzugefügtes Gerät nur, solange es Mikrofon, Kamera oder Bildschirm sendet.
+- Deine Rechte gelten auf allen Geräten gleich. Wer moderiert und dich entfernt, nimmt dich auf allen Geräten aus dem Anruf.
+- Legst du auf dem Hauptgerät auf, verlassen auch die hinzugefügten Geräte den Anruf. Willst du auf dem zweiten Gerät weitermachen, wähle dort vorher **Hierher übertragen**.
+- Klingelt ein Anruf auf mehreren Geräten und du nimmst ihn auf einem an, hört er auf den anderen auf zu klingeln.
+
 ## Anrufe in den Apps
 
 - **iPhone, iPad und Android:** Die [App](/mobile-apps#anrufe-in-der-app) führt Anrufe selbst – im Hintergrund bei gesperrtem Bildschirm wie ein Telefonanruf, mit Bild im Bild und Bluetooth; eingehende Anrufe klingeln auch bei geschlossener App.
@@ -134,41 +148,3 @@ Für große Runden (etwa ab 100 Personen) schaltet, wer moderiert, unter **⋯ �
 - **Googles STUN-Server:** Ohne eigenen STUN- oder TURN-Server der Instanz finden sich die Browser über Googles STUN-Server, der dabei deine IP-Adresse sieht – das steht im Anruf unter **Geräte**. {since=0.14.0}
 - **Nur Flowplan selbst:** Kamera, Mikrofon und Bildschirmfreigabe darf nur Flowplan selbst anfragen, nie ein eingebettetes Video oder eine Block-Erweiterung.
 - **Mit Medienserver:** Ton und Bild gehen verschlüsselt zum Medienserver der Instanz, der sie weiterleitet; er selbst speichert nichts. Zugang gibt Flowplan mit einem Schlüssel, der nur fünf Minuten zum Verbinden gilt und nur erlaubt, was dein Recht im Anruf erlaubt – wer zuhört, kann nichts senden. Gespeichert wird nur eine Aufzeichnung, der alle zugestimmt haben, und die Fragen eines Webinars, solange es läuft. {since=0.14.0}
-
-## Für Admins: STUN und TURN {since=0.14.0}
-
-> [!ADMIN]
-> Damit sich zwei Browser finden, fragen sie einen STUN-Server nach ihrer öffentlichen Adresse. Ohne weitere Einstellung ist das `stun:stun.l.google.com:19302`. Das reicht hinter den meisten Routern. Hinter strengen Firewalls (manche Firmen- und Hotelnetze) kommt eine direkte Verbindung nicht zustande; dann leitet ein **TURN-Server** die verschlüsselten Daten weiter. Ohne TURN zeigt der Anruf dann „Keine Verbindung zu …“ mit dem Hinweis, dass die Administration einen TURN-Server einrichten kann. Solche Fehlschläge zählt Flowplan je Tag (nur die Zahl); ohne TURN empfiehlt die [Überwachung](/monitoring) dann, einen TURN-Server einzurichten. Ton und Bild leitet Flowplan selbst nie weiter.
->
-> Googles STUN-Server sieht die IP-Adressen der Teilnehmenden: Dann zeigen die Einstellungen der Anrufe einen Hinweis, und die [Überwachung](/monitoring) empfiehlt einen eigenen TURN/STUN (Compose-Profil `calls`) oder `STUN_URLS=none`. {since=0.14.0}
-
-Mit Docker Compose bringt Flowplan coturn im Profil `calls` mit:
-
-::: steps
-
-1. Ein Geheimnis erzeugen und mit der Adresse des Servers in die `.env` schreiben:
-
-   ```bash
-   TURN_SECRET=$(openssl rand -hex 32)
-   TURN_URLS=turn:turn.example.org:3478?transport=udp,turn:turn.example.org:3478?transport=tcp
-   ```
-
-2. In der Firewall 3478 (UDP und TCP) und die Weiterleitungs-Ports 49160–49200/UDP öffnen.
-3. Starten:
-
-   ```bash
-   docker compose --profile calls up -d
-   ```
-
-:::
-
-Flowplan gibt das Geheimnis nie heraus: Jede Person bekommt beim Beitreten Zugangsdaten, die nach 12 Stunden ablaufen (`TURN_TTL`), im REST-Format von coturn. Der Benutzername enthält kein Konto, das Protokoll von coturn erfährt also nicht, wer telefoniert. coturn läuft im Netz des Hosts und leitet nie an private Adressen weiter (`denied-peer-ip` für 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 127.0.0.0/8, 100.64.0.0/10, 169.254.0.0/16 und die privaten IPv6-Netze) – so lässt sich darüber nichts im Netz des Servers erreichen. Ein eigener TURN-Server statt des Profils geht genauso – mit `use-auth-secret` und demselben `static-auth-secret`.
-
-| Variable | Standard | Bedeutung |
-| --- | --- | --- |
-| `TURN_URLS` | *leer* | Adressen des TURN-Servers, durch Komma getrennt, etwa `turn:turn.example.org:3478?transport=udp,turn:turn.example.org:3478?transport=tcp` (auch `turns:`). Wirkt nur zusammen mit `TURN_SECRET`; ohne bleiben Anrufe bei STUN. |
-| `TURN_SECRET` | *leer* | Das `static-auth-secret` von coturn, etwa aus `openssl rand -hex 32`. |
-| `TURN_TTL` | `43200` | Wie lange die Zugangsdaten gelten, in Sekunden (600 bis 172800). |
-| `STUN_URLS` | *leer* | STUN-Server, durch Komma getrennt. Leer: die Adresse des TURN-Servers, wenn einer gesetzt ist, sonst `stun:stun.l.google.com:19302`. `none` schaltet STUN ab – dann verbinden sich nur Browser im selben Netz. |
-| `TURN_EXTERNAL_IP` | *leer* | Nur für das Compose-Profil `calls`: die öffentliche Adresse, unter der Browser coturn erreichen, wenn der Host hinter NAT steht (`external-ip` von coturn). |
-| `TURN_REALM` | `flowplan` | Nur für das Compose-Profil `calls`: der `realm` von coturn. |
