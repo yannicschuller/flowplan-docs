@@ -106,7 +106,7 @@ Brauchst du etwas nicht, blendest du es unter **Einstellungen → Funktionen** a
 
 ### Bausteine als Karten {since=0.13.0}
 
-Die Funktionen stehen als 20 Karten in fünf Gruppen ([Die Bausteine](/feature-assistant#die-bausteine)). Jede Karte zeigt ein Bild, einen Satz dazu und ihren Schalter. **Dokumente**, **Datenbanken** und **Aufgaben & Erinnerungen** sind **immer an** und haben keinen Schalter. Neu schaltbar sind:
+Die Funktionen stehen als 22 Karten in fünf Gruppen ([Die Bausteine](/feature-assistant#die-bausteine)). Jede Karte zeigt ein Bild, einen Satz dazu und ihren Schalter. **Dokumente**, **Datenbanken** und **Aufgaben & Erinnerungen** sind **immer an** und haben keinen Schalter. Neu schaltbar sind:
 
 - **PDF-Anmerkungen** – **Anmerken** im PDF-Betrachter und in der PDF-Seitenleiste; PDFs, die schon Anmerkungen haben, bearbeitest du weiter.
 - **Kalender-Abgleich** – **Abonnieren** und **Kalender-Sync** bei Kalenderansichten. Braucht **Weitere Ansichten**.

@@ -8,7 +8,7 @@ Flowplan hat viele Funktionen, und kaum jemand braucht alle. Es gibt sie als Bau
 
 ## Die Bausteine {since=0.13.0}
 
-Unter **Einstellungen → Funktionen** stehen die Funktionen als 20 Karten in fünf Gruppen, jede mit Bild, einem Satz und ihrem Schalter. Fährst du mit der Maus über eine Karte oder steht der Fokus darauf, zeigt eine kurze Animation ohne Ton, was die Funktion tut; auf Telefon und Tablet tippst du auf das Bild ([Bausteine als Karten](/settings#bausteine-als-karten)).
+Unter **Einstellungen → Funktionen** stehen die Funktionen als 22 Karten in fünf Gruppen, jede mit Bild, einem Satz und ihrem Schalter. Fährst du mit der Maus über eine Karte oder steht der Fokus darauf, zeigt eine kurze Animation ohne Ton, was die Funktion tut; auf Telefon und Tablet tippst du auf das Bild ([Bausteine als Karten](/settings#bausteine-als-karten)).
 
 | Gruppe | Bausteine |
 | --- | --- |
@@ -59,7 +59,7 @@ Mit der Tastatur: ++tab++ erreicht die Antworten, ++space++ wählt eine; **Weite
 
 ## Der Vorschlag {since=0.13.0}
 
-Die Bausteine erscheinen als Karten in ihren Gruppen, wie unter **Einstellungen → Funktionen**. Unter jeder steht, warum sie an oder aus ist, etwa „Weil du „Lernen“ gewählt hast: Lernkarten an“ oder „Whiteboards: vorerst aus – jederzeit einschaltbar“. Was ein Baustein braucht, kommt mit („Weitere Ansichten an, weil Kalender-Abgleich es braucht“). Ohne jede Antwort bleibt alles an – der Assistent blendet nie aus, wonach niemand gefragt hat. Oben steht, wie viele es sind – etwa **6 von 20 Funktionen für dich**.
+Die Bausteine erscheinen als Karten in ihren Gruppen, wie unter **Einstellungen → Funktionen**. Unter jeder steht, warum sie an oder aus ist, etwa „Weil du „Lernen“ gewählt hast: Lernkarten an“ oder „Whiteboards: vorerst aus – jederzeit einschaltbar“. Was ein Baustein braucht, kommt mit („Weitere Ansichten an, weil Kalender-Abgleich es braucht“). Ohne jede Antwort bleibt alles an – der Assistent blendet nie aus, wonach niemand gefragt hat. Oben steht, wie viele es sind – etwa **6 von 22 Funktionen für dich**.
 
 Mit den Schaltern passt du den Vorschlag an; eine umgestellte Karte sagt **Von dir umgestellt**. **Antworten ändern** führt zurück zu den Fragen. **Übernehmen** blendet für dein Konto aus, was aus ist – nur für dich, auf allen Geräten. Hast du von einem Baustein schon etwas, fragt Flowplan vorher nach („Du hast 3 Stapel – „Lernkarten“ trotzdem ausblenden?“).
 

@@ -1,0 +1,95 @@
+---
+keywords: Chat, Kanal, Kanäle, Direktnachricht, DM, Thread, Erwähnung, @channel, Reaktion, Emoji, angeheftet, später senden, erinnern, Lesebestätigung, Teams, Slack
+---
+
+# Chat
+
+Kanäle in Bereichen, Direktnachrichten und Threads – mit den Rechten des Bereichs, ohne eigenes Berechtigungsmodell.
+
+## Chat einschalten {since=0.14.0}
+
+Der Chat ist ein optionaler Baustein und in jedem Arbeitsbereich zunächst aus. Eigentümer schalten ihn unter **Einstellungen → Arbeitsbereich → Funktionen** ein. Danach erscheint in der Seitenleiste der Abschnitt **Chat**.
+
+- Den Chat sehen nur Mitglieder des Arbeitsbereichs. Gäste, Personen mit einem Freigabelink und Seitengäste haben keinen Chat.
+- Administratoren legen unter **Einstellungen → Instanz → Funktionen** fest, ob neue Arbeitsbereiche den Chat gleich eingeschaltet haben, und schalten ihn mit **Jetzt einschalten** in allen bestehenden Arbeitsbereichen ein. Eigentümer können ihn danach wieder ausschalten.
+
+## Kanäle {since=0.14.0}
+
+Jeder Bereich hat seinen Kanal **Allgemein**. Wer den Bereich bearbeiten darf, legt weitere Kanäle an: in der Seitenleiste über **+ → Neuer Kanal** oder auf der Übersicht **Chat**.
+
+- **Öffentliche Kanäle** liest jede Person, die den Bereich lesen darf. Schreiben darf, wer kommentieren darf – in Flowplan sind das alle, die den Bereich lesen.
+- **Private Kanäle** sehen nur ihre Mitglieder. Mitglieder fügen weitere Personen hinzu, die den Bereich lesen dürfen; wer den Bereich bearbeiten darf, entfernt Personen. Jede Person kann einen privaten Kanal verlassen.
+- Über das Zahnrad im Kopf des Kanals benennst du ihn um, änderst das Thema, archivierst ihn oder stellst ihn wieder her. Löschen – mit allen Nachrichten – darf, wer den Bereich verwaltet. **Allgemein** lässt sich weder umbenennen noch archivieren oder löschen.
+
+Ein Kanal öffnet sich wie eine Seite: im Hauptbereich oder mit ⌘/Strg+Umschalt-Klick in der geteilten Ansicht, mit der mittleren Maustaste in einem neuen Tab.
+
+## Direktnachrichten {since=0.14.0}
+
+**+ → Neue Direktnachricht** öffnet eine Unterhaltung mit bis zu acht anderen Mitgliedern des Arbeitsbereichs. Mit denselben Personen landest du immer in derselben Unterhaltung. Direktnachrichten gehören zum Arbeitsbereich, in dem du sie öffnest.
+
+## Schreiben {since=0.14.0}
+
+Das Eingabefeld versteht Markdown wie der Editor: `**fett**`, `_kursiv_`, `` `Code` ``, Listen, Zitate, Codeblöcke und Links. **Enter** sendet, **Umschalt+Enter** beginnt eine neue Zeile, ⌘/Strg+B und ⌘/Strg+I formatieren die Auswahl.
+
+- **@** öffnet die Liste der Personen der Unterhaltung; **@channel** erreicht alle, die den Kanal lesen.
+- **#** verlinkt eine Seite oder einen Eintrag. Wer die Seite nicht lesen darf, sieht statt des Titels nur „Kein Zugriff“ – ein Link verrät nie den Titel einer Seite, die jemand nicht öffnen darf.
+- Die Büroklammer hängt Dateien aus der Mediathek an. Die Datei wird nicht kopiert: Wer die Unterhaltung lesen darf, sieht sie darin.
+- Die Uhr neben **Senden** schickt die Nachricht später: Wähle einen Zeitpunkt bis zu einem Jahr voraus. Geplante Nachrichten stehen über dem Eingabefeld und lassen sich bis dahin zurücknehmen. Sie gehen in deinem Namen und nur, wenn du dann noch schreiben darfst.
+
+Der Entwurf einer Unterhaltung bleibt im Tab erhalten, wenn du zwischendurch woanders hinwechselst.
+
+## Lesen und ungelesen {since=0.14.0}
+
+Ältere Nachrichten laden beim Hochscrollen nach. Beim Öffnen steht eine Linie **Neu** über der ersten ungelesenen Nachricht; gelesen ist, was du bis zum Ende gesehen hast. Neue Nachrichten, Änderungen und Reaktionen erscheinen sofort, ohne neu zu laden.
+
+Die Seitenleiste zeigt pro Unterhaltung, was auf dich wartet: eine Zahl für Erwähnungen (in Direktnachrichten und Kanälen auf **Alle Nachrichten** für jede neue Nachricht), einen Punkt für neue Nachrichten ohne Erwähnung. Ist der Abschnitt **Chat** eingeklappt, steht die Summe an seinem Titel.
+
+## Nachrichten bearbeiten {since=0.14.0}
+
+Über einer Nachricht erscheinen beim Darüberfahren oder mit der Tastatur ihre Werkzeuge: **Reagieren**, **Im Thread antworten** und **⋯**.
+
+| Im Menü **⋯** | Was passiert |
+|---|---|
+| **Bearbeiten** | Eigene Nachrichten bleiben für immer bearbeitbar; sie zeigen dann „(bearbeitet)“. |
+| **Als Aufgabe** | Ein Eintrag in deiner Erfassungsdatenbank mit dem Text und einem Link zurück zur Nachricht – ohne eine solche fragt Flowplan nach der Datenbank. |
+| **Als Seite** | Ein Dokument im Bereich des Kanals mit dem Text und einem Link zurück. |
+| **Später erinnern** | In einer Stunde, in drei Stunden, morgen oder nächsten Montag um 9 Uhr kommt eine Erinnerung in deinen Posteingang. |
+| **Anheften** | Die Nachricht erscheint in der Liste der angehefteten Nachrichten (die Nadel im Kopf der Unterhaltung). |
+| **Link kopieren** | Ein Link, der genau diese Nachricht öffnet. |
+| **Löschen** | Eigene Nachrichten; wer den Bereich verwaltet, löscht auch die anderer. Der Platz bleibt als „Diese Nachricht wurde gelöscht“, der Thread bleibt. |
+
+Was aus einer Nachricht entstanden ist, steht als Verweis unter ihr.
+
+## Threads {since=0.14.0}
+
+**Im Thread antworten** öffnet den Thread neben der Unterhaltung, auf dem Telefon an ihrer Stelle. Antworten erscheinen nur dort, außer du setzt **Auch in den Kanal senden**. Wer in einem Thread geschrieben hat, wird über neue Antworten benachrichtigt.
+
+## Benachrichtigungen {since=0.14.0}
+
+Direktnachrichten und Erwähnungen melden sich; Kanäle sind standardmäßig still. Die Glocke im Kopf einer Unterhaltung stellt sie für dich ein:
+
+- **Alle Nachrichten** – jede neue Nachricht meldet sich.
+- **Nur Erwähnungen** – der Standard für Kanäle.
+- **Stumm** – gar nichts, auch keine Erwähnungen.
+
+Wie Benachrichtigungen dich erreichen (Posteingang, Push, E-Mail), stellst du wie gewohnt unter [Benachrichtigungen](/notifications) ein. Chatnachrichten kommen standardmäßig nur per Push, Erwähnungen auch in den Posteingang.
+
+## Lesebestätigungen {since=0.14.0}
+
+In Direktnachrichten steht unter deiner letzten Nachricht **Gesehen**, sobald die anderen sie gelesen haben. Im Zahnrad einer Direktnachricht schaltest du **Lesebestätigungen** aus – für alle deine Direktnachrichten und in beide Richtungen: Dann sehen die anderen nicht, was du gelesen hast, und du siehst es von ihnen auch nicht.
+
+## Suchen {since=0.14.0}
+
+Die Schnellsuche (⌘/Strg+K) zeigt Treffer in Chatnachrichten als eigene Gruppe **Chat** unter den Seiten – mit Kanal, Person und Zeit. Ein Klick springt zur Nachricht. Gefunden wird nur, was du lesen darfst.
+
+## Verschlüsselte Bereiche {since=0.14.0}
+
+In [Ende-zu-Ende verschlüsselten Bereichen](/encrypted-spaces) verschlüsselt dein Browser Nachrichten und Kanalnamen mit dem Schlüssel des Bereichs; der Server sieht nur Chiffretext. Entsperre den Bereich, um zu lesen und zu schreiben. Dort gilt:
+
+- keine Suche, keine Aufgaben oder Seiten aus Nachrichten, kein Zugriff über MCP;
+- keine Dateien aus der Mediathek und kein Thema des Kanals;
+- Benachrichtigungen sagen nur „Neue Nachricht“.
+
+## Aufbewahrung {since=0.14.0}
+
+Eigentümer legen über die API (Befehl `chat.retention`) fest, wie lange der Arbeitsbereich Chatnachrichten behält (Standard: unbegrenzt). Ältere Nachrichten werden automatisch gelöscht, ein Thread erst, wenn auch seine letzte Antwort so alt ist. Der Archivexport des Arbeitsbereichs enthält die lesbaren Kanäle, nicht die Direktnachrichten.

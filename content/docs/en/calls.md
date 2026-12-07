@@ -1,0 +1,106 @@
+---
+keywords: call, calls, video call, phone, huddle, meeting, share screen, screen sharing, microphone, camera, mute, raise hand, reactions, blur background, background blur, pointer, WebRTC, peer to peer, STUN, TURN, coturn
+---
+
+# Calls
+
+Talk with audio, video and a shared screen right on a page or a whiteboard – from browser to browser, without a media server.
+
+## Switching calls on {since=0.14.0}
+
+Calls are a building block of their own and start switched off in every workspace. The owners switch them on under **Settings → Workspace → Features → Calls** ([Workspace features](/workspace-appearance#workspace-features)). Admins can switch them off for the whole instance ([Features of this instance](/instance-features)); the server then refuses every join as well. Whoever hides calls just for themselves sees no button for them.
+
+## Starting a call {since=0.14.0}
+
+- **Start:** the header of a page or whiteboard has the phone icon **Start a call**. Whoever may comment on the page can start one: editors and owners, and members with read access while comments are on.
+- **Join:** whoever opens the page while a call is running sees **Call running · 3** – one click and you are in. Point at it to see the names.
+- **Work beside it:** the call docks to the right of the page, and the page stays fully usable. On whiteboards the facilitation tools work as always – **Follow me**, voting, the timer and private mode ([Working together on whiteboards](/whiteboard-collaboration)).
+- **As a small bar:** × or ++Esc++ turn the call into a small bar at the bottom right; the call goes on, also while you open other pages or the column is needed for a record or a PDF. **Open** brings it back, **To the page** goes to the call's page.
+- **Muted at first:** you join with microphone and camera off and switch them on when you want to speak. The browser asks for permission the first time.
+- **One place per person:** join in a second tab and the first one leaves the call.
+
+## In the call {since=0.14.0}
+
+| Button | What it does |
+| --- | --- |
+| **Unmute** / **Mute** | Switches your microphone on or off. The others see on your tile when you are muted. |
+| **Camera on** / **Camera off** | Shows your camera. You see yourself mirrored, the others do not. |
+| **Share screen** | Shares a screen, a window or a tab. Only one person shares at a time. |
+| **Blur background** | Blurs what is behind you ([below](#blurring-the-background)). |
+| **Raise hand** | Shows a hand on your tile until you lower it or someone lets you speak. |
+| **React** | 👍 👏 ❤️ 😂 🎉 🤔 🙌 😮 – rises over the call for a few seconds. |
+| **Chat in the call** | Messages to everyone in the call ([below](#chat-in-the-call)). |
+| **Devices** | Choose microphone, camera and – where the browser can – speaker. The browser remembers the choice. |
+| **Leave** | Leaves the call. When the last person leaves, the call is over. |
+
+### Listening and getting the floor
+
+Whoever may read the page but not comment – guests of the workspace, or everyone with read access while comments are off – joins **listening**: hearing, watching, reacting and raising their hand, but not speaking, showing their camera or writing. Whoever may comment sees raised hands at the top of the call and clicks **Let speak**; **Back to listening** takes it back. The server checks this with every message – not even a modified browser can send anything while listening.
+
+### Pointing at a shared screen
+
+A shared screen shows large above the tiles. Whoever may speak points at it with the mouse: everyone sees the pointer with a name. Hold the mouse button to mark a spot; the mark fades after a few seconds. The person sharing sees the pointers on their own picture too. Controlling someone else's computer is not possible, on purpose.
+
+### Blurring the background
+
+If the camera offers a blur of its own (such as the studio effects on Windows or macOS), Flowplan uses it. Otherwise the browser blurs the picture and keeps the middle – where you sit in front of the camera – sharp. Nothing is downloaded for it and no picture leaves the browser; this simple blur does not find the outline of your silhouette, though.
+
+### Chat in the call
+
+Messages in the call go to everyone in the call right now. They are stored nowhere: whoever joins later does not see earlier messages, and with the call they are gone. Listeners read along and write once they may speak.
+
+## How big a call can get {since=0.14.0}
+
+Without a media server, every browser sends its picture to every other one. So that everyone stays connected, the call adapts to its size:
+
+| People | Picture |
+| --- | --- |
+| 1 to 3 | Video in full quality (up to 720p) |
+| 4 to 6 | Smaller video (up to 360p, 15 frames per second) |
+| 7 to 12 | Audio only – cameras and the shared screen go off |
+
+A call holds at most 12 people. A media server for larger calls with video is planned; from 7 people on, admins see a hint about it.
+
+## Privacy and security {since=0.14.0}
+
+- **Direct and encrypted:** sound, picture and screen go directly between the browsers, encrypted (DTLS-SRTP). The server sees none of it – not the call's chat either, which it only passes on.
+- **Hardly any data:** stored only while the call runs: who is in it, whether microphone, camera and screen are on, and raised hands. With the call it is deleted. Flowplan does not store IP addresses.
+- **Rights at every step:** when you join, with every message between the browsers and every 15 seconds, the server checks that you may still read the page. Whoever loses the right is out of the call within 15 seconds. Whoever closes the tab is out at once; when the connection breaks off, after about a minute.
+- **What the browsers learn about each other:** for the direct connection the browsers exchange their network addresses – as in any browser-to-browser call. When the connection goes through a TURN server, the others only see its address.
+- **Flowplan only:** only Flowplan itself may ask for camera, microphone and screen sharing, never an embedded video or a block extension.
+
+## For admins: STUN and TURN {since=0.14.0}
+
+> [!ADMIN]
+> To find each other, two browsers ask a STUN server for their public address. Without further settings that is `stun:stun.l.google.com:19302`. That is enough behind most routers. Behind strict firewalls (some company and hotel networks) a direct connection does not come about; then a **TURN server** relays the encrypted data. Without TURN the call shows "No connection to …" with the hint that the administrators can set up a TURN server. Flowplan counts such failures per day (only the number); without TURN, the [monitoring](/monitoring) then recommends setting one up. Flowplan itself never relays sound or picture.
+
+With Docker Compose, Flowplan brings coturn in the profile `calls`:
+
+::: steps
+
+1. Create a secret and write it, with the server's address, into `.env`:
+
+   ```bash
+   TURN_SECRET=$(openssl rand -hex 32)
+   TURN_URLS=turn:turn.example.org:3478?transport=udp,turn:turn.example.org:3478?transport=tcp
+   ```
+
+2. Open 3478 (UDP and TCP) and the relay ports 49160–49200/UDP in the firewall.
+3. Start it:
+
+   ```bash
+   docker compose --profile calls up -d
+   ```
+
+:::
+
+Flowplan never hands out the secret: everyone gets credentials when joining that expire after 12 hours (`TURN_TTL`), in coturn's REST format. The username contains no account, so coturn's log does not learn who is calling. coturn runs in the host's network and never relays to private addresses (`denied-peer-ip` for 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 127.0.0.0/8, 100.64.0.0/10, 169.254.0.0/16 and the private IPv6 networks) – so nothing in the server's network can be reached through it. Your own TURN server instead of the profile works the same way – with `use-auth-secret` and the same `static-auth-secret`.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `TURN_URLS` | *empty* | Addresses of the TURN server, comma-separated, e.g. `turn:turn.example.org:3478?transport=udp,turn:turn.example.org:3478?transport=tcp` (also `turns:`). Only together with `TURN_SECRET`; without it, calls stay with STUN. |
+| `TURN_SECRET` | *empty* | coturn's `static-auth-secret`, e.g. from `openssl rand -hex 32`. |
+| `TURN_TTL` | `43200` | How long the credentials hold, in seconds (600 to 172800). |
+| `STUN_URLS` | *empty* | STUN servers, comma-separated. Empty: the TURN server's address when one is set, else `stun:stun.l.google.com:19302`. `none` switches STUN off – then only browsers in the same network connect. |
+| `TURN_EXTERNAL_IP` | *empty* | Only for the Compose profile `calls`: the public address browsers reach coturn on when the host is behind NAT (coturn's `external-ip`). |
+| `TURN_REALM` | `flowplan` | Only for the Compose profile `calls`: coturn's `realm`. |

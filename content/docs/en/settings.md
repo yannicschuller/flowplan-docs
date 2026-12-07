@@ -106,7 +106,7 @@ If you don't need something, hide it under **Settings → Features**. There is a
 
 ### Building blocks as cards {since=0.13.0}
 
-The features show as 20 cards in five groups ([The building blocks](/feature-assistant#the-building-blocks)). Each card has a picture, one sentence and its switch. **Documents**, **Databases** and **Tasks & reminders** are **always on** and have no switch. New switches:
+The features show as 22 cards in five groups ([The building blocks](/feature-assistant#the-building-blocks)). Each card has a picture, one sentence and its switch. **Documents**, **Databases** and **Tasks & reminders** are **always on** and have no switch. New switches:
 
 - **PDF annotation** – **Annotate** in the PDF viewer and the PDF side panel; PDFs that already have annotations stay editable.
 - **Calendar sync** – **Subscribe** and **Calendar sync** of calendar views. Needs **More views**.

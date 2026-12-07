@@ -8,7 +8,7 @@ Flowplan has many features, and hardly anyone needs all of them. They come as bu
 
 ## The building blocks {since=0.13.0}
 
-Under **Settings → Features** the features show as 20 cards in five groups, each with a picture, one sentence and its switch. Hover over a card, or move the focus to it, and a short silent animation shows what the feature does; on phones and tablets, tap the picture ([Building blocks as cards](/settings#building-blocks-as-cards)).
+Under **Settings → Features** the features show as 22 cards in five groups, each with a picture, one sentence and its switch. Hover over a card, or move the focus to it, and a short silent animation shows what the feature does; on phones and tablets, tap the picture ([Building blocks as cards](/settings#building-blocks-as-cards)).
 
 | Group | Building blocks |
 | --- | --- |
@@ -59,7 +59,7 @@ With the keyboard: ++tab++ reaches the answers, ++space++ picks one; **Continue*
 
 ## The proposal {since=0.13.0}
 
-The building blocks appear as cards in their groups, as under **Settings → Features**. Each says why it is on or off, for example "Because you chose “Learning”: Flashcards on" or "Whiteboards: off for now – you can switch it on any time". What a block needs comes along ("More views on, because Calendar sync needs it"). Without any answer, everything stays on – the assistant never hides what nobody asked about. At the top you see how many there are – for example **6 of 20 features for you**.
+The building blocks appear as cards in their groups, as under **Settings → Features**. Each says why it is on or off, for example "Because you chose “Learning”: Flashcards on" or "Whiteboards: off for now – you can switch it on any time". What a block needs comes along ("More views on, because Calendar sync needs it"). Without any answer, everything stays on – the assistant never hides what nobody asked about. At the top you see how many there are – for example **6 of 22 features for you**.
 
 Adjust the proposal with the switches; a card you changed says **Changed by you**. **Change answers** goes back to the questions. **Apply** hides what is off for your account – only for you, on all devices. If you already have something of a block, Flowplan asks first ("You have 3 decks – hide “Flashcards” anyway?").
 
