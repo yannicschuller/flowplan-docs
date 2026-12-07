@@ -44,6 +44,8 @@ In jeder App, die etwas teilen kann (Browser, Fotos bzw. Galerie, Dateien, Mail,
 - **Wohin:** vorgewählt ist der **Eingang**, deine Standard-Datenbank zum Erfassen (im Browser mit **Als Standard zum Erfassen verwenden** festgelegt, siehe [Erfassen in eine Datenbank](/offline-and-apps#erfassen-in-eine-datenbank)). **Sichern in** (iPhone, iPad) bzw. **Ändern** (Android) zeigt alle Seiten und Datenbanken, in die du schreiben darfst, mit Suche.
 - **Was entsteht:** In einer Datenbank (auch dem Eingang) ein **Eintrag** – der Link in der ersten URL-Eigenschaft (falls vorhanden), die Dateien in der ersten Datei-Eigenschaft und im Eintrag selbst. Auf einer Seite eine **Unterseite** mit Text, Link, Fotos und PDFs.
 
+**In den Chat:** Ist der [Chat](/chat) eingeschaltet, stehen in der Liste auch deine letzten Unterhaltungen, in die du schreiben darfst (*Chat · eine Nachricht*; keine archivierten und keine Ende-zu-Ende-verschlüsselten). Titel, Text, Link und Dateien werden dort eine Nachricht (App 1.3 oder neuer, auf iPhone, iPad und Android).
+
 **In einen Bereich:** Teilst du Fotos oder PDFs, stehen in der Liste auch deine Bereiche (*Bereich · eine Seite pro Datei*): Jede Datei wird dann eine eigene Seite auf der obersten Ebene des Bereichs, mit dem Dateinamen als Titel; Titel, Text und Link des Teilens bleiben weg (siehe [Dateien als eigene Seiten hochladen](/media-and-files#dateien-als-eigene-seiten-hochladen)). Das braucht einen Flowplan-Server ab 0.12.1.
 
 **Auf iPhone und iPad** bleibst du in der App, aus der du teilst. Flowplan merkt sich die letzte Wahl des Ziels je Profil. Das Fenster nutzt die Anmeldung der App: Öffne Flowplan einmal und melde dich an, sonst weist es darauf hin. Fotos im HEIC-Format werden zu JPEG.

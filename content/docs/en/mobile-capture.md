@@ -44,6 +44,8 @@ In any app that can share (browser, Photos or gallery, Files, mail, scanner …)
 - **Where to:** the **inbox**, your default capture database, is preselected (set it in the browser with **Use as default for capturing**, see [Capture into a database](/offline-and-apps#capture-into-a-database)). **Save to** (iPhone, iPad) or **Change** (Android) lists every page and database you may write to, with search.
 - **What you get:** in a database (the inbox included) a **record** – the link in the first URL property (if there is one), the files in the first files property and in the record itself. On a page a **sub page** with text, link, photos and PDFs.
 
+**Into the chat:** with [chat](/chat) on, the list also has your recent conversations you may write in (*Chat · one message*; no archived and no end-to-end encrypted ones). Title, text, link and files become one message there (app 1.3 or newer, on iPhone, iPad and Android).
+
 **Into a space:** When you share photos or PDFs, the list has your spaces too (*Space · a page per file*): every file then becomes a page of its own at the top level of the space, titled with the file name; the title, text and link of the share are left out (see [Upload files as pages of their own](/media-and-files#upload-files-as-pages-of-their-own)). This needs a Flowplan server 0.12.1 or newer.
 
 **On iPhone and iPad** you stay in the app you share from. Flowplan remembers the last choice of where to save per profile. The sheet uses the sign-in of the app: open Flowplan once and sign in, otherwise it asks you to. Photos in HEIC become JPEG.

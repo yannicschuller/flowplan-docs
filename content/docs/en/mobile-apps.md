@@ -77,9 +77,9 @@ Instances on your own network without HTTPS and certificates of your own are und
 
 ## Calls in the app
 
-With [Calls](/calls) on, the app runs the calls of pages, chat conversations and meetings itself (app 1.2.3 or newer). **Join** opens the call screen: mute, camera, switch camera, phone, speaker, headphones or Bluetooth, raise hand and reactions; on Android also **Share screen**. **Back to Flowplan** keeps the call running with a bar at the top. Calls go on with the screen locked, on iPhone and iPad like a phone call.
+With [Calls](/calls) on, the app runs the calls of pages, chat conversations and meetings itself (app 1.2.3 or newer). **Join** opens the call screen: mute, camera, switch camera, phone, speaker, headphones or Bluetooth, raise hand, reactions and **Share screen**. **Back to Flowplan** keeps the call running with a bar at the top. Calls go on with the screen locked, on iPhone and iPad like a phone call.
 
-Incoming calls ring like phone calls, also with the app closed, for up to 45 seconds; [do not disturb](/chat#presence-and-status) keeps them silent. **Android 14 and newer:** an app from outside the Play Store may need your OK once for **Full-screen notifications** – the app asks after the first call.
+Incoming calls ring like phone calls, also with the app closed, for up to 45 seconds; [do not disturb](/chat#presence-and-status) keeps them silent. Answering elsewhere stops the others at once (app 1.3). **Android 14 and newer:** an app from outside the Play Store may need your OK once for **Full-screen notifications** – the app asks after the first call.
 
 ## Notifications without Google services (Android)
 
