@@ -96,10 +96,11 @@ Wer einen Anruf gestartet hat, moderiert ihn – auf einer Seite auch alle mit B
 
 ### Aufzeichnen
 
-Unter **⋯ → Aufzeichnen** wählt, wer sprechen darf, **Bild und Ton (MP4)** oder **Nur Ton** und optional **Mit Transkript und Zusammenfassung**, dann **Alle um Zustimmung bitten**.
+Unter **⋯ → Aufzeichnen** wählt, wer den Anruf moderiert (ihn gestartet hat, das Meeting organisiert oder die Seite bearbeiten darf), {since=0.14.0} **Bild und Ton (MP4)** oder **Nur Ton** und optional **Mit Transkript und Zusammenfassung**, dann **Alle um Zustimmung bitten**.
 
 - **Alle müssen zustimmen:** Jede Person im Anruf sieht die Bitte mit **Zustimmen** und **Ablehnen**. Aufgezeichnet wird erst, wenn alle zugestimmt haben. Lehnt jemand ab oder antworten nicht alle innerhalb von zwei Minuten, wird nicht aufgezeichnet – wer abgelehnt hat, erfährt niemand.
 - **Wer später kommt,** sieht vor dem Beitreten, dass aufgezeichnet wird, und tritt nur mit **Zustimmen und beitreten** bei.
+- **Gäste** eines [Gastlinks](/scheduled-meetings#gastlinks-und-warteraum) werden auf ihrer Gastseite gefragt wie Mitglieder und kommen in einen aufgezeichneten Anruf nur mit Zustimmung; wer ablehnt, bleibt anonym. {since=0.14.0}
 - **Sichtbar:** Solange aufgezeichnet wird, steht **Wird aufgezeichnet** im Anruf und in der kleinen Leiste. **Aufzeichnung beenden** kann jede Person im Anruf.
 - **Wohin:** Die Aufnahme wird eine Datei der Seite des Anrufs – mit deren Rechten, im Speicher der Instanz. Im Anruf eines Kanals oder einer Direktnachricht kommt sie als Nachricht in die Unterhaltung. Nach der Aufbewahrungszeit der Instanz (Standard 30 Tage) wird sie gelöscht.
 - **Transkript und Zusammenfassung:** Mit Transkript entsteht unter der Seite eine Seite **Anruf – … – Datum** mit der Zusammenfassung der KI, einem Link zur Aufnahme und dem Transkript mit Zeitmarken (in einer Unterhaltung als Markdown-Datei). Das braucht eine Spracherkennung der Instanz und die KI im Arbeitsbereich; die Zusammenfassung läuft über die KI der Instanz mit deinen KI-Rechten.
@@ -130,6 +131,7 @@ Für große Runden (etwa ab 100 Personen) schaltet, wer moderiert, unter **⋯ �
 - **Kaum Daten:** Gespeichert ist nur, solange der Anruf läuft: wer drin ist, ob Mikrofon, Kamera und Bildschirm an sind und gehobene Hände. Mit dem Anruf ist es gelöscht. IP-Adressen speichert Flowplan nicht.
 - **Rechte bei jedem Schritt:** Beim Beitreten, bei jeder Nachricht zwischen den Browsern und alle 15 Sekunden prüft der Server, ob du die Seite (oder die Unterhaltung) noch lesen darfst. Wer das Recht verliert, ist nach spätestens 15 Sekunden aus dem Anruf. Wer den Tab schließt, ist sofort draußen; bricht die Verbindung ab, nach gut einer Minute.
 - **Was die Browser voneinander erfahren:** Für die direkte Verbindung tauschen die Browser ihre Netzadressen aus – wie bei jedem Anruf von Browser zu Browser. Läuft die Verbindung über einen TURN-Server, sehen die anderen nur dessen Adresse.
+- **Googles STUN-Server:** Ohne eigenen STUN- oder TURN-Server der Instanz finden sich die Browser über Googles STUN-Server, der dabei deine IP-Adresse sieht – das steht im Anruf unter **Geräte**. {since=0.14.0}
 - **Nur Flowplan selbst:** Kamera, Mikrofon und Bildschirmfreigabe darf nur Flowplan selbst anfragen, nie ein eingebettetes Video oder eine Block-Erweiterung.
 - **Mit Medienserver:** Ton und Bild gehen verschlüsselt zum Medienserver der Instanz, der sie weiterleitet; er selbst speichert nichts. Zugang gibt Flowplan mit einem Schlüssel, der nur fünf Minuten zum Verbinden gilt und nur erlaubt, was dein Recht im Anruf erlaubt – wer zuhört, kann nichts senden. Gespeichert wird nur eine Aufzeichnung, der alle zugestimmt haben, und die Fragen eines Webinars, solange es läuft. {since=0.14.0}
 
@@ -137,6 +139,8 @@ Für große Runden (etwa ab 100 Personen) schaltet, wer moderiert, unter **⋯ �
 
 > [!ADMIN]
 > Damit sich zwei Browser finden, fragen sie einen STUN-Server nach ihrer öffentlichen Adresse. Ohne weitere Einstellung ist das `stun:stun.l.google.com:19302`. Das reicht hinter den meisten Routern. Hinter strengen Firewalls (manche Firmen- und Hotelnetze) kommt eine direkte Verbindung nicht zustande; dann leitet ein **TURN-Server** die verschlüsselten Daten weiter. Ohne TURN zeigt der Anruf dann „Keine Verbindung zu …“ mit dem Hinweis, dass die Administration einen TURN-Server einrichten kann. Solche Fehlschläge zählt Flowplan je Tag (nur die Zahl); ohne TURN empfiehlt die [Überwachung](/monitoring) dann, einen TURN-Server einzurichten. Ton und Bild leitet Flowplan selbst nie weiter.
+>
+> Googles STUN-Server sieht die IP-Adressen der Teilnehmenden: Dann zeigen die Einstellungen der Anrufe einen Hinweis, und die [Überwachung](/monitoring) empfiehlt einen eigenen TURN/STUN (Compose-Profil `calls`) oder `STUN_URLS=none`. {since=0.14.0}
 
 Mit Docker Compose bringt Flowplan coturn im Profil `calls` mit:
 

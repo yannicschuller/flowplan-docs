@@ -60,7 +60,7 @@ LIVEKIT_EGRESS_DIR=/app/call-recordings
 docker compose --profile calls --profile recording up -d
 ```
 
-- **Einwilligung:** Aufgezeichnet wird erst, wenn alle im Anruf zugestimmt haben; wer später beitritt, stimmt vorher zu ([Aufzeichnen](/calls)).
+- **Einwilligung:** Aufzeichnen kann nur, wer den Anruf moderiert; aufgezeichnet wird erst, wenn alle im Anruf zugestimmt haben – auch Gäste eines Meetings; wer später beitritt, stimmt vorher zu ([Aufzeichnen](/calls#aufzeichnen)). {since=0.14.0}
 - **Aufbewahrung:** unter **Einstellungen → Instanz → Name & Version → Anrufe → Aufzeichnungen aufbewahren** (Standard 30 Tage, 0 = bis jemand sie löscht). Danach löscht Flowplan die Datei; ein Transkript bleibt.
 - **Speicher:** Die Aufnahme zählt zum Speicher der Person, die sie angefragt hat, und zum Kontingent des Arbeitsbereichs.
 

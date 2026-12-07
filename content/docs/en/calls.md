@@ -96,10 +96,11 @@ Whoever started a call moderates it – on a page, everyone with edit rights doe
 
 ### Recording
 
-Under **⋯ → Record**, whoever may speak chooses **Video and audio (MP4)** or **Audio only** and optionally **With transcript and summary**, then **Ask everyone to agree**.
+Under **⋯ → Record**, whoever moderates the call (started it, organises the meeting or may edit the page) {since=0.14.0} chooses **Video and audio (MP4)** or **Audio only** and optionally **With transcript and summary**, then **Ask everyone to agree**.
 
 - **Everyone must agree:** everyone in the call sees the request with **Agree** and **Decline**. Recording starts only when all have agreed. If someone declines, or not everyone answers within two minutes, nothing is recorded – nobody learns who declined.
 - **Whoever comes later** sees before joining that the call is being recorded, and joins only with **Agree and join**.
+- **Guests** of a [guest link](/scheduled-meetings#guest-links-and-the-waiting-room) are asked on their guest page like members and join a recorded call only by agreeing; declining stays anonymous. {since=0.14.0}
 - **Visible:** while recording, **Recording** shows in the call and in the small bar. Anyone in the call can **Stop recording**.
 - **Where it goes:** the recording becomes a file of the call's page – with its rights, in the instance's storage. In a channel's or direct message's call it is posted as a message in the conversation. After the instance's retention time (30 days by default) it is deleted.
 - **Transcript and summary:** with a transcript, a page **Call – … – date** appears below the page, with the AI's summary, a link to the recording and the transcript with time stamps (in a conversation, as a Markdown file). This needs speech recognition on the instance and the AI switched on in the workspace; the summary runs through the instance's AI with your AI rights.
@@ -130,6 +131,7 @@ For large audiences (about 100 people and more), a moderator switches under **�
 - **Hardly any data:** stored only while the call runs: who is in it, whether microphone, camera and screen are on, and raised hands. With the call it is deleted. Flowplan does not store IP addresses.
 - **Rights at every step:** when you join, with every message between the browsers and every 15 seconds, the server checks that you may still read the page (or the conversation). Whoever loses the right is out of the call within 15 seconds. Whoever closes the tab is out at once; when the connection breaks off, after about a minute.
 - **What the browsers learn about each other:** for the direct connection the browsers exchange their network addresses – as in any browser-to-browser call. When the connection goes through a TURN server, the others only see its address.
+- **Google's STUN server:** without the instance's own STUN or TURN server, the browsers find each other through Google's STUN server, which sees your IP address – the call says so under **Devices**. {since=0.14.0}
 - **Flowplan only:** only Flowplan itself may ask for camera, microphone and screen sharing, never an embedded video or a block extension.
 - **With a media server:** sound and picture go encrypted to the instance's media server, which passes them on; it stores nothing itself. Flowplan grants access with a key that is valid for five minutes to connect and allows only what your right in the call allows – a listener cannot send anything. Only a recording everyone agreed to is stored, and a webinar's questions while it runs. {since=0.14.0}
 
@@ -137,6 +139,8 @@ For large audiences (about 100 people and more), a moderator switches under **�
 
 > [!ADMIN]
 > To find each other, two browsers ask a STUN server for their public address. Without further settings that is `stun:stun.l.google.com:19302`. That is enough behind most routers. Behind strict firewalls (some company and hotel networks) a direct connection does not come about; then a **TURN server** relays the encrypted data. Without TURN the call shows "No connection to …" with the hint that the administrators can set up a TURN server. Flowplan counts such failures per day (only the number); without TURN, the [monitoring](/monitoring) then recommends setting one up. Flowplan itself never relays sound or picture.
+>
+> Google's STUN server sees the participants' IP addresses: then the calls settings show a hint, and the [monitoring](/monitoring) recommends your own TURN/STUN (Compose profile `calls`) or `STUN_URLS=none`. {since=0.14.0}
 
 With Docker Compose, Flowplan brings coturn in the profile `calls`:
 
