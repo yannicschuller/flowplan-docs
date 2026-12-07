@@ -1,5 +1,5 @@
 ---
-keywords: call, calls, video call, phone, huddle, channel, direct message, ring, accept, decline, do not disturb, meeting, share screen, screen sharing, microphone, camera, mute, raise hand, reactions, blur background, background blur, pointer, WebRTC, peer to peer, STUN, TURN, coturn, media server, LiveKit, recording, record, consent, transcript, summary, breakout rooms, webinar, stage, questions, Q&A, moderate, mute everyone, videocall, video conference, videoconferencing, conference call, Zoom, Teams, Google Meet, Jitsi, Slack huddle, guest link, guests without an account
+keywords: call, calls, video call, phone, huddle, channel, direct message, ring, accept, decline, do not disturb, meeting, share screen, screen sharing, microphone, camera, mute, raise hand, reactions, blur background, background blur, virtual background, background image, noise suppression, RNNoise, share sound, tab audio, pointer, WebRTC, peer to peer, STUN, TURN, coturn, media server, LiveKit, recording, record, consent, transcript, summary, breakout rooms, webinar, stage, questions, Q&A, moderate, mute everyone, videocall, video conference, videoconferencing, conference call, Zoom, Teams, Google Meet, Jitsi, Slack huddle, guest link, guests without an account
 ---
 
 # Calls
@@ -36,12 +36,12 @@ With [Chat](/chat) on as well, the phone **Start a call** is also in the header 
 | --- | --- |
 | **Unmute** / **Mute** | Switches your microphone on or off. The others see on your tile when you are muted. |
 | **Camera on** / **Camera off** | Shows your camera. You see yourself mirrored, the others do not. |
-| **Share screen** | Shares a screen, a window or a tab. Only one person shares at a time. |
-| **Blur background** | Blurs what is behind you ([below](#blurring-the-background)). |
+| **Share screen** | Shares a screen, a window or a tab – with its sound where the browser can. Up to three people share at once ([below](#sharing-a-screen-with-sound)). |
+| **Blur background** | Blurs what is behind you or puts a picture behind you ([below](#blurring-the-background)). |
 | **Raise hand** | Shows a hand on your tile until you lower it or someone lets you speak. |
 | **React** | 👍 👏 ❤️ 😂 🎉 🤔 🙌 😮 – rises over the call for a few seconds. |
 | **Chat in the call** | Messages to everyone in the call ([below](#chat-in-the-call)). |
-| **Devices** | Choose microphone, camera and – where the browser can – speaker. The browser remembers the choice. |
+| **Devices** | Choose microphone, camera and – where the browser can – speaker; also the background, the enhanced noise suppression and **Share sound**. The browser remembers the choice. |
 | **Leave** | Leaves the call. When the last person leaves, the call is over. |
 
 ### Listening and getting the floor
@@ -50,11 +50,28 @@ Whoever may read the page but not comment – guests of the workspace, or everyo
 
 ### Pointing at a shared screen
 
-A shared screen shows large above the tiles. Whoever may speak points at it with the mouse: everyone sees the pointer with a name. Hold the mouse button to mark a spot; the mark fades after a few seconds. The person sharing sees the pointers on their own picture too. Controlling someone else's computer is not possible, on purpose.
+A shared screen shows large above the tiles, several one below the other. Whoever may speak points at it with the mouse: everyone sees the pointer with a name. Hold the mouse button to mark a spot; the mark fades after a few seconds. The person sharing sees the pointers on their own picture too. Controlling someone else's computer is not possible, on purpose.
 
 ### Blurring the background
 
-If the camera offers a blur of its own (such as the studio effects on Windows or macOS), Flowplan uses it. Otherwise the browser blurs the picture and keeps the middle – where you sit in front of the camera – sharp. Nothing is downloaded for it and no picture leaves the browser; this simple blur does not find the outline of your silhouette, though.
+Under **Devices** → **Background** you choose **Off**, **Blur slightly** or **Blur strongly**, one of the pictures that come with Flowplan (Dawn, Forest, Sea, Studio, Night) or an **own picture**. {since=0.14.0} The **Blur background** button switches the effect you chose last on and off; the device remembers the choice.
+
+- If the camera offers a blur of its own (such as the studio effects on Windows or macOS), Flowplan uses it for blurring.
+- Otherwise a person detection (MediaPipe) in the browser finds where you are and blurs or replaces only the background – along the outline of your silhouette too. It is loaded only when you switch an effect on (once, about 4 MB, from your Flowplan instance, never from someone else's server) and runs on your device; no picture leaves the browser for it. On phones it works on a smaller picture to spare the battery. {since=0.14.0}
+- If it cannot be loaded, Flowplan blurs more simply: the middle of the picture – where you sit in front of the camera – stays sharp, and a picture instead of the background is not possible then. The call tells you. {since=0.14.0}
+- On iPhone and iPad too, in Safari as in the app, Flowplan blurs. Where a browser cannot process a camera picture at all, the call tells you that the others see your background as it is. {since=0.14.0}
+
+Your **own picture** stays on this device (in the browser's storage) and is never uploaded – the others only see it as part of your camera picture. The bin next to it removes it again. {since=0.14.0}
+
+### Noise suppression (enhanced) {since=0.14.0}
+
+Browsers already suppress noise at the microphone. **Noise suppression (enhanced)** under **Devices** adds RNNoise, a small neural network that filters out typing, fans and street noise more strongly. It runs on your device, is loaded only when you switch it on (about 150 KB, from your instance) and works on what the others hear – browser to browser as with a media server. It is off by default: in a quiet room the browser's own is enough, and music sounds thinner with it. If it does not start, the browser's own stays on and the call tells you.
+
+### Sharing a screen with sound {since=0.14.0}
+
+With **Share sound** on under **Devices** (the default), Flowplan asks for the sound too when you share. Chrome and Edge share a tab's sound – "Share tab audio" in the picker – and on Windows and ChromeOS the whole screen's; Firefox and Safari share only the picture. The browser leaves the call's own sound out where it can. Below the shared screen it then says "… is sharing their screen with sound".
+
+Up to **three people** share at once (in breakout rooms, per room); each shared screen shows large, with pointers of its own. When three are sharing, **Share screen** is greyed out.
 
 ### Chat in the call
 
@@ -107,6 +124,7 @@ With a [media server](/media-server#in-the-call) calls grow larger and get moder
 - **Hardly any data:** stored only while the call runs: who is in it, whether microphone, camera and screen are on, and raised hands. With the call it is deleted. Flowplan does not store IP addresses.
 - **Rights at every step:** when you join, with every message between the browsers and every 15 seconds, the server checks that you may still read the page (or the conversation). Whoever loses the right is out of the call within 15 seconds. Whoever closes the tab is out at once; when the connection breaks off, after about a minute.
 - **What the browsers learn about each other:** for the direct connection the browsers exchange their network addresses – as in any browser-to-browser call. When the connection goes through a TURN server, the others only see its address.
+- **Effects on your device:** the person detection, the background pictures and the enhanced noise suppression run in the browser and come from your Flowplan instance. An own background picture stays on the device; Flowplan gets nothing of it. {since=0.14.0}
 - **Google's STUN server:** without the instance's own STUN or TURN server, the browsers find each other through Google's STUN server, which sees your IP address – the call says so under **Devices**. Admins replace it with a server of their own or switch STUN off with `STUN_URLS=none` ([STUN and TURN](/media-server#for-admins-stun-and-turn)). {since=0.14.0}
 - **Flowplan only:** only Flowplan itself may ask for camera, microphone and screen sharing, never an embedded video or a block extension.
 - **With a media server:** sound and picture go encrypted to the instance's media server, which passes them on; it stores nothing itself. Flowplan grants access with a key that is valid for five minutes to connect and allows only what your right in the call allows – a listener cannot send anything. Only a recording everyone agreed to is stored, and a webinar's questions while it runs. {since=0.14.0}

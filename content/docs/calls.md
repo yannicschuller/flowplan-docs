@@ -1,5 +1,5 @@
 ---
-keywords: Anruf, Anrufe, Videoanruf, Telefonieren, Huddle, Kanal, Direktnachricht, klingeln, annehmen, ablehnen, nicht stören, Besprechung, Bildschirm teilen, Bildschirmfreigabe, Mikrofon, Kamera, stummschalten, Hand heben, Reaktionen, Hintergrund weichzeichnen, Hintergrund unscharf, Zeiger, WebRTC, Peer-to-Peer, STUN, TURN, coturn, Medienserver, LiveKit, Aufzeichnung, aufzeichnen, Einwilligung, Transkript, Zusammenfassung, Breakout-Räume, Gruppenräume, Webinar, Bühne, Fragen, Q&A, moderieren, alle stummschalten, Videocall, Videokonferenz, Videotelefonie, Telefonkonferenz, Zoom, Teams, Google Meet, Jitsi, Slack Huddle, Gastlink, Gäste ohne Konto
+keywords: Anruf, Anrufe, Videoanruf, Telefonieren, Huddle, Kanal, Direktnachricht, klingeln, annehmen, ablehnen, nicht stören, Besprechung, Bildschirm teilen, Bildschirmfreigabe, Mikrofon, Kamera, stummschalten, Hand heben, Reaktionen, Hintergrund weichzeichnen, Hintergrund unscharf, virtueller Hintergrund, Hintergrundbild, Rauschunterdrückung, RNNoise, Ton teilen, Tab-Audio, Zeiger, WebRTC, Peer-to-Peer, STUN, TURN, coturn, Medienserver, LiveKit, Aufzeichnung, aufzeichnen, Einwilligung, Transkript, Zusammenfassung, Breakout-Räume, Gruppenräume, Webinar, Bühne, Fragen, Q&A, moderieren, alle stummschalten, Videocall, Videokonferenz, Videotelefonie, Telefonkonferenz, Zoom, Teams, Google Meet, Jitsi, Slack Huddle, Gastlink, Gäste ohne Konto
 ---
 
 # Anrufe
@@ -36,12 +36,12 @@ Ist auch der [Chat](/chat) eingeschaltet, steht das Telefon **Anruf starten** au
 | --- | --- |
 | **Mikrofon an** / **Stummschalten** | Schaltet dein Mikrofon ein oder aus. Die anderen sehen an deiner Kachel, wenn du stumm bist. |
 | **Kamera an** / **Kamera aus** | Zeigt dein Kamerabild. Du siehst dich gespiegelt, die anderen nicht. |
-| **Bildschirm teilen** | Teilt einen Bildschirm, ein Fenster oder einen Tab. Es teilt immer nur eine Person auf einmal. |
-| **Hintergrund weichzeichnen** | Zeichnet hinter dir weich ([unten](#hintergrund-weichzeichnen)). |
+| **Bildschirm teilen** | Teilt einen Bildschirm, ein Fenster oder einen Tab – wo der Browser es kann, mit Ton. Bis zu drei Personen teilen gleichzeitig ([unten](#bildschirm-mit-ton-teilen)). |
+| **Hintergrund weichzeichnen** | Zeichnet hinter dir weich oder legt ein Bild hinter dich ([unten](#hintergrund-weichzeichnen)). |
 | **Hand heben** | Zeigt eine Hand an deiner Kachel, bis du sie senkst oder jemand dich sprechen lässt. |
 | **Reagieren** | 👍 👏 ❤️ 😂 🎉 🤔 🙌 😮 – steigt für ein paar Sekunden über dem Anruf auf. |
 | **Chat im Anruf** | Nachrichten an alle im Anruf ([unten](#chat-im-anruf)). |
-| **Geräte** | Mikrofon, Kamera und – wo der Browser es kann – Lautsprecher wählen. Die Wahl merkt sich der Browser. |
+| **Geräte** | Mikrofon, Kamera und – wo der Browser es kann – Lautsprecher wählen; dazu Hintergrund, verstärkte Rauschunterdrückung und **Ton teilen**. Die Wahl merkt sich der Browser. |
 | **Auflegen** | Verlässt den Anruf. Geht die letzte Person, ist der Anruf zu Ende. |
 
 ### Zuhören und das Wort bekommen
@@ -50,11 +50,28 @@ Wer die Seite lesen, aber nicht kommentieren darf – Gäste des Arbeitsbereichs
 
 ### Auf einen geteilten Bildschirm zeigen
 
-Ein geteilter Bildschirm erscheint groß über den Kacheln. Wer sprechen darf, zeigt mit der Maus darauf: Alle sehen den Zeiger mit Namen. Mit gedrückter Maustaste markierst du eine Stelle; die Markierung verblasst nach ein paar Sekunden. Auch wer teilt, sieht die Zeiger auf seinem eigenen Bild. Fremde Rechner fernsteuern geht bewusst nicht.
+Ein geteilter Bildschirm erscheint groß über den Kacheln, mehrere untereinander. Wer sprechen darf, zeigt mit der Maus darauf: Alle sehen den Zeiger mit Namen. Mit gedrückter Maustaste markierst du eine Stelle; die Markierung verblasst nach ein paar Sekunden. Auch wer teilt, sieht die Zeiger auf seinem eigenen Bild. Fremde Rechner fernsteuern geht bewusst nicht.
 
 ### Hintergrund weichzeichnen
 
-Bietet die Kamera selbst einen Weichzeichner an (etwa die Studio-Effekte unter Windows oder macOS), nutzt Flowplan ihn. Sonst zeichnet der Browser das Bild weich und lässt die Mitte – wo du vor der Kamera sitzt – scharf. Dafür wird nichts heruntergeladen und kein Bild verlässt den Browser; Ränder deiner Silhouette erkennt dieser einfache Weichzeichner aber nicht.
+Unter **Geräte** → **Hintergrund** wählst du **Aus**, **Leicht** oder **Stark weichzeichnen**, eines der mitgelieferten Bilder (Morgenrot, Wald, Meer, Studio, Nacht) oder ein **eigenes Bild**. {since=0.14.0} Der Knopf **Hintergrund weichzeichnen** schaltet den zuletzt gewählten Effekt ein und aus; die Wahl merkt sich das Gerät.
+
+- Bietet die Kamera selbst einen Weichzeichner an (etwa die Studio-Effekte unter Windows oder macOS), nutzt Flowplan ihn fürs Weichzeichnen.
+- Sonst erkennt eine Personenerkennung (MediaPipe) im Browser, wo du bist, und zeichnet nur den Hintergrund weich oder ersetzt ihn – auch an den Rändern deiner Silhouette. Sie wird erst geladen, wenn du einen Effekt einschaltest (einmal rund 4 MB, von deiner Flowplan-Instanz, nie von einem fremden Server), und rechnet auf deinem Gerät; kein Bild verlässt dafür den Browser. Auf Handys rechnet sie mit kleinerem Bild, damit der Akku hält. {since=0.14.0}
+- Lässt sie sich nicht laden, zeichnet Flowplan einfacher weich: Die Bildmitte – wo du vor der Kamera sitzt – bleibt scharf, ein Bild statt des Hintergrunds geht dann nicht. Der Anruf sagt dir das. {since=0.14.0}
+- Auch auf iPhone und iPad, in Safari wie in der App, zeichnet Flowplan weich. Wo ein Browser ein Kamerabild gar nicht bearbeiten kann, sagt der Anruf, dass die anderen deinen Hintergrund so sehen, wie er ist. {since=0.14.0}
+
+Dein **eigenes Bild** bleibt auf diesem Gerät (im Speicher des Browsers) und wird nie hochgeladen – die anderen sehen es nur als Teil deines Kamerabilds. Mit dem Papierkorb daneben entfernst du es wieder. {since=0.14.0}
+
+### Rauschunterdrückung (verstärkt) {since=0.14.0}
+
+Browser unterdrücken Rauschen am Mikrofon schon selbst. **Rauschunterdrückung (verstärkt)** unter **Geräte** schaltet zusätzlich RNNoise ein, ein kleines neuronales Netz, das Tippen, Lüfter und Straßenlärm stärker herausfiltert. Es rechnet auf deinem Gerät, wird erst beim Einschalten geladen (rund 150 KB, von deiner Instanz) und wirkt auf das, was die anderen hören – von Browser zu Browser wie mit Medienserver. Standardmäßig ist es aus: In ruhiger Umgebung reicht die des Browsers, und Musik klingt damit dünner. Startet es nicht, bleibt die des Browsers, und der Anruf sagt es dir.
+
+### Bildschirm mit Ton teilen {since=0.14.0}
+
+Ist unter **Geräte** **Ton teilen** an (so ist es voreingestellt), fragt Flowplan beim Teilen den Ton mit an. Chrome und Edge teilen den Ton eines Tabs – im Auswahlfenster unter „Tab-Audio teilen“ – und unter Windows und ChromeOS den des ganzen Bildschirms; Firefox und Safari teilen nur das Bild. Den Ton des Anrufs selbst lässt der Browser dabei weg, wo er das kann. Unter dem geteilten Bildschirm steht dann „… teilt den Bildschirm mit Ton“.
+
+Bis zu **drei Personen** teilen gleichzeitig (in einem Breakout-Raum je Raum); jeder geteilte Bildschirm erscheint groß, mit eigenen Zeigern. Teilen schon drei, ist **Bildschirm teilen** ausgegraut.
 
 ### Chat im Anruf
 
@@ -109,4 +126,5 @@ Mit einem [Medienserver](/media-server#im-anruf) werden Anrufe größer und beko
 - **Was die Browser voneinander erfahren:** Für die direkte Verbindung tauschen die Browser ihre Netzadressen aus – wie bei jedem Anruf von Browser zu Browser. Läuft die Verbindung über einen TURN-Server, sehen die anderen nur dessen Adresse.
 - **Googles STUN-Server:** Ohne eigenen STUN- oder TURN-Server der Instanz finden sich die Browser über Googles STUN-Server, der dabei deine IP-Adresse sieht – das steht im Anruf unter **Geräte**. Admins ersetzen ihn durch einen eigenen Server oder schalten STUN mit `STUN_URLS=none` ab ([STUN und TURN](/media-server#fuer-admins-stun-und-turn)). {since=0.14.0}
 - **Nur Flowplan selbst:** Kamera, Mikrofon und Bildschirmfreigabe darf nur Flowplan selbst anfragen, nie ein eingebettetes Video oder eine Block-Erweiterung.
+- **Effekte auf deinem Gerät:** Personenerkennung, Hintergrundbilder und die verstärkte Rauschunterdrückung laufen im Browser und kommen von deiner Flowplan-Instanz. Ein eigenes Hintergrundbild bleibt auf dem Gerät; Flowplan bekommt davon nichts. {since=0.14.0}
 - **Mit Medienserver:** Ton und Bild gehen verschlüsselt zum Medienserver der Instanz, der sie weiterleitet; er selbst speichert nichts. Zugang gibt Flowplan mit einem Schlüssel, der nur fünf Minuten zum Verbinden gilt und nur erlaubt, was dein Recht im Anruf erlaubt – wer zuhört, kann nichts senden. Gespeichert wird nur eine Aufzeichnung, der alle zugestimmt haben, und die Fragen eines Webinars, solange es läuft. {since=0.14.0}
