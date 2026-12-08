@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@991945de",
+  "source": "github.com/yannicschuller/flowplan@2963403a",
   "slash": {
     "groups": {
       "recent": [
@@ -840,6 +840,28 @@
         "description": [
           "Mit @ Wissen verknüpfen",
           "Connect knowledge with @"
+        ]
+      },
+      {
+        "id": "page-link-card",
+        "group": "database",
+        "name": [
+          "Seitenlink als Karte",
+          "Page link as card"
+        ],
+        "keywords": [
+          "page link card",
+          "seitenlink karte",
+          "karte",
+          "card",
+          "kapitel",
+          "chapter",
+          "link",
+          "verlinken"
+        ],
+        "description": [
+          "Eine Seite als Karte über die ganze Breite verlinken",
+          "Link a page as a card across the full width"
         ]
       },
       {

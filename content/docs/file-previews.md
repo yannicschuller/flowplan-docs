@@ -6,6 +6,10 @@ keywords: Vorschau, 3D, CAD, STL, STEP, OBJ, glTF, 3MF, IGES, DXF, DWG, Zeichnun
 
 3D-Modelle, CAD- und 2D-Zeichnungen, HTML-Dateien und Tabellen öffnest du direkt in Flowplan – ohne Herunterladen und ohne zusätzliches Programm.
 
+## Volle Breite oder kompakt {since=0.13.5}
+
+Neu hochgeladene Dateien – PDFs, 3D- und CAD-Dateien, HTML-Dateien, Tabellen, Präsentationen und Textdokumente – nehmen in einem Dokument die ganze Breite ein, mit gleichem Rand, gleichen Ecken und gleichem Abstand wie Bilder. So bleibt eine Seite ruhig und einheitlich. Wer lieber die kleine Karte möchte, wählt im Blockmenü der Datei **Kompakt**; noch einmal **Kompakt** macht sie wieder breit. Dateien, die schon vorher in einem Dokument standen, bleiben kompakt.
+
 ## 3D- und CAD-Dateien {since=0.11.0}
 
 **STL**, **OBJ**, **glTF/GLB**, **3MF**, **STEP/STP** und **IGES/IGS** zeigt Flowplan im 3D-Viewer, statt sie nur zum Herunterladen anzubieten. Lädst du eine solche Datei in ein Dokument, erscheint eine Karte mit Würfel-Symbol und **Im 3D-Viewer öffnen**; ein Klick öffnet den Viewer. Dasselbe gilt für 3D-Dateien in den **Medien** (Filter **3D/CAD**), in Dateien-Eigenschaften von Datenbanken, in Links auf solche Dateien und auf veröffentlichten Seiten. In bearbeitbarem Text öffnet ein Link den Viewer mit <kbd>⌘</kbd>-Klick.

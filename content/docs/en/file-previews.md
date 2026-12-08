@@ -6,6 +6,10 @@ keywords: preview, 3d, cad, stl, step, obj, gltf, 3mf, iges, dxf, dwg, drawing, 
 
 Open 3D models, CAD and 2D drawings, HTML files and spreadsheets right in Flowplan – no download, no extra program.
 
+## Full width or compact {since=0.13.5}
+
+Newly uploaded files – PDFs, 3D and CAD files, HTML files, spreadsheets, presentations and text documents – take the full width of a document, with the same border, corners and spacing as pictures, so a page stays calm and uniform. If you prefer the small card, choose **Compact** in the file's block menu; choosing **Compact** again makes it wide again. Files that were in a document before stay compact.
+
 ## 3D and CAD files {since=0.11.0}
 
 Flowplan shows **STL**, **OBJ**, **glTF/GLB**, **3MF**, **STEP/STP** and **IGES/IGS** files in the 3D viewer instead of only offering them as downloads. Upload such a file to a document and a card with a cube icon and **Open in 3D viewer** appears; a click opens the viewer. The same goes for 3D files in **Media** (filter **3D/CAD**), in files properties of databases, in links to such files and on published pages. In editable text, a link opens the viewer with <kbd>⌘</kbd>-click.

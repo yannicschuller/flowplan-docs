@@ -18,6 +18,10 @@ A link to a page or record shows the target's icon in front of its text: its emo
 
 Links to the web are underlined and carry a small outward arrow after their text. If you'd rather not see the arrow, switch off **Settings → Appearance & language → Icon on external links** – links then stay coloured and underlined, only the arrow is gone, in documents, records, comments and reading mode. The setting applies to your account on all devices. When you publish a page, the publication takes your setting; in the **Share** dialog's **Web** tab, **Show ↗ arrow after links** changes it per publication ([Publish on the web](/publishing)). {since=0.9.7} The arrow is never printed; a printout shows the link's address after it instead.
 
+### Page links as cards {since=0.13.5}
+
+Instead of a piece of the text, a page link can show as a **card** across the full width – with the page's icon and title, all cards the same height and evenly spaced, for a list of chapters, say. Right-click the link and choose **Show as card**; **Show as chip** makes it small again. For all links of a paragraph the same choice is in the block menu under **Show page link**. `/Page link as card` inserts a link as a card right away. The card opens the page like any link and looks the same in reading mode and on published pages; exports write it as a normal link.
+
 ### Dates and times {since=0.13.5}
 
 Type a date in words after `@` and the list offers it at the top under **Insert date**: `@today`, `@tomorrow`, `@next friday 2pm`, `@in 3 days`, `@12/24` or `@2026-12-24` – and in German `@heute`, `@morgen`, `@übermorgen`, `@nächsten Freitag`, `@Freitag 14 Uhr` or `@in 3 Tagen`. They are the same words that set a date when you capture tasks quickly. A word you are still typing (`@tomor`) offers its date after the pages. <kbd>Enter</kbd> inserts the date into the text as one piece. Everyone sees it in their own format: in their language, with 12 or 24 hours depending on the language (such as "English (US)"), and in their time zone. Enter "friday 2pm" in Berlin and the chip shows 14:00 there – in New York it shows 8:00 AM, and the tooltip names the time as it was entered.
