@@ -24,7 +24,7 @@ Moderators of the call start a question with two to ten answers under **Poll** �
 - **At the end** – when someone ends the poll or the call ends – the result goes into the meeting's minutes (for a series, into those of that meeting) or as a message into the conversation of a channel or direct message. In a call on a page it stays in the call.
 - Up to three polls run at once; they are deleted with the call.
 
-## Sharing a page {since=0.14.0}
+## Showing a page in the call {since=0.14.0}
 
 With **Share a page** you show everyone in the call a page – a document, a database, a whiteboard, any kind of page. Whoever may edit the page can share it; you search for it (the open one is at the top) and choose what everyone in the call may do with it: **Read**, **Comment** or **Edit**.
 

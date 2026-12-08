@@ -24,7 +24,7 @@ Wer den Anruf moderiert, startet unter **Umfrage** eine Frage mit zwei bis zehn 
 - **Am Ende** – wenn jemand die Umfrage beendet oder der Anruf aufhört – landet das Ergebnis im Protokoll des Meetings (bei einer Serie in dem des Termins) oder als Nachricht in der Unterhaltung eines Kanals oder einer Direktnachricht. Im Anruf auf einer Seite bleibt es im Anruf.
 - Bis zu drei Umfragen laufen gleichzeitig; mit dem Anruf werden sie gelöscht.
 
-## Eine Seite freigeben {since=0.14.0}
+## Seite im Anruf freigeben {since=0.14.0}
 
 Mit **Seite freigeben** zeigst du allen im Anruf eine Seite – ein Dokument, eine Datenbank, ein Whiteboard, jede Art von Seite. Freigeben kann, wer die Seite bearbeiten darf; du suchst sie aus (die gerade offene steht oben) und wählst, was alle im Anruf damit dürfen: **Lesen**, **Kommentieren** oder **Bearbeiten**.
 
