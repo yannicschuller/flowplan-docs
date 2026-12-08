@@ -16,9 +16,21 @@ Calls are a building block of their own and start switched off in every workspac
 - **Join:** whoever opens the page while a call is running sees **Call running · 3** – one click and you are in. Point at it to see the names.
 - **Work beside it:** the call docks to the right of the page, and the page stays fully usable. On whiteboards the facilitation tools work as always – **Follow me**, voting, the timer and private mode ([Working together on whiteboards](/whiteboard-collaboration)).
 - **As a small bar:** × or ++Esc++ turn the call into a small bar at the bottom right; the call goes on, also while you open other pages or the column is needed for a record or a PDF. **Open** brings it back, **To the page** goes to the call's page.
-- **Muted at first:** you join with microphone and camera off and switch them on when you want to speak. The browser asks for permission the first time.
+- **Check first, then join:** before you join, the column shows a short device check ([below](#before-you-join-the-device-check)). **Join right away** skips it. {since=0.14.0}
+- **Muted at first:** unless you choose otherwise, you join with microphone and camera off and switch them on when you want to speak. The browser asks for permission the first time.
 - **One place per person:** join in a second tab and the first one leaves the call.
 - **In the chat:** channels and direct messages have their own call ([below](#calls-in-the-chat)).
+
+## Before you join: the device check {since=0.14.0}
+
+When you click **Join** or **Start a call** on a page, in the chat or in a meeting, the call opens with a short check first:
+
+- **Camera:** switch **Without camera** to **With camera** to see your picture – the way you will appear in the call.
+- **Microphone:** the level below the choice moves as soon as you speak. If it stays still, pick another microphone.
+- **Speaker:** **Test sound** plays three short notes on the chosen speaker (the choice is there where the browser offers it).
+- **How you join:** **Muted** or **With microphone**, **Without camera** or **With camera**. Change nothing and you join muted without camera, as before.
+
+**Join** takes your choice along, and the browser remembers it for the next call on this device. **Join right away** joins at once – muted, without camera. Closing the column joins nothing. A call that rings you is accepted without the check. [Guests](/scheduled-meetings#guest-links-and-the-waiting-room) see the check on their start page too; for them the browser remembers nothing.
 
 ## Calls in the chat {since=0.14.0}
 
@@ -81,7 +93,7 @@ In the call of a channel or direct message the chat writes into the conversation
 
 ## Bringing in guests without an account {since=0.14.0}
 
-With the **Guest links** block on, whoever moderates the call creates a link to copy or share under **⋯ → Guest link for this call** – on pages, whiteboards, in channels and direct messages. The rules of a [meeting's guest links](/scheduled-meetings#guest-links-and-the-waiting-room) apply: guests enter a name and appear in the call under **Waiting room** with **Admit** and **Refuse**; they speak and show their camera and screen and see nothing else of the workspace – except a page you pick under **Show to guests** through its [share link](/sharing). They agree to a recording like meeting guests. The link ends with the call; **Withdraw link** sends every guest out before that.
+With the **Guest links** block on, whoever moderates the call creates a link to copy or share under **⋯ → Guest link for this call** – on pages, whiteboards, in channels and direct messages. The rules of a [meeting's guest links](/scheduled-meetings#guest-links-and-the-waiting-room) apply: guests enter a name; at the top of the call a coloured banner **1 waiting in the waiting room** appears with **Admit** and **Refuse** per person and **Admit everyone**, plus a short notice with a soft sound – also while the call runs as the small bar (which shows **1 waiting**). The sound follows your notification sound and stays silent with do not disturb. {since=0.14.0} Guests they speak and show their camera and screen and see nothing else of the workspace – except a page you pick under **Show to guests** through its [share link](/sharing). They agree to a recording like meeting guests. The link ends with the call; **Withdraw link** sends every guest out before that.
 
 ## On more than one device {since=0.14.0}
 

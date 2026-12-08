@@ -34,11 +34,15 @@ Organisatorin oder Organisator und alle, die den Bereich des Meetings bearbeiten
 
 **Absagen** schickt allen eine Absage und löscht das Meeting mit allen eingeladenen Adressen; die Protokollseiten bleiben. In einer Serie sagt **Nächsten Termin absagen** nur diesen einen Termin ab.
 
+## Das Meeting im Überblick {since=0.14.0}
+
+Ein geöffnetes Meeting zeigt oben eine Karte mit Titel, Zeit, Zeitzone und Stand (**Geplant**, **Läuft gerade**, **Termin wird abgestimmt**) und den beiden wichtigsten Knöpfen **Beitreten** und **Protokoll**. Darunter folgen Gruppen: deine Antwort, die Agenda, **Teilnehmende** mit ihren Rollen und Antworten, der **Gastlink** und **Aufgaben übernehmen**. **Bearbeiten** und **Absagen** stehen in einer Leiste, die beim Scrollen unten bleibt. Auf dem Handy passt alles in die Breite; die Knöpfe teilen sich die Zeile. {since=0.14.0}
+
 ## Zusagen, absagen, beitreten {since=0.14.0}
 
 - **Mitglieder** antworten im Meeting mit **Zusagen**, **Vielleicht** oder **Absagen**. Die Erinnerung kommt als Benachrichtigung; ein Klick öffnet das Meeting.
 - **Eingeladene ohne Konto** öffnen den Knopf **Antworten** in ihrer E-Mail. Die Seite zeigt Titel, Zeit, Agenda und den Namen der Organisatorin – nichts über die anderen Eingeladenen – und nimmt die Antwort erst mit einem Klick an; ein Mailprogramm, das Links vorab öffnet, antwortet also nicht. Der Link ist signiert, gilt bis eine Woche nach dem Meeting und hört auf zu gelten, sobald die Person ausgeladen oder das Meeting gelöscht wird.
-- **Beitreten** öffnet den Anruf des Meetings ([Anrufe](/calls)): Organisatorin, Eingeladene, die nicht abgesagt haben, und wer das Meeting verwaltet, sprechen mit Audio, Video und Bildschirm.
+- **Beitreten** öffnet den Anruf des Meetings ([Anrufe](/calls)) – zuerst mit dem [Gerätetest](/calls#vor-dem-beitreten-geraetetest). {since=0.14.0} Organisatorin, Eingeladene, die nicht abgesagt haben, und wer das Meeting verwaltet, sprechen mit Audio, Video und Bildschirm.
 
 Läuft ein Meeting, dem du zugesagt hast (oder das du organisierst), zeigt Flowplan dich als **im Meeting** ([Anwesenheit](/chat#anwesenheit-und-status)) – nur das, nie welches Meeting.
 
@@ -67,12 +71,13 @@ Statt einer Zeit schlägst du mit **Termin abstimmen lassen** mehrere Zeiten vor
 
 Mit dem Baustein **Gastlinks** erstellen Organisatorin und wer das Meeting verwaltet im Meeting einen **Gastlink**. Eingeladene ohne Konto bekommen ihn in der E-Mail.
 
-- **Warteraum:** Wer den Link öffnet, gibt einen Namen ein und wartet. Im Meeting erscheint die Person unter **Warteraum**, die Organisatorin bekommt eine Benachrichtigung. **Hereinlassen** lässt sie herein, **Ablehnen** schickt sie weg, **Entfernen** nimmt sie auch mitten im Anruf heraus.
+- **Die Startseite für Gäste:** Wer den Link öffnet, sieht Titel, Zeit und wer das Meeting organisiert, gibt einen Namen ein und prüft Kamera, Mikrofon und Lautsprecher ([Gerätetest](/calls#vor-dem-beitreten-geraetetest)) – mit Mikrofon oder stumm, mit oder ohne Kamera. **In den Warteraum** klopft an. Im Warteraum zeigt die Seite in Ruhe, wer als Nächstes dran ist; wird jemand abgelehnt oder ist das Meeting vorbei, sagt sie das klar. {since=0.14.0}
+- **Warteraum:** Wer wartet, erscheint oben im Meeting und im Anruf in einem farbigen Banner (**2 warten im Warteraum**), alle, die moderieren, bekommen im Anruf einen kurzen Hinweis mit leisem Ton, und die Organisatorin eine Benachrichtigung. **Hereinlassen** lässt eine Person herein, **Alle hereinlassen** alle, **Ablehnen** schickt sie weg, **Entfernen** nimmt sie auch mitten im Anruf heraus. {since=0.14.0}
 - **Nur der Anruf:** Gäste sprechen, zeigen ihre Kamera und teilen ihren Bildschirm, sobald jemand aus dem Meeting den Anruf gestartet hat. Sie schreiben nicht im Chat des Anrufs, zeigen nicht auf geteilte Bildschirme und sehen nichts sonst aus dem Arbeitsbereich.
 - **Aufzeichnung nur mit Zustimmung:** Möchte jemand, der moderiert, den Anruf [aufzeichnen](/media-server#aufzeichnen), fragt die Gastseite auch Gäste; aufgezeichnet wird erst, wenn alle zugestimmt haben. Läuft eine Aufzeichnung, kommen Gäste nur mit ihrer Zustimmung in den Anruf. {since=0.14.0}
 - **Eine geteilte Seite:** Ist eine Seite über einen [Freigabelink](/sharing) geteilt, kann sie unter **Für Gäste zeigen** neben dem Anruf erscheinen – mit den Regeln dieses Links (Passwort, Ablauf, Rolle).
 - **Ohne Spuren:** Gäste haben kein Konto und bekommen kein Cookie. Gespeichert wird nur der eingegebene Name, solange das Meeting besteht; Anfragen sind je Adresse und Meeting begrenzt, Adressen werden dafür nur im Speicher und nur verschlüsselt verwendet.
-- **Neuer Link** macht alle bisherigen Links ungültig, **Link aufheben** schließt den Warteraum.
+- **Der Link im Meeting:** eine Zeile mit **Kopieren**; unter **⋯** macht **Neuer Link** alle bisherigen Links ungültig, **Link aufheben** schließt den Warteraum. **Eine Seite für Gäste zeigen** klappt das Feld für den Freigabelink auf. {since=0.14.0}
 
 ## Über die API und MCP {since=0.14.0}
 

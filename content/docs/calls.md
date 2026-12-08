@@ -16,9 +16,21 @@ Anrufe sind ein eigener Baustein und in jedem Arbeitsbereich zunächst aus. Die 
 - **Beitreten:** Wer die Seite öffnet, während ein Anruf läuft, sieht **Anruf läuft · 3** – ein Klick, und du bist dabei. Zeigst du darauf, stehen dort die Namen.
 - **Daneben arbeiten:** Der Anruf dockt rechts neben der Seite an, die Seite bleibt ganz bedienbar. Auf Whiteboards funktioniert die Moderation wie immer – **Folge mir**, Abstimmung, Timer und privater Modus ([Whiteboards gemeinsam nutzen](/whiteboard-collaboration)).
 - **Als kleine Leiste:** × oder ++Esc++ machen aus dem Anruf eine kleine Leiste unten rechts; der Anruf läuft weiter, auch wenn du andere Seiten öffnest oder die Spalte für einen Eintrag oder ein PDF gebraucht wird. **Öffnen** holt ihn zurück, **Zur Seite** springt zur Seite des Anrufs.
-- **Stumm hinein:** Du trittst mit Mikrofon und Kamera aus bei und schaltest sie ein, wenn du sprechen willst. Der Browser fragt beim ersten Mal nach der Erlaubnis.
+- **Erst prüfen, dann beitreten:** Vor dem Beitreten zeigt die Spalte einen kurzen Gerätetest ([unten](#vor-dem-beitreten-geraetetest)). **Direkt beitreten** überspringt ihn. {since=0.14.0}
+- **Stumm hinein:** Ohne andere Wahl trittst du mit Mikrofon und Kamera aus bei und schaltest sie ein, wenn du sprechen willst. Der Browser fragt beim ersten Mal nach der Erlaubnis.
 - **Ein Platz pro Person:** Trittst du in einem zweiten Tab bei, verlässt der erste den Anruf.
 - **Im Chat:** Kanäle und Direktnachrichten haben ihren eigenen Anruf ([unten](#anrufe-im-chat)).
+
+## Vor dem Beitreten: Gerätetest {since=0.14.0}
+
+Klickst du auf einer Seite, im Chat oder in einem Meeting auf **Beitreten** oder **Anruf starten**, öffnet sich der Anruf erst mit einem kurzen Test:
+
+- **Kamera:** Schaltest du **Ohne Kamera** auf **Mit Kamera**, siehst du dein Bild – so, wie du gleich im Anruf erscheinst.
+- **Mikrofon:** Der Pegel unter der Auswahl schlägt aus, sobald du sprichst. Bleibt er still, wähl ein anderes Mikrofon.
+- **Lautsprecher:** **Testton** spielt drei kurze Töne über den gewählten Lautsprecher (die Auswahl gibt es, wo der Browser sie kann).
+- **Wie du beitrittst:** **Stumm** oder **Mit Mikrofon**, **Ohne Kamera** oder **Mit Kamera**. Ohne Änderung trittst du wie bisher stumm und ohne Kamera bei.
+
+**Beitreten** nimmt deine Wahl mit, und der Browser merkt sie sich für den nächsten Anruf auf diesem Gerät. **Direkt beitreten** tritt sofort bei – stumm und ohne Kamera. Schließt du die Spalte, trittst du nicht bei. Einen Anruf, der klingelt, nimmst du ohne Test an. Auch [Gäste](/scheduled-meetings#gastlinks-und-warteraum) sehen den Test auf ihrer Startseite; bei ihnen merkt sich der Browser nichts.
 
 ## Anrufe im Chat {since=0.14.0}
 
@@ -81,7 +93,7 @@ Im Anruf eines Kanals oder einer Direktnachricht schreibt der Chat in die Unterh
 
 ## Gäste ohne Konto dazuholen {since=0.14.0}
 
-Ist der Baustein **Gastlinks** an, erstellt, wer den Anruf moderiert, unter **⋯ → Gastlink für diesen Anruf** einen Link zum Kopieren oder Teilen – auf Seiten, Whiteboards, in Kanälen und Direktnachrichten. Es gelten dieselben Regeln wie bei den [Gastlinks eines Meetings](/scheduled-meetings#gastlinks-und-warteraum): Gäste geben einen Namen ein und erscheinen im Anruf unter **Warteraum** mit **Hereinlassen** und **Ablehnen**; sie sprechen, zeigen Kamera und Bildschirm, sehen nichts sonst aus dem Arbeitsbereich – außer einer Seite, die du unter **Für Gäste zeigen** über ihren [Freigabelink](/sharing) wählst. Einer Aufzeichnung stimmen sie zu wie Meeting-Gäste. Der Link endet mit dem Anruf; **Link aufheben** schickt alle Gäste vorher hinaus.
+Ist der Baustein **Gastlinks** an, erstellt, wer den Anruf moderiert, unter **⋯ → Gastlink für diesen Anruf** einen Link zum Kopieren oder Teilen – auf Seiten, Whiteboards, in Kanälen und Direktnachrichten. Es gelten dieselben Regeln wie bei den [Gastlinks eines Meetings](/scheduled-meetings#gastlinks-und-warteraum): Gäste geben einen Namen ein; oben im Anruf erscheint ein farbiges Banner **1 wartet im Warteraum** mit **Hereinlassen** und **Ablehnen** je Person und **Alle hereinlassen**, dazu ein kurzer Hinweis mit leisem Ton – auch wenn der Anruf gerade als kleine Leiste läuft (dort steht **1 wartet**). Der Ton folgt deinem Benachrichtigungston und bleibt bei „Bitte nicht stören“ still. {since=0.14.0} Gäste sie sprechen, zeigen Kamera und Bildschirm, sehen nichts sonst aus dem Arbeitsbereich – außer einer Seite, die du unter **Für Gäste zeigen** über ihren [Freigabelink](/sharing) wählst. Einer Aufzeichnung stimmen sie zu wie Meeting-Gäste. Der Link endet mit dem Anruf; **Link aufheben** schickt alle Gäste vorher hinaus.
 
 ## Auf mehreren Geräten {since=0.14.0}
 
