@@ -30,6 +30,7 @@ Eine unendliche Fläche für Brainstorming, Abläufe und Workshops: Notizzettel,
 
 ### So ist die Leiste aufgebaut
 
+- **Oben links** eine Karte mit Symbol, Titel, Tags und Eigenschaften der Seite – das Board selbst füllt die ganze Seite unter der oberen Leiste. Den Titel änderst du direkt in der Karte; der Pfeil klappt sie auf den Titel ein. Das merkt sich das Gerät, auf dem Handy ist sie anfangs eingeklappt. {since=0.13.5}
 - **Links** stehen die Werkzeuge zum Erstellen: Auswählen, Verschieben, Notizzettel, Text, Form, Verbindungslinie, **Zeichnen**, Rahmen, Tabelle und Kommentar. **Zeichnen** fasst Stift, Radierer und Laserpointer zusammen: Der Knopf zeigt das zuletzt benutzte, oben im Optionsfenster schaltest du um. Die Tasten aus der Tabelle gelten weiter für alle Werkzeuge.
 - **Optionen:** Ein kleines Dreieck in der Ecke markiert Werkzeuge mit Optionen. Der erste Tipp öffnet ihr Fenster, ein zweiter Tipp auf dasselbe Werkzeug schließt es; auf Touchscreens schließt es auch die erste Berührung des Boards. {since=0.9.8}
 - **+** (**Einfügen und mehr**) öffnet ein Fenster mit Suche – tippen filtert, <kbd>Enter</kbd> nimmt den ersten Treffer:
