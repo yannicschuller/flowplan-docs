@@ -59,6 +59,8 @@ Ist auch der [Chat](/chat) eingeschaltet, steht das Telefon **Anruf starten** au
 
 Mehr zu Hintergrund und Rauschunterdrückung, zum Bildschirm mit Ton, zu Zeigern auf dem geteilten Bildschirm, zur Größe eines Anrufs und zum Datenschutz: [Im Anruf: Effekte und Datenschutz](/call-effects-and-privacy). {since=0.14.0}
 
+Live-Untertitel, Umfragen, eine Seite für alle freigeben, Co-Moderation und die Bitte, Mikrofon oder Kamera einzuschalten, die Anwesenheit nach einem Meeting und die Anrufliste: [Im Anruf: Untertitel, Umfragen und Freigaben](/call-features). {since=0.14.0}
+
 ### Zuhören und das Wort bekommen
 
 Wer die Seite lesen, aber nicht kommentieren darf – Gäste des Arbeitsbereichs, oder alle mit Leserecht, solange Kommentare aus sind –, tritt **zuhörend** bei: hören, sehen, reagieren und die Hand heben, aber nicht sprechen, die Kamera zeigen oder schreiben. Wer kommentieren darf, sieht gehobene Hände oben im Anruf und klickt **Sprechen lassen**; **Wieder zuhören lassen** nimmt es zurück. Der Server prüft das bei jeder Nachricht – auch ein veränderter Browser kann als Zuhörer nichts senden.

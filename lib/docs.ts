@@ -107,8 +107,8 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
       },
       {
         title: ["Chat und Anrufe", "Chat and calls"],
-        intro: ["Kanäle und Direktnachrichten, Anrufe mit Video und Bildschirm, Effekte und Datenschutz im Anruf.", "Channels and direct messages, calls with video and screen, effects and privacy in a call."],
-        pages: ["chat", "calls", "call-effects-and-privacy"],
+        intro: ["Kanäle und Direktnachrichten, Anrufe mit Video und Bildschirm, Effekte und Datenschutz im Anruf, Untertitel, Umfragen und Freigaben.", "Channels and direct messages, calls with video and screen, effects and privacy in a call, captions, polls and sharing."],
+        pages: ["chat", "calls", "call-effects-and-privacy", "call-features"],
       },
       {
         title: ["Apps und Geräte", "Apps and devices"],

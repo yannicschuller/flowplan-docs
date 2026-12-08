@@ -52,6 +52,7 @@ With a space, planning makes a page from a template: a link to the meeting, the 
 
 - **Series:** the series gets an overview page, and each meeting its own minutes page under it – made once the meeting starts or someone opens its **Minutes**.
 - **Take over action items:** open tasks of the minutes page become records of a database you may add to with one click – each task once, with a link back to the meeting.
+- **Polls and attendance:** the result of a [poll in the call](/call-features#polls) goes into the minutes at the end; under **Attendance** the organiser and whoever may edit the meeting see who was there and when ([Who was there](/call-features#who-was-there)). {since=0.14.0}
 
 ## Finding a time {since=0.14.0}
 

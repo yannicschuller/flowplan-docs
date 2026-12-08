@@ -121,6 +121,8 @@ Das sehen nur Mitglieder desselben Arbeitsbereichs, und nur den Zustand – kein
 
 Ist auch der Baustein [Anrufe](/calls) eingeschaltet, startet das Telefon im Kopf eines Kanals oder einer Direktnachricht einen Anruf ([Anrufe im Chat](/calls#anrufe-im-chat)). In einer Direktnachricht klingelt es bei allen anderen; in einem Kanal steht nur ein Hinweis, und es klingelt bei den Personen, die du in der Ankündigung mit **@** erwähnst. Solange der Anruf läuft, steht über den Nachrichten **Anruf läuft** mit **Beitreten**. Der Chat des Anrufs schreibt in die Unterhaltung.
 
+Das Telefon neben **Dein Status** in der Seitenleiste öffnet die **Anrufliste** mit vergangenen und verpassten Anrufen; ein verpasster Anruf kommt auch als Benachrichtigung ([Wer war dabei](/call-features#wer-war-dabei)). {since=0.14.0}
+
 Einen Termin mit Einladung, Agenda und Protokoll planst du mit [Meetings planen](/scheduled-meetings); Anrufe mit mehr als zwölf Personen, Aufzeichnungen und Webinare brauchen einen [Medienserver](/media-server). {since=0.14.0}
 
 ## Sprachräume {since=0.14.0}

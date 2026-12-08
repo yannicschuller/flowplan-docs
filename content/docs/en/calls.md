@@ -59,6 +59,8 @@ With [Chat](/chat) on as well, the phone **Start a call** is also in the header 
 
 More on the background and noise suppression, a screen with sound, pointers on a shared screen, how big a call can get and privacy: [In a call: effects and privacy](/call-effects-and-privacy). {since=0.14.0}
 
+Live captions, polls, sharing a page with everyone, co-moderation and asking someone to switch on their microphone or camera, the attendance after a meeting and the call log: [In a call: captions, polls and sharing](/call-features). {since=0.14.0}
+
 ### Listening and getting the floor
 
 Whoever may read the page but not comment – guests of the workspace, or everyone with read access while comments are off – joins **listening**: hearing, watching, reacting and raising their hand, but not speaking, showing their camera or writing. Whoever may comment sees raised hands at the top of the call and clicks **Let speak**; **Back to listening** takes it back. The server checks this with every message – not even a modified browser can send anything while listening.

@@ -52,6 +52,7 @@ Mit einem Bereich entsteht beim Planen eine Seite aus einer Vorlage: ein Link zu
 
 - **Serien:** Die Serie bekommt eine Übersichtsseite, und jeder Termin eine eigene Protokollseite darunter – angelegt, sobald der Termin beginnt oder jemand sein **Protokoll** öffnet.
 - **Aufgaben übernehmen:** Offene Aufgaben der Protokollseite werden mit einem Klick Einträge einer Datenbank, in die du Einträge anlegen darfst – jede Aufgabe einmal, mit einem Link zurück zum Meeting.
+- **Umfragen und Anwesenheit:** Das Ergebnis einer [Umfrage im Anruf](/call-features#umfragen) kommt am Ende ins Protokoll; unter **Anwesenheit** sehen Organisation und wer das Meeting bearbeiten darf, wer wann dabei war ([Wer war dabei](/call-features#wer-war-dabei)). {since=0.14.0}
 
 ## Eine Zeit finden {since=0.14.0}
 

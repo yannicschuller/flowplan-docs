@@ -121,6 +121,8 @@ Only members of the same workspace see this, and only the state – no times, no
 
 With the [Calls](/calls) building block on as well, the phone in the header of a channel or direct message starts a call ([Calls in the chat](/calls#calls-in-the-chat)). In a direct message it rings for everyone else; in a channel there is only a notice, and it rings for the people you mention with **@** in the announcement. While the call runs, **Call running** with **Join** shows above the messages. The call's chat writes into the conversation.
 
+The phone next to **Your status** in the sidebar opens the **call log** with past and missed calls; a missed call also comes as a notification ([Who was there](/call-features#who-was-there)). {since=0.14.0}
+
 A call at a set time with an invitation, an agenda and minutes is a [scheduled meeting](/scheduled-meetings); calls with more than twelve people, recordings and webinars need a [media server](/media-server). {since=0.14.0}
 
 ## Voice rooms {since=0.14.0}
