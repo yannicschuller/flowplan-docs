@@ -8,9 +8,9 @@ Tasks right in the text: tick them off, assign them to a person, give them a due
 
 ## Tasks with assignee and date
 
-To give a task (`/todo` or `[]` + space) to someone, type `@` in its line – people come first, you at the top. They show as a profile picture before the date, as in databases; click it to **Remove assignee**. {since=0.13.5} They get a notification and find the task under **My tasks**. Older tasks with `@Anna` in the text stay assigned to her. You set a date while the cursor is in the task, with the calendar button in the toolbar or through the text menu (select text or right-click → **Due date**). The date appears as a chip at the right of the line (highlighted today, red when overdue); a click on it changes the date or removes it with **Remove date**. A new task made with <kbd>Enter</kbd> starts without a date.
+To give a task (`/todo` or `[]` + space) to someone, type `@` in its line – people come first, you at the top. They show as a profile picture before the date, as in databases; click it to **Remove assignee**. {since=0.14.0} They get a notification and find the task under **My tasks**. Older tasks with `@Anna` in the text stay assigned to her. You set a date while the cursor is in the task, with the calendar button in the toolbar or through the text menu (select text or right-click → **Due date**). The date appears as a chip at the right of the line (highlighted today, red when overdue); a click on it changes the date or removes it with **Remove date**. A new task made with <kbd>Enter</kbd> starts without a date.
 
-**Dates while typing:** {since=0.13.5} End a task with a date – "Report tomorrow", "in 3 days", "every Monday" – and a chip offers it: <kbd>Enter</kbd>, <kbd>Tab</kbd> or a click set the due date (or repeat) and remove the words, <kbd>Esc</kbd> keeps them. Same words as **Add a task …**, without times.
+**Dates while typing:** {since=0.14.0} End a task with a date – "Report tomorrow", "in 3 days", "every Monday" – and a chip offers it: <kbd>Enter</kbd>, <kbd>Tab</kbd> or a click set the due date (or repeat) and remove the words, <kbd>Esc</kbd> keeps them. Same words as **Add a task …**, without times.
 
 **My tasks** shows everything in one list, grouped by due date (Overdue, Today, Next 7 days, Later, No date): tasks from documents, journals and your page "Tasks", plus records from databases that have a status or a done checkbox. Records of databases without such a field (e.g. documents, contacts, reading lists) are not tasks and don't appear here. {since=0.9.8} Below, **From other workspaces** lists your tasks from your other workspaces, per workspace; clicking the page switches there. Ticking off and changing the date take effect right in the document, also for others who have it open. On the due date a reminder arrives in the morning; the number next to "My tasks" shows how many are due today or overdue.
 
@@ -47,15 +47,15 @@ Flowplan remembers the filters on this device. The database picker, search and *
 
 **New tasks:** When someone gives you a task, a blue number appears next to "My tasks" in the sidebar (on a phone on **Navigation**) until you open My tasks; there the new tasks carry a small **New** while that view is open. The light number next to it still counts what is due today or overdue.
 
-**A chime when ticking off:** {since=0.13.5} Ticking off a task in **My tasks** or the start page's widget bounces the box and plays a quiet chime – not when unticking, nor in documents or databases. Turn it off under **Settings → Notifications → Sound** (**Sound when ticking off tasks**); the bounce follows **Animations** and the system's reduced motion.
+**A chime when ticking off:** {since=0.14.0} Ticking off a task in **My tasks** or the start page's widget bounces the box and plays a quiet chime – not when unticking, nor in documents or databases. Turn it off under **Settings → Notifications → Sound** (**Sound when ticking off tasks**); the bounce follows **Animations** and the system's reduced motion.
 
-**Fold groups:** {since=0.13.5} Click a group's heading to fold or unfold it; its count stays visible, on all your devices.
+**Fold groups:** {since=0.14.0} Click a group's heading to fold or unfold it; its count stays visible, on all your devices.
 
-**Edit titles:** {since=0.13.5} Double-click a title to edit it – `Enter` saves, `Esc` cancels; on phones, **Edit title** in the task's menu. A task changes its line in the document, a record its title – only where you may edit.
+**Edit titles:** {since=0.14.0} Double-click a title to edit it – `Enter` saves, `Esc` cancels; on phones, **Edit title** in the task's menu. A task changes its line in the document, a record its title – only where you may edit.
 
-**Move to another page:** {since=0.13.5} A click or right click on a task's page – or **Move to page …** in its menu – moves it with status, date, person and subtasks to another document or task database; records become a task in a document. **Undo** brings it back.
+**Move to another page:** {since=0.14.0} A click or right click on a task's page – or **Move to page …** in its menu – moves it with status, date, person and subtasks to another document or task database; records become a task in a document. **Undo** brings it back.
 
-**Several at once:** {since=0.13.5} ++Ctrl/⌘++-click selects tasks, ++Shift++-click a range; on phones, **Select** in a task's menu. The bar below sets the due date, ticks off, moves or deletes them all; dragging one moves all. Locked ones are skipped; **Undo** reverts all.
+**Several at once:** {since=0.14.0} ++Ctrl/⌘++-click selects tasks, ++Shift++-click a range; on phones, **Select** in a task's menu. The bar below sets the due date, ticks off, moves or deletes them all; dragging one moves all. Locked ones are skipped; **Undo** reverts all.
 
 ## Task status
 
@@ -75,9 +75,9 @@ A task can repeat: click its date chip (or the calendar button in the toolbar) a
 
 When you tick a recurring task off, it stays done and the next one appears right after it – the same text and subtasks, open, with the next due date. The rule moves on to the new task, so unticking and ticking the old one again adds nothing. Normally the next date counts from the due date (a weekly task due Monday and done on Wednesday follows next Monday); with **Count from completion** it counts from the day you ticked it off. One undo takes both back. The same applies under **My tasks**, in a widget or from a notification; **My tasks** shows the new one at once, with a small 🔁. Cancelling a recurring task makes no next one.
 
-**Under My tasks:** {since=0.13.5} **Repeat …** in a task's menu sets, changes or removes the rule; records get their [repeat](/databases#repeating-tasks) on their due date.
+**Under My tasks:** {since=0.14.0} **Repeat …** in a task's menu sets, changes or removes the rule; records get their [repeat](/databases#repeating-tasks) on their due date.
 
-**When adding a task** under **My tasks**, the rule can be part of the text: "Take out the bins every monday", "Rent monthly on the last day", "Water plants every 3 days when done" – in German and French too ("jeden Montag", "werktags", "chaque lundi"). The words leave the text; without a date the task is due on the rule's first day. A 🔁 chip shows it while you type. {since=0.13.5} Into a task database the record gets its [repeat](/databases#repeating-tasks) instead (records always count from their date).
+**When adding a task** under **My tasks**, the rule can be part of the text: "Take out the bins every monday", "Rent monthly on the last day", "Water plants every 3 days when done" – in German and French too ("jeden Montag", "werktags", "chaque lundi"). The words leave the text; without a date the task is due on the rule's first day. A 🔁 chip shows it while you type. {since=0.14.0} Into a task database the record gets its [repeat](/databases#repeating-tasks) instead (records always count from their date).
 
 In Markdown a rule is written as in Obsidian Tasks, before the date: `- [ ] Bins 🔁 every week on Monday 📅 2026-12-07`; importing such a line keeps it.
 
@@ -87,7 +87,7 @@ In Markdown a rule is written as in Obsidian Tasks, before the date: `- [ ] Bins
 
 Reminders are only yours: nobody else sees them, and they are not in the page's activity. **My reminders** at the top of **My tasks** lists your open ones, soonest first – change the time or note, open the page or delete one. Anyone who can read a page may set reminders on it. If you can no longer read it at that time, or the page is in the trash, the reminder lapses unseen; reminders of [archived pages](/archive-and-upkeep) still arrive. Deleting the page for good removes them.
 
-**A task's reminder:** {since=0.13.5} The bell at the end of a row in **My tasks** (on phones in the task's menu) reminds you at the due time, 10 min, 1 hour or 1 day before, or at a time of your own; without a time, 9:00 counts. In **Add a task …** a single `!` reminds at the due time (`Meeting tomorrow 9:00 !`), `!30m`, `!1h` or `!1d` that long before.
+**A task's reminder:** {since=0.14.0} The bell at the end of a row in **My tasks** (on phones in the task's menu) reminds you at the due time, 10 min, 1 hour or 1 day before, or at a time of your own; without a time, 9:00 counts. In **Add a task …** a single `!` reminds at the due time (`Meeting tomorrow 9:00 !`), `!30m`, `!1h` or `!1d` that long before.
 
 ## Moving tasks to a database {since=0.11.1}
 

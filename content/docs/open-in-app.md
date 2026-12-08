@@ -8,7 +8,7 @@ Links auf Flowplan-Seiten – aus dem Kalender, einer Mail oder einem Chat – �
 
 ## „In der App öffnen“ im Browser
 
-Öffnest du eine Seite deines Arbeitsbereichs im Browser, erscheint oben {since=0.13.5} ein schmaler Hinweis **Du nutzt die Flowplan-App – diese Seite dort öffnen?** (am Computer: **… die Desktop-App …**) mit zwei Knöpfen:
+Öffnest du eine Seite deines Arbeitsbereichs im Browser, erscheint oben {since=0.14.0} ein schmaler Hinweis **Du nutzt die Flowplan-App – diese Seite dort öffnen?** (am Computer: **… die Desktop-App …**) mit zwei Knöpfen:
 
 - **In der App öffnen** öffnet genau diese Seite – samt Eintrag oder Kommentar – in der App, im Profil dieser Instanz.
 - **Immer in der App öffnen** tut dasselbe und merkt es sich in diesem Browser. Beim nächsten Mal steht dort zwei Sekunden **Wird in der App geöffnet …**, dann wechselt der Browser in die App. **Im Browser bleiben** hält das an; danach kannst du mit **Nicht mehr automatisch öffnen** zurück zum Hinweis.
@@ -26,13 +26,13 @@ In der App selbst, in der Desktop-App und in Chrome OS erscheint er nie. Was der
 
 ## Direkt in der App: app.flowplan.org
 
-Für die gehostete Instanz **app.flowplan.org** {since=0.13.5} öffnen Links auf Seiten auf iPhone, iPad und Android ohne Umweg über den Browser direkt in der App (Universal Links und App Links) – etwa der Link eines Termins aus dem [Kalender-Abo](/views#kalender-abonnieren). Ohne App öffnet derselbe Link wie bisher im Browser. Anmeldung, Formulare, Freigaben, veröffentlichte Seiten, Gastlinks von Besprechungen und die API bleiben im Browser.
+Für die gehostete Instanz **app.flowplan.org** {since=0.14.0} öffnen Links auf Seiten auf iPhone, iPad und Android ohne Umweg über den Browser direkt in der App (Universal Links und App Links) – etwa der Link eines Termins aus dem [Kalender-Abo](/views#kalender-abonnieren). Ohne App öffnet derselbe Link wie bisher im Browser. Anmeldung, Formulare, Freigaben, veröffentlichte Seiten, Gastlinks von Besprechungen und die API bleiben im Browser.
 
 Tippst du einen Link in Safari oder Chrome auf einer Seite derselben Adresse an, bleibt er im Browser – so verhalten sich iOS und Android. Dann hilft der Hinweis oben. Auf Android kannst du unter **Einstellungen → Apps → Flowplan → Standardmäßig öffnen** prüfen, ob app.flowplan.org der App zugeordnet ist.
 
 ## Für Selbsthoster
 
-Eigene Instanzen brauchen nichts einzustellen: Der Hinweis im Browser funktioniert mit jeder Instanz über HTTPS. Direkt öffnende Links (Universal Links, App Links) gibt es nur für Adressen, die eine App beim Bauen beansprucht – die offizielle App beansprucht app.flowplan.org. Wer die App selbst baut, nennt seine Adresse beim Bauen (`FLOWPLAN_APP_LINK_HOSTS` der App) und lässt die Instanz die App bestätigen {since=0.13.5}:
+Eigene Instanzen brauchen nichts einzustellen: Der Hinweis im Browser funktioniert mit jeder Instanz über HTTPS. Direkt öffnende Links (Universal Links, App Links) gibt es nur für Adressen, die eine App beim Bauen beansprucht – die offizielle App beansprucht app.flowplan.org. Wer die App selbst baut, nennt seine Adresse beim Bauen (`FLOWPLAN_APP_LINK_HOSTS` der App) und lässt die Instanz die App bestätigen {since=0.14.0}:
 
 | Variable | Bedeutung |
 | --- | --- |

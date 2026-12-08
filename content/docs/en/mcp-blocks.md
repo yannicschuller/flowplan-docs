@@ -19,7 +19,7 @@ Plain Markdown covers headings, lists, tasks, tables, callouts, toggles, tabs, c
 | `:mention[Ana]{user=<person ID>}` | A person [mention](/links-and-mentions#page-links-and-mentions); the person is notified |
 | `:mention[Roadmap]{page=<page ID>}` | A page as a [chip](/links-and-mentions#page-links-and-mentions) – the same as a link `[Roadmap](…/#page=<ID>)` |
 | `:mention[2026-12-05]{date=2026-12-05}` | The journal day of that date, like **@today** |
-| `:date[2026-12-05]`, `:date[2026-12-05T14:00+01:00]{zone=Europe/Berlin}` | A [date](/links-and-mentions#dates-and-times) as a chip, with a time and its time zone {since=0.13.5} |
+| `:date[2026-12-05]`, `:date[2026-12-05T14:00+01:00]{zone=Europe/Berlin}` | A [date](/links-and-mentions#dates-and-times) as a chip, with a time and its time zone {since=0.14.0} |
 | `:badge[Done]{color=green}` | A status badge: `gray`, `blue`, `green`, `red`, `yellow`, `orange`, `purple`, `pink` or `teal` |
 | `:spoiler[the answer]` | Spoiler text; Markdown inside works (`:spoiler[**bold**]`) |
 

@@ -111,7 +111,7 @@ Jeder Tag hat eine der neun Farben, die auch die Optionen von Auswahl-Eigenschaf
 
 Der Markdown-Export schreibt Tags weiter als `#Tag`, ohne Farbe und Symbol; Restore-Archive nehmen beides mit. Über die API nimmt `tag.save` `color` und `icon` (ein Emoji oder `icon:<Name>`; leer entfernt es), `GET /api/tags` liefert `icon`.
 
-### Tags im Text {since=0.13.5}
+### Tags im Text {since=0.14.0}
 
 Einen Tag kannst du auch mitten im Text erwähnen: Tipp im Editor `#` und die ersten Buchstaben – eine Liste zeigt die passenden Tags der Seite (die des Arbeitsbereichs und ihres Bereichs), der beste zuerst. <kbd>↑</kbd>/<kbd>↓</kbd> wählen, <kbd>Enter</kbd>, <kbd>Tab</kbd> oder ein Klick setzen den Tag ein, <kbd>Esc</kbd> lässt den Text stehen. Der Tag steht dann als Chip in seiner Farbe und mit seinem Symbol im Text; ein Klick darauf öffnet die [Tag-Ansicht](#tag-ansicht) mit allen Seiten, die ihn tragen. Ein umbenannter Tag zeigt im Text gleich den neuen Namen.
 

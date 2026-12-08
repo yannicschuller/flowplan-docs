@@ -12,7 +12,7 @@ Select a sticky note, shape or text and press <kbd>Tab</kbd>: a connected branch
 
 ## Diagrams: shape libraries
 
-**Shape library** under **+** (or **More shapes …** in the shape menu) opens a searchable side panel – a sheet from the bottom on phones. A click or <kbd>Enter</kbd> puts the shape in the middle of the view, or drag it where you want it; arrow keys move between the shapes. Search works in English and German (“decision”, “Raute”, “gateway” …). The library stays open when you switch to another page and come back – with the chosen category and at the same spot; the search starts empty. On phones it does not open by itself. {since=0.13.5}
+**Shape library** under **+** (or **More shapes …** in the shape menu) opens a searchable side panel – a sheet from the bottom on phones. A click or <kbd>Enter</kbd> puts the shape in the middle of the view, or drag it where you want it; arrow keys move between the shapes. Search works in English and German (“decision”, “Raute”, “gateway” …). The library stays open when you switch to another page and come back – with the chosen category and at the same spot; the search starts empty. On phones it does not open by itself. {since=0.14.0}
 
 | Library | Shapes |
 | --- | --- |
@@ -29,7 +29,7 @@ All shapes are vector graphics, take fill, line colour and width from the bar, c
 
 **Line ends**: for selected connectors you choose the start and end separately: arrow, open arrow, triangle (inheritance), diamond (aggregation), filled diamond (composition), circle, dot, cross and the crow's-foot ends for ER diagrams (one, exactly one, zero or one, many, one or many, zero or many).
 
-**Attaching**: while you draw a connector or drag one of its ends, the board highlights the element the end will attach to, and a dot shows the exact point on its outline or port. Without a highlight the end stays loose. Ends sit on the outline – on the curve of circles, on the edges of diamonds. Elbow connectors leave and meet shapes at right angles, the arrow pointing into the shape. {since=0.13.4} With the **Connector** tool you see this before pressing: over a shape the board shows where the start will attach – a filled dot on a side (fixed) or a hollow dot in the middle (floating). {since=0.13.5}
+**Attaching**: while you draw a connector or drag one of its ends, the board highlights the element the end will attach to, and a dot shows the exact point on its outline or port. Without a highlight the end stays loose. Ends sit on the outline – on the curve of circles, on the edges of diamonds. Elbow connectors leave and meet shapes at right angles, the arrow pointing into the shape. {since=0.13.4} With the **Connector** tool you see this before pressing: over a shape the board shows where the start will attach – a filled dot on a side (fixed) or a hollow dot in the middle (floating). {since=0.14.0}
 
 **Fixed and floating ends**: let go near a side of a shape, a connector end is fixed – it keeps its point on that side when the shapes move or change size, and a side's middle catches it when it comes close (the dot is then filled, the middles are marked). Let go in the middle of a shape, the end floats and takes the point of the outline facing the other end, as before. **Attach: Fixed / Floating** in a selected connector's bar switches its ends. New connectors between flowchart and BPMN shapes are fixed to the facing sides; existing connectors stay as they are. Imported draw.io and Excalidraw diagrams keep the points their arrows are pinned to, JSON Canvas files the sides. {since=0.13.4}
 

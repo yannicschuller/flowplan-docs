@@ -100,13 +100,13 @@ Was synchronisiert wird:
 
 - **Titel** ↔ Titel des Termins.
 - **Datum** ↔ Beginn und Ende: Datum ohne Uhrzeit wird ein ganztägiger Termin, Datum mit Uhrzeit ein Termin mit Uhrzeit. Die Ansicht bestimmt, welche Datumseigenschaften Beginn und Ende sind; die Zeitzone der Kalenderansicht gilt für Termine ohne eigene Zeitzone.
-- **Dokument des Eintrags** → Beschreibung, als reiner Text mit Link zurück zum Eintrag. Nur in diese Richtung: Eine im Kalender geänderte Beschreibung lässt das Dokument unberührt; nur ein neuer Termin bringt seine mit. {since=0.13.5}
+- **Dokument des Eintrags** → Beschreibung, als reiner Text mit Link zurück zum Eintrag. Nur in diese Richtung: Eine im Kalender geänderte Beschreibung lässt das Dokument unberührt; nur ein neuer Termin bringt seine mit. {since=0.14.0}
 - **Neu, geändert, gelöscht** – in beide Richtungen. Im Kalender gelöschte Termine landen als Einträge im Papierkorb der Datenbank.
 
 Gut zu wissen:
 
 - Flowplan gleicht **alle zehn Minuten** ab und holt dabei nur Änderungen; **Jetzt synchronisieren** im Dialog sofort.
-- {since=0.13.5} Gemischte Uhrzeiten gehen ganztägig hinaus; der Dialog zeigt jede Synchronisierung mit **Jetzt synchronisieren**, **Synchronisierung beenden** und **Hierher verschieben**.
+- {since=0.14.0} Gemischte Uhrzeiten gehen ganztägig hinaus; der Dialog zeigt jede Synchronisierung mit **Jetzt synchronisieren**, **Synchronisierung beenden** und **Hierher verschieben**.
 - **Konflikte**: Ändern beide Seiten denselben Termin, gewinnt die spätere Änderung. Das Protokoll hält jeden Konflikt fest.
 - **Rechte**: Nur Einträge, die du sehen und bearbeiten darfst, gehen in den Kalender und werden vom Kalender geändert. Workflow und Automationen gelten wie bei jeder Änderung.
 - **Zeitraum**: Termine von 90 Tagen zurück bis ein Jahr voraus. Wiederholte Termine aus dem Kalender kommen als einzelne Einträge an; ein wiederholter Eintrag geht mit seinem ersten Termin in den Kalender.
@@ -129,7 +129,7 @@ Die [Timeline](/timeline) zeigt Einträge mit Zeitraum als Balken auf einer Zeit
 
 Karten mit Vorschaubild und allen angehakten Eigenschaften, die einen Wert haben (wie im Board). Das Bild kommt wahlweise aus dem Inhalt des Eintrags, seinem Cover oder einer Dateien-Eigenschaft, füllend oder eingepasst.
 
-{since=0.13.5} Neue Galerien starten mit **Cover, sonst erstes Bild**.
+{since=0.14.0} Neue Galerien starten mit **Cover, sonst erstes Bild**.
 
 ## Liste
 
@@ -143,7 +143,7 @@ Einträge samt Dokumentinhalt untereinander, wie ein Blog oder ein Protokoll. Ti
 
 {since=0.13.4} **Kompakt** zeigt Dokumente formatiert – mit Codeblöcken, Tabellen und Listen –, aber auf eine feste Höhe gekürzt und unten ausgeblendet; **Vollständigen Inhalt anzeigen** klappt sie auf.
 
-{since=0.13.5} Der Pfeil eines Eintrags klappt ihn auf Titel und Eigenschaften ein, **Alle einklappen** / **Alle ausklappen** gilt für alle – gemerkt je Ansicht, auf allen Geräten.
+{since=0.14.0} Der Pfeil eines Eintrags klappt ihn auf Titel und Eigenschaften ein, **Alle einklappen** / **Alle ausklappen** gilt für alle – gemerkt je Ansicht, auf allen Geräten.
 
 ## Diagramm
 

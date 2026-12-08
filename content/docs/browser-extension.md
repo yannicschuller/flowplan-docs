@@ -24,7 +24,7 @@ Mit der Browser-Erweiterung speicherst du Webseiten mit einem Klick in Flowplan:
 
 Klicke auf das Symbol der Erweiterung oder drücke **Alt+Umschalt+F**. Wähle das Ziel – die Erweiterung merkt es sich – und optional Tags:
 
-- **Ganze Seite:** Die Erweiterung sucht den eigentlichen Artikel und lässt Navigation, Werbung, Cookie-Hinweise, Kommentare und Seitenleisten weg. Links und Bilder zeigen weiter auf die Originalseite. Oben auf der neuen Seite steht der Link zur Quelle. Auch auf Wikipedia und auf Seiten, deren Text nicht in Absätzen steht, gewinnt der Artikel: Einzelnachweise, Navigationsleisten, Bearbeiten-Links und Kacheln mit Symbolen und kurzen Texten neben dem Artikel halten ihn nicht mehr für sich. Bilder, die eine Seite erst beim Scrollen lädt, kommen mit ihrer echten Adresse mit. {since=0.13.5}
+- **Ganze Seite:** Die Erweiterung sucht den eigentlichen Artikel und lässt Navigation, Werbung, Cookie-Hinweise, Kommentare und Seitenleisten weg. Links und Bilder zeigen weiter auf die Originalseite. Oben auf der neuen Seite steht der Link zur Quelle. Auch auf Wikipedia und auf Seiten, deren Text nicht in Absätzen steht, gewinnt der Artikel: Einzelnachweise, Navigationsleisten, Bearbeiten-Links und Kacheln mit Symbolen und kurzen Texten neben dem Artikel halten ihn nicht mehr für sich. Bilder, die eine Seite erst beim Scrollen lädt, kommen mit ihrer echten Adresse mit. {since=0.14.0}
 - **Auswahl:** Nur der markierte Teil der Seite, mit Formatierung und Links.
 - **Nur Lesezeichen:** Titel, Adresse, Beschreibung und Favicon landen in der Datenbank **Lesezeichen** des Bereichs (siehe [Web-Clipper](/import-export-versions)). Doppelte Links werden abgelehnt. Ist die Lesezeichen-Datenbank gesperrt oder liegt sie unter einem Journal, dessen PIN du nicht eingegeben hast, lehnt die Erweiterung Lesezeichen in diesen Bereich ab. {since=0.11.5} In eine gesperrte Lesezeichen-Datenbank speichern auch das [Teilen als Lesezeichen und der Lesezeichen-Import](/offline-and-apps#lesezeichen) nicht. {since=0.11.5}
 
@@ -40,13 +40,13 @@ Je nach Ziel entsteht:
 
 **Tags** landen in einer Eigenschaft namens *Tags* (oder *Schlagwörter*, *Labels*), wenn die Datenbank eine hat; neue Tags werden als Optionen ergänzt. In der Lesezeichen-Datenbank legt die Erweiterung die Eigenschaft *Tags* beim ersten Mal an. Tags und Favicon landen nur in Eigenschaften, die du ändern darfst. {since=0.11.5}
 
-Auf **Seiten** werden die Tags zu den Tags der Seite, so als hättest du sie in Flowplan vergeben. Einen Tag, den es noch nicht gibt, legt die Erweiterung im Bereich an, wenn du dort Tags anlegen darfst; sonst steht er wie bisher als `#tag` unter dem Quell-Link. {since=0.13.5}
+Auf **Seiten** werden die Tags zu den Tags der Seite, so als hättest du sie in Flowplan vergeben. Einen Tag, den es noch nicht gibt, legt die Erweiterung im Bereich an, wenn du dort Tags anlegen darfst; sonst steht er wie bisher als `#tag` unter dem Quell-Link. {since=0.14.0}
 
 Die Erweiterung merkt sich die Tags zusammen mit dem Ziel; Kontextmenü und Markierungen verwenden sie ebenfalls. {since=0.13.2}
 
 Der Inhalt wird auf dem Server noch einmal bereinigt: Skripte, Formulare, eingebettete Fremdseiten und Ereignis-Attribute fallen weg, so wie beim Einfügen in den Editor.
 
-Die Adresse der Quelle speichert Flowplan ohne Tracking-Parameter wie `utm_source` oder `fbclid` und ohne Sprungmarke (`#…`). {since=0.13.5}
+Die Adresse der Quelle speichert Flowplan ohne Tracking-Parameter wie `utm_source` oder `fbclid` und ohne Sprungmarke (`#…`). {since=0.14.0}
 
 **Lange Seiten:** Flowplan speichert bis zu 500.000 Zeichen des bereinigten Inhalts einer Seite – etwa einen langen Wikipedia-Artikel mit seinen Einzelnachweisen. Eine längere Seite wird nach dem letzten vollständigen Absatz gekürzt, ein Hinweis an ihrem Ende sagt das; der Link zum Original steht oben. Lehnt der Server einen Clip ab, nennt die Erweiterung den Grund, etwa eine Adresse, die keine Webseite ist, statt nur „Ungültige Eingabe“. {since=0.13.2}
 
@@ -55,16 +55,16 @@ Die Adresse der Quelle speichert Flowplan ohne Tracking-Parameter wie `utm_sourc
 Markiere Text auf einer Webseite und wähle im Kontextmenü **In Flowplan markieren** (oder drücke **Alt+Umschalt+H**). Die Stelle wird als Zitat mit einem Link zur Quelle angehängt:
 
 - Ist das Ziel eine **Seite**, landen alle Markierungen untereinander auf dieser Seite.
-- Ist das Ziel ein **Bereich**, kommen die Markierungen einer Webseite auf die Seite, die in diesem Bereich schon für sie gespeichert ist – die ganze Seite, die Auswahl oder die Seite früherer Markierungen, auch wenn du sie in einem anderen Browser gespeichert hast. Die Adresse zählt dabei ohne Tracking-Parameter, Sprungmarke, `www.` und Schrägstrich am Ende. Erst wenn es keine gibt, legt die erste Markierung eine neue Seite an. {since=0.13.5}
+- Ist das Ziel ein **Bereich**, kommen die Markierungen einer Webseite auf die Seite, die in diesem Bereich schon für sie gespeichert ist – die ganze Seite, die Auswahl oder die Seite früherer Markierungen, auch wenn du sie in einem anderen Browser gespeichert hast. Die Adresse zählt dabei ohne Tracking-Parameter, Sprungmarke, `www.` und Schrägstrich am Ende. Erst wenn es keine gibt, legt die erste Markierung eine neue Seite an. {since=0.14.0}
 - Ist das Ziel eine **Datenbank**, wird jede Markierung ein Eintrag.
 
-Markierungen bekommen ebenfalls die Tags aus dem Fenster der Erweiterung: in einer Datenbank in der Eigenschaft *Tags*, auf einer Seite als Tags der Seite – die schon vorhandenen bleiben, fehlende kommen dazu. {since=0.13.5} Tags, die du nicht anlegen darfst, kommen unter das Zitat, wenn sie dort noch fehlen. {since=0.13.2}
+Markierungen bekommen ebenfalls die Tags aus dem Fenster der Erweiterung: in einer Datenbank in der Eigenschaft *Tags*, auf einer Seite als Tags der Seite – die schon vorhandenen bleiben, fehlende kommen dazu. {since=0.14.0} Tags, die du nicht anlegen darfst, kommen unter das Zitat, wenn sie dort noch fehlen. {since=0.13.2}
 
 Dieselbe Stelle derselben Webseite wird nur einmal übernommen: Markierst du sie noch einmal in dieselbe Seite oder Datenbank, kommt nichts dazu, und die Erweiterung meldet **Schon markiert**. {since=0.13.2}
 
 Ein grünes Häkchen am Symbol bestätigt das Speichern, ein rotes Ausrufezeichen meldet einen Fehler (etwa ein abgelaufenes Token).
 
-Nach jedem Speichern und Markieren erscheint außerdem oben rechts auf der Webseite selbst eine kurze Meldung – mit einem Link zum Ergebnis in Flowplan oder mit dem Fehler und was zu tun ist. Sie verschwindet nach ein paar Sekunden von selbst und erscheint auch, wenn das Symbol der Erweiterung nicht an die Symbolleiste angeheftet ist. Die Webseite kann die Meldung und ihren Link nicht lesen. {since=0.13.2} Gleich nach dem Klick zeigt die Meldung **Wird gespeichert …**, sobald Flowplan gespeichert hat das Ergebnis – auch auf Seiten, die noch laden. {since=0.13.5}
+Nach jedem Speichern und Markieren erscheint außerdem oben rechts auf der Webseite selbst eine kurze Meldung – mit einem Link zum Ergebnis in Flowplan oder mit dem Fehler und was zu tun ist. Sie verschwindet nach ein paar Sekunden von selbst und erscheint auch, wenn das Symbol der Erweiterung nicht an die Symbolleiste angeheftet ist. Die Webseite kann die Meldung und ihren Link nicht lesen. {since=0.13.2} Gleich nach dem Klick zeigt die Meldung **Wird gespeichert …**, sobald Flowplan gespeichert hat das Ergebnis – auch auf Seiten, die noch laden. {since=0.14.0}
 
 Die Tastenkürzel änderst du in Chrome unter `chrome://extensions/shortcuts`, in Firefox unter **Add-ons → Zahnrad → Tastenkombinationen für Erweiterungen verwalten**.
 

@@ -111,7 +111,7 @@ Every tag has one of the nine colours that the options of select properties have
 
 The Markdown export still writes tags as `#tag`, without colour and icon; restore archives keep both. Through the API, `tag.save` takes `color` and `icon` (an emoji or `icon:<Name>`; empty removes it), and `GET /api/tags` returns `icon`.
 
-### Tags in the text {since=0.13.5}
+### Tags in the text {since=0.14.0}
 
 You can also mention a tag right in your text: type `#` and the first letters in the editor – a list shows the tags that apply to the page (the workspace's and those of its space), the best match first. <kbd>↑</kbd>/<kbd>↓</kbd> choose, <kbd>Enter</kbd>, <kbd>Tab</kbd> or a click put the tag in, <kbd>Esc</kbd> leaves the text as it is. The tag then sits in the text as a chip in its colour and with its icon; clicking it opens the [tag view](#tag-view) with all pages that carry it. A renamed tag shows its new name in the text right away.
 

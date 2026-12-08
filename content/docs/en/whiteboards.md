@@ -30,7 +30,7 @@ An infinite canvas for brainstorming, processes and workshops: sticky notes, sha
 
 ### How the toolbar is laid out
 
-- **At the top left** a card with the page's icon, title, tags and properties – the board fills the whole page. The arrow collapses the card to the title (remembered on this device; on phones it starts collapsed). {since=0.13.5}
+- **At the top left** a card with the page's icon, title, tags and properties – the board fills the whole page. The arrow collapses the card to the title (remembered on this device; on phones it starts collapsed). {since=0.14.0}
 - **On the left** are the tools for creating: Select, Move, Sticky note, Text, Shape, Connector, **Draw**, Frame, Table and Comment. **Draw** combines pen, eraser and laser pointer: the button shows the one used last, and you switch at the top of its options. The keys in the table still work for every tool.
 - **Options:** a small triangle in the corner marks tools with options. The first tap opens their pop-out, a second tap on the same tool closes it; on touch screens the first touch on the board closes it too. {since=0.9.8}
 - **+** (**Insert and more**) opens a panel with a search – typing filters, <kbd>Enter</kbd> takes the first match:
@@ -55,7 +55,7 @@ Select several elements and press ++⌘ G++ (or **Group** in the bar): from then
 
 - A **double click** on a grouped element enters the group: a dashed outline shows it, and clicks now select single elements inside (in nested groups, the next level). <kbd>Esc</kbd> or a click elsewhere leaves the group.
 - ++⇧ ⌘ G++ or **Ungroup** dissolves the outermost group of the selection.
-- Any selection of two or more elements scales together at its corners, by finger too. **Ungroup all** removes every group level. {since=0.13.5}
+- Any selection of two or more elements scales together at its corners, by finger too. **Ungroup all** removes every group level. {since=0.14.0}
 
 ## Lists, links and tags
 

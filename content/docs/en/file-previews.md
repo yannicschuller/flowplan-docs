@@ -6,7 +6,7 @@ keywords: preview, 3d, cad, stl, step, obj, gltf, 3mf, iges, dxf, dwg, drawing, 
 
 Open 3D models, CAD and 2D drawings, HTML files and spreadsheets right in Flowplan – no download, no extra program.
 
-## Full width or compact {since=0.13.5}
+## Full width or compact {since=0.14.0}
 
 Newly uploaded files – PDFs, 3D and CAD files, HTML files, spreadsheets, presentations and text documents – take the full width of a document, with the same border, corners and spacing as pictures, so a page stays calm and uniform. If you prefer the small card, choose **Compact** in the file's block menu; choosing **Compact** again makes it wide again. Files that were in a document before stay compact.
 

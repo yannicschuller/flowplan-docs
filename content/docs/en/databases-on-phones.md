@@ -6,7 +6,7 @@ keywords: phone, smartphone, iPhone, Android, mobile, cards, card view, swipe, s
 
 On phones Flowplan shows table views as a list of cards instead of a wide grid. That goes for the browser and for the iPhone and Android apps, which show the web app. On tablets and larger screens everything stays as it is.
 
-## Cards instead of the table {since=0.13.5}
+## Cards instead of the table {since=0.14.0}
 
 - Every card shows the title and, below it, up to four properties as small chips – status, due date, person and the like.
 - Flowplan picks them itself, in this order: status or select, date, person, checkbox, tags. Properties the view hides, or that have no value in any record, are left out.
@@ -15,14 +15,14 @@ On phones Flowplan shows table views as a list of cards instead of a wide grid. 
 - Linked databases in documents stay tables.
 - Large databases load their cards bit by bit while you scroll, like the table.
 
-## Views and tools {since=0.13.5}
+## Views and tools {since=0.14.0}
 
 - At the top the views are chips you swipe sideways. Below them **Search**, **Filter**, **Sort** and **Group** – each opens a sheet from the bottom of the screen. Further right in the same row: export, import and the database's tools.
 - In the filter sheet each condition reads as a sentence above its fields, such as “Status is not Done”. **Add condition** adds another, **Reset** removes them all, **Done** closes the sheet; beside them you see how many records remain. Sort and Group have the same buttons at the bottom.
 - Active filters are chips below the bar; a chip's ✕ removes its filter.
 - Scrolling down folds the bar away, scrolling up brings it back.
 
-## Opening and paging through records {since=0.13.5}
+## Opening and paging through records {since=0.14.0}
 
 - A tap on a card opens the record full screen: a slim bar at the top, then the title in large type and the properties as rows of one group – the name on the left, the value on the right. A tap on a row opens its editor as a sheet from the bottom (status, person, tags …). The content follows below; the formatting bar only appears while you write in the text.
 - The bar says where the record stands in the view, e.g. **3 of 24**. Swiping sideways, or the arrows next to it, opens the previous or next record – in the view's order and with its filters.
@@ -31,25 +31,25 @@ On phones Flowplan shows table views as a list of cards instead of a wide grid. 
 - **Dates:** a tap on a date opens a sheet of its own with **Today**, **Tomorrow**, **Next week** and **No date**, a calendar, the **Time** switch with hour and minute (in the 24- or 12-hour format of your setting) and the **Reminder**. Every choice applies at once; **Done** closes the sheet. A reminder that is set shows in small type below the date.
 - Whoever may only read sees the values without an editor; locked pages and locked properties cannot be changed here either.
 
-## Swiping cards {since=0.13.5}
+## Swiping cards {since=0.14.0}
 
 - **To the right:** the record is done – its "Done" checkbox is ticked (or unticked when it already is). Without a checkbox the status moves on to the next option. **Undo** in the message takes it back.
 - **To the left:** **Move**, **Duplicate** and **Delete** appear behind the card. **Undo** brings deleted records back.
 - Only sideways swipes count: scrolling up or down never triggers anything. In the apps a short vibration confirms it.
 - Without swiping, the card's **⋯** menu offers the same.
 
-## Quick add {since=0.13.5}
+## Quick add {since=0.14.0}
 
 - The round **+** button at the bottom right opens a small sheet: the title in large type, below it the two or three most important properties as rows, chosen as on the cards. A tap on a row opens a sheet of its own – for a date with **Today**, **Tomorrow** and a calendar.
 - **Save** adds the record and closes the sheet. **Save & next** empties it for the next record – handy for several in a row.
 - When the view is filtered, the new record gets the filters' values so it stays in sight – like **New** in the table.
 
-## Selecting several records {since=0.13.5}
+## Selecting several records {since=0.14.0}
 
 - A long press on a card selects it; after that a tap selects or deselects further cards.
 - A bar appears at the bottom: **Status**, **Person** and **Date** set a value for all selected records, **Move** takes them to another database, **Delete** moves them to the trash. The ✕ clears the selection.
 
-## Folding groups {since=0.13.5}
+## Folding groups {since=0.14.0}
 
 - Grouped views show sections with the number of their records. A tap on the heading folds a section and opens it again.
 - What you fold is remembered for you – on all your phones. The view's folded groups for everyone are left as they are.

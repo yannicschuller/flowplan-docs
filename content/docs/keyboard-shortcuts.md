@@ -41,7 +41,7 @@ Alle Kürzel dieser Tabelle außer <kbd>Esc</kbd> und <kbd>⌘</kbd> <kbd>Z</kbd
 > [!DESKTOP]
 > In der Desktop-App wechselt <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>P</kbd> bzw. <kbd>Strg</kbd> <kbd>Umschalt</kbd> <kbd>P</kbd> zum nächsten [Profil](/desktop-app#mehrere-instanzen-profile), sobald mehr als eines gespeichert ist.
 
-### Gehe zu: Tastenfolgen {since=0.13.5}
+### Gehe zu: Tastenfolgen {since=0.14.0}
 
 Zwei Buchstaben nacheinander – erst <kbd>G</kbd>, dann den zweiten – bringen dich zu einem Ort. Nach dem <kbd>G</kbd> zeigt ein kleiner Hinweis „G …“; die zweite Taste muss innerhalb gut einer Sekunde folgen. Wie alle Kürzel ohne <kbd>⌘</kbd>, <kbd>Strg</kbd> oder <kbd>⌥</kbd> wirken sie nur außerhalb von Textfeldern, dem Editor und offenen Menüs, auf dem Mac wie unter Windows und Linux.
 
@@ -51,7 +51,7 @@ Zwei Buchstaben nacheinander – erst <kbd>G</kbd>, dann den zweiten – bringen
 | <kbd>G</kbd> <kbd>H</kbd> | Zur Startseite |
 | <kbd>G</kbd> <kbd>I</kbd> | [Posteingang](/notifications#posteingang) öffnen |
 
-### Arbeitsbereiche wechseln {since=0.13.5}
+### Arbeitsbereiche wechseln {since=0.14.0}
 
 ++⌘ ⇧ 1++ … ++⌘ ⇧ 9++ öffnet den 1. … 9. Arbeitsbereich in [deiner Reihenfolge](/workspaces-and-permissions#eigene-reihenfolge); hältst du ++⌘ ⇧++, siehst du die Nummern. Das klappt mit jeder Tastaturbelegung. Auf dem Mac geht auch ++⌃ ⇧++ (macOS nimmt ++⌘ ⇧ 3++ bis ++5++ für Bildschirmfotos).
 
@@ -66,7 +66,7 @@ Das Suchfeld oben in der Übersicht filtert beim Tippen nach dem Namen einer Akt
 - Kombinationen ohne <kbd>⌘</kbd>, <kbd>Strg</kbd> oder <kbd>⌥</kbd> (wie <kbd>?</kbd>) wirken nur außerhalb von Textfeldern und dem Editor.
 - Die Kürzel des Editors, des Seitenbaums, der Präsentation und der geteilten Ansicht sind fest; die Übersicht listet sie zum Nachschlagen.
 
-Beim Ändern wird ein Buchstabe oder eine Ziffer zur [Tastenfolge](#gehe-zu-tastenfolgen), wenn du gleich eine zweite Taste drückst; sonst gilt er allein. {since=0.13.5}
+Beim Ändern wird ein Buchstabe oder eine Ziffer zur [Tastenfolge](#gehe-zu-tastenfolgen), wenn du gleich eine zweite Taste drückst; sonst gilt er allein. {since=0.14.0}
 
 In der [iPad-App](/mobile-capture#ipad-fenster-tastatur-und-handoff) mit Hardware-Tastatur listet das iPad die Kürzel mit <kbd>⌘</kbd>, <kbd>⌃</kbd> oder <kbd>⌥</kbd> – auch deine eigenen –, wenn du <kbd>⌘</kbd> hältst.
 
@@ -167,7 +167,7 @@ Im [Fokusmodus](/flashcards#lernen-im-fokusmodus) einer Lernsitzung. Eine eigene
 | ++⌘ ⌥ Bild↓++ / ++⌘ ⌥ Bild↑++ (Desktop-App auch ++⌃ Tab++ / ++⌃ ⇧ Tab++) | Nächster / vorheriger Tab |
 | ++⌘ ⌥ ⇧ Bild↓++ / ++⌘ ⌥ ⇧ Bild↑++ (Desktop-App auch ++⌃ ⇧ Bild↓++ / ++⌃ ⇧ Bild↑++) | Tab nach rechts / links verschieben |
 | ++⌘ 1++ … ++⌘ 9++ (nur Desktop-App) | Tab 1–8 / letzter Tab |
-| ++⌘++ halten (nur Desktop-App) | Nummern der Tabs zeigen {since=0.13.5} |
+| ++⌘++ halten (nur Desktop-App) | Nummern der Tabs zeigen {since=0.14.0} |
 | <kbd>←</kbd> <kbd>→</kbd> <kbd>Pos1</kbd> <kbd>Ende</kbd> (Tab fokussiert) | Zwischen Tabs bewegen; <kbd>Enter</kbd> öffnet, <kbd>Entf</kbd> schließt, ++⌥ ⇧ ←++/++⌥ ⇧ →++ verschiebt |
 
 Im Browser gehören ++⌘ W++, ++⌃ Tab++ und ++⌘ 1++ … ++⌘ 9++ den Tabs des Browsers – Flowplan nutzt sie nur in der Desktop-App. Die Tab-Kürzel wirken erst ab zwei Tabs.

@@ -143,7 +143,7 @@ A view of the type **Sprints (backlog and planning)** plans work in time boxes. 
 A property of the type **Time tracking** adds up the time worked on a record. Optionally it shows an estimate from a number property in hours next to it.
 
 - **In the record**: **Start** and **Stop** – each person has at most one running timer, a new one stops the old one.
-- **In the view**: **Configure view → Show time tracking button** (table, list, board, gallery; off by default) puts ▶️ on every record to start your timer; the running one shows ⏹️ and the time. {since=0.13.5}
+- **In the view**: **Configure view → Show time tracking button** (table, list, board, gallery; off by default) puts ▶️ on every record to start your timer; the running one shows ⏹️ and the time. {since=0.14.0}
 - **Add time**: a duration as `45m`, `1h 30m` or `1.5h`, with a date and a note.
 - **Correcting**: you delete your own entries; owners can correct everyone's.
 - **… → Time report**: the time report of this database, switchable to the whole workspace (see [Time reports and billing](#time-reports-and-billing)). The report across all databases is also under **Settings → Time**; there the filters carry their labels above the report, two side by side on phones.

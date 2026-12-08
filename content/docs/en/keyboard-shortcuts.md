@@ -41,7 +41,7 @@ Every shortcut in this table except <kbd>Esc</kbd> and <kbd>⌘</kbd> <kbd>Z</kb
 > [!DESKTOP]
 > In the desktop app, <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>P</kbd> or <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>P</kbd> switches to the next [profile](/desktop-app#several-instances-profiles) once more than one is saved.
 
-### Go to: key sequences {since=0.13.5}
+### Go to: key sequences {since=0.14.0}
 
 Two letters one after the other – first <kbd>G</kbd>, then the second – take you to a place. After the <kbd>G</kbd> a small hint shows “G …”; the second key has to follow within about a second. Like all shortcuts without <kbd>⌘</kbd>, <kbd>Ctrl</kbd> or <kbd>⌥</kbd>, they only work outside text fields, the editor and open menus, on the Mac as on Windows and Linux.
 
@@ -51,7 +51,7 @@ Two letters one after the other – first <kbd>G</kbd>, then the second – take
 | <kbd>G</kbd> <kbd>H</kbd> | Go to the home page |
 | <kbd>G</kbd> <kbd>I</kbd> | Open the [inbox](/notifications#inbox) |
 
-### Switch workspaces {since=0.13.5}
+### Switch workspaces {since=0.14.0}
 
 ++⌘ ⇧ 1++ … ++⌘ ⇧ 9++ open the 1st … 9th workspace in [your order](/workspaces-and-permissions#your-own-order); holding ++⌘ ⇧++ shows the numbers. On the Mac also ++⌃ ⇧++ (macOS keeps ++⌘ ⇧ 3++ to ++5++ for screenshots).
 
@@ -66,7 +66,7 @@ The search field at the top of the overview filters as you type, by action name 
 - Combinations without <kbd>⌘</kbd>, <kbd>Ctrl</kbd> or <kbd>⌥</kbd> (like <kbd>?</kbd>) only work outside text fields and the editor.
 - The shortcuts of the editor, the page tree, presentations and the split view are fixed; the overview lists them for reference.
 
-When changing a shortcut, a letter or digit becomes a [key sequence](#go-to-key-sequences) if you press a second key right away; otherwise it counts on its own. {since=0.13.5}
+When changing a shortcut, a letter or digit becomes a [key sequence](#go-to-key-sequences) if you press a second key right away; otherwise it counts on its own. {since=0.14.0}
 
 In the [iPad app](/mobile-capture#ipad-windows-keyboard-and-handoff) with a hardware keyboard, holding <kbd>⌘</kbd> lists the shortcuts with <kbd>⌘</kbd>, <kbd>⌃</kbd> or <kbd>⌥</kbd> – your own combinations included – in the iPad's overlay.
 
@@ -167,7 +167,7 @@ In the [focus mode](/flashcards#studying-in-focus-mode) of a study session. A sh
 | ++⌘ ⌥ PageDown++ / ++⌘ ⌥ PageUp++ (desktop app also ++⌃ Tab++ / ++⌃ ⇧ Tab++) | Next / previous tab |
 | ++⌘ ⌥ ⇧ PageDown++ / ++⌘ ⌥ ⇧ PageUp++ (desktop app also ++⌃ ⇧ PageDown++ / ++⌃ ⇧ PageUp++) | Move the tab right / left |
 | ++⌘ 1++ … ++⌘ 9++ (desktop app only) | Tab 1–8 / last tab |
-| Hold ++⌘++ (desktop app) | Show the tabs' numbers {since=0.13.5} |
+| Hold ++⌘++ (desktop app) | Show the tabs' numbers {since=0.14.0} |
 | <kbd>←</kbd> <kbd>→</kbd> <kbd>Home</kbd> <kbd>End</kbd> (tab focused) | Move between tabs; <kbd>Enter</kbd> opens, <kbd>Delete</kbd> closes, ++⌥ ⇧ ←++/++⌥ ⇧ →++ moves |
 
 In a browser, ++⌘ W++, ++⌃ Tab++ and ++⌘ 1++ … ++⌘ 9++ belong to the browser's own tabs – Flowplan uses them only in the desktop app. The tab shortcuts only act from two tabs on.

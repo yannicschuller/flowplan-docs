@@ -6,7 +6,7 @@ keywords: Vorschau, 3D, CAD, STL, STEP, OBJ, glTF, 3MF, IGES, DXF, DWG, Zeichnun
 
 3D-Modelle, CAD- und 2D-Zeichnungen, HTML-Dateien und Tabellen öffnest du direkt in Flowplan – ohne Herunterladen und ohne zusätzliches Programm.
 
-## Volle Breite oder kompakt {since=0.13.5}
+## Volle Breite oder kompakt {since=0.14.0}
 
 Neu hochgeladene Dateien – PDFs, 3D- und CAD-Dateien, HTML-Dateien, Tabellen, Präsentationen und Textdokumente – nehmen in einem Dokument die ganze Breite ein, mit gleichem Rand, gleichen Ecken und gleichem Abstand wie Bilder. So bleibt eine Seite ruhig und einheitlich. Wer lieber die kleine Karte möchte, wählt im Blockmenü der Datei **Kompakt**; noch einmal **Kompakt** macht sie wieder breit. Dateien, die schon vorher in einem Dokument standen, bleiben kompakt.
 

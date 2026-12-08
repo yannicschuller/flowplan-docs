@@ -67,7 +67,7 @@ The daily [study reminder](/flashcards-app#study-reminder) of flashcards is a ki
 
 While Flowplan is open in the browser or the desktop app's window, a new notification plays a short, quiet sound – in one tab only, not for your own automations or workflows right after your change. Under **Settings → Notifications → Sound** choose **Off**, **Soft** (default), **Clear** or **Bell**; **Listen** plays it. The browser allows sound only after you clicked or typed in Flowplan once. In the desktop app with notifications on, the system notifications ring while the window is not in front; on the phone the push rings.
 
-**Sound when ticking off tasks** (on by default) plays a short, quiet chime when you tick a task off under [My tasks](/tasks-in-documents) or in the start page's task widget. {since=0.13.5}
+**Sound when ticking off tasks** (on by default) plays a short, quiet chime when you tick a task off under [My tasks](/tasks-in-documents) or in the start page's task widget. {since=0.14.0}
 
 ## E-mail
 

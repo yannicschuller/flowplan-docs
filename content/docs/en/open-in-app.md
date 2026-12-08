@@ -8,7 +8,7 @@ Links to Flowplan pages – from your calendar, an email or a chat – open in t
 
 ## “Open in the app” in the browser
 
-When you open a page of your workspace in the browser, a slim notice appears at the top {since=0.13.5}: **You use the Flowplan app – open this page there?** (on a computer: **… the desktop app …**) with two buttons:
+When you open a page of your workspace in the browser, a slim notice appears at the top {since=0.14.0}: **You use the Flowplan app – open this page there?** (on a computer: **… the desktop app …**) with two buttons:
 
 - **Open in the app** opens exactly this page – record or comment included – in the app, in the profile of this instance.
 - **Always open in the app** does the same and remembers it in this browser. Next time **Opening in the app …** shows for two seconds, then the browser switches to the app. **Stay in the browser** stops it; after that, **Stop opening automatically** brings back the notice.
@@ -26,13 +26,13 @@ It never shows inside the app, the desktop app or on Chrome OS. What the browser
 
 ## Straight into the app: app.flowplan.org
 
-For the hosted instance **app.flowplan.org** {since=0.13.5}, links to pages open straight in the app on iPhone, iPad and Android, without the browser (Universal Links and App Links) – such as an event's link from the [calendar subscription](/views#subscribe-to-a-calendar). Without the app, the same link opens in the browser as before. Sign-in, forms, shares, published pages, meeting guest links and the API stay in the browser.
+For the hosted instance **app.flowplan.org** {since=0.14.0}, links to pages open straight in the app on iPhone, iPad and Android, without the browser (Universal Links and App Links) – such as an event's link from the [calendar subscription](/views#subscribe-to-a-calendar). Without the app, the same link opens in the browser as before. Sign-in, forms, shares, published pages, meeting guest links and the API stay in the browser.
 
 If you tap a link in Safari or Chrome on a page of the same address, it stays in the browser – that is how iOS and Android behave. The notice above helps then. On Android, **Settings → Apps → Flowplan → Open by default** shows whether app.flowplan.org belongs to the app.
 
 ## For self-hosters
 
-Your own instances need no setup: the notice in the browser works with every instance over HTTPS. Links that open straight in the app (Universal Links, App Links) only exist for addresses an app claims when it is built – the official app claims app.flowplan.org. If you build the app yourself, name your address at build time (the app's `FLOWPLAN_APP_LINK_HOSTS`) and let the instance confirm the app {since=0.13.5}:
+Your own instances need no setup: the notice in the browser works with every instance over HTTPS. Links that open straight in the app (Universal Links, App Links) only exist for addresses an app claims when it is built – the official app claims app.flowplan.org. If you build the app yourself, name your address at build time (the app's `FLOWPLAN_APP_LINK_HOSTS`) and let the instance confirm the app {since=0.14.0}:
 
 | Variable | Meaning |
 | --- | --- |

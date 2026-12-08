@@ -16,7 +16,7 @@ Flowplan folgt der Sprache deines Browsers; Sprachen, die Flowplan nicht kennt, 
 
 Datum, Uhrzeit und Zahlen folgen der Sprache (Französisch: `fr-FR`, z. B. „15 oct. 2026“ und „2 400,5“; Chinesisch: `zh-CN`, z. B. „2026年10月15日“; Russisch: `ru-RU`, z. B. „15 окт. 2026 г.“ und „2 400,5“; Polnisch: `pl-PL`; Portugiesisch: `pt-PT`). Beim Rechnen in Notizen gilt das Dezimalkomma auch für Französisch, Polnisch, Portugiesisch und Russisch. Kalender beginnen die Woche in English (US) am Sonntag, in allen anderen Sprachen am Montag – sofern die Ansicht keinen eigenen Wochenbeginn hat.
 
-### Uhrzeit: 24 oder 12 Stunden {since=0.13.5}
+### Uhrzeit: 24 oder 12 Stunden {since=0.14.0}
 
 Unter **Einstellungen → Darstellung & Sprache → Uhrzeit** legst du fest, wie Flowplan Uhrzeiten zeigt: **24 Stunden** („21:05“) oder **12 Stunden** („9:05 PM“) – unabhängig von der Sprache, auf allen Geräten. Ein Beispiel neben der Auswahl zeigt das Format gleich. **Automatisch** (die Voreinstellung) folgt in der App für iPhone, iPad und Android der 24-Stunden-Einstellung des Telefons, auch wenn du sie änderst, während die App im Hintergrund ist; im Browser und in der Desktop-App folgt es der Sprache – English (US) zeigt dann 12 Stunden, alle anderen Sprachen 24.
 

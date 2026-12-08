@@ -100,13 +100,13 @@ What is synced:
 
 - **Title** ↔ event title.
 - **Date** ↔ start and end: a date without a time becomes an all-day event, a date with a time a timed event. The view decides which date properties are start and end; dates without a time zone use the calendar view's.
-- **The record's document** → description, as plain text with a link back to the record. One way: calendar edits to the description never reach the document; only a new event brings its own. {since=0.13.5}
+- **The record's document** → description, as plain text with a link back to the record. One way: calendar edits to the description never reach the document; only a new event brings its own. {since=0.14.0}
 - **New, changed, deleted** – both ways. Events deleted in the calendar move their records to the database's trash.
 
 Good to know:
 
 - Flowplan fetches changes **every ten minutes**; **Sync now** in the dialog syncs right away.
-- {since=0.13.5} Mixed times go out all-day; the dialog lists every sync with **Sync now**, **Stop syncing** and **Move here**.
+- {since=0.14.0} Mixed times go out all-day; the dialog lists every sync with **Sync now**, **Stop syncing** and **Move here**.
 - **Conflicts**: when both sides change the same event, the later change wins, noted in the audit log.
 - **Permissions**: only records you may see and edit go to the calendar and are changed by it. Workflow and automations apply as for any change.
 - **Range**: events from 90 days back to one year ahead. Recurring events from the calendar arrive as single records; a recurring record goes to the calendar with its first date.
@@ -129,7 +129,7 @@ The [timeline](/timeline) shows records with a date range as bars on a time axis
 
 Cards with a preview image and every ticked property that has a value (as on the board). The image comes from the record's content, its cover or a files property, filling the card or fitted in.
 
-{since=0.13.5} New galleries start with **Cover, else first image**.
+{since=0.14.0} New galleries start with **Cover, else first image**.
 
 ## List
 
@@ -143,7 +143,7 @@ Records with their document below each other, like a blog. Title, **Open record*
 
 {since=0.13.4} **Compact** shows documents formatted but cut to a fixed height; **Show full content** expands them.
 
-{since=0.13.5} A record's arrow folds it to title and properties, **Collapse all** folds all – kept per view across devices.
+{since=0.14.0} A record's arrow folds it to title and properties, **Collapse all** folds all – kept per view across devices.
 
 ## Chart
 

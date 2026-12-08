@@ -16,7 +16,7 @@ A workspace belongs to a team: its own members, groups, spaces and templates. Pe
 
 When **leaving**, a last owner has to make someone else an owner first under **Settings → Members**; your own spaces are handed over to a remaining owner of your choice. **Deleting** is only possible once you have another workspace; it removes all content, templates, files and shares for all members and cannot be undone. Both are confirmed with the workspace's name.
 
-### Your own order {since=0.13.5}
+### Your own order {since=0.14.0}
 
 The workspace menu lists your workspaces in the order you choose – the same on all your devices and in the apps; nobody else's order changes. New workspaces go to the end.
 
@@ -78,7 +78,7 @@ In **Create invite link** and **Invite member** you can pick one or more [groups
 
 Existing members can be turned into guests with **Make guest** and back with **Make member**.
 
-**Change name** sets a member's display name, say when they entered only their first name. Since the name applies to the whole account, this works only for people who belong to no workspace you don't own; otherwise the button is greyed out and gives the reason – then the person themselves or the [administrators](/user-management) change the name. Names from SSO, LDAP or SCIM stay locked too. The person gets a notification and can change their name back at any time under **Account & security**; the change is recorded in the activity log. {since=0.13.5}
+**Change name** sets a member's display name, say when they entered only their first name. Since the name applies to the whole account, this works only for people who belong to no workspace you don't own; otherwise the button is greyed out and gives the reason – then the person themselves or the [administrators](/user-management) change the name. Names from SSO, LDAP or SCIM stay locked too. The person gets a notification and can change their name back at any time under **Account & security**; the change is recorded in the activity log. {since=0.14.0}
 
 ## Guests
 

@@ -19,7 +19,7 @@ Normales Markdown deckt Überschriften, Listen, Aufgaben, Tabellen, Hinweisboxen
 | `:mention[Ana]{user=<Personen-ID>}` | Eine [Erwähnung](/links-and-mentions#seitenlinks-und-erwaehnungen) einer Person; sie wird benachrichtigt |
 | `:mention[Roadmap]{page=<Seiten-ID>}` | Eine Seite als Chip – dasselbe wie ein Link `[Roadmap](…/#page=<ID>)` |
 | `:mention[2026-12-05]{date=2026-12-05}` | Der Journaltag dieses Datums, wie **@heute** |
-| `:date[2026-12-05]`, `:date[2026-12-05T14:00+01:00]{zone=Europe/Berlin}` | Ein [Datum](/links-and-mentions#datum-und-uhrzeit) als Baustein, mit Uhrzeit samt Zeitzone {since=0.13.5} |
+| `:date[2026-12-05]`, `:date[2026-12-05T14:00+01:00]{zone=Europe/Berlin}` | Ein [Datum](/links-and-mentions#datum-und-uhrzeit) als Baustein, mit Uhrzeit samt Zeitzone {since=0.14.0} |
 | `:badge[Fertig]{color=green}` | Ein Status: `gray`, `blue`, `green`, `red`, `yellow`, `orange`, `purple`, `pink` oder `teal` |
 | `:spoiler[die Lösung]` | Spoilertext; Markdown darin funktioniert (`:spoiler[**fett**]`) |
 
