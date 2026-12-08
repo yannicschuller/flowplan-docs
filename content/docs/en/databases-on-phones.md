@@ -18,13 +18,17 @@ On phones Flowplan shows table views as a list of cards instead of a wide grid. 
 ## Views and tools {since=0.13.5}
 
 - At the top the views are chips you swipe sideways. Below them **Search**, **Filter**, **Sort** and **Group** – each opens a sheet from the bottom of the screen. Further right in the same row: export, import and the database's tools.
+- In the filter sheet each condition reads as a sentence above its fields, such as “Status is not Done”. **Add condition** adds another, **Reset** removes them all, **Done** closes the sheet; beside them you see how many records remain. Sort and Group have the same buttons at the bottom.
 - Active filters are chips below the bar; a chip's ✕ removes its filter.
 - Scrolling down folds the bar away, scrolling up brings it back.
 
 ## Opening and paging through records {since=0.13.5}
 
-- A tap on a card opens the record full screen. Its properties are large rows; a tap on one opens its editor as a sheet from the bottom (date, status, person, tags …). The content follows below.
-- At the top it says where the record stands in the view, e.g. **3 of 24**. Swiping sideways, or the arrows next to it, opens the previous or next record – in the view's order and with its filters.
+- A tap on a card opens the record full screen: a slim bar at the top, then the title in large type and the properties as rows of one group – the name on the left, the value on the right. A tap on a row opens its editor as a sheet from the bottom (status, person, tags …). The content follows below; the formatting bar only appears while you write in the text.
+- The bar says where the record stands in the view, e.g. **3 of 24**. Swiping sideways, or the arrows next to it, opens the previous or next record – in the view's order and with its filters.
+- **⋯** at the top right gathers everything else: favourite, copy link and share, **Open as page**, reading mode, icon and cover, **Arrange properties**, **Adjust layout**, permissions, export and printing, and **Delete record**.
+- **Arrange properties** shows a handle in front of each property; a tap on it offers **Move up** and **Move down**. **Done** hides the handles again.
+- **Dates:** a tap on a date opens a sheet of its own with **Today**, **Tomorrow**, **Next week** and **No date**, a calendar, the **Time** switch with hour and minute (in the 24- or 12-hour format of your setting) and the **Reminder**. Every choice applies at once; **Done** closes the sheet. A reminder that is set shows in small type below the date.
 - Whoever may only read sees the values without an editor; locked pages and locked properties cannot be changed here either.
 
 ## Swiping cards {since=0.13.5}
@@ -36,7 +40,7 @@ On phones Flowplan shows table views as a list of cards instead of a wide grid. 
 
 ## Quick add {since=0.13.5}
 
-- The round **+** button at the bottom right opens a small sheet: the title and the two or three most important properties, chosen as on the cards.
+- The round **+** button at the bottom right opens a small sheet: the title in large type, below it the two or three most important properties as rows, chosen as on the cards. A tap on a row opens a sheet of its own – for a date with **Today**, **Tomorrow** and a calendar.
 - **Save** adds the record and closes the sheet. **Save & next** empties it for the next record – handy for several in a row.
 - When the view is filtered, the new record gets the filters' values so it stays in sight – like **New** in the table.
 

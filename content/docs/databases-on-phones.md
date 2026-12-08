@@ -18,13 +18,17 @@ Auf dem Handy zeigt Flowplan Tabellenansichten als Liste von Karten statt als br
 ## Ansichten und Werkzeuge {since=0.13.5}
 
 - Oben stehen die Ansichten als Chips, die sich seitlich wischen lassen. Darunter **Suchen**, **Filter**, **Sortieren** und **Gruppieren** – jedes öffnet einen Bereich vom unteren Rand. Weiter rechts in derselben Zeile: Export, Import und die Werkzeuge der Datenbank.
+- Im Filterbereich steht jede Bedingung als Satz über ihren Feldern, etwa „Status ist nicht Erledigt“. **Bedingung hinzufügen** fügt eine weitere hinzu, **Zurücksetzen** entfernt alle, **Fertig** schließt den Bereich; daneben steht, wie viele Einträge übrig bleiben. Sortieren und Gruppieren haben unten dieselben Knöpfe.
 - Aktive Filter stehen als Chips unter der Leiste; das ✕ eines Chips entfernt den Filter.
 - Beim Scrollen nach unten klappt die Leiste weg, beim Scrollen nach oben kommt sie zurück.
 
 ## Einträge öffnen und durchblättern {since=0.13.5}
 
-- Tippen auf eine Karte öffnet den Eintrag bildschirmfüllend. Die Eigenschaften stehen als große Zeilen; Tippen auf eine öffnet ihren Editor als Bereich vom unteren Rand (Datum, Status, Person, Tags …). Darunter folgt der Inhalt.
-- Oben steht, wo der Eintrag in der Ansicht steht, etwa **3 von 24**. Seitlich wischen oder die Pfeile daneben öffnen den vorherigen oder nächsten Eintrag – in der Reihenfolge und mit den Filtern der Ansicht.
+- Tippen auf eine Karte öffnet den Eintrag bildschirmfüllend: oben eine schmale Leiste, darunter groß der Titel und die Eigenschaften als Zeilen einer Gruppe – links der Name, rechts der Wert. Tippen auf eine Zeile öffnet ihren Editor als Bereich vom unteren Rand (Status, Person, Tags …). Darunter folgt der Inhalt; die Leiste zum Formatieren erscheint erst, wenn du im Text schreibst.
+- In der Leiste steht, wo der Eintrag in der Ansicht steht, etwa **3 von 24**. Seitlich wischen oder die Pfeile daneben öffnen den vorherigen oder nächsten Eintrag – in der Reihenfolge und mit den Filtern der Ansicht.
+- **⋯** rechts oben sammelt alles Weitere: Favorit, Link kopieren und Teilen, **Als Seite öffnen**, Lesemodus, Symbol und Cover, **Eigenschaften anordnen**, **Layout anpassen**, die Rechte, Export und Drucken sowie **Eintrag löschen**.
+- **Eigenschaften anordnen** zeigt vor jeder Eigenschaft einen Griff; Tippen darauf bietet **Nach oben** und **Nach unten**. **Fertig** blendet die Griffe wieder aus.
+- **Datum:** Tippen auf ein Datum öffnet einen eigenen Bereich mit **Heute**, **Morgen**, **Nächste Woche** und **Kein Datum**, einem Kalender, dem Schalter **Uhrzeit** mit Stunde und Minute (im 24- oder 12-Stunden-Format deiner Einstellung) und der **Erinnerung**. Jede Wahl gilt sofort; **Fertig** schließt den Bereich. Eine gesetzte Erinnerung steht klein unter dem Datum.
 - Wer nur lesen darf, sieht die Werte ohne Editor; gesperrte Seiten und gesperrte Eigenschaften lassen sich auch hier nicht ändern.
 
 ## Wischen auf Karten {since=0.13.5}
@@ -36,7 +40,7 @@ Auf dem Handy zeigt Flowplan Tabellenansichten als Liste von Karten statt als br
 
 ## Schnell hinzufügen {since=0.13.5}
 
-- Der runde **+**-Knopf unten rechts öffnet einen kleinen Bereich: der Titel und die zwei, drei wichtigsten Eigenschaften, gewählt wie auf den Karten.
+- Der runde **+**-Knopf unten rechts öffnet einen kleinen Bereich: oben groß der Titel, darunter die zwei, drei wichtigsten Eigenschaften als Zeilen, gewählt wie auf den Karten. Tippen auf eine Zeile öffnet ihren eigenen Bereich – beim Datum mit **Heute**, **Morgen** und Kalender.
 - **Speichern** legt den Eintrag an und schließt den Bereich. **Speichern & nächster** leert ihn für den nächsten Eintrag – praktisch für mehrere hintereinander.
 - Filtert die Ansicht, bekommt der neue Eintrag die Werte der Filter, damit er sichtbar bleibt – wie bei **Neu** in der Tabelle.
 
