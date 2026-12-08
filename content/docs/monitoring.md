@@ -74,6 +74,11 @@ Ein **Absturz** oder **zwei unerwartete Neustarts innerhalb einer Stunde** sind 
 > [!NOTE]
 > **Grenzen der OOM-Erkennung:** Beendet der Kernel den Prozess wegen Speichermangels, kann Flowplan nichts mehr schreiben. „Vermutlich Speicher voll“ ist deshalb eine Vermutung aus dem letzten Lebenszeichen – bis zu 30 Sekunden alt, ein schneller Anstieg danach bleibt unsichtbar – oder aus dem OOM-Zähler des Containers, den Docker und Kubernetes bei einem Neustart meist zurücksetzen. Sicher sagen es `docker inspect --format '{{.State.OOMKilled}}' <container>` bzw. `kubectl describe pod` („OOMKilled“). Ohne Speichergrenze am Container zählen der JavaScript-Heap und der freie Speicher des ganzen Servers – ist er voll, beendet der Kernel irgendeinen Prozess, etwa Litestream; dann steht `Killed process … (litestream)` in `dmesg`. Und weil Litestream im Container der erste Prozess ist, kann seine allerletzte Zeile beim Beenden in der Datei fehlen.
 
+### Chat & Anrufe {since=0.14.0}
+
+Laufende Anrufe, Personen (Gäste extra), Peer-to-Peer oder [Medienserver](/media-server), Aufzeichnungen, Untertitel und Chat im Moment; der Zustand von LiveKit, TURN und dem lokalen Whisper; ein Jahr Verlauf je Tag, Woche oder Monat. Nur Zahlen, gezählt bei eingeschalteter **Statistik**; in Prometheus als `flowplan_calls_*` und `flowplan_chat_*`.
+
+
 ### Statistik
 
 Für die Diagramme zählt Flowplan Anfragen, Fehler und Antwortzeiten je Minute, aktive Personen je Stunde, Speicher je Tag und KI-Tokens je Funktion – nur Zahlen, ohne IP-Adressen, Pfade, Browserkennungen oder Namen. Wer aktiv war, steht nur für die laufende Stunde im Arbeitsspeicher, damit jede Person einmal zählt. Erfolgreiche Anmeldungen werden mit Zeitpunkt (ohne Person) gezählt. KI-Tokens stammen vom Anbieter, wo er sie meldet, sonst sind sie geschätzt (vier Zeichen je Token).

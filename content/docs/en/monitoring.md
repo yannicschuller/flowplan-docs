@@ -74,6 +74,11 @@ A **crash** or **two unexpected restarts within an hour** make an incident: once
 > [!NOTE]
 > **Limits of the OOM detection:** when the kernel ends the process for lack of memory, Flowplan cannot write anything any more. "Likely out of memory" is therefore a guess from the last heartbeat – up to 30 seconds old, a fast rise after it stays invisible – or from the container's OOM counter, which Docker and Kubernetes usually reset on a restart. `docker inspect --format '{{.State.OOMKilled}}' <container>` or `kubectl describe pod` ("OOMKilled") tell for sure. Without a memory limit on the container the JavaScript heap and the whole server's available memory count – when the server runs out, the kernel ends some process, such as Litestream; `dmesg` then shows `Killed process … (litestream)`. And because Litestream is the container's first process, its very last line when it stops can be missing from the file.
 
+### Chat & calls {since=0.14.0}
+
+Running calls, people (guests apart), peer to peer or [media server](/media-server), recordings, captions and chat right now; the health of LiveKit, TURN and the local Whisper; a year of history per day, week or month. Numbers only, counted with **Statistics** on; in Prometheus as `flowplan_calls_*` and `flowplan_chat_*`.
+
+
 ### Statistics
 
 For the charts, Flowplan counts requests, errors and response times per minute, active people per hour, storage per day and AI tokens per feature – numbers only, without IP addresses, paths, user agents or names. Who was active is held in memory for the running hour only, so that each person counts once. Successful sign-ins are counted with their time (without the person). AI tokens come from the provider where it reports them, otherwise they are estimated (four characters per token).

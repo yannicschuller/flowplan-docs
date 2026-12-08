@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@2963403a",
+  "source": "github.com/yannicschuller/flowplan@0a5e4811",
   "slash": {
     "groups": {
       "recent": [
@@ -2278,6 +2278,7 @@
     "AUTH_PROXY_ONLY",
     "AUTH_PROXY_TRUSTED_PROXIES",
     "AUTH_PROXY_USER_HEADER",
+    "CALLS_DEFAULT_MEDIA_SERVER",
     "CALLS_MAX_PARTICIPANTS",
     "CALLS_TRANSCRIBE_API_KEY",
     "CALLS_TRANSCRIBE_MODEL",

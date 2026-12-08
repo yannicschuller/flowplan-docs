@@ -53,6 +53,7 @@ Die Seite zeigt:
 
 - **Speicher**: belegt und Grenze mit Balken und die Herkunft („aus Gruppe Flowplan Plus“, mit Add-ons „25 GB aus Gruppe Flowplan Plus + 50 GB aus Gruppe Flowplan +50 GB“), **Nach Arbeitsbereich** (wenn deine Dateien in mehreren liegen), **Größte Datei beim Hochladen** und **Eigene Arbeitsbereiche** („1 von 3“).
 - **KI-Kontingent**: je Zeitraum, was übrig ist und wann er neu beginnt, und was danach passiert – „Danach geht es mit … weiter.“ oder „Danach ist KI aus – bis …“. Die Grenze der ganzen Instanz erscheint nur, wenn sie bald erreicht ist. Dazu **Deine KI-Modelle** (das Modell der Instanz, eines für dich festgelegten oder deines eigenen Anbieters). Siehe [KI-Kontingente](/ai-quotas#fuer-nutzer).
+- **Anrufe**: ob Anrufe, die du startest, über den Medienserver laufen – nur, wenn die Instanz einen hat. {since=0.14.0}
 - **Mehr Speicher oder KI?** als Schaltfläche, wenn die Administration einen [Link](#speicher-als-add-on) eingetragen hat.
 
 **Hinweis bei 80 %:** Erreicht dein Speicher oder dein persönliches KI-Kontingent 80 % (bei der KI der Hinweis-Anteil der Administration) und noch einmal bei 100 %, erscheint oben ein ruhiger Hinweis mit **Speicher & KI ansehen** und gegebenenfalls **Mehr Speicher oder KI?**. Geschlossen bleibt er auf diesem Gerät geschlossen – beim Speicher, bis die Belegung unter die Schwelle fällt und wieder steigt, bei der KI bis zum nächsten Zeitraum.
@@ -72,6 +73,14 @@ Sprachnotizen, Besprechungsaufnahmen und Live-Transkription zählen für die Per
 Wie beim Speicher: der eigene Wert des Kontos, sonst der großzügigste seiner Gruppen, sonst die Standards oben. Für Admins gelten keine Grenzen. Was übrig ist, sieht jede Person im Aufnahmedialog, im Besprechungsblock und unter Einstellungen → Speicher & KI. Zusammenfassungen von Besprechungen zählen wie bisher zu den [KI-Kontingenten](/ai).
 
 Beispiel für eine gehostete Instanz: Free (Standard) 60 Min./Monat, 30 Min. je Aufnahme, ohne Live; Plus 600 Min., 120 Min., Live; Pro 1.800 Min., 120 Min., Live.
+
+## Medienserver für Anrufe {since=0.14.0}
+
+Hat die Instanz einen [Medienserver](/media-server), legst du unter [Grenzen pro Gruppe](#grenzen-pro-gruppe) und je Konto fest, ob Anrufe, die die Person startet, über ihn laufen: **Medienserver für Anrufe** an oder aus. Wie bei der Live-Transkription: der eigene Wert des Kontos, sonst „an“, wenn eine seiner Gruppen es gibt, sonst der Standard aus `CALLS_DEFAULT_MEDIA_SERVER` (ohne Angabe: an – alles bleibt wie bisher). Für Admins gelten keine Grenzen. Unter Einstellungen → Speicher & KI sieht jede Person unter **Anrufe**, was für sie gilt.
+
+Es zählt, wer den Anruf startet – bei einem geplanten Meeting, wer seinen Anruf beginnt, nicht unbedingt die Organisation. Mit dem Recht läuft der Anruf für alle darin, auch für Gäste, über den Medienserver; ohne geht er von Browser zu Browser, mit [den Grenzen von dort](/call-effects-and-privacy#wie-gross-ein-anruf-werden-kann). Ein laufender Anruf wechselt den Weg nie. Aufzeichnen und Webinar sind dann ausgegraut mit „Im Abo mit Medienserver“ und einem Link auf die Tarife, wenn ein [Link für mehr Speicher oder KI](#speicher-als-add-on) eingetragen ist. Live-Untertitel und Breakout-Räume gehen auch so.
+
+Beispiel für eine gehostete Instanz: `CALLS_DEFAULT_MEDIA_SERVER=off`; Plus, Pro und Team mit Medienserver.
 
 ## Öffentlich teilen {since=0.13.0}
 
@@ -100,6 +109,7 @@ Jeder Eintrag unter `plans` ist eine [Verzeichnisgruppe](#grenzen-pro-gruppe) mi
 - `aiModels` – das [KI-Modell](/ai-quotas) der Gruppe: `"haiku"` oder `"sonnet"` (das Modell dieser Familie), `"all"` (das leistungsfähigste – Opus, sonst Sonnet, sonst Haiku; ab 0.11.6 „Bis Opus – frei wählbar“: die Mitglieder können auch die kleineren wählen); oder genau ein Modell mit `aiModel`. Kennt die Instanz keins, ist das ein Fehler mit der Liste der erlaubten Modelle.
 - `aiDefault` – nur neben `"aiModels": "all"`: womit die Mitglieder starten, bis sie selbst wählen – `"smallest"` oder `"largest"`. Fehlt es, bleibt die bisherige Einstellung (neu: `"largest"`). {since=0.11.6}
 - `transcribeMinutes`, `transcribeMaxMinutes`, `transcribeLive` – die [Transkriptionsminuten](#transkriptionsminuten) der Gruppe: Minuten je Kalendermonat (0 = unbegrenzt), die längste Aufnahme in Minuten (0 = unbegrenzt; über 120 wird mit Hinweis auf 120 begrenzt) und Live-Transkription (`true`/`false`, auch als Text `"true"`/`"false"`, wie ihn der Abrechnungsdienst schreibt). `publicMinAgeDays` und `publicDaily` – die Grenzen fürs [öffentliche Teilen](#oeffentlich-teilen) (Tage Wartezeit, 0 = keine; neue öffentliche Links je Tag, 0 = unbegrenzt). Add-ons bekommen sie nur, wenn sie sie angeben. {since=0.13.1}
+- `callsMediaServer` – der [Medienserver für Anrufe](#medienserver-fuer-anrufe) der Gruppe (`true`/`false`, auch als Text wie bei `transcribeLive`). Add-ons bekommen ihn nur, wenn sie ihn angeben. {since=0.14.0}
 
 Unter `flowplan`: `defaults` (Speicher je Person, größte Datei, eigene Arbeitsbereiche), `moreLimitsUrl` (der [Link für mehr Speicher oder KI](#speicher-als-add-on)), `aiQuota` mit `period` (`day`, `week`, `month` – Standard –, `year`), `unit` (`tokens` oder `cost`; eine andere Einheit leert die Zahlen der übrigen Regeln), `defaultTokens` oder `defaultActions` (wie `aiTokens` und `aiActions`) und `defaultAfter` mit `defaultAfterTokens` (der Standard je Person) und der Grenze der ganzen Instanz: `instanceCapUsd` (Kosten in USD), `instanceCap` (Kosten in der Währung der Preise) oder `instanceCapTokens`. Unter `groups` stehen weitere Gruppen mit denselben Feldern – auch eine Gruppe eines Arbeitsbereichs als `"workspaceGroup": { "workspace": "…", "group": "…" }`.
 
@@ -117,7 +127,8 @@ Unter `flowplan`: `defaults` (Speicher je Person, größte Datei, eigene Arbeits
       "aiAfter": "haiku",
       "transcribeMinutes": 600,
       "transcribeMaxMinutes": 120,
-      "transcribeLive": true
+      "transcribeLive": true,
+      "callsMediaServer": true
     },
     {
       "group": "Flowplan Pro",
@@ -131,7 +142,8 @@ Unter `flowplan`: `defaults` (Speicher je Person, größte Datei, eigene Arbeits
       "aiAfterTokens": 20000000,
       "transcribeMinutes": 1800,
       "transcribeMaxMinutes": 120,
-      "transcribeLive": true
+      "transcribeLive": true,
+      "callsMediaServer": true
     },
     {
       "group": "Flowplan +50 GB",

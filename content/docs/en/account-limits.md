@@ -53,6 +53,7 @@ The page shows:
 
 - **Storage**: used and limit with a bar and where it comes from ("from group Flowplan Plus", with add-ons "25 GB from group Flowplan Plus + 50 GB from group Flowplan +50 GB"), **By workspace** (when your files lie in several), **Largest upload** and **Own workspaces** ("1 of 3").
 - **AI quota**: per period what is left and when it starts again, and what happens afterwards – "After that, AI goes on with …." or "After that, AI is off – until …". The whole instance's limit only appears when it is nearly reached. Plus **Your AI models** (the instance's model, one set for you or your own provider's). See [AI quotas](/ai-quotas#for-users).
+- **Calls**: whether calls you start run over the media server – only when the instance has one. {since=0.14.0}
 - **More storage or AI?** as a button when the administrators entered a [link](#storage-as-an-add-on).
 
 **Notice at 80 %:** when your storage or your personal AI quota reaches 80 % (for AI the administrators' note share) and once more at 100 %, a calm notice appears at the top with **View storage & AI** and, if set, **More storage or AI?**. Once closed it stays closed on this device – for storage until the usage drops below the threshold and rises again, for AI until the next period.
@@ -72,6 +73,14 @@ Voice notes, meeting recordings and live transcription count against the person 
 As with storage: the account's own value, else the most generous of its groups, else the defaults above. Admins are not limited. Everyone sees what is left in the recording dialog, in the meeting block and under Settings → Storage & AI. Meeting summaries count against the [AI quotas](/ai) as before.
 
 Example for a hosted instance: Free (defaults) 60 min/month, 30 min per recording, no live; Plus 600 min, 120 min, live; Pro 1,800 min, 120 min, live.
+
+## Media server for calls {since=0.14.0}
+
+When the instance has a [media server](/media-server), you set under [Limits per group](#limits-per-group) and per account whether calls the person starts run over it: **Media server for calls** on or off. As with live transcription: the account's own value, else "on" when one of its groups gives it, else the default from `CALLS_DEFAULT_MEDIA_SERVER` (unset: on – everything stays as before). Admins are not limited. Under Settings → Storage & AI everyone sees under **Calls** what applies to them.
+
+What counts is who starts the call – for a scheduled meeting, whoever starts its call, not necessarily the organiser. With the right, the call runs over the media server for everyone in it, guests too; without it, it goes from browser to browser with [the limits of that](/call-effects-and-privacy#how-big-a-call-can-get). A running call never changes its way. Recording and webinar are then greyed out with "With a plan that includes the media server" and a link to the plans when a [link for more storage or AI](#storage-as-an-add-on) is set. Live captions and breakout rooms work either way.
+
+Example for a hosted instance: `CALLS_DEFAULT_MEDIA_SERVER=off`; Plus, Pro and Team with the media server.
 
 ## Public sharing {since=0.13.0}
 
@@ -100,6 +109,7 @@ Each entry under `plans` is a [directory group](#limits-per-group) named by `gro
 - `aiModels` – the group's [AI model](/ai-quotas): `"haiku"` or `"sonnet"` (the model of that family), `"all"` (the most capable – Opus, else Sonnet, else Haiku; from 0.11.6 “Up to Opus – your choice”: members may also pick the smaller ones); or exactly one model with `aiModel`. If the instance knows none, that is an error listing the allowed models.
 - `aiDefault` – only beside `"aiModels": "all"`: what members start with until they choose themselves – `"smallest"` or `"largest"`. Left out, the current setting stays (new rules: `"largest"`). {since=0.11.6}
 - `transcribeMinutes`, `transcribeMaxMinutes`, `transcribeLive` – the group's [transcription minutes](#transcription-minutes): minutes per calendar month (0 = unlimited), the longest recording in minutes (0 = unlimited; above 120 it is capped at 120 with a note) and live transcription (`true`/`false`, also as the strings `"true"`/`"false"` the billing service writes). `publicMinAgeDays` and `publicDaily` – the [public-sharing](#public-sharing) limits (days of waiting, 0 = none; new public links per day, 0 = unlimited). Add-ons get them only when they give them. {since=0.13.1}
+- `callsMediaServer` – the group's [media server for calls](#media-server-for-calls) (`true`/`false`, also as strings like `transcribeLive`). Add-ons get it only when they give it. {since=0.14.0}
 
 Under `flowplan`: `defaults` (storage per person, largest file, own workspaces), `moreLimitsUrl` (the [link for more storage or AI](#storage-as-an-add-on)), `aiQuota` with `period` (`day`, `week`, `month` – the default –, `year`), `unit` (`tokens` or `cost`; another unit clears the numbers of the other rules), `defaultTokens` or `defaultActions` (like `aiTokens` and `aiActions`) and `defaultAfter` with `defaultAfterTokens` (the default per person) and the whole instance's ceiling: `instanceCapUsd` (cost in USD), `instanceCap` (cost in the prices' currency) or `instanceCapTokens`. `groups` lists further groups with the same fields – also a workspace group as `"workspaceGroup": { "workspace": "…", "group": "…" }`.
 
@@ -117,7 +127,8 @@ Under `flowplan`: `defaults` (storage per person, largest file, own workspaces),
       "aiAfter": "haiku",
       "transcribeMinutes": 600,
       "transcribeMaxMinutes": 120,
-      "transcribeLive": true
+      "transcribeLive": true,
+      "callsMediaServer": true
     },
     {
       "group": "Flowplan Pro",
@@ -131,7 +142,8 @@ Under `flowplan`: `defaults` (storage per person, largest file, own workspaces),
       "aiAfterTokens": 20000000,
       "transcribeMinutes": 1800,
       "transcribeMaxMinutes": 120,
-      "transcribeLive": true
+      "transcribeLive": true,
+      "callsMediaServer": true
     },
     {
       "group": "Flowplan +50 GB",

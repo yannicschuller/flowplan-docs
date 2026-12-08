@@ -12,9 +12,13 @@ Without a media server, [calls](/calls) go straight from browser to browser – 
 - **Recording** with everyone's consent, as MP4 or audio only (with LiveKit Egress), stored as a file of the call's page or conversation; **transcript and summary** next to it.
 - **Webinars** with a stage, an audience and a questions list; **moderating** (mute everyone, lower hands, remove).
 - **Rights stay in Flowplan:** Flowplan issues every person an access key for exactly one room, valid for five minutes to connect, with exactly the rights from the call – a listener may only receive. Nobody gets administration, recording or data channel rights on LiveKit.
-- **Several devices of one person:** every added device connects under an identity of its own (account and device), the main device under the account's. When an added device takes over because the main device hangs up or loses its connection, it fetches a new key and briefly reconnects under the account's identity; the others do not see the person leave. {since=0.14.0}
+- **Several devices of one person:** each added device connects under its own identity (account and device). When it takes over from the main device, it fetches a new key and briefly reconnects under the account's identity; the others do not see the person leave. {since=0.14.0}
 
 Without a media server, these tools are greyed out in the call, with a hint for the administrators. Breakout rooms work without it as well.
+
+## Media server only with a plan {since=0.14.0}
+
+With `CALLS_DEFAULT_MEDIA_SERVER=off`, a call uses the media server only when whoever starts it has [Media server for calls](/account-limits#media-server-for-calls) – then for everyone in it. Other calls run from browser to browser.
 
 ## Setting it up with Docker Compose {since=0.14.0}
 
@@ -42,9 +46,9 @@ Without a media server, these tools are greyed out in the call, with a hint for 
 
 :::
 
-LiveKit reports rooms, people and recordings by webhook to `http://flowplan:3000/api/webhooks/livekit`; Flowplan checks the signature of every report with the secret. An own LiveKit server (or LiveKit Cloud) is connected the same way: set the three variables and point its webhook at `https://<your-domain>/api/webhooks/livekit`.
+LiveKit reports rooms, people and recordings by webhook to `http://flowplan:3000/api/webhooks/livekit`; Flowplan checks the signature of every report with the secret. Your own LiveKit server (or LiveKit Cloud) connects the same way: the three variables, and its webhook at `https://<your-domain>/api/webhooks/livekit`.
 
-Flowplan adds the address of `LIVEKIT_URL` to the content security policy (`connect-src`) only when the media server is set up.
+Flowplan allows `LIVEKIT_URL` in the content security policy (`connect-src`) only when the media server is set up.
 
 ## Recordings {since=0.14.0}
 
@@ -61,7 +65,7 @@ LIVEKIT_EGRESS_DIR=/app/call-recordings
 docker compose --profile calls --profile recording up -d
 ```
 
-- **Consent:** only the call's moderators can record; recording starts only when everyone in the call has agreed – a meeting's guests too; whoever joins later agrees first ([Recording](/media-server#recording)). {since=0.14.0}
+- **Consent:** only moderators record, and only once everyone in the call – guests too – has agreed ([Recording](#recording)). {since=0.14.0}
 - **Retention:** under **Settings → Instance → Name & version → Calls → Keep recordings** (30 days by default, 0 = until someone deletes them). Then Flowplan deletes the file; a transcript stays.
 - **Storage:** the recording counts against the storage of the person who asked for it and the workspace's quota.
 
@@ -212,7 +216,7 @@ Under **⋯ → Breakout rooms**, a moderator splits everyone into several rooms
 
 **A whiteboard area per room:** when the call runs on a whiteboard, **Each room gets a frame on this whiteboard** is ticked: Flowplan adds a frame per room in a free area, named after the room, and everyone's whiteboard jumps to their room's frame; pointers from other rooms do not show there. On a page without a whiteboard, or in a channel of a space, **Create a whiteboard for the rooms** creates a new whiteboard with the same rights – below the page or in the channel's space (**To your room's frame** in the call). Frames are created by moderators who may edit the whiteboard; anyone who may edit it draws, the others watch. After **Bring everyone back** the whiteboard shows what it showed before; the frames stay. {since=0.14.0}
 
-Breakout rooms work without a media server too: each room is then a small call from browser to browser, with the same limits.
+Without a media server, each breakout room is a small call from browser to browser.
 
 ### Webinar
 

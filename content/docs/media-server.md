@@ -12,9 +12,13 @@ Ohne Medienserver gehen [Anrufe](/calls) direkt von Browser zu Browser – [bis 
 - **Aufzeichnung** mit der Zustimmung aller, als MP4 oder nur Ton (mit LiveKit Egress), gespeichert als Datei der Seite oder Unterhaltung des Anrufs; **Transkript und Zusammenfassung** daneben.
 - **Webinare** mit Bühne, Publikum und Fragenliste; **Moderieren** (alle stummschalten, Hände senken, entfernen).
 - **Die Rechte bleiben in Flowplan:** Flowplan stellt für jede Person einen Zugangsschlüssel für genau einen Raum aus, fünf Minuten gültig zum Verbinden, mit genau den Rechten aus dem Anruf – wer zuhört, darf nur empfangen. Niemand bekommt Verwaltungs-, Aufnahme- oder Datenkanal-Rechte bei LiveKit.
-- **Mehrere Geräte einer Person:** Jedes hinzugefügte Gerät verbindet sich unter einer eigenen Kennung (Konto und Gerät), das Hauptgerät unter der des Kontos. Übernimmt ein hinzugefügtes Gerät, weil das Hauptgerät auflegt oder die Verbindung verliert, holt es sich einen neuen Schlüssel und verbindet sich kurz neu unter der Kennung des Kontos; die anderen sehen die Person dabei nicht gehen. {since=0.14.0}
+- **Mehrere Geräte einer Person:** Jedes hinzugefügte Gerät verbindet sich unter einer eigenen Kennung (Konto und Gerät). Übernimmt es vom Hauptgerät, holt es sich einen neuen Schlüssel und verbindet sich kurz neu unter der Kennung des Kontos; die anderen sehen die Person dabei nicht gehen. {since=0.14.0}
 
 Ohne Medienserver sind diese Werkzeuge im Anruf ausgegraut, mit einem Hinweis für die Administration. Breakout-Räume gehen auch ohne ihn.
+
+## Medienserver nur mit Abo {since=0.14.0}
+
+Mit `CALLS_DEFAULT_MEDIA_SERVER=off` nutzt ein Anruf den Medienserver nur, wenn die Person, die ihn startet, [Medienserver für Anrufe](/account-limits#medienserver-fuer-anrufe) hat – dann für alle darin. Andere Anrufe gehen von Browser zu Browser.
 
 ## Mit Docker Compose einrichten {since=0.14.0}
 
@@ -61,7 +65,7 @@ LIVEKIT_EGRESS_DIR=/app/call-recordings
 docker compose --profile calls --profile recording up -d
 ```
 
-- **Einwilligung:** Aufzeichnen kann nur, wer den Anruf moderiert; aufgezeichnet wird erst, wenn alle im Anruf zugestimmt haben – auch Gäste eines Meetings; wer später beitritt, stimmt vorher zu ([Aufzeichnen](/media-server#aufzeichnen)). {since=0.14.0}
+- **Einwilligung:** Aufzeichnen kann nur, wer moderiert, und erst, wenn alle im Anruf – auch Gäste – zugestimmt haben ([Aufzeichnen](#aufzeichnen)). {since=0.14.0}
 - **Aufbewahrung:** unter **Einstellungen → Instanz → Name & Version → Anrufe → Aufzeichnungen aufbewahren** (Standard 30 Tage, 0 = bis jemand sie löscht). Danach löscht Flowplan die Datei; ein Transkript bleibt.
 - **Speicher:** Die Aufnahme zählt zum Speicher der Person, die sie angefragt hat, und zum Kontingent des Arbeitsbereichs.
 
@@ -212,7 +216,7 @@ Unter **⋯ → Breakout-Räume** teilt, wer moderiert, alle auf mehrere Räume 
 
 **Ein Whiteboard-Bereich je Raum:** Läuft der Anruf auf einem Whiteboard, ist **Jeder Raum bekommt einen Rahmen auf diesem Whiteboard** angehakt: Flowplan legt in einem freien Bereich je Raum einen Rahmen an, benannt nach dem Raum, und das Whiteboard jeder Person springt zum Rahmen ihres Raums; Zeiger aus anderen Räumen siehst du dort nicht. Auf einer Seite ohne Whiteboard oder in einem Kanal eines Bereichs legt **Whiteboard für die Räume anlegen** ein neues Whiteboard mit denselben Rechten an – unter der Seite oder im Bereich des Kanals (**Zum Rahmen deines Raums** im Anruf). Rahmen anlegen kann, wer moderiert und das Whiteboard bearbeiten darf; zeichnen kann, wer es bearbeiten darf, die anderen schauen zu. Nach **Alle zurückholen** zeigt das Whiteboard wieder, was vorher zu sehen war; die Rahmen bleiben. {since=0.14.0}
 
-Breakout-Räume gehen auch ohne Medienserver: Dann ist jeder Raum ein kleiner Anruf von Browser zu Browser, mit denselben Grenzen.
+Ohne Medienserver ist jeder Breakout-Raum ein kleiner Anruf von Browser zu Browser.
 
 ### Webinar
 
