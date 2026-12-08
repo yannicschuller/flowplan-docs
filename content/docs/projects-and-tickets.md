@@ -144,7 +144,7 @@ Eine Eigenschaft vom Typ **Zeiterfassung** summiert die Zeit, die an einem Eintr
 
 - **Im Eintrag**: **Start** und **Stopp** – jede Person hat höchstens einen laufenden Timer, ein neuer stoppt den alten.
 - **In der Ansicht**: **Ansicht konfigurieren → Zeiterfassung-Knopf zeigen** (Tabelle, Liste, Board, Galerie; standardmäßig aus) setzt auf jeden Eintrag ▶️. Ein Klick startet deinen Timer dort, der laufende Eintrag zeigt ⏹️ mit der vergangenen Zeit. Den Knopf sieht nur, wer an diesem Eintrag Zeit erfassen darf. {since=0.13.5}
-- **Nachtragen**: Dauer als `45`, `1:30` oder `1,5h`, mit Datum und Notiz.
+- **Nachtragen**: Dauer als `45m`, `1h 30m` oder `1,5h`, mit Datum und Notiz.
 - **Korrigieren**: Eigene Einträge löschst du selbst; Verantwortliche können alle korrigieren.
 - **… → Zeiten auswerten**: der Zeitbericht dieser Datenbank, umschaltbar auf den ganzen Arbeitsbereich (siehe [Zeitberichte und Abrechnung](#zeitberichte-und-abrechnung)). Den Bericht über alle Datenbanken findest du auch unter **Einstellungen → Zeiten**; dort stehen die Filter mit Beschriftung über der Auswertung, auf dem Handy zwei nebeneinander.
 
