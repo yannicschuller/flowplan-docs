@@ -1,5 +1,5 @@
 ---
-keywords: Sprache, Übersetzung, Deutsch, Englisch, Französisch, Chinesisch, Russisch, Polnisch, Portugiesisch, übersetzen helfen, translate.flowplan.org, Community
+keywords: Sprache, Übersetzung, Deutsch, Englisch, Französisch, Chinesisch, Russisch, Polnisch, Portugiesisch, übersetzen helfen, translate.flowplan.org, Community, Uhrzeit, 24 Stunden, 12 Stunden, AM/PM
 new: beim-uebersetzen-helfen 2026-11-17
 ---
 
@@ -15,6 +15,12 @@ Flowplan gibt es in {{facts.languages|word}} Sprachen: **Deutsch, Englisch, Fran
 Flowplan folgt der Sprache deines Browsers; Sprachen, die Flowplan nicht kennt, zeigen Englisch. Unter **Einstellungen → Darstellung & Sprache → Sprache** wählst du aus der Liste eine Sprache (mit Flagge) – sie gilt dann auf allen Geräten, auch für E-Mails und Push-Hinweise; **Automatisch (folgt dem Browser)** nimmt die Festlegung zurück und wählt für Browser auf amerikanischem Englisch (`en-US`) English (US), für andere englische Browser Englisch. Auf der Anmeldeseite öffnet der kleine Knopf in der Fußzeile (z. B. **🇩🇪 DE**) ein Menü mit allen Sprachen.
 
 Datum, Uhrzeit und Zahlen folgen der Sprache (Französisch: `fr-FR`, z. B. „15 oct. 2026“ und „2 400,5“; Chinesisch: `zh-CN`, z. B. „2026年10月15日“; Russisch: `ru-RU`, z. B. „15 окт. 2026 г.“ und „2 400,5“; Polnisch: `pl-PL`; Portugiesisch: `pt-PT`). Beim Rechnen in Notizen gilt das Dezimalkomma auch für Französisch, Polnisch, Portugiesisch und Russisch. Kalender beginnen die Woche in English (US) am Sonntag, in allen anderen Sprachen am Montag – sofern die Ansicht keinen eigenen Wochenbeginn hat.
+
+### Uhrzeit: 24 oder 12 Stunden {since=0.13.5}
+
+Unter **Einstellungen → Darstellung & Sprache → Uhrzeit** legst du fest, wie Flowplan Uhrzeiten zeigt: **24 Stunden** („21:05“) oder **12 Stunden** („9:05 PM“) – unabhängig von der Sprache, auf allen Geräten. Ein Beispiel neben der Auswahl zeigt das Format gleich. **Automatisch** (die Voreinstellung) folgt in der App für iPhone, iPad und Android der 24-Stunden-Einstellung des Telefons, auch wenn du sie änderst, während die App im Hintergrund ist; im Browser und in der Desktop-App folgt es der Sprache – English (US) zeigt dann 12 Stunden, alle anderen Sprachen 24.
+
+Das gilt für Uhrzeiten überall in der Oberfläche, etwa „An diesem Tag erledigt“ im [Journal](/journal), Meine Aufgaben, Chat, Besprechungen, Erinnerungen und Daten im Text. Datumseigenschaften in Datenbanken behalten das Uhrzeitformat, das in der jeweiligen Eigenschaft eingestellt ist. E-Mails und Push-Hinweise folgen weiter der Sprache.
 
 Was du selbst anlegst – Seiten, Datenbanken, Eigenschaften –, bleibt in der Sprache, in der es entstanden ist. Vorlagen und Beispielinhalte gibt es auf Deutsch und Englisch; Konten in den übrigen Sprachen bekommen die englischen.
 

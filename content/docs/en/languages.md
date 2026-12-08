@@ -1,5 +1,5 @@
 ---
-keywords: language, translation, German, English, French, Chinese, Russian, Polish, Portuguese, help translate, translate.flowplan.org, community
+keywords: language, translation, German, English, French, Chinese, Russian, Polish, Portuguese, help translate, translate.flowplan.org, community, time format, 24-hour clock, 12-hour clock, AM/PM
 new: help-translate 2026-11-17
 ---
 
@@ -15,6 +15,12 @@ Flowplan is available in {{facts.languages|word}} languages: **German, English, 
 Flowplan follows your browser's language; languages Flowplan does not know show English. Under **Settings → Appearance & language → Language** you pick a language (with its flag) from the list – it then applies on all devices, also to e-mails and push notifications; **Automatic (follows the browser)** undoes the choice and picks English (US) for browsers set to US English (`en-US`), English for other English browsers. On the sign-in page the small button in the footer (e.g. **🇬🇧 EN**) opens a menu with all languages.
 
 Dates, times and numbers follow the language (French: `fr-FR`, e.g. “15 oct. 2026” and “2 400,5”; Chinese: `zh-CN`, e.g. “2026年10月15日”; Russian: `ru-RU`, e.g. “15 окт. 2026 г.” and “2 400,5”; Polish: `pl-PL`; Portuguese: `pt-PT`). Calculations in notes use the decimal comma in French, Polish, Portuguese and Russian as well. Calendars start the week on Sunday in English (US) and on Monday in every other language – unless the view sets its own week start.
+
+### Time format: 24 or 12 hours {since=0.13.5}
+
+Under **Settings → Appearance & language → Time format** you choose how Flowplan shows times of day: **24 hours** (“21:05”) or **12 hours** (“9:05 PM”) – whatever the language, on all devices. An example next to the choice shows the format right away. **Automatic** (the default) follows your phone's 24-hour setting in the iPhone, iPad and Android app, also when you change it while the app is in the background; in the browser and the desktop app it follows the language – English (US) then shows 12 hours, every other language 24.
+
+This applies to times all over the interface, such as “Completed this day” in the [journal](/journal), My tasks, chat, meetings, reminders and dates in the text. Date properties in databases keep the time format set in each property. E-mails and push notifications still follow the language.
 
 What you create yourself – pages, databases, properties – stays in the language it was made in. Templates and example content exist in German and English; accounts in the other languages get the English ones.
 
