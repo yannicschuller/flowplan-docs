@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@32251ba8",
+  "source": "github.com/yannicschuller/flowplan@b9b54da2",
   "slash": {
     "groups": {
       "recent": [
@@ -909,6 +909,29 @@
         "description": [
           "Aufnehmen, transkribieren und automatisch zusammenfassen",
           "Record, transcribe and summarise automatically"
+        ]
+      },
+      {
+        "id": "clip",
+        "group": "media",
+        "name": [
+          "Clip",
+          "Clip"
+        ],
+        "keywords": [
+          "clip",
+          "video",
+          "aufnahme",
+          "kamera",
+          "bildschirm",
+          "screen",
+          "camera",
+          "loom",
+          "record"
+        ],
+        "description": [
+          "Kamera oder Bildschirm aufnehmen, bis fünf Minuten",
+          "Record camera or screen, up to five minutes"
         ]
       },
       {

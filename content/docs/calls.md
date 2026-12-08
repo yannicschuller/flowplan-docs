@@ -1,5 +1,5 @@
 ---
-keywords: Anruf, Anrufe, Videoanruf, Telefonieren, Huddle, Kanal, Direktnachricht, klingeln, annehmen, ablehnen, nicht stören, Besprechung, Bildschirm teilen, Bildschirmfreigabe, Mikrofon, Kamera, stummschalten, Hand heben, Reaktionen, Hintergrund weichzeichnen, Hintergrund unscharf, virtueller Hintergrund, Hintergrundbild, Rauschunterdrückung, RNNoise, Ton teilen, Tab-Audio, Zeiger, WebRTC, Peer-to-Peer, STUN, TURN, coturn, Medienserver, LiveKit, Aufzeichnung, aufzeichnen, Einwilligung, Transkript, Zusammenfassung, Breakout-Räume, Gruppenräume, Webinar, Bühne, Fragen, Q&A, moderieren, alle stummschalten, Videocall, Videokonferenz, Videotelefonie, Telefonkonferenz, Zoom, Teams, Google Meet, Jitsi, Slack Huddle, Gastlink, Gäste ohne Konto
+keywords: Anruf, Anrufe, Videoanruf, Telefonieren, Huddle, Kanal, Direktnachricht, klingeln, annehmen, ablehnen, nicht stören, Besprechung, Bildschirm teilen, Bildschirmfreigabe, Mikrofon, Kamera, stummschalten, Hand heben, Reaktionen, Hintergrund weichzeichnen, Hintergrund unscharf, virtueller Hintergrund, Hintergrundbild, Rauschunterdrückung, RNNoise, Ton teilen, Tab-Audio, Zeiger, WebRTC, Peer-to-Peer, STUN, TURN, coturn, Medienserver, LiveKit, Aufzeichnung, aufzeichnen, Einwilligung, Transkript, Zusammenfassung, Breakout-Räume, Gruppenräume, Webinar, Bühne, Fragen, Q&A, moderieren, alle stummschalten, Videocall, Videokonferenz, Videotelefonie, Telefonkonferenz, Zoom, Teams, Google Meet, Jitsi, Slack Huddle, Gastlink, Gäste ohne Konto, Sprachraum, Sprachkanal, Video-Clip, Clip, Videonachricht, Loom
 ---
 
 # Anrufe
@@ -41,6 +41,7 @@ Ist auch der [Chat](/chat) eingeschaltet, steht das Telefon **Anruf starten** au
 - **Ankündigung:** Der Start erscheint als Nachricht „hat einen Anruf gestartet“ in der Unterhaltung, und über den Nachrichten steht **Anruf läuft · 2** mit **Beitreten**, solange er läuft.
 - **Es klingelt:** Unten erscheint „… ruft dich an“ mit **Ablehnen** und **Annehmen**, eine halbe Minute lang, mit deinem Benachrichtigungston (bei „Aus“ einer Glocke). **Annehmen** öffnet die Unterhaltung und tritt bei. In der App kommt der Anruf als Push.
 - **Bitte nicht stören:** Hast du [„Bitte nicht stören“ oder eine Ruhezeit](/chat#anwesenheit-und-status) an, klingelt es ohne Ton und ohne Push.
+- **Sprachräume:** Ein Kanal kann ein [Sprachraum](/chat#sprachraeume) sein – sein Anruf ist immer offen. Das Telefon daneben in der Seitenleiste tritt mit einem Klick bei, ohne Klingeln und ohne Ankündigung; wer drin ist, steht unter dem Kanal. {since=0.14.0}
 
 ## Im Anruf {since=0.14.0}
 
@@ -91,9 +92,18 @@ Auf Seiten und Whiteboards gehen Nachrichten im Anruf an alle, die gerade im Anr
 
 Im Anruf eines Kanals oder einer Direktnachricht schreibt der Chat in die Unterhaltung: Die Nachrichten bleiben dort wie jede andere, für alle, die die Unterhaltung lesen dürfen. In verschlüsselten Bereichen bleibt der Chat des Anrufs flüchtig.
 
+## Video-Clips {since=0.14.0}
+
+Nicht alles braucht einen Anruf: Ein **Clip** ist ein kurzes Video, das du aufnimmst und die anderen ansehen, wenn sie Zeit haben – im Eingabefeld des Chats mit **Clip aufnehmen** ([Video-Clips im Chat](/chat#video-clips)) oder auf einer Seite mit **/Clip**. Wähle **Kamera**, **Bildschirm** oder **Beides** (dein Bildschirm mit deiner Kamera in der Ecke), nimm bis zu fünf Minuten auf, sieh dir die Vorschau an und wähle **Neu aufnehmen** oder übernimm ihn.
+
+- Ein Clip liegt als Datei seiner Seite oder Unterhaltung, mit deren Rechten, und zählt wie jedes Hochladen zu deinem Speicher und dem des Arbeitsbereichs.
+- Der Player spielt ihn mit 1×, 1,25×, 1,5× oder 2× ab.
+- **Transkript:** nur mit einer lokalen Spracherkennung – **Lokal (Whisper)** bei der Transkription der Anrufe in der Administration (`CALLS_WHISPER_URL` oder eine `WHISPER_URL` ohne Schlüssel) und mit eingeschalteter KI im Arbeitsbereich. Dann folgt das Transkript im Hintergrund unter dem Player, und die Suche findet den Clip an seinen Worten. Bei **Externer Dienst** oder **Aus** bekommt ein Clip kein Transkript und geht nirgendwohin; in [verschlüsselten Bereichen](/encrypted-spaces) nie.
+- Chrome, Edge und Firefox nehmen WebM auf, Safari MP4.
+
 ## Gäste ohne Konto dazuholen {since=0.14.0}
 
-Ist der Baustein **Gastlinks** an, erstellt, wer den Anruf moderiert, unter **⋯ → Gastlink für diesen Anruf** einen Link zum Kopieren oder Teilen – auf Seiten, Whiteboards, in Kanälen und Direktnachrichten. Es gelten dieselben Regeln wie bei den [Gastlinks eines Meetings](/scheduled-meetings#gastlinks-und-warteraum): Gäste geben einen Namen ein; oben im Anruf erscheint ein farbiges Banner **1 wartet im Warteraum** mit **Hereinlassen** und **Ablehnen** je Person und **Alle hereinlassen**, dazu ein kurzer Hinweis mit leisem Ton – auch wenn der Anruf gerade als kleine Leiste läuft (dort steht **1 wartet**). Der Ton folgt deinem Benachrichtigungston und bleibt bei „Bitte nicht stören“ still. {since=0.14.0} Gäste sie sprechen, zeigen Kamera und Bildschirm, sehen nichts sonst aus dem Arbeitsbereich – außer einer Seite, die du unter **Für Gäste zeigen** über ihren [Freigabelink](/sharing) wählst. Einer Aufzeichnung stimmen sie zu wie Meeting-Gäste. Der Link endet mit dem Anruf; **Link aufheben** schickt alle Gäste vorher hinaus.
+Ist der Baustein **Gastlinks** an, erstellt, wer den Anruf moderiert, unter **⋯ → Gastlink für diesen Anruf** einen Link zum Kopieren oder Teilen – auf Seiten, Whiteboards, in Kanälen und Direktnachrichten. Es gelten dieselben Regeln wie bei den [Gastlinks eines Meetings](/scheduled-meetings#gastlinks-und-warteraum): Gäste geben einen Namen ein; oben im Anruf erscheint ein farbiges Banner **1 wartet im Warteraum** mit **Hereinlassen** und **Ablehnen** je Person und **Alle hereinlassen**, dazu ein kurzer Hinweis mit leisem Ton – auch wenn der Anruf gerade als kleine Leiste läuft (dort steht **1 wartet**). Der Ton folgt deinem Benachrichtigungston und bleibt bei „Bitte nicht stören“ still. {since=0.14.0} Gäste sprechen, zeigen Kamera und Bildschirm, sehen nichts sonst aus dem Arbeitsbereich – außer einer Seite, die du unter **Für Gäste zeigen** über ihren [Freigabelink](/sharing) wählst. Einer Aufzeichnung stimmen sie zu wie Meeting-Gäste. Der Link endet mit dem Anruf; **Link aufheben** schickt alle Gäste vorher hinaus.
 
 ## Auf mehreren Geräten {since=0.14.0}
 

@@ -1,5 +1,5 @@
 ---
-keywords: chat, channel, channels, channel settings, channel admin, announcement channel, slow mode, threads only, export, direct message, DM, thread, mention, @channel, reaction, emoji, pinned, send later, remind me, read receipts, upload file, presence, online, away, status, do not disturb, quiet hours, call, retention, typing indicator, is typing, Teams, Slack, Slack import, Slack export, message, messages, messenger, Mattermost, Rocket.Chat
+keywords: chat, channel, channels, channel settings, channel admin, announcement channel, slow mode, threads only, export, direct message, DM, thread, mention, @channel, reaction, emoji, pinned, send later, remind me, read receipts, upload file, presence, online, away, status, do not disturb, quiet hours, call, voice room, voice channel, video clip, clip, video message, retention, typing indicator, is typing, Teams, Slack, Slack import, Slack export, message, messages, messenger, Mattermost, Rocket.Chat
 ---
 
 # Chat
@@ -33,7 +33,7 @@ The gear in a conversation's header opens its settings in five sections; on a ph
 |---|---|
 | **General** | Name, icon (an emoji instead of #), topic and a longer description – people who may edit the space and channel admins. **Public** or **Private** (channel admins): when a channel turns private, everyone who has opened it becomes a member. A **linked page** shows as a bookmark in the channel's header – only for people who may read the page. At the bottom the danger zone with **Archive** and **Delete**. |
 | **Members** | Who is in the channel and who is a channel admin. In private channels, add and remove people. **Leave** a public channel: it disappears from your sidebar and only notifies you of personal mentions; you join it again from the **Chat** overview. |
-| **Permissions** | Who writes new posts: **Everyone with access**, **Editors only** or **Channel admins only** (an announcement channel – the others read and react). **Replies in threads only**: replies go only into threads, never also to the channel; then everyone replies in threads, even when new posts are limited. **Slow mode**: at most one message per person in 10 seconds to one hour. Who uses **@channel** and who **starts calls** (everyone, editors or nobody) – whoever reads the channel can still join a running call. |
+| **Permissions** | Who writes new posts: **Everyone with access**, **Editors only** or **Channel admins only** (an announcement channel – the others read and react). **Replies in threads only**: replies go only into threads, never also to the channel; then everyone replies in threads, even when new posts are limited. **Slow mode**: at most one message per person in 10 seconds to one hour. Who uses **@channel** and who **starts calls** (everyone, editors or nobody) – whoever reads the channel can still join a running call. **Voice room** turns the channel into a [voice room](#voice-rooms). {since=0.14.0} |
 | **Notifications** | Your level (see [Notifications](#notifications)), muted for **1 hour** or **Until 8:00 tomorrow**, **Show when I'm typing** and, in direct messages, read receipts. |
 | **History** | The channel's [retention](#retention) and the **export** of its history as Markdown or JSON. |
 
@@ -51,6 +51,7 @@ The field understands Markdown like the editor: `**bold**`, `_italic_`, `` `code
 - **#** links a page or a record. Whoever may not read the page sees "No access" instead of its title – a link never gives away the title of a page someone can't open.
 - The paper clip attaches files from the media library. The file isn't copied: whoever may read the conversation sees it there.
 - **Upload** in the same window uploads files from your device straight into the conversation. They belong to the conversation: until you send the message only you see them, afterwards everyone who may read the conversation – nobody else. Delete the message and the file is deleted too. Uploaded files count towards the workspace's storage and show in the [media library](/media-library) with the name of their conversation; a click leads to the message.
+- The camera **Record a clip** records a short video – your camera, your screen or both – and attaches it, see [Video clips](#video-clips). {since=0.14.0}
 - The clock next to **Send** sends the message later: pick a time up to a year ahead. Scheduled messages are listed above the field and can be taken back until then. They go out in your name, and only if you may still write there then.
 
 A conversation's draft stays in the tab while you look elsewhere.
@@ -122,13 +123,25 @@ With the [Calls](/calls) building block on as well, the phone in the header of a
 
 A call at a set time with an invitation, an agenda and minutes is a [scheduled meeting](/scheduled-meetings); calls with more than twelve people, recordings and webinars need a [media server](/media-server). {since=0.14.0}
 
+## Voice rooms {since=0.14.0}
+
+A voice room is a channel whose call is always open, like a voice channel on Discord. Switch on **Voice room** when you create the channel, or later under **Permissions** (channel admins).
+
+- The phone next to the channel in the sidebar, or **Join** above its messages, takes you straight into the call – nothing rings, nothing is announced.
+- Who is in it shows live under the channel in the sidebar. The channel keeps its chat.
+- Who starts the call follows **Start calls**; while people are in it, everyone who reads the channel may join. When the last person leaves, the call ends and the room stays.
+
+## Video clips {since=0.14.0}
+
+**Record a clip** in the composer records your camera, your screen or both, up to five minutes. After the preview choose **Record again** or **Attach clip**. A clip is a file of the conversation – same rights, same storage as any upload – and plays at 1× to 2×. With a local transcription service it gets a transcript below the player, and the [search](#search) finds it by its words. More in [Calls](/calls#video-clips).
+
 ## Read receipts {since=0.14.0}
 
 In direct messages, **Seen** shows below your last message once the others have read it. The gear of a direct message switches **Read receipts** off – for all your direct messages and both ways: the others don't see what you read, and you don't see it of them either.
 
 ## Search {since=0.14.0}
 
-The quick search (⌘/Ctrl+K) shows hits in chat messages as their own **Chat** group below the pages – with channel, person and time. A click jumps to the message. It finds only what you may read.
+The quick search (⌘/Ctrl+K) shows hits in chat messages as their own **Chat** group below the pages – with channel, person and time. A click jumps to the message. It finds only what you may read. Messages with a [video clip](#video-clips) are also found by the words in its transcript. {since=0.14.0}
 
 ## Encrypted spaces {since=0.14.0}
 

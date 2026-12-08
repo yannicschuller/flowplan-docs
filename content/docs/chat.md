@@ -1,5 +1,5 @@
 ---
-keywords: Chat, Kanal, Kanäle, Kanaleinstellungen, Kanal-Admin, Ankündigungskanal, langsamer Modus, Threads erzwingen, Export, Direktnachricht, DM, Thread, Erwähnung, @channel, Reaktion, Emoji, angeheftet, später senden, erinnern, Lesebestätigung, Datei hochladen, Anwesenheit, online, abwesend, Status, nicht stören, Ruhezeit, Anruf, Aufbewahrung, schreibt, tippt, Teams, Slack, Slack-Import, Slack-Export, Nachricht, Nachrichten, Messenger, Mattermost, Rocket.Chat
+keywords: Chat, Kanal, Kanäle, Kanaleinstellungen, Kanal-Admin, Ankündigungskanal, langsamer Modus, Threads erzwingen, Export, Direktnachricht, DM, Thread, Erwähnung, @channel, Reaktion, Emoji, angeheftet, später senden, erinnern, Lesebestätigung, Datei hochladen, Anwesenheit, online, abwesend, Status, nicht stören, Ruhezeit, Anruf, Sprachraum, Sprachkanal, Video-Clip, Clip, Videonachricht, Aufbewahrung, schreibt, tippt, Teams, Slack, Slack-Import, Slack-Export, Nachricht, Nachrichten, Messenger, Mattermost, Rocket.Chat
 ---
 
 # Chat
@@ -33,7 +33,7 @@ Das Zahnrad im Kopf einer Unterhaltung öffnet ihre Einstellungen in fünf Absch
 |---|---|
 | **Allgemein** | Name, Symbol (ein Emoji statt #), Thema und eine längere Beschreibung – wer den Bereich bearbeiten darf und Kanal-Admins. **Öffentlich** oder **Privat** (Kanal-Admins): Wird ein Kanal privat, werden alle Mitglied, die ihn schon geöffnet haben. Eine **verknüpfte Seite** erscheint als Lesezeichen im Kopf des Kanals – nur für alle, die die Seite lesen dürfen. Unten die Gefahrenzone mit **Archivieren** und **Löschen**. |
 | **Mitglieder** | Wer im Kanal ist und wer Kanal-Admin ist. In privaten Kanälen Personen hinzufügen und entfernen. Einen öffentlichen Kanal **verlassen**: Er verschwindet aus deiner Seitenleiste und meldet nur noch persönliche Erwähnungen; auf der Übersicht **Chat** trittst du ihm wieder bei. |
-| **Rechte** | Wer neue Beiträge schreibt: **Alle mit Zugriff**, **Nur Bearbeiter** oder **Nur Kanal-Admins** (ein Ankündigungskanal – die anderen lesen und reagieren). **Threads erzwingen**: Antworten nur in Threads, nie zusätzlich im Kanal; in Threads antworten dann alle, auch wenn neue Beiträge eingeschränkt sind. **Langsamer Modus**: höchstens eine Nachricht pro Person in 10 Sekunden bis einer Stunde. Wer **@channel** verwendet und wer **Anrufe startet** (alle, Bearbeiter oder niemand) – an einem laufenden Anruf nimmt trotzdem teil, wer den Kanal liest. |
+| **Rechte** | Wer neue Beiträge schreibt: **Alle mit Zugriff**, **Nur Bearbeiter** oder **Nur Kanal-Admins** (ein Ankündigungskanal – die anderen lesen und reagieren). **Threads erzwingen**: Antworten nur in Threads, nie zusätzlich im Kanal; in Threads antworten dann alle, auch wenn neue Beiträge eingeschränkt sind. **Langsamer Modus**: höchstens eine Nachricht pro Person in 10 Sekunden bis einer Stunde. Wer **@channel** verwendet und wer **Anrufe startet** (alle, Bearbeiter oder niemand) – an einem laufenden Anruf nimmt trotzdem teil, wer den Kanal liest. **Sprachraum** macht den Kanal zum [Sprachraum](#sprachraeume). {since=0.14.0} |
 | **Benachrichtigungen** | Deine Stufe (siehe [Benachrichtigungen](#benachrichtigungen)), **1 Stunde** oder **Bis morgen 8:00** stumm, **Anzeigen, wenn ich schreibe** und in Direktnachrichten die Lesebestätigungen. |
 | **Verlauf** | Die [Aufbewahrung](#aufbewahrung) des Kanals und der **Export** des Verlaufs als Markdown oder JSON. |
 
@@ -51,6 +51,7 @@ Das Eingabefeld versteht Markdown wie der Editor: `**fett**`, `_kursiv_`, `` `Co
 - **#** verlinkt eine Seite oder einen Eintrag. Wer die Seite nicht lesen darf, sieht statt des Titels nur „Kein Zugriff“ – ein Link verrät nie den Titel einer Seite, die jemand nicht öffnen darf.
 - Die Büroklammer hängt Dateien aus der Mediathek an. Die Datei wird nicht kopiert: Wer die Unterhaltung lesen darf, sieht sie darin.
 - **Hochladen** im selben Fenster lädt Dateien von deinem Gerät direkt in die Unterhaltung. Sie gehören zur Unterhaltung: Bis du die Nachricht sendest, siehst nur du sie, danach alle, die die Unterhaltung lesen dürfen – sonst niemand. Löschst du die Nachricht, ist auch die Datei gelöscht. Hochgeladene Dateien zählen zum Speicher des Arbeitsbereichs und erscheinen in der [Mediathek](/media-library) mit dem Namen ihrer Unterhaltung; ein Klick führt zur Nachricht.
+- Die Kamera **Clip aufnehmen** nimmt ein kurzes Video auf – deine Kamera, deinen Bildschirm oder beides – und hängt es an, siehe [Video-Clips](#video-clips). {since=0.14.0}
 - Die Uhr neben **Senden** schickt die Nachricht später: Wähle einen Zeitpunkt bis zu einem Jahr voraus. Geplante Nachrichten stehen über dem Eingabefeld und lassen sich bis dahin zurücknehmen. Sie gehen in deinem Namen und nur, wenn du dann noch schreiben darfst.
 
 Der Entwurf einer Unterhaltung bleibt im Tab erhalten, wenn du zwischendurch woanders hinwechselst.
@@ -122,13 +123,25 @@ Ist auch der Baustein [Anrufe](/calls) eingeschaltet, startet das Telefon im Kop
 
 Einen Termin mit Einladung, Agenda und Protokoll planst du mit [Meetings planen](/scheduled-meetings); Anrufe mit mehr als zwölf Personen, Aufzeichnungen und Webinare brauchen einen [Medienserver](/media-server). {since=0.14.0}
 
+## Sprachräume {since=0.14.0}
+
+Ein Sprachraum ist ein Kanal, dessen Anruf immer offen ist – wie ein Sprachkanal bei Discord. Schalte **Sprachraum** beim Anlegen des Kanals ein oder später unter **Rechte** (Kanal-Admins).
+
+- Das Telefon neben dem Kanal in der Seitenleiste oder **Beitreten** über seinen Nachrichten bringt dich direkt in den Anruf – es klingelt nirgends, nichts wird angekündigt.
+- Wer drin ist, steht live unter dem Kanal in der Seitenleiste. Der Chat des Kanals bleibt.
+- Wer den Anruf startet, regelt **Anrufe starten**; sind schon Leute drin, kommt jede Person dazu, die den Kanal liest. Geht die letzte Person, endet der Anruf, und der Raum bleibt.
+
+## Video-Clips {since=0.14.0}
+
+**Clip aufnehmen** im Eingabefeld nimmt deine Kamera, deinen Bildschirm oder beides auf, bis zu fünf Minuten. Nach der Vorschau wählst du **Neu aufnehmen** oder **Clip anhängen**. Ein Clip ist eine Datei der Unterhaltung – dieselben Rechte, derselbe Speicher wie bei jedem Hochladen – und spielt mit 1× bis 2×. Mit einem lokalen Transkriptionsdienst bekommt er ein Transkript unter dem Player, und die [Suche](#suchen) findet ihn an seinen Worten. Mehr unter [Anrufe](/calls#video-clips).
+
 ## Lesebestätigungen {since=0.14.0}
 
 In Direktnachrichten steht unter deiner letzten Nachricht **Gesehen**, sobald die anderen sie gelesen haben. Im Zahnrad einer Direktnachricht schaltest du **Lesebestätigungen** aus – für alle deine Direktnachrichten und in beide Richtungen: Dann sehen die anderen nicht, was du gelesen hast, und du siehst es von ihnen auch nicht.
 
 ## Suchen {since=0.14.0}
 
-Die Schnellsuche (⌘/Strg+K) zeigt Treffer in Chatnachrichten als eigene Gruppe **Chat** unter den Seiten – mit Kanal, Person und Zeit. Ein Klick springt zur Nachricht. Gefunden wird nur, was du lesen darfst.
+Die Schnellsuche (⌘/Strg+K) zeigt Treffer in Chatnachrichten als eigene Gruppe **Chat** unter den Seiten – mit Kanal, Person und Zeit. Ein Klick springt zur Nachricht. Gefunden wird nur, was du lesen darfst. Nachrichten mit einem [Video-Clip](#video-clips) findet sie auch an den Worten seines Transkripts. {since=0.14.0}
 
 ## Verschlüsselte Bereiche {since=0.14.0}
 

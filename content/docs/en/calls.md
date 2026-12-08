@@ -1,5 +1,5 @@
 ---
-keywords: call, calls, video call, phone, huddle, channel, direct message, ring, accept, decline, do not disturb, meeting, share screen, screen sharing, microphone, camera, mute, raise hand, reactions, blur background, background blur, virtual background, background image, noise suppression, RNNoise, share sound, tab audio, pointer, WebRTC, peer to peer, STUN, TURN, coturn, media server, LiveKit, recording, record, consent, transcript, summary, breakout rooms, webinar, stage, questions, Q&A, moderate, mute everyone, videocall, video conference, videoconferencing, conference call, Zoom, Teams, Google Meet, Jitsi, Slack huddle, guest link, guests without an account
+keywords: call, calls, video call, phone, huddle, channel, direct message, ring, accept, decline, do not disturb, meeting, share screen, screen sharing, microphone, camera, mute, raise hand, reactions, blur background, background blur, virtual background, background image, noise suppression, RNNoise, share sound, tab audio, pointer, WebRTC, peer to peer, STUN, TURN, coturn, media server, LiveKit, recording, record, consent, transcript, summary, breakout rooms, webinar, stage, questions, Q&A, moderate, mute everyone, videocall, video conference, videoconferencing, conference call, Zoom, Teams, Google Meet, Jitsi, Slack huddle, guest link, guests without an account, voice room, voice channel, video clip, clip, video message, Loom
 ---
 
 # Calls
@@ -41,6 +41,7 @@ With [Chat](/chat) on as well, the phone **Start a call** is also in the header 
 - **Announcement:** the start shows as a message “started a call” in the conversation, and **Call running · 2** with **Join** sits above the messages while it runs.
 - **It rings:** “… is calling you” appears at the bottom with **Decline** and **Accept**, for half a minute, with your notification sound (a bell when it is off). **Accept** opens the conversation and joins. In the app the call arrives as a push.
 - **Do not disturb:** with [do not disturb or quiet hours](/chat#presence-and-status) on, it rings without a sound and without a push.
+- **Voice rooms:** a channel can be a [voice room](/chat#voice-rooms) – its call is always open. The phone next to it in the sidebar joins with one click, without ringing and without an announcement; who is in it shows under the channel. {since=0.14.0}
 
 ## In the call {since=0.14.0}
 
@@ -91,9 +92,18 @@ On pages and whiteboards, messages in the call go to everyone in the call right 
 
 In the call of a channel or direct message the chat writes into the conversation: the messages stay there like any other, for everyone who may read the conversation. In encrypted spaces the call's chat stays ephemeral.
 
+## Video clips {since=0.14.0}
+
+Not everything needs a call: a **clip** is a short video you record and others watch when they have time – in the chat's composer with **Record a clip** ([Video clips in the chat](/chat#video-clips)) or on a page with **/Clip**. Choose **Camera**, **Screen** or **Both** (your screen with your camera in the corner), record up to five minutes, watch the preview and **Record again** or use it.
+
+- A clip is stored as a file of its page or conversation, with their rights, and counts towards your storage and the workspace's like any upload.
+- The player plays it at 1×, 1.25×, 1.5× or 2×.
+- **Transcript:** only with a local speech recognition – **Local (Whisper)** under the calls' transcription in the administration (`CALLS_WHISPER_URL`, or a `WHISPER_URL` without a key) and the AI switched on for the workspace. The transcript then follows in the background below the player, and the search finds the clip by its words. With **External service** or **Off** a clip gets no transcript and is sent nowhere; in [encrypted spaces](/encrypted-spaces) never.
+- Chrome, Edge and Firefox record WebM, Safari MP4.
+
 ## Bringing in guests without an account {since=0.14.0}
 
-With the **Guest links** block on, whoever moderates the call creates a link to copy or share under **⋯ → Guest link for this call** – on pages, whiteboards, in channels and direct messages. The rules of a [meeting's guest links](/scheduled-meetings#guest-links-and-the-waiting-room) apply: guests enter a name; at the top of the call a coloured banner **1 waiting in the waiting room** appears with **Admit** and **Refuse** per person and **Admit everyone**, plus a short notice with a soft sound – also while the call runs as the small bar (which shows **1 waiting**). The sound follows your notification sound and stays silent with do not disturb. {since=0.14.0} Guests they speak and show their camera and screen and see nothing else of the workspace – except a page you pick under **Show to guests** through its [share link](/sharing). They agree to a recording like meeting guests. The link ends with the call; **Withdraw link** sends every guest out before that.
+With the **Guest links** block on, whoever moderates the call creates a link to copy or share under **⋯ → Guest link for this call** – on pages, whiteboards, in channels and direct messages. The rules of a [meeting's guest links](/scheduled-meetings#guest-links-and-the-waiting-room) apply: guests enter a name; at the top of the call a coloured banner **1 waiting in the waiting room** appears with **Admit** and **Refuse** per person and **Admit everyone**, plus a short notice with a soft sound – also while the call runs as the small bar (which shows **1 waiting**). The sound follows your notification sound and stays silent with do not disturb. {since=0.14.0} Guests speak and show their camera and screen and see nothing else of the workspace – except a page you pick under **Show to guests** through its [share link](/sharing). They agree to a recording like meeting guests. The link ends with the call; **Withdraw link** sends every guest out before that.
 
 ## On more than one device {since=0.14.0}
 
