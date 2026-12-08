@@ -131,6 +131,9 @@ test("old anchors resolve, also in the other language", () => {
   // Publishing on the web left the sharing page (flowplan#524).
   assert.deepEqual(resolveAnchor(docAnchors("sharing"), "im-web-veroeffentlichen", "de"), { slug: "publishing", id: "" });
   assert.deepEqual(resolveAnchor(docAnchors("sharing"), "custom-domain", "en"), { slug: "publishing", id: "custom-domain" });
+  // Effects, sizes and privacy left the calls page (0.14.0).
+  assert.deepEqual(resolveAnchor(docAnchors("calls"), "hintergrund-weichzeichnen", "de"), { slug: "call-effects-and-privacy", id: "hintergrund-weichzeichnen" });
+  assert.deepEqual(resolveAnchor(docAnchors("calls"), "privacy-and-security", "en"), { slug: "call-effects-and-privacy", id: "privacy-and-security" });
 });
 
 test("pages are at most about 2,600 words, in both languages", () => {

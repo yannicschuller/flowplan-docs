@@ -4,7 +4,7 @@ keywords: media server, LiveKit, SFU, large calls, webinar, recording, egress, t
 
 # Media server
 
-Without a media server, [calls](/calls) go straight from browser to browser – up to 12 people, video up to 6. A media server (LiveKit) carries larger calls with video, webinars, breakout rooms in rooms of their own, and recordings with a transcript and an AI summary. It is optional; without it everything stays as it is.
+Without a media server, [calls](/calls) go straight from browser to browser – [up to 12 people, video up to 6](/call-effects-and-privacy#how-big-a-call-can-get). A media server (LiveKit) carries larger calls with video, webinars, breakout rooms in rooms of their own, and recordings with a transcript and an AI summary. It is optional; without it everything stays as it is.
 
 ## What changes with the media server {since=0.14.0}
 

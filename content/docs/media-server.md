@@ -4,7 +4,7 @@ keywords: Medienserver, LiveKit, SFU, große Anrufe, Webinar, Aufzeichnung, Egre
 
 # Medienserver
 
-Ohne Medienserver gehen [Anrufe](/calls) direkt von Browser zu Browser – bis 12 Personen, Video bis 6. Ein Medienserver (LiveKit) trägt größere Anrufe mit Video, Webinare, Breakout-Räume in eigenen Räumen und Aufzeichnungen mit Transkript und KI-Zusammenfassung. Er ist optional; ohne ihn bleibt alles, wie es ist.
+Ohne Medienserver gehen [Anrufe](/calls) direkt von Browser zu Browser – [bis 12 Personen, Video bis 6](/call-effects-and-privacy#wie-gross-ein-anruf-werden-kann). Ein Medienserver (LiveKit) trägt größere Anrufe mit Video, Webinare, Breakout-Räume in eigenen Räumen und Aufzeichnungen mit Transkript und KI-Zusammenfassung. Er ist optional; ohne ihn bleibt alles, wie es ist.
 
 ## Was sich mit dem Medienserver ändert {since=0.14.0}
 

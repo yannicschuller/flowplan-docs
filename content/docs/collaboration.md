@@ -6,7 +6,7 @@ keywords: Kommentare, gemeinsam, Live, Echtzeit, Erwähnung, Vorschläge, Kommen
 
 Mehrere Personen schreiben gleichzeitig in derselben Seite, ohne sich zu überschreiben. Kommentare, Erwähnungen und der Posteingang halten Gespräche beim Inhalt.
 
-**Mehr zum Thema:** [Chat](/chat) · [Anrufe](/calls) · [Meetings planen](/scheduled-meetings) {since=0.14.0}
+**Mehr zum Thema:** [Chat](/chat) · [Anrufe](/calls) · [Im Anruf: Effekte und Datenschutz](/call-effects-and-privacy) · [Meetings planen](/scheduled-meetings) {since=0.14.0}
 
 ## Gleichzeitig bearbeiten
 

@@ -265,4 +265,10 @@
 ["bereiche","spaces","mcp-tools","bereiche","spaces"],
 ["dateien-hochladen","upload-files","mcp-tools","dateien-hochladen","upload-files"],
 ["workflows","workflows","mcp-tools","workflows","workflows"],
-["funktionen","features","mcp-tools","funktionen","features"]]}
+["funktionen","features","mcp-tools","funktionen","features"]],"calls":[
+["hintergrund-weichzeichnen","blurring-the-background","call-effects-and-privacy","hintergrund-weichzeichnen","blurring-the-background"],
+["rauschunterdrueckung-verstaerkt","noise-suppression-enhanced","call-effects-and-privacy","rauschunterdrueckung-verstaerkt","noise-suppression-enhanced"],
+["bildschirm-mit-ton-teilen","sharing-a-screen-with-sound","call-effects-and-privacy","bildschirm-mit-ton-teilen","sharing-a-screen-with-sound"],
+["auf-einen-geteilten-bildschirm-zeigen","pointing-at-a-shared-screen","call-effects-and-privacy","auf-einen-geteilten-bildschirm-zeigen","pointing-at-a-shared-screen"],
+["wie-gross-ein-anruf-werden-kann","how-big-a-call-can-get","call-effects-and-privacy","wie-gross-ein-anruf-werden-kann","how-big-a-call-can-get"],
+["datenschutz-und-sicherheit","privacy-and-security","call-effects-and-privacy","datenschutz-und-sicherheit","privacy-and-security"]]}

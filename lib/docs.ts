@@ -97,8 +97,13 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
       },
       {
         title: ["Zusammenarbeit und Suche", "Collaboration and search"],
-        intro: ["Gemeinsam arbeiten, chatten und telefonieren, teilen, im Web veröffentlichen, finden, Abfragen in Dokumenten und benachrichtigt werden.", "Work together, chat and call, share, publish on the web, find things, queries in documents and get notified."],
-        pages: ["collaboration", "chat", "calls", "sharing", "publishing", "search-and-notifications", "query-block", "notifications"],
+        intro: ["Gemeinsam arbeiten, teilen, im Web veröffentlichen, finden, Abfragen in Dokumenten und benachrichtigt werden.", "Work together, share, publish on the web, find things, queries in documents and get notified."],
+        pages: ["collaboration", "sharing", "publishing", "search-and-notifications", "query-block", "notifications"],
+      },
+      {
+        title: ["Chat und Anrufe", "Chat and calls"],
+        intro: ["Kanäle und Direktnachrichten, Anrufe mit Video und Bildschirm, Effekte und Datenschutz im Anruf.", "Channels and direct messages, calls with video and screen, effects and privacy in a call."],
+        pages: ["chat", "calls", "call-effects-and-privacy"],
       },
       {
         title: ["Apps und Geräte", "Apps and devices"],
