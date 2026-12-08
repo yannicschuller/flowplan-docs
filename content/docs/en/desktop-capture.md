@@ -14,6 +14,7 @@ Quick capture is part of the [desktop app for macOS, Windows and Linux](/desktop
 | --- | --- |
 | ++Ctrl Shift Space++ (Mac: ++⇧ ⌘ Space++) | opens the window above every app – also while Flowplan is minimised, hidden or (Mac, tray icon) closed |
 | <kbd>Enter</kbd> | saves |
+| ++⌘/Ctrl Enter++ | saves and closes |
 | ++Shift Enter++ | new line |
 | <kbd>Tab</kbd> | choose the target: typing filters, ++↑ ↓++ moves, <kbd>Enter</kbd> takes it |
 | ++Alt ↑++ / <kbd>↓</kbd> | previous / next target without opening the list |
@@ -91,7 +92,7 @@ Only properties you may see and change are offered – never the title, computed
 ## Files, screen regions and voice notes
 
 - **Files:** drop images (PNG, JPEG, GIF, WebP, AVIF, HEIC), PDFs, Markdown and text files on the window, or choose them with **Attach…**. They are checked as when [dropping files on the main window](/desktop-app#more-from-the-desktop-app): extension **and** content, images and PDFs up to 50 MB, text up to 5 MB (the instance may allow less), at most 10 attachments. The list below the text shows them, **×** removes one. Images and PDFs go into the database's files property and into the text; Markdown and text become text.
-- **Screen region:** **Region** – the window steps aside and you drag a region; it is attached as a PNG. On the Mac this uses the system's screenshot tool (Space picks a window, <kbd>Esc</kbd> cancels); on Windows and Linux Flowplan shows the screen under the pointer, you drag the region, <kbd>Enter</kbd> takes the whole screen, <kbd>Esc</kbd> cancels. Temporary files sit only briefly in the app's data folder and are deleted right away.
+- **Screen region:** **Region** – the window steps aside and you drag a region; it is attached as a PNG. On the Mac this uses the system's screenshot tool (Space picks a window, <kbd>Esc</kbd> cancels); on Windows and Linux Flowplan shows the screen under the pointer, you drag the region, <kbd>Enter</kbd> takes the whole screen, <kbd>Esc</kbd> cancels. Temporary files are deleted right away.
 - **Voice note:** press and hold **Hold to talk** (or ++⌘/Ctrl Shift R++), release to stop. If your instance has transcription (Whisper, see [Configuration](/configuration)), the recording becomes text there and appears in the field – to check before saving; the recording stays attached as well (switch this off in the settings with **Keep the recording**, desktop app 1.4.3 or later). Without transcription, offline or if it fails, the recording is attached; the instance tries again when it is saved.
 
 ### Permissions per system

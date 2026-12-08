@@ -14,6 +14,7 @@ Schnell erfassen gehört zur [Desktop-App für macOS, Windows und Linux](/deskto
 | --- | --- |
 | ++Strg Umschalt Leertaste++ (Mac: ++⇧ ⌘ Leertaste++) | öffnet das Fenster über jeder App – auch wenn Flowplan minimiert, ausgeblendet oder (Mac, Symbol im Infobereich) geschlossen ist |
 | <kbd>Enter</kbd> | speichert |
+| ++⌘/Strg Enter++ | speichert und schließt das Fenster |
 | ++Umschalt Enter++ | neue Zeile |
 | <kbd>Tab</kbd> | Ziel wählen: tippen filtert, ++↑ ↓++ wählt, <kbd>Enter</kbd> übernimmt |
 | ++Alt ↑++ / <kbd>↓</kbd> | voriges / nächstes Ziel, ohne die Liste zu öffnen |
