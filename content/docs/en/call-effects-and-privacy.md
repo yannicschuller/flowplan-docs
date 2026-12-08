@@ -29,7 +29,9 @@ Up to **three people** share at once (in breakout rooms, per room); each shared 
 
 ## Pointing at a shared screen {since=0.14.0}
 
-A shared screen shows large above the tiles, several one below the other. Whoever may speak points at it with the mouse: everyone sees the pointer with a name. Hold the mouse button to mark a spot; the mark fades after a few seconds. The person sharing sees the pointers on their own picture too. Controlling someone else's computer is not possible, on purpose.
+A shared screen shows large, the people small beside it; several sit side by side or one below the other ([The view in a call](/calls#the-view-in-a-call)). {since=0.14.0}
+
+Whoever shares decides whether the others point at it: below their own picture is the switch **Others may point**, off at first. When it is on, whoever may speak points at it with the mouse – everyone sees the pointer with a name – and draws with the mouse button held; the strokes fade after a few seconds. The person sharing sees pointers and strokes in their own preview, not on the real screen. With the switch off, the server refuses the pointers too. Controlling someone else's computer is not possible, on purpose. {since=0.14.0}
 
 ## How big a call can get {since=0.14.0}
 

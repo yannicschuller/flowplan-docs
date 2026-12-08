@@ -69,6 +69,25 @@ On pages and whiteboards, messages in the call go to everyone in the call right 
 
 In the call of a channel or direct message the chat writes into the conversation: the messages stay there like any other, for everyone who may read the conversation. In encrypted spaces the call's chat stays ephemeral.
 
+## The view in a call {since=0.14.0}
+
+- **Speaker or gallery:** the **speaker view** shows large whoever is speaking, everyone else small below. The **gallery view** shows everyone the same size in a grid. Switch at the top of the call; the browser remembers the choice.
+- **Pin:** hover over a tile and **Pin for yourself** keeps it large – only for you. A second click unpins it.
+- **Spotlight for everyone:** whoever moderates the call puts a tile or a shared screen large for everyone with the star, guests included. Below it reads **Spotlit for everyone** until the moderator ends it. What you pin yourself still comes first.
+- **Shared screen:** when someone shares their screen, it fills the call with the people small beside it. A double-click or **Full screen** on the tile shows it full screen. On a phone, zoom in with two fingers and move with one; turned sideways, the call uses the whole screen.
+- **Show large:** the arrows at the top of the call lay it over the whole workspace – the sidebar and the page step back. There **Full screen** (<kbd>F</kbd>) goes into the browser's full screen; ++Esc++ goes back step by step to beside the page. The same works on a meeting's guest page.
+- **Picture-in-picture:** when you switch tabs, Chrome or Edge show the call in a small window with microphone, camera and leave; other browsers show the video of whoever is speaking. Under **Devices** you switch off **Picture-in-picture when you switch tabs**; the icon at the top of the call opens it any time.
+- **Connection:** each tile shows with bars how good the connection to that person is – from packet loss, round trip and bitrate. When your own connection stays weak, Flowplan sends your video smaller and then suggests **Audio only**: no video is sent or received, the sound stays. **Video back on** switches back; **Audio only** is also under **Devices**.
+
+| Shortcut | What it does |
+| --- | --- |
+| ++⌘ D++ | Microphone on or off |
+| ++⌘ E++ | Camera on or off – not while writing, where it stays code |
+| Hold <kbd>Space</kbd> | Talk while muted; letting go mutes again |
+| <kbd>F</kbd> | Full screen in **Show large** |
+
+On Windows and Linux <kbd>Ctrl</kbd> stands for <kbd>⌘</kbd>. Space does nothing in text fields, on a focused button and on the whiteboard, which pans with it.
+
 ## Video clips {since=0.14.0}
 
 Not everything needs a call: a **clip** is a short video you record and others watch when they have time – in the chat's composer with **Record a clip** ([Video clips in the chat](/chat#video-clips)) or on a page with **/Clip**. Choose **Camera**, **Screen** or **Both** (your screen with your camera in the corner), record up to five minutes, watch the preview and **Record again** or use it.
@@ -100,6 +119,7 @@ Good to know:
 
 - **iPhone, iPad and Android:** the [app](/mobile-apps#calls-in-the-app) runs calls itself – in the background with the screen locked, like a phone call, with picture in picture and Bluetooth; incoming calls ring also with the app closed and stop on all devices as soon as you answer or decline on one; screen sharing on iPhone and iPad too.
 - **Desktop app:** calls run in the window as in a browser. For **Share screen** the app asks which screen or window to show; incoming calls appear as a notification with **Accept** and **Decline** while the window is not in front ([Desktop app](/desktop-app#calls-in-the-desktop-app)).
+- **Muting in the desktop app:** under **Settings → General → Calls** you set a shortcut for the microphone that works during a call even while another app is in front.
 
 ## With a media server {since=0.14.0}
 

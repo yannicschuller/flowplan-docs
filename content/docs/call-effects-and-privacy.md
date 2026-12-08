@@ -29,7 +29,9 @@ Bis zu **drei Personen** teilen gleichzeitig (in einem Breakout-Raum je Raum); j
 
 ## Auf einen geteilten Bildschirm zeigen {since=0.14.0}
 
-Ein geteilter Bildschirm erscheint groß über den Kacheln, mehrere untereinander. Wer sprechen darf, zeigt mit der Maus darauf: Alle sehen den Zeiger mit Namen. Mit gedrückter Maustaste markierst du eine Stelle; die Markierung verblasst nach ein paar Sekunden. Auch wer teilt, sieht die Zeiger auf seinem eigenen Bild. Fremde Rechner fernsteuern geht bewusst nicht.
+Ein geteilter Bildschirm erscheint groß, die Personen klein daneben; mehrere stehen nebeneinander oder untereinander ([Ansicht im Anruf](/calls#ansicht-im-anruf)). {since=0.14.0}
+
+Wer teilt, entscheidet, ob die anderen darauf zeigen: Unter dem eigenen Bild steht der Schalter **Andere dürfen zeigen**, anfangs aus. Ist er an, zeigt, wer sprechen darf, mit der Maus darauf – alle sehen den Zeiger mit Namen – und zeichnet mit gedrückter Maustaste; die Striche verblassen nach ein paar Sekunden. Wer teilt, sieht Zeiger und Striche in der eigenen Vorschau, nicht auf dem echten Bildschirm. Ist der Schalter aus, lehnt auch der Server die Zeiger ab. Fremde Rechner fernsteuern geht bewusst nicht. {since=0.14.0}
 
 ## Wie groß ein Anruf werden kann {since=0.14.0}
 
