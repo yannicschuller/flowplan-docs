@@ -82,8 +82,13 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
       },
       {
         title: ["Datenbanken", "Databases"],
-        intro: ["Tabellen, Eigenschaften, Ansichten mit Kalender, Meetings planen, Formeln, Formulare und Kontakte.", "Tables, properties, views with the calendar, scheduled meetings, formulas, forms and contacts."],
-        pages: ["databases", "database-properties", "views", "scheduled-meetings", "timeline", "properties-and-formulas", "forms", "contacts"],
+        intro: ["Tabellen, Eigenschaften, Ansichten mit Kalender und Timeline, Formeln und Datenbanken auf dem Handy.", "Tables, properties, views with the calendar and timeline, formulas and databases on phones."],
+        pages: ["databases", "database-properties", "views", "databases-on-phones", "timeline", "properties-and-formulas"],
+      },
+      {
+        title: ["Meetings, Formulare und Kontakte", "Meetings, forms and contacts"],
+        intro: ["Meetings planen, Einträge über Formulare sammeln und Kontakte pflegen.", "Schedule meetings, collect records through forms and keep contacts."],
+        pages: ["scheduled-meetings", "forms", "contacts"],
       },
       {
         title: ["Lernkarten", "Flashcards"],
