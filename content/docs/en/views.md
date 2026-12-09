@@ -41,15 +41,15 @@ In tables, lists, feeds, boards and galleries, records can be dragged by their *
 
 The kanban view groups cards into columns, for example by status, select, person or relation.
 
-- Move cards between and within columns by drag and drop: the target column opens a gap for the card. This changes the grouping property.
+- Move cards by drag and drop – into another column this changes the grouping property; the target column opens a gap.
 - **New** at the foot of a column creates a record right in that group.
-- Reorder, hide or collapse columns; "No group" collects records without a value and only appears when there are such records – or while you drag a card, so you can drop it there to clear its group. {since=0.11.6}
-- **Add group** to the right of the columns creates your own status, such as "Waiting for customer": it is saved as a new option of the grouping select property and appears right away as a column of its own.
+- Reorder, hide or collapse columns; "No group" collects records without a value and only appears when there are such records – or while you drag a card, to clear its group there. {since=0.11.6}
+- **Add group** to the right of the columns creates your own status, such as "Waiting for customer", as a new option of the grouping select property and a column of its own.
 - Without a select property, **Add group** creates a "Status" property with your group as its option and groups the board by it; records stay in "No group". {since=0.13.3}
 - **Columns and swimlanes:** the **Group** chip in the toolbar opens **Group by**: **Automatic** – the default – takes the first select property, or pick any property. Once a property is picked, **Swimlanes by** splits the board into rows by a second one (**No swimlanes** removes them); **Hide empty groups** and **Sort groups** follow below.
-- Cards show every property ticked under **View → Properties and columns** that has a value, in that order; empty properties are left out, and the date sits at the bottom of the card. With more properties the card grows taller.
+- {since=0.14.1} Cards show every ticked property with a value, on fixed lines: title, relations (grey with an icon or dot), people, date, the rest. **Tint columns** under **Configure view** (on by default) tints each column in its option's colour.
 - With multi-select and relations, a card can appear in several columns; moving it only replaces the respective assignment.
-- On touch devices, drag cards by their handle (swiping over a card scrolls) and columns by the ⋮⋮ handle in their header; with the mouse, drag columns by their header. <kbd>Esc</kbd> cancels and the card returns to its place.
+- With a mouse, handle and open icon appear on hover or focus. On touch devices they stay: drag cards by their handle (swiping scrolls) and columns by the ⋮⋮ handle in their header; with the mouse, by their header. <kbd>Esc</kbd> cancels. {since=0.14.1}
 
 ## Calendar
 
