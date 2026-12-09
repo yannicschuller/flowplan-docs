@@ -49,6 +49,8 @@ Ausgewählte Elemente zeigen eine Leiste mit Farbe, Schriftgröße, Fett, Ausric
 
 Doppelklick bearbeitet den Text eines Elements. Kopieren und Einfügen funktioniert innerhalb und zwischen Whiteboards. **Kursiv** und **Unterstrichen** gelten wie **Fett** für den ganzen Text eines Elements.
 
+**Text anpassen** in der Leiste legt für Formen und Texte fest, wie der Text passt: **Form wächst mit dem Text** (Standard für neue) wird nie niedriger, als der Text braucht – auch beim Verkleinern; **Text passt sich an** verkleinert die Schrift bis 6 px; **Feste Größe** behält die Größe und markiert abgeschnittenen Text am unteren Rand. Beim gemeinsamen Skalieren bricht wachsender Text neu um, sonst wächst und schrumpft die Schrift mit. Schriftgrößen gibt es ab 6 px. {since=0.14.1}
+
 ## Gruppieren
 
 Mehrere Elemente auswählen und ++⌘ G++ drücken (oder **Gruppieren** in der Leiste): Die Elemente verhalten sich danach wie eines. Ein Klick wählt die ganze Gruppe, und sie wird gemeinsam verschoben, an den Ecken skaliert, dupliziert und kopiert (als neue Gruppe), gesperrt und gelöscht. Gruppen lassen sich wieder zu größeren Gruppen zusammenfassen.
