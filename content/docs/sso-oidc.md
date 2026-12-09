@@ -8,6 +8,10 @@ Anmeldung über den eigenen Identitätsanbieter – Keycloak, Authentik, Entra I
 
 Optional. Mit gesetztem `OIDC_ISSUER` zeigt die Anmeldeseite **Mit SSO anmelden**; neue Personen entstehen beim ersten Anmelden. E-Mail-Konten und SSO-Konten können nebeneinander bestehen.
 
+## Mit dem Assistenten einrichten {since=0.14.1}
+
+**Einstellungen → Instanz → Anmeldung & SSO → SSO / Verzeichnis einrichten …** führt durch OIDC (mit Vorlagen für Keycloak, Authentik, Entra ID und Google), LDAP oder SCIM: Callback-Adresse zum Kopieren, Issuer und Client, Test, Admin-Gruppe, Anmeldeoptionen. Weil OIDC und LDAP über die Umgebung laufen, erzeugt er die Zeilen für die `.env`; das Client-Secret bleibt im Browser und erscheint nur verdeckt. Den SCIM-Token und eine Gruppen-Zuordnung legt er gleich an.
+
 ## Client beim Anbieter anlegen
 
 Einen **vertraulichen Web-Client** registrieren – oder einen **öffentlichen Client**: Ist `OIDC_CLIENT_SECRET` leer, meldet sich Flowplan ohne Secret an und verlässt sich allein auf PKCE. Das passt zu Anbietern, die viele Instanzen mit einem Client bedienen. Anbieter, die ID-Tokens nur mit dem Client-Secret signieren (HS256), brauchen einen vertraulichen Client.

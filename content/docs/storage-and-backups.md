@@ -107,6 +107,8 @@ Die SFTP-Sicherung läuft mit jeder geplanten Sicherung (täglich oder stündlic
 
 **Jetzt sichern** läuft im Hintergrund weiter, auch wenn du die Seite schließt; solange es läuft, zeigt die Karte Schritt, Fortschritt (Dateien und Megabytes) und Dauer – auch nach dem Neuladen oder auf einem anderen Gerät. Es läuft immer nur eine SFTP-Sicherung zugleich: Eine geplante wird ausgelassen, solange eine andere läuft. **Platz auf dem SFTP-Ziel** zeigt den freien Platz, wenn der Server ihn nennt (`statvfs@openssh.com`, etwa OpenSSH oder eine Storage Box), sonst nur, was die Sicherungen im Ordner belegen. {since=0.14.1}
 
+**Backup-Ziel einrichten …** auf der Karte führt Schritt für Schritt durch dasselbe, solange noch kein Ziel eingerichtet ist – mit Vorlage für die **Hetzner Storage Box**: Aus dem Benutzer (`u123456` oder Unterkonto `u123456-sub1`) ergeben sich Server und Port 23; beim Unterkonto müssen **SSH-Support** und **Externe Erreichbarkeit** an sein. Den öffentlichen Schlüssel bringst du mit `install-ssh-key` oder `ssh-copy-id -p 23 -s` auf die Box. Danach Hostschlüssel, Test mit freiem Platz, Zeitplan und auf Wunsch gleich die erste Sicherung. {since=0.14.1}
+
 Auf dem Server reicht ein eingeschränkter Zugang, etwa mit OpenSSH:
 
 ```text

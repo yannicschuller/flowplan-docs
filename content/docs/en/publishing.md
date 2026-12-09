@@ -92,6 +92,8 @@ When it is switched on under **Settings → Instance → Extensions & domains** 
 
 :::
 
+**Set up a custom domain …** does it step by step: the domain, the DNS records with copy buttons (names without the zone, one line per common provider), the check explained, HTTPS, which page it shows, a summary. **Just add it** on the first step adds the domain as before. {since=0.14.1}
+
 A verified domain stays verified until you remove it – including domains verified another way in the past. A domain that is still not verified after 7 days is released again; after that someone else may enter it.
 
 Under the domain there are short addresses (`/` for the start page, `/<page ID>` for sub-pages), a `sitemap.xml` and `robots.txt` of its own, and search engines may index the pages; the `/share/…` link names them as the canonical address. The domain shows only this publication: no sign-in, no app, no API apart from the publication's read access, no cookies, and the pages cannot be embedded in other sites.

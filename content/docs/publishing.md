@@ -92,6 +92,8 @@ Ist es unter **Einstellungen → Instanz → Erweiterungen & Domains** eingescha
 
 :::
 
+Schritt für Schritt geht es mit **Eigene Domain einrichten …**: Domain, DNS-Einträge mit Kopierknöpfen (Namen ohne die Zone, eine Zeile je verbreitetem Anbieter), Prüfung mit Erklärung, HTTPS, welche Seite sie zeigt, Zusammenfassung. **Nur eintragen** im ersten Schritt trägt die Domain ein wie bisher. {since=0.14.1}
+
 Eine bestätigte Domain bleibt bestätigt, bis du sie entfernst – auch Domains, die früher auf anderem Weg bestätigt wurden. Eine Domain, die nach 7 Tagen noch nicht bestätigt ist, wird wieder freigegeben; danach kann jemand anderes sie eintragen.
 
 Unter der Domain gibt es kurze Adressen (`/` für die Startseite, `/<Seiten-ID>` für Unterseiten), eine eigene `sitemap.xml` und `robots.txt`, und Suchmaschinen dürfen die Seiten aufnehmen; der `/share/…`-Link nennt sie als kanonische Adresse. Die Domain zeigt nur diese Veröffentlichung: keine Anmeldung, keine App, keine API außer den Lesezugriffen der Veröffentlichung, keine Cookies, und die Seiten lassen sich nicht in fremde Seiten einbetten.

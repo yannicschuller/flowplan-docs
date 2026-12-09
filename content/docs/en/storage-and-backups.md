@@ -107,6 +107,8 @@ The SFTP backup runs with every scheduled backup (daily or hourly; **Scheduled d
 
 **Back up now** keeps running in the background even when you close the page; while it runs, the card shows the step, the progress (files and megabytes) and the time so far – after a reload or on another device too. Only one SFTP backup runs at a time: a scheduled one is skipped while another is running. **Space on the SFTP target** shows the free space when the server reports it (`statvfs@openssh.com`, e.g. OpenSSH or a Storage Box), otherwise only what the backups take in the folder. {since=0.14.1}
 
+**Set up a backup target …** on the card guides you through the same step by step while no target is set up – with a preset for the **Hetzner Storage Box**: the user (`u123456` or the sub-account `u123456-sub1`) gives server and port 23; for a sub-account, **SSH support** and **External reachability** must be on. Put the public key on the box with `install-ssh-key` or `ssh-copy-id -p 23 -s`. Then the host key, a test with the free space, the schedule and, if you like, the first backup right away. {since=0.14.1}
+
 A restricted account on the server is enough, e.g. with OpenSSH:
 
 ```text

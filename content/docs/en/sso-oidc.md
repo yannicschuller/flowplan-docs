@@ -8,6 +8,10 @@ Sign in through your own identity provider – Keycloak, Authentik, Entra ID, Go
 
 Optional. With `OIDC_ISSUER` set, the sign-in page shows **Sign in with SSO**; new people are created on their first sign-in. E-mail accounts and SSO accounts can exist side by side.
 
+## Set up with the wizard {since=0.14.1}
+
+**Settings → Instance → Sign-in & SSO → Set up SSO / directory …** guides you through OIDC (with presets for Keycloak, Authentik, Entra ID and Google), LDAP or SCIM: the callback address to copy, issuer and client, a test, the admin group and sign-in options. As OIDC and LDAP are set in the environment, it writes the lines for your `.env`; the client secret stays in the browser and is only shown masked. It creates the SCIM token and a group mapping right away.
+
 ## Create a client at the provider
 
 Register a **confidential web client** – or a **public client**: if `OIDC_CLIENT_SECRET` is empty, Flowplan signs in without a secret and relies on PKCE alone. That suits providers that serve many instances with one client. Providers that sign ID tokens with the client secret only (HS256) need a confidential client.
