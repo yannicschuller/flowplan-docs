@@ -98,7 +98,7 @@ Schneller geht es per Ziehen: Einträge am Griff (mit der Maus auch an der Karte
 
 ## Große Datenbanken
 
-Tabellen, Listen und Galerien zeigen zuerst 100 Einträge; beim Scrollen folgen die nächsten 100, Gruppen und Board-Spalten haben **Weitere anzeigen**. Suche, Filter, Sortierung und Spaltenberechnungen gelten trotzdem für alle Einträge, und auch Tausende Einträge öffnen sich in Sekundenbruchteilen.
+Tabellen, Listen und Galerien zeigen zuerst 100 Einträge; beim Scrollen folgen die nächsten 100, Gruppen und Board-Spalten haben **Weitere anzeigen**. Suche, Filter, Sortierung und Spaltenberechnungen gelten trotzdem für alle Einträge; ab 10.000 siehe [große Datenbanken](/sizing#grosse-datenbanken).
 
 ## Filtern, sortieren, gruppieren
 

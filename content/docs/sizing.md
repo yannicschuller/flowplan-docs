@@ -36,6 +36,14 @@ Gemessen auf 4 vCPU (Intel Xeon, 2,1 GHz) mit 16 GB RAM, PostgreSQL 16 und Redis
 
 Woran du es im Betrieb merkst: Unter **Einstellungen → Instanz → Überwachung** steigt die Antwortzeit (p95), ein Kern der Instanz läuft dauerhaft voll, und im Abschnitt **System** stehen bei den Verbindungen Anfragen auf „wartend“.
 
+## Große Datenbanken {since=0.14.1}
+
+Ab 10.000 Einträgen (denen, die eine Person sehen darf) laden Tabellen und Listen die Einträge nicht mehr mit der Seite: Beim Scrollen kommen je 200, gefiltert, sortiert und durchsucht auf dem Server. Anzahl, Spaltenberechnungen, **Alle auswählen** und der CSV-Export gelten trotzdem für alle Einträge der Ansicht. Boards, Kalender, Zeitleisten, Galerien, Diagramme, Feeds und gruppierte Ansichten laden alle Einträge einmal und danach nur, was sich geändert hat; Datenbanken mit einer Relation auf sich selbst laden immer alle Einträge.
+
+Ändert jemand Einträge, holen andere offene Tabs nur die geänderten, neuen und entfernten Einträge statt der ganzen Datenbank – auch unter 10.000 Einträgen. Die Grenze von 10.000 ändert `FLOWPLAN_ROWS_PAGE_THRESHOLD`.
+
+Gemessen mit 70.000 Einträgen mit 12 Eigenschaften (SQLite): Das Öffnen einer Tabelle überträgt etwa 14 KB (komprimiert) statt etwa 4 MB, jede weiteren 200 Einträge brauchen auf dem Server etwa 30 ms, und eine Änderung erreicht die anderen Tabs mit etwa 1,5 KB statt der ganzen Datenbank.
+
 ## Empfehlungen
 
 Richtwerte für gleichzeitig aktive Personen in der Spitze. Plane Arbeitsspeicher für Importe, Exporte und die Texterkennung gescannter PDFs großzügig ein.

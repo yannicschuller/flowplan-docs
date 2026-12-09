@@ -98,7 +98,7 @@ Dragging is quicker: **drag records by their handle (with the mouse also by the 
 
 ## Large databases
 
-Tables, lists and galleries first show 100 records; the next 100 follow as you scroll, and groups and board columns have **Show more**. Search, filters, sorting and column calculations still apply to all records, so even thousands of records open in a fraction of a second.
+Tables, lists and galleries first show 100 records; the next 100 follow as you scroll, and groups and board columns have **Show more**. Search, filters, sorting and column calculations still apply to all records; above 10,000, see [large databases](/sizing#large-databases).
 
 ## Filter, sort, group
 

@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@a93c5d3c",
+  "source": "github.com/yannicschuller/flowplan@4f9e5642",
   "slash": {
     "groups": {
       "recent": [
@@ -2390,6 +2390,7 @@
     "FLOWPLAN_READY_REQUIRE",
     "FLOWPLAN_REDIS_PREFIX",
     "FLOWPLAN_REQUEST_TIMEOUT",
+    "FLOWPLAN_ROWS_PAGE_THRESHOLD",
     "FLOWPLAN_SECRETS_KEY",
     "FLOWPLAN_SECRETS_KEY_FILE",
     "FLOWPLAN_SECURITY_LOG",
