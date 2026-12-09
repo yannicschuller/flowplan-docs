@@ -6,7 +6,7 @@ keywords: Anruf, Untertitel, Live-Untertitel, Whisper, Spracherkennung, Umfrage,
 
 Was ihr in einem [Anruf](/calls) gemeinsam tun könnt: Untertitel einschalten, abstimmen, eine Seite für alle freigeben und Rollen verteilen – und wer danach sieht, wer dabei war.
 
-Die Werkzeuge stehen im Anruf unter **Weitere Werkzeuge** (⋯). Gäste ohne Konto sehen davon, was sie tun dürfen: Untertitel ein- und ausschalten, abstimmen, eine Bitte annehmen.
+Die Werkzeuge stehen im Anruf im Tab **Werkzeuge** unter den Kacheln (auch über **Mehr → Werkzeuge**); was eine Person betrifft, im Tab **Personen**. {since=0.14.1} Gäste ohne Konto sehen davon, was sie tun dürfen: Untertitel ein- und ausschalten, abstimmen, eine Bitte annehmen.
 
 ## Live-Untertitel {since=0.14.0}
 
@@ -36,7 +36,7 @@ Mit **Seite freigeben** zeigst du allen im Anruf eine Seite – ein Dokument, ei
 
 ## Rollen im Anruf {since=0.14.0}
 
-Unter **Teilnehmende** sieht, wer moderiert, alle anderen im Anruf:
+Im Tab **Personen** hat, wer moderiert, bei jeder anderen Person diese Knöpfe: {since=0.14.1}
 
 - **Co-Moderation** (Krone): Macht jemanden für diesen Anruf zur Co-Moderation – mit allen Werkzeugen der Moderation (alle stummschalten, Umfragen, Breakout-Räume …). Ein zweiter Klick nimmt es zurück; mit dem Anruf endet es. Gäste und Zuhörende können nicht mitmoderieren.
 - **Bitte Mikrofon einschalten** / **Bitte Kamera einschalten**: Die Person sieht die Bitte mit **Einschalten** und **Nicht jetzt**. Eingeschaltet wird nur, wenn sie zustimmt – niemand schaltet ein fremdes Mikrofon oder eine fremde Kamera ein.

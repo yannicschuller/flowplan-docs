@@ -6,7 +6,7 @@ keywords: call, captions, live captions, subtitles, Whisper, speech recognition,
 
 What you can do together in a [call](/calls): switch on captions, vote, share a page with everyone and hand out roles – and who sees afterwards who was there.
 
-The tools are under **More tools** (⋯) in the call. Guests without an account see what they may do there: switch captions on and off, vote, accept a request.
+The tools are in the **Tools** tab below the tiles (also through **More → Tools**); what concerns one person is in the **People** tab. {since=0.14.1} Guests without an account see what they may do there: switch captions on and off, vote, accept a request.
 
 ## Live captions {since=0.14.0}
 
@@ -36,7 +36,7 @@ With **Share a page** you show everyone in the call a page – a document, a dat
 
 ## Roles in a call {since=0.14.0}
 
-Under **Participants**, moderators see everyone else in the call:
+In the **People** tab, moderators have these buttons next to everyone else: {since=0.14.1}
 
 - **Co-moderation** (crown): makes someone a co-moderator for this call – with all the moderators' tools (mute everyone, polls, breakout rooms …). A second click takes it back; it ends with the call. Guests and listeners can't co-moderate.
 - **Please switch on your microphone** / **Please switch on your camera**: the person sees the request with **Switch on** and **Not now**. It is switched on only if they agree – nobody switches on someone else's microphone or camera.

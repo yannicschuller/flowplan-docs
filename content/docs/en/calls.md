@@ -45,17 +45,29 @@ With [Chat](/chat) on as well, the phone **Start a call** is also in the header 
 
 ## In the call {since=0.14.0}
 
+The controls sit in one row at the bottom of the call; point at a button to see its name. {since=0.14.1}
+
 | Button | What it does |
 | --- | --- |
 | **Unmute** / **Mute** | Switches your microphone on or off. The others see on your tile when you are muted. |
 | **Camera on** / **Camera off** | Shows your camera. You see yourself mirrored, the others do not. |
 | **Share screen** | Shares a screen, a window or a tab – with its sound where the browser can. Up to three people share at once ([Sharing a screen with sound](/call-effects-and-privacy#sharing-a-screen-with-sound)). |
-| **Blur background** | Blurs what is behind you or puts a picture behind you ([Blurring the background](/call-effects-and-privacy#blurring-the-background)). |
-| **Raise hand** | Shows a hand on your tile until you lower it or someone lets you speak. |
-| **React** | 👍 👏 ❤️ 😂 🎉 🤔 🙌 😮 – rises over the call for a few seconds. |
-| **Chat in the call** | Messages to everyone in the call ([below](#chat-in-the-call)). |
-| **Devices** | Choose microphone, camera and – where the browser can – speaker; also the background, the enhanced noise suppression and **Share sound**. The browser remembers the choice. |
-| **Leave** | Leaves the call. When the last person leaves, the call is over. |
+| **React** (smiley) | A menu with 👍 👏 ❤️ 😂 🎉 🤔 🙌 😮 – rises over the call for a few seconds – and **Raise hand** / **Lower hand**: the hand shows on your tile until you lower it or someone lets you speak. {since=0.14.1} |
+| **More** (⋯) | **Blur background** (or **Virtual background**) on and off ([Blurring the background](/call-effects-and-privacy#blurring-the-background)), **Audio only**, **Devices and settings** and **Tools**. {since=0.14.1} |
+| **Leave** (red, on the right) | Leaves the call. When the last person leaves, the call is over. |
+
+**Devices and settings** opens microphone, camera and – where the browser can – speaker below the tiles; also the background, the enhanced noise suppression, **Share sound**, **Audio only** and **Picture-in-picture**. The browser remembers the choice. {since=0.14.1}
+
+### People, chat and tools {since=0.14.1}
+
+Below the tiles are three tabs:
+
+- **People:** everyone in the call with icons for muted, listening, a raised hand and the connection; raised hands first. Moderators find the waiting room, **Mute everyone**, **Lower all hands** and the actions per person here.
+- **Chat:** the call's messages ([below](#chat-in-the-call)).
+- **Tools:** captions, polls, **Share a page**, the guest link, recording, breakout rooms and webinar ([In a call: captions, polls and sharing](/call-features)).
+- A webinar adds **Questions** ([Webinar](/media-server#webinar)).
+
+Numbers on the tabs count unread messages, people waiting and raised hands. In **Show large** the tabs are a column beside the call that you can hide.
 
 More on the background and noise suppression, a screen with sound, pointers on a shared screen, how big a call can get and privacy: [In a call: effects and privacy](/call-effects-and-privacy). {since=0.14.0}
 
@@ -63,7 +75,7 @@ Live captions, polls, sharing a page with everyone, co-moderation and asking som
 
 ### Listening and getting the floor
 
-Whoever may read the page but not comment – guests of the workspace, or everyone with read access while comments are off – joins **listening**: hearing, watching, reacting and raising their hand, but not speaking, showing their camera or writing. Whoever may comment sees raised hands at the top of the call and clicks **Let speak**; **Back to listening** takes it back. The server checks this with every message – not even a modified browser can send anything while listening.
+Whoever may read the page but not comment – guests of the workspace, or everyone with read access while comments are off – joins **listening**: hearing, watching, reacting and raising their hand, but not speaking, showing their camera or writing. Whoever may comment sees raised hands in the **People** tab (with their number on the tab) {since=0.14.1} and clicks **Let speak**; **Back to listening** takes it back. The server checks this with every message – not even a modified browser can send anything while listening.
 
 ### Chat in the call
 
@@ -73,13 +85,13 @@ In the call of a channel or direct message the chat writes into the conversation
 
 ## The view in a call {since=0.14.0}
 
-- **Speaker or gallery:** the **speaker view** shows large whoever is speaking, everyone else small below. The **gallery view** shows everyone the same size in a grid. Switch at the top of the call; the browser remembers the choice.
+- **Speaker or gallery:** the **speaker view** shows large whoever is speaking, everyone else below it as wide as the column allows. Only whoever is speaking gets a green ring. {since=0.14.1} The **gallery view** shows everyone the same size in a grid. Switch at the top of the call; the browser remembers the choice.
 - **Pin:** hover over a tile and **Pin for yourself** keeps it large – only for you. A second click unpins it.
 - **Spotlight for everyone:** whoever moderates the call puts a tile or a shared screen large for everyone with the star, guests included. Below it reads **Spotlit for everyone** until the moderator ends it. What you pin yourself still comes first.
 - **Shared screen:** when someone shares their screen, it fills the call with the people small beside it. A double-click or **Full screen** on the tile shows it full screen. On a phone, zoom in with two fingers and move with one; turned sideways, the call uses the whole screen.
 - **Show large:** the arrows at the top of the call lay it over the whole workspace – the sidebar and the page step back. There **Full screen** (<kbd>F</kbd>) goes into the browser's full screen; ++Esc++ goes back step by step to beside the page. The same works on a meeting's guest page.
-- **Picture-in-picture:** when you switch tabs, Chrome or Edge show the call in a small window with microphone, camera and leave; other browsers show the video of whoever is speaking. Under **Devices** you switch off **Picture-in-picture when you switch tabs**; the icon at the top of the call opens it any time.
-- **Connection:** each tile shows with bars how good the connection to that person is – from packet loss, round trip and bitrate. When your own connection stays weak, Flowplan sends your video smaller and then suggests **Audio only**: no video is sent or received, the sound stays. **Video back on** switches back; **Audio only** is also under **Devices**.
+- **Picture-in-picture:** when you switch tabs, Chrome or Edge show the call in a small window with microphone, camera and leave; other browsers show the video of whoever is speaking. Under **More → Devices and settings** you switch off **Picture-in-picture when you switch tabs**; the icon at the top of the call opens it any time.
+- **Connection:** each tile shows with bars how good the connection to that person is – from packet loss, round trip and bitrate. When your own connection stays weak, Flowplan sends your video smaller and then suggests **Audio only**: no video is sent or received, the sound stays. **Video back on** switches back; **Audio only** is also under **More**. {since=0.14.1}
 
 | Shortcut | What it does |
 | --- | --- |
@@ -101,13 +113,13 @@ Not everything needs a call: a **clip** is a short video you record and others w
 
 ## Bringing in guests without an account {since=0.14.0}
 
-With the **Guest links** block on, whoever moderates the call creates a link to copy or share under **⋯ → Guest link for this call** – on pages, whiteboards, in channels and direct messages. The rules of a [meeting's guest links](/scheduled-meetings#guest-links-and-the-waiting-room) apply: guests enter a name; at the top of the call a coloured banner **1 waiting in the waiting room** appears with **Admit** and **Refuse** per person and **Admit everyone**, plus a short notice with a soft sound – also while the call runs as the small bar (which shows **1 waiting**). The sound follows your notification sound and stays silent with do not disturb. {since=0.14.0} Guests speak and show their camera and screen and see nothing else of the workspace – except a page you pick under **Show to guests** through its [share link](/sharing). They agree to a recording like meeting guests. The link ends with the call; **Withdraw link** sends every guest out before that.
+With the **Guest links** block on, whoever moderates the call creates a link to copy or share in the **Tools** tab under **Guest link for this call** {since=0.14.1} – on pages, whiteboards, in channels and direct messages. The rules of a [meeting's guest links](/scheduled-meetings#guest-links-and-the-waiting-room) apply: guests enter a name; in the **People** tab a coloured banner **1 waiting in the waiting room** appears with **Admit** and **Refuse** per person and **Admit everyone**, the tab shows how many are waiting, {since=0.14.1} plus a short notice with a soft sound – also while the call runs as the small bar (which shows **1 waiting**). The sound follows your notification sound and stays silent with do not disturb. {since=0.14.0} Guests speak and show their camera and screen and see nothing else of the workspace – except a page you pick under **Show to guests** through its [share link](/sharing). They agree to a recording like meeting guests. The link ends with the call; **Withdraw link** sends every guest out before that.
 
 ## On more than one device {since=0.14.0}
 
 If you are already in a call and join it with the same account on another device or in another tab, Flowplan asks there: **You are already in this call on another device.**
 
-- **Add this device:** both devices stay in the call. The added device comes in muted, without camera and without sound – so there is no echo when both are in the same room. It is handy for sharing a screen or for the whiteboard; switch its microphone and sound on there when you need them (**Sound on on this device**). The list shows you once, for example as "Yannic (2 devices)"; microphone, screen and a raised hand are per device.
+- **Add this device:** both devices stay in the call. The added device comes in muted, without camera and without sound – so there is no echo when both are in the same room. It is handy for sharing a screen or for the whiteboard; switch its microphone and sound on there when you need them (**Sound on on this device**). The list shows you once, with the devices icon and the number of your devices on your tile and name; {since=0.14.1} microphone, screen and a raised hand are per device.
 - **Transfer here:** the call moves to the new device. The old one shows **Transferred to another device.** and offers **Bring it back here**.
 
 Good to know:

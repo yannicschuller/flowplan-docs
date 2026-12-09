@@ -184,11 +184,11 @@ Flowplan gibt das Geheimnis nie heraus: Jede Person bekommt beim Beitreten Zugan
 Hat die Instanz einen [Medienserver](/media-server) (LiveKit), schickt jeder Browser sein Bild nur einmal dorthin, und der Medienserver verteilt es. Am Anruf selbst ändert sich nichts – dieselben Schaltflächen, dieselben Rechte –, aber:
 
 - **Größe:** bis zu 100 Personen (die Administration kann das ändern), Video bei jeder Größe. Viele Personen verteilen sich auf Seiten mit Kacheln (**‹** und **›**); wer gerade spricht, erscheint groß darüber.
-- **Weitere Werkzeuge:** Hinter **⋯** liegen Aufzeichnen, Moderieren, Breakout-Räume und Webinar. Was einen Medienserver braucht, ist ohne ihn ausgegraut, mit einem Hinweis für die Administration.
+- **Werkzeuge:** Im Tab **Werkzeuge** liegen Aufzeichnen, Breakout-Räume und Webinar, im Tab **Personen** das Moderieren. {since=0.14.1} Was einen Medienserver braucht, ist ohne ihn ausgegraut, mit einem Hinweis für die Administration.
 
 ### Moderieren
 
-Wer einen Anruf gestartet hat, moderiert ihn – auf einer Seite auch alle mit Bearbeitungsrechten. Unter **⋯ → Moderieren**:
+Wer einen Anruf gestartet hat, moderiert ihn – auf einer Seite auch alle mit Bearbeitungsrechten. Im Tab **Personen**: {since=0.14.1}
 
 - **Alle stummschalten:** schaltet jedes Mikrofon aus. Jede Person kann sich danach wieder einschalten.
 - **Alle Hände senken.**
@@ -196,7 +196,7 @@ Wer einen Anruf gestartet hat, moderiert ihn – auf einer Seite auch alle mit B
 
 ### Aufzeichnen
 
-Unter **⋯ → Aufzeichnen** wählt, wer den Anruf moderiert (ihn gestartet hat, das Meeting organisiert oder die Seite bearbeiten darf), {since=0.14.0} **Bild und Ton (MP4)** oder **Nur Ton** und optional **Mit Transkript und Zusammenfassung**, dann **Alle um Zustimmung bitten**.
+Unter **Werkzeuge → Aufzeichnen** {since=0.14.1} wählt, wer den Anruf moderiert (ihn gestartet hat, das Meeting organisiert oder die Seite bearbeiten darf), {since=0.14.0} **Bild und Ton (MP4)** oder **Nur Ton** und optional **Mit Transkript und Zusammenfassung**, dann **Alle um Zustimmung bitten**.
 
 - **Alle müssen zustimmen:** Jede Person im Anruf sieht die Bitte mit **Zustimmen** und **Ablehnen**. Aufgezeichnet wird erst, wenn alle zugestimmt haben. Lehnt jemand ab oder antworten nicht alle innerhalb von zwei Minuten, wird nicht aufgezeichnet – wer abgelehnt hat, erfährt niemand.
 - **Wer später kommt,** sieht vor dem Beitreten, dass aufgezeichnet wird, und tritt nur mit **Zustimmen und beitreten** bei.
@@ -208,7 +208,7 @@ Unter **⋯ → Aufzeichnen** wählt, wer den Anruf moderiert (ihn gestartet hat
 
 ### Breakout-Räume
 
-Unter **⋯ → Breakout-Räume** teilt, wer moderiert, alle auf mehrere Räume auf: Anzahl der Räume, optional eine Zeit in Minuten und eine Aufgabe, dann **Gleichmäßig aufteilen**. Wer moderiert, bleibt im Hauptraum und kann danach jede Person über die Auswahl neben ihrem Namen in einen anderen Raum schieben – auch sich selbst, um in einen Raum hineinzuschauen.
+Unter **Werkzeuge → Breakout-Räume** {since=0.14.1} teilt, wer moderiert, alle auf mehrere Räume auf: Anzahl der Räume, optional eine Zeit in Minuten und eine Aufgabe, dann **Gleichmäßig aufteilen**. Wer moderiert, bleibt im Hauptraum und kann danach jede Person über die Auswahl unter ihrem Namen im Tab **Personen** in einen anderen Raum schieben – auch sich selbst, um in einen Raum hineinzuschauen.
 
 - In jedem Raum hören und sehen sich nur die Personen dieses Raums; auch Chat, Reaktionen und Zeiger bleiben im Raum. Oben steht, in welchem Raum du bist, mit der verbleibenden Zeit.
 - **Nachricht an alle Räume** erscheint in jedem Raum.
@@ -220,9 +220,9 @@ Ohne Medienserver ist jeder Breakout-Raum ein kleiner Anruf von Browser zu Brows
 
 ### Webinar
 
-Für große Runden (etwa ab 100 Personen) schaltet, wer moderiert, unter **⋯ → Webinar** um: Dann senden nur die Personen auf der Bühne Bild und Ton – wer den Anruf gestartet hat und wen die Moderation dazuholt. Alle anderen sehen und hören zu; die Kacheln zeigen nur die Bühne und darunter, wie viele im Publikum sind.
+Für große Runden (etwa ab 100 Personen) schaltet, wer moderiert, unter **Werkzeuge → Webinar** {since=0.14.1} um: Dann senden nur die Personen auf der Bühne Bild und Ton – wer den Anruf gestartet hat und wen die Moderation dazuholt. Alle anderen sehen und hören zu; die Kacheln zeigen nur die Bühne und darunter, wie viele im Publikum sind.
 
-- **Fragen:** Alle stellen Fragen in der Liste **Fragen** und unterstützen andere mit **↑**. Offene Fragen mit den meisten Stimmen stehen oben. Wer moderiert, markiert sie als beantwortet oder löscht sie; eigene Fragen löscht jede Person selbst. Die Liste verschwindet mit dem Anruf.
+- **Fragen:** Alle stellen Fragen im Tab **Fragen** {since=0.14.1} und unterstützen andere mit **↑**. Offene Fragen mit den meisten Stimmen stehen oben. Wer moderiert, markiert sie als beantwortet oder löscht sie; eigene Fragen löscht jede Person selbst. Die Liste verschwindet mit dem Anruf.
 - **Chat im Anruf:** bleibt für alle, die kommentieren dürfen.
 - **Auf die Bühne:** Eine gehobene Hand holt die Moderation mit **Auf die Bühne holen** dazu; **Wieder zuhören lassen** nimmt es zurück.
 - **Anmeldung über den Gastlink** einer Besprechung, **Aufzeichnung** und **Transkript** funktionieren wie oben.

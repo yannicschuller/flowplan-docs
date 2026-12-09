@@ -184,11 +184,11 @@ Flowplan never hands out the secret: everyone gets credentials when joining that
 When the instance has a [media server](/media-server) (LiveKit), every browser sends its picture only once, to the media server, which passes it on. The call itself stays the same – the same buttons, the same rights – but:
 
 - **Size:** up to 100 people (the administrators can change that), video at any size. Many people are spread over pages of tiles (**‹** and **›**); whoever is speaking shows large above them.
-- **More tools:** **⋯** holds recording, moderating, breakout rooms and webinar. What needs a media server is greyed out without one, with a hint for the administrators.
+- **Tools:** the **Tools** tab holds recording, breakout rooms and webinar, the **People** tab moderating. {since=0.14.1} What needs a media server is greyed out without one, with a hint for the administrators.
 
 ### Moderating
 
-Whoever started a call moderates it – on a page, everyone with edit rights does as well. Under **⋯ → Moderate**:
+Whoever started a call moderates it – on a page, everyone with edit rights does as well. In the **People** tab:
 
 - **Mute everyone:** switches every microphone off. Everyone can switch theirs on again.
 - **Lower all hands.**
@@ -196,7 +196,7 @@ Whoever started a call moderates it – on a page, everyone with edit rights doe
 
 ### Recording
 
-Under **⋯ → Record**, whoever moderates the call (started it, organises the meeting or may edit the page) {since=0.14.0} chooses **Video and audio (MP4)** or **Audio only** and optionally **With transcript and summary**, then **Ask everyone to agree**.
+Under **Tools → Record**, whoever moderates the call (started it, organises the meeting or may edit the page) {since=0.14.0} chooses **Video and audio (MP4)** or **Audio only** and optionally **With transcript and summary**, then **Ask everyone to agree**.
 
 - **Everyone must agree:** everyone in the call sees the request with **Agree** and **Decline**. Recording starts only when all have agreed. If someone declines, or not everyone answers within two minutes, nothing is recorded – nobody learns who declined.
 - **Whoever comes later** sees before joining that the call is being recorded, and joins only with **Agree and join**.
@@ -208,7 +208,7 @@ Under **⋯ → Record**, whoever moderates the call (started it, organises the 
 
 ### Breakout rooms
 
-Under **⋯ → Breakout rooms**, a moderator splits everyone into several rooms: the number of rooms, optionally a time in minutes and a task, then **Split evenly**. Moderators stay in the main room and can then move anyone into another room with the choice next to their name – themselves too, to look into a room.
+Under **Tools → Breakout rooms**, a moderator splits everyone into several rooms: the number of rooms, optionally a time in minutes and a task, then **Split evenly**. Moderators stay in the main room and move anyone, themselves too, with the choice below their name in the **People** tab.
 
 - In each room, only the people of that room hear and see each other; chat, reactions and pointers stay in the room too. At the top it says which room you are in, with the time left.
 - **Message to all rooms** shows in every room.
@@ -220,9 +220,9 @@ Without a media server, each breakout room is a small call from browser to brows
 
 ### Webinar
 
-For large audiences (about 100 people and more), a moderator switches under **⋯ → Webinar**: only the people on stage send video and audio – whoever started the call and whoever the moderators bring up. Everyone else watches and listens; the tiles show only the stage and, below, how many are in the audience.
+For large audiences (about 100 people and more), a moderator switches under **Tools → Webinar**: only the people on stage send video and audio – whoever started the call and whoever the moderators bring up. Everyone else watches and listens; below the stage a count shows the audience.
 
-- **Questions:** everyone asks in the **Questions** list and upvotes others with **↑**. Open questions with the most votes come first. Moderators mark them as answered or delete them; everyone deletes their own. The list goes with the call.
+- **Questions:** everyone asks in the **Questions** tab and upvotes others with **↑**. Open questions with the most votes come first. Moderators mark them as answered or delete them; everyone deletes their own. The list goes with the call.
 - **Chat in the call:** stays for everyone who may comment.
 - **On stage:** moderators bring a raised hand up with **Bring on stage**; **Back to listening** takes it back.
 - **Registration through a meeting's guest link**, **recording** and **transcript** work as above.
