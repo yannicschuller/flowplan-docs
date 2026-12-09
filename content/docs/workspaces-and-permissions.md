@@ -10,11 +10,22 @@ Ein Arbeitsbereich gehört einem Team: eigene Mitglieder, Gruppen, Bereiche und 
 
 ## Arbeitsbereiche
 
-- **Anlegen**: Name oben in der Seitenleiste → **Arbeitsbereich erstellen**. Ob alle das dürfen, legt die Administration fest.
+- **Anlegen**: Name oben in der Seitenleiste oder Schnellsuche → **Arbeitsbereich erstellen**. Ob alle das dürfen, legt die Administration fest.
 - **Wechseln**: über denselben Namen; jede Person kann Mitglied mehrerer Arbeitsbereiche sein.
 - **Einstellungen → Allgemein**: Name und Symbol ändern (**Name & Symbol**). Verlassen und Löschen stehen am Ende in der **Gefahrenzone**; ist ein Knopf ausgegraut, steht darüber, warum.
 
 Beim **Verlassen** muss ein letzter Eigentümer vorher unter **Einstellungen → Mitglieder** jemand anderen zum Eigentümer machen; eigene Bereiche gehen an einen gewählten verbleibenden Eigentümer über. **Löschen** geht erst, wenn du einen weiteren Arbeitsbereich hast, entfernt alle Inhalte, Vorlagen, Dateien und Freigaben für alle Mitglieder und lässt sich nicht rückgängig machen. Beides bestätigst du mit dem Namen des Arbeitsbereichs.
+
+### Schritt für Schritt einrichten {since=0.14.1}
+
+Ein Name genügt: **Erstellen** (oder <kbd>Enter</kbd>) legt den Arbeitsbereich mit einem Bereich „Teamspace“ an. **Weiter einrichten** führt durch vier weitere Schritte mit einer Vorschau der Seitenleiste; **Überspringen** lässt einen aus, **Jetzt erstellen** geht in jedem.
+
+1. **Zweck**: **Team**, **Projekt**, **Wissensbasis**, **Privat** oder **Leer** füllt die nächsten Schritte vor – etwa Team mit Chat und Anrufen, Wissensbasis als Bibliothek.
+2. **Funktionen**: die [Funktionen des Arbeitsbereichs](/feature-assistant), mit KI auch aus einer kurzen Beschreibung.
+3. **Bereiche & Mitglieder**: die Startbereiche; Einladungen per E-Mail oder [Einladungslink](#einladungslinks-fuer-mehrere-personen) mit Rolle.
+4. **Aussehen**: Symbol oder Logo, Akzentfarbe, Bibliothek und ausgeblendete Stellen der Seitenleiste.
+
+Was die Administration ausgeschaltet hat, bleibt aus. Alles entsteht in einem Zug: Scheitert ein Teil, wird nichts angelegt, und die Meldung sagt, woran es lag.
 
 ### Eigene Reihenfolge {since=0.14.0}
 

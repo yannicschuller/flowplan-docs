@@ -10,11 +10,22 @@ A workspace belongs to a team: its own members, groups, spaces and templates. Pe
 
 ## Workspaces
 
-- **Create**: the name at the top of the sidebar → **Create workspace**. The administrators decide whether everyone may do this.
+- **Create**: the name at the top of the sidebar or the quick search → **Create workspace**. The administrators decide whether everyone may do this.
 - **Switch**: via the same name; everyone can be a member of several workspaces.
 - **Settings → General**: change the name and icon (**Name & icon**). Leaving and deleting are at the end in the **Danger zone**; when a button is greyed out, the text above it says why.
 
 When **leaving**, a last owner has to make someone else an owner first under **Settings → Members**; your own spaces are handed over to a remaining owner of your choice. **Deleting** is only possible once you have another workspace; it removes all content, templates, files and shares for all members and cannot be undone. Both are confirmed with the workspace's name.
+
+### Set it up step by step {since=0.14.1}
+
+A name is enough: **Create** (or <kbd>Enter</kbd>) makes the workspace with one space “Teamspace”. **Continue setting up** adds four steps with a preview of the sidebar; **Skip** leaves one out, **Create now** works on every step.
+
+1. **Purpose**: **Team**, **Project**, **Knowledge base**, **Personal** or **Empty** fills in the next steps – say, Team with chat and calls, Knowledge base as a library.
+2. **Features**: the [workspace's features](/feature-assistant), with AI also from a short description.
+3. **Spaces & members**: the starter spaces; invitations by e-mail or [invite link](#invite-links-for-several-people) with a role.
+4. **Look**: icon or logo, accent colour, library and hidden sidebar places.
+
+What the administrators switched off stays off. Everything is created in one go: if a part fails, nothing is made and the message says why.
 
 ### Your own order {since=0.14.0}
 
