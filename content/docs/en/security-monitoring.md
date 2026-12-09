@@ -23,7 +23,7 @@ Flowplan records security-relevant events, detects typical attacks in them and h
 
 ### Settings → Instance → Threats & incidents
 
-The page `/#settings/instance/threats` (group **Security**) sums it up and refreshes every 30 seconds:
+The page `/#settings/instance/threats` (group **Security**) sums it up and refreshes every 30 seconds – in three tabs: **Overview** (state and incidents), **Events & sessions** (events, signed-in people, open ways in) and **Blocks & rules** (addresses with failures, blocks, detection & connection). {since=0.14.1}
 
 - **State:** open incidents (critical ones in red), hints on missing connections, numbers of the last 24 hours and sign-ins per hour
 - **Incidents** of the detection rules, with actions right next to them: resolved, block the address or network for 24 hours, end all sessions of the person, disable the account. **Details & next steps** opens an incident's own page (`/#settings/instance/threats/incident/<id>`): on the left what happened – why the rule fired (with its thresholds), the period, the origin and whether it is already blocked, the accounts tried, successful sign-ins in the same period (red when an account may have been taken over afterwards), networks, countries, devices and the timeline of all its events; for probing also the requested paths with answer and count (IDs and tokens replaced by `:id`, `:n` and `:token`). On the right what the incident means, when it is harmless and what to do step by step – with the matching action (block the address, end sessions, disable the account, resolve) or the link to it right at the step.

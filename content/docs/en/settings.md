@@ -26,7 +26,7 @@ After creating an account, Flowplan walks you through the essentials once. Every
 
 :::
 
-Later, **Settings → Appearance & language → Show introduction** (or "introduction" in the search with ++⌘/Ctrl K++) opens it again. Accounts that existed before the introduction was added do not see it automatically.
+Later, **Settings → Appearance & language → Editor → Show introduction** {since=0.14.1} (or "introduction" in the search with ++⌘/Ctrl K++) opens it again. Accounts that existed before the introduction was added do not see it automatically.
 
 > [!TIP]
 > Moving from Notion, AFFiNE, Obsidian, Evernote, Confluence or Google Docs? You can do it in the introduction (step **Where are you coming from?**) and at any time under **Settings → Import & export**. What comes along and how best to go about it is in [Moving to Flowplan](/migrate).
@@ -74,7 +74,7 @@ New accounts start with the instance's default – **Normal**, unless admins set
 
 ## Symbols at the bottom of the sidebar {since=0.12.1}
 
-You choose which symbols sit at the bottom: under **Settings → Appearance & language → Sidebar** with a checkbox per symbol, or right-click a symbol – a long press on touch screens – and pick **Hide from toolbar**. **Customize toolbar…** in the same menu leads to the setting, **Show all** brings everything back. The choice applies to you on all devices.
+You choose which symbols sit at the bottom: under **Settings → Appearance & language → Sidebar & opening → Sidebar** {since=0.14.1} with a checkbox per symbol, or right-click a symbol – a long press on touch screens – and pick **Hide from toolbar**. **Customize toolbar…** in the same menu leads to the setting, **Show all** brings everything back. The choice applies to you on all devices.
 
 Hidden places stay reachable through the [quick search](/search-and-notifications). On a phone they are left out under **More** as well; only **Settings** always stays there. If you hide **Settings**, it shows in the workspace menu at the top left. What the workspace hides for everyone (Study, Graph) stays hidden.
 

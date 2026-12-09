@@ -66,7 +66,7 @@ To read or change something quickly and then go back to the page you are working
 - The address keeps it (`?center=…`), so a reload shows it again. A link you follow inside it opens full.
 - On phones the window fills the screen.
 
-**Settings → Appearance & language → Open pages** chooses how a plain click in overviews, database views and search results opens: **Full** (the default), **Centred** or **Beside**. With **Full**, records open as their view says; with **Centred** or **Beside** your choice applies to every database. The page tree in the sidebar always opens pages full, and <kbd>⌘</kbd>/<kbd>Ctrl</kbd>-click still opens a new tab. Your choice applies on all your devices.
+**Settings → Appearance & language → Sidebar & opening → Open pages** {since=0.14.1} chooses how a plain click in overviews, database views and search results opens: **Full** (the default), **Centred** or **Beside**. With **Full**, records open as their view says; with **Centred** or **Beside** your choice applies to every database. The page tree in the sidebar always opens pages full, and <kbd>⌘</kbd>/<kbd>Ctrl</kbd>-click still opens a new tab. Your choice applies on all your devices.
 
 > [!NOTE]
 > <kbd>⌘</kbd>/<kbd>Ctrl</kbd>-click now opens a new tab instead of the split view; use <kbd>⌘</kbd> <kbd>⇧</kbd>-click for the split view. {since=0.9.6} A multiple selection in the page tree starts with <kbd>⇧</kbd>-click or the tick icon of the space; after that, <kbd>⌘</kbd>/<kbd>Ctrl</kbd>-click adds more pages too.

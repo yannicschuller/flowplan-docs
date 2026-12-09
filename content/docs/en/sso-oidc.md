@@ -91,7 +91,7 @@ Good to know:
 
 - A connected account with e-mail and password keeps its name, picture and admin right; SSO group mappings still do not change its memberships.
 - With `OIDC_LINKED_SSO_ONLY=true`, connected accounts sign in through SSO only – a password or passkey sign-in then gets a clear note to choose "Sign in with SSO". Passkeys and the app stay for confirming steps.
-- Connecting, disconnecting, refused connections, removing the password and merges are recorded in the security log (**Settings → Instance → Threats & incidents**).
+- Connecting, disconnecting, refused connections, removing the password and merges are recorded in the security log (**Settings → Instance → Threats & incidents → Events & sessions** {since=0.14.1}).
 - LDAP accounts stay linked by their DN; they can connect SSO the same way (proof with the directory password). The LDAP link itself cannot be disconnected.
 - When connecting, Flowplan asks the provider with `prompt=login`, so an account still signed in there is not connected by accident.
 - With `OIDC_ALLOWED_GROUP`, only SSO identities in that group can be connected – as for signing in.

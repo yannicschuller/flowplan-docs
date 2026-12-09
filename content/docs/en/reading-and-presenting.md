@@ -29,7 +29,7 @@ Reading mode also covers everything embedded in the page: in **linked databases*
 
 ### Open for reading by default {since=0.13.4}
 
-If you read in a space far more often than you write – a wiki, say – pages don't have to be switched to reading mode one by one. Under **Settings → Appearance & language → Open pages for** you choose **Editing** (as before) or **Reading**. The choice belongs to your account and applies on all devices, to documents and database records.
+If you read in a space far more often than you write – a wiki, say – pages don't have to be switched to reading mode one by one. Under **Settings → Appearance & language → Sidebar & opening → Open pages for** {since=0.14.1} you choose **Editing** (as before) or **Reading**. The choice belongs to your account and applies on all devices, to documents and database records.
 
 Whoever manages a space sets what applies there for everyone, in the space settings under **Open pages in this space for**: **As in the personal settings** (the default), **Reading** or **Editing**. That way a wiki opens for reading and a project space for editing. A new sub-space takes over its parent's choice; records follow the space of their database.
 

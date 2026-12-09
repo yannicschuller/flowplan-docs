@@ -29,7 +29,7 @@ Der Lesemodus gilt auch für alles, was in der Seite eingebettet ist: In **verkn
 
 ### Standardmäßig zum Lesen öffnen {since=0.13.4}
 
-Liest du in einem Bereich viel öfter, als du schreibst – etwa in einem Wiki –, müssen Seiten nicht erst einzeln in den Lesemodus. Unter **Einstellungen → Darstellung & Sprache → Seiten öffnen zum** wählst du **Bearbeiten** (wie bisher) oder **Lesen**. Die Wahl gehört zu deinem Konto und gilt auf allen Geräten, für Dokumente und Datenbank-Einträge.
+Liest du in einem Bereich viel öfter, als du schreibst – etwa in einem Wiki –, müssen Seiten nicht erst einzeln in den Lesemodus. Unter **Einstellungen → Darstellung & Sprache → Seitenleiste & Öffnen → Seiten öffnen zum** {since=0.14.1} wählst du **Bearbeiten** (wie bisher) oder **Lesen**. Die Wahl gehört zu deinem Konto und gilt auf allen Geräten, für Dokumente und Datenbank-Einträge.
 
 Wer einen Bereich verwaltet, legt in den Bereichseinstellungen unter **Seiten in diesem Bereich öffnen zum** fest, was dort für alle gilt: **Wie in den persönlichen Einstellungen** (Standard), **Lesen** oder **Bearbeiten**. So öffnet ein Wiki zum Lesen und ein Projektbereich zum Bearbeiten. Ein neuer Unterbereich übernimmt die Wahl des übergeordneten Bereichs; Einträge folgen dem Bereich ihrer Datenbank.
 

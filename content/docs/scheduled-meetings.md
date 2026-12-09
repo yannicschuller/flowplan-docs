@@ -62,7 +62,7 @@ Mit einem Bereich entsteht beim Planen eine Seite aus einer Vorlage: ein Link zu
 - Einträge der Kalender, die jemand verbunden hat (Google, Microsoft 365, CalDAV – über den [Kalender-Abgleich](/views#kalender)),
 - Einträge mit Uhrzeit in Kalenderansichten des Arbeitsbereichs, deren Personen-Eigenschaft die Person nennt.
 
-Sichtbar sind nur **belegte Zeiten** – nie Titel, Inhalte, Kalender oder Datenbanken. Ganztägige Einträge zählen nicht als belegt. Wer das nicht möchte, schaltet unter **Einstellungen → Benachrichtigungen → Meetings** den Schalter **In der Terminsuche zeigen, wann ich beschäftigt bin** aus; dann sieht niemand etwas, nicht einmal, ob die Person frei ist.
+Sichtbar sind nur **belegte Zeiten** – nie Titel, Inhalte, Kalender oder Datenbanken. Ganztägige Einträge zählen nicht als belegt. Wer das nicht möchte, schaltet unter **Einstellungen → Benachrichtigungen → Kanäle → Meetings** {since=0.14.1} den Schalter **In der Terminsuche zeigen, wann ich beschäftigt bin** aus; dann sieht niemand etwas, nicht einmal, ob die Person frei ist.
 
 ### Termin abstimmen lassen
 

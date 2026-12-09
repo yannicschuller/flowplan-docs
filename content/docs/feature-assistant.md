@@ -28,7 +28,7 @@ Eine Funktion kann auf drei Ebenen aus sein. Jede Ebene kann nur weiter einschr�
 
 | Ebene | Wer | Wo | Was „aus“ heißt |
 | --- | --- | --- | --- |
-| **Instanz** | Admins | **Einstellungen → Instanz → Name & Version → Funktionen dieser Instanz** | Weg für alle: kein Einstieg, und der Server lehnt sie ab – auch über API und MCP; Arbeit im Hintergrund pausiert. Vorhandenes öffnet sich nur zum Lesen ([Funktionen dieser Instanz](/instance-features)). |
+| **Instanz** | Admins | **Einstellungen → Instanz → Name & Version → Funktionen → Funktionen dieser Instanz** {since=0.14.1} | Weg für alle: kein Einstieg, und der Server lehnt sie ab – auch über API und MCP; Arbeit im Hintergrund pausiert. Vorhandenes öffnet sich nur zum Lesen ([Funktionen dieser Instanz](/instance-features)). |
 | **Arbeitsbereich** | Die Eigentümer des Arbeitsbereichs | **Einstellungen → Arbeitsbereich → Funktionen** | Niemand im Arbeitsbereich kann etwas davon anlegen, auch nicht über API und MCP; Mitglieder sehen die Karte ausgegraut mit **In diesem Arbeitsbereich ausgeschaltet**. Vorhandenes bleibt lesbar und bearbeitbar ([Funktionen des Arbeitsbereichs](/workspace-appearance#funktionen-des-arbeitsbereichs)). |
 | **Du** | Alle | **Einstellungen → Funktionen** | Nur für dich ausgeblendet: Die Wege, etwas anzulegen, verschwinden; Vorhandenes – auch das von anderen – siehst und öffnest du weiter ([Funktionen ein- und ausblenden](/settings#funktionen-ein-und-ausblenden)). |
 
@@ -80,7 +80,7 @@ Admins schalten die Funktion unter **Einstellungen → Instanz → KI** ab, du s
 
 ## Für die ganze Instanz {since=0.13.0}
 
-Admins sehen in der Einführung nach **Instanz einrichten** den Schritt **Was braucht deine Instanz?**; jederzeit geht es unter **Einstellungen → Instanz → Name & Version → Funktionen dieser Instanz → Assistent öffnen**. Zu den Fragen kommen zwei:
+Admins sehen in der Einführung nach **Instanz einrichten** den Schritt **Was braucht deine Instanz?**; jederzeit geht es unter **Einstellungen → Instanz → Name & Version → Funktionen → Funktionen dieser Instanz → Assistent öffnen** {since=0.14.1}. Zu den Fragen kommen zwei:
 
 - **Wer kann sich auf deiner Instanz registrieren?** Nur eingeladene Personen oder jeder.
 - **Wie viele Personen werden sie ungefähr nutzen?** Bis 10, bis 100 oder mehr als 100.
@@ -103,7 +103,7 @@ Danach startet dein eigener Schritt **Was brauchst du?** gleich beim Vorschlag m
 
 Ein Vorschlag für die Instanz lässt sich weitergeben, ohne dass sich etwas ändert: als **Einrichtungslink** oder als Einstellungsdatei. So schickt dir der [Konfigurator auf flowplan.org](#der-konfigurator-auf-flowplan-org), ein KI-Assistent über [MCP](#mit-ki-assistenten-mcp) oder eine andere Instanz einen fertigen Vorschlag.
 
-- **Als Link kopieren** und **Als Einstellungsdatei herunterladen** stehen unter dem Vorschlag in **Was braucht deine Instanz?**. Mit dabei sind die Karten, wie sie gerade stehen, **Wie übernehmen?**, die Schutz-Einstellungen, die die Instanz damit hätte (angehakte und schon geltende), und deine Antworten. Die Datei ist eine [Einstellungsdatei](/move-instance#einstellungen-exportieren-importieren) mit nur diesen Werten (`modulesOff` oder `modulesDefault` und die Schutz-Einstellungen); du importierst sie unter **Einstellungen → Instanz → Name & Version → Einstellungen exportieren / importieren**.
+- **Als Link kopieren** und **Als Einstellungsdatei herunterladen** stehen unter dem Vorschlag in **Was braucht deine Instanz?**. Mit dabei sind die Karten, wie sie gerade stehen, **Wie übernehmen?**, die Schutz-Einstellungen, die die Instanz damit hätte (angehakte und schon geltende), und deine Antworten. Die Datei ist eine [Einstellungsdatei](/move-instance#einstellungen-exportieren-importieren) mit nur diesen Werten (`modulesOff` oder `modulesDefault` und die Schutz-Einstellungen); du importierst sie unter **Einstellungen → Instanz → Name & Version → Einstellungsdatei → Einstellungen exportieren / importieren** {since=0.14.1}.
 - Ein Einrichtungslink sieht so aus: `https://flowplan.example.com/#setup?config=v1.…`. Der Vorschlag steckt im Link selbst – auf dem Server wird nichts gespeichert, und Geheimnisse wie Passwörter oder Schlüssel trägt ein Link nie (ein Link mit einem solchen Feld wird abgelehnt).
 
 **Wer den Link öffnet:**
@@ -134,6 +134,6 @@ Freiwillig kannst du mit **Beschreib es mit eigenen Worten** eine KI aus einem k
 
 Unter **Auf deine Instanz bringen** wählst du wie in der App **Wie übernehmen?** und nimmst den Vorschlag auf drei Wegen mit, alle in deinem Browser erzeugt:
 
-- **Einstellungsdatei** – für eine laufende Instanz: unter **Einstellungen → Instanz → Name & Version → Einstellungen exportieren / importieren** hochladen, prüfen, übernehmen. Sie enthält nur die Funktionen und die Schutz-Einstellungen.
+- **Einstellungsdatei** – für eine laufende Instanz: unter **Einstellungen → Instanz → Name & Version → Einstellungsdatei → Einstellungen exportieren / importieren** {since=0.14.1} hochladen, prüfen, übernehmen. Sie enthält nur die Funktionen und die Schutz-Einstellungen.
 - **docker-compose.yml + .env** – für eine neue Instanz mit Docker: die Compose-Einrichtung der [Installation](/installation) mit dem, was deine Antworten brauchen – ein Whisper-Container für Besprechungen, Ollama für KI, E-Mail für Teams, die Kalender-Apps für den Kalender-Abgleich. Geheimnisse bleiben leer, daneben steht der Befehl, mit dem du sie erzeugst. Die .env kommt als `flowplan.env`; speichere sie als `.env` neben der `docker-compose.yml`.
 - **Einrichtungs-Link** – gib die https-Adresse deiner Instanz ein (sie kommt auch als `APP_URL` in die .env) und kopiere den Link. Eine Admin-Person öffnet ihn und übernimmt den Vorschlag dort ([Als Link weitergeben](#als-link-weitergeben)).

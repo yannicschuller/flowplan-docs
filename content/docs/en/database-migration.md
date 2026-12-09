@@ -125,7 +125,7 @@ Each table shows its row count and the checksums of source and target side by si
 
 - **Before anyone works in the new instance:** stop Flowplan, undo the setting (remove or set `DATABASE_URL` again) and start. The source is unchanged.
 - **If people have already worked:** move in the opposite direction (section above), so nothing is lost.
-- **As a last resort:** restore the downloaded instance backup under **Settings → Instance → Storage & backup → Restore from backup** or on the setup screen – it fits both databases.
+- **As a last resort:** restore the downloaded instance backup under **Settings → Instance → Storage & backup → Move & restore → Restore from backup** {since=0.14.1} or on the setup screen – it fits both databases.
 
 An aborted copy does not resume: empty the target database (or delete the half-written file) and start over.
 

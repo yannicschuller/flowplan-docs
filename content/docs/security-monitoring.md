@@ -23,7 +23,7 @@ Flowplan hält sicherheitsrelevante Ereignisse fest, erkennt typische Angriffe d
 
 ### Einstellungen → Instanz → Angriffe & Vorfälle
 
-Die Seite `/#settings/instance/threats` (Gruppe **Sicherheit**) fasst zusammen und aktualisiert sich alle 30 Sekunden:
+Die Seite `/#settings/instance/threats` (Gruppe **Sicherheit**) fasst zusammen und aktualisiert sich alle 30 Sekunden – in drei Tabs: **Übersicht** (Zustand und Vorfälle), **Ereignisse & Sitzungen** (Ereignisse, angemeldete Personen, offene Zugänge) und **Sperren & Regeln** (Adressen mit Fehlversuchen, Sperren, Erkennung & Anbindung). {since=0.14.1}
 
 - **Zustand:** offene Vorfälle (kritische rot), Hinweise auf fehlende Anbindung, Kennzahlen der letzten 24 Stunden und die Anmeldungen je Stunde
 - **Vorfälle** der Erkennungsregeln, mit Aktionen direkt daneben: erledigt, Adresse oder Netz 24 Stunden sperren, alle Sitzungen der Person beenden, Konto sperren. **Details & nächste Schritte** öffnet die eigene Seite eines Vorfalls (`/#settings/instance/threats/incident/<id>`): links, was passiert ist – warum die Regel angeschlagen hat (mit ihren Schwellen), Zeitraum, Herkunft und ob sie schon gesperrt ist, die probierten Konten, erfolgreiche Anmeldungen im selben Zeitraum (rot, wenn danach ein Konto übernommen sein könnte), Netze, Länder, Geräte und der Verlauf aller zugehörigen Ereignisse; beim Abtasten zusätzlich die abgefragten Pfade mit Antwort und Anzahl (IDs und Tokens ersetzt durch `:id`, `:n` und `:token`). Rechts steht, was der Vorfall bedeutet, wann er harmlos ist und was du Schritt für Schritt tun solltest – mit der passenden Aktion (Adresse sperren, Sitzungen beenden, Konto sperren, erledigt) oder dem Link dorthin direkt am Schritt.

@@ -62,7 +62,7 @@ With a space, planning makes a page from a template: a link to the meeting, the 
 - events of calendars someone connected (Google, Microsoft 365, CalDAV – through [calendar sync](/views#calendar)),
 - timed records in calendar views of the workspace whose person property names them.
 
-Only **busy times** are visible – never titles, contents, calendars or databases. All-day records do not count as busy. Whoever does not want this switches off **Show when I'm busy in finding a time** under **Settings → Notifications → Meetings**; then nobody sees anything, not even whether the person is free.
+Only **busy times** are visible – never titles, contents, calendars or databases. All-day records do not count as busy. Whoever does not want this switches off **Show when I'm busy in finding a time** under **Settings → Notifications → Channels → Meetings** {since=0.14.1}; then nobody sees anything, not even whether the person is free.
 
 ### Letting people vote
 

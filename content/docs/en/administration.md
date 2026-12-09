@@ -41,7 +41,7 @@ All workspaces with members, pages, usage (a bar when there is a quota) and **Ow
 
 ## Storage & backup
 
-The one place for backups:
+The one place for backups, in three tabs: **Backup** (backups, SFTP target, whole instance), **Usage** (at a glance, usage, content) and **Move & restore**. {since=0.14.1}
 
 - **Backups**: **S3 mirror** and **Litestream** with their state, the scheduled **Daily database backup** – a consistent copy of the database per day, with S3 in the bucket under `backups/`, otherwise in the data folder –, **Hourly instead of daily** (meant for encrypted backups in place of Litestream, see [Encryption](/storage-encryption#encryption); keep more copies then, e.g. 72 for three days), **Backups kept**, the last backup and **Back up now**. The Markdown export still runs once a day.
 - **Usage**: what is local and what is in the bucket, by kind, and how the database is split. Above it, a live bar shows how much goes to the database and to files, next to the five accounts with the most files. {since=0.11.6}
@@ -97,7 +97,7 @@ Changing the bot is recorded as the security event “Instance Telegram bot chan
 
 Optional and off by default: provider (Ollama, OpenAI-compatible, Anthropic, Gemini), who may use AI, individual features and users' own keys. A switch of its own: **On-device AI (Apple)** – allowed by default because nothing leaves the device. Everything in [AI](/ai#for-admins).
 
-**Quotas** limit AI through the instance's provider per day, week, month and year – for the whole instance, groups and people ([AI quotas](/ai-quotas)). {since=0.11.0}
+Three tabs: **Provider & access**, **Quotas & prices** and **Usage** (consumption and statistics). {since=0.14.1} **Quotas** limit AI through the instance's provider per day, week, month and year – for the whole instance, groups and people ([AI quotas](/ai-quotas)). {since=0.11.0}
 
 ## Extensions & domains
 
@@ -124,7 +124,7 @@ Health, usage and events of the instance – live: five key figures at the top (
 
 ## Instance
 
-The **Instance** section sits in the **Operations** group (`/#settings/instance/general`).
+The **Instance** section sits in the **Operations** group (`/#settings/instance/general`). It has five tabs: **Instance** (name to settings level), **Features** (features of this instance and for new accounts), **New accounts** (default formatting toolbar and starter content), **Calls** ([recordings and transcripts](/media-server)) and **Settings file** ([export / import](/move-instance)). {since=0.14.1}
 
 | Setting | Effect |
 | --- | --- |
@@ -141,8 +141,6 @@ The **Instance** section sits in the **Operations** group (`/#settings/instance/
 | Features for new accounts | Which [features](/settings#show-and-hide-features) new accounts see, a switch per feature. Hidden only removes the way in; existing pages and permissions stay. Everyone can change it; existing accounts see everything. **Apply to all** puts every existing account on this default after a confirmation; their own choices are lost. {since=0.11.0} |
 
 Everyone sees version, licence and source code under **Settings → About Flowplan**; for our images it also says whether it is a beta or a release (own builds: `--build-arg FLOWPLAN_CHANNEL=beta` or `release`). If you run modified code, name its source with `FLOWPLAN_SOURCE_URL`; `FLOWPLAN_HIDE_SPONSOR=true` hides the link to GitHub Sponsors ([Configuration](/configuration-storage#legal-and-interface)).
-
-Below, **More instance settings** leads to the sections that earlier instance settings moved to.
 
 ## Demo
 

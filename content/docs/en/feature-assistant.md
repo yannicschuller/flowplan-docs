@@ -28,7 +28,7 @@ A feature can be off at three levels. Each one can only restrict further – wha
 
 | Level | Who | Where | What "off" means |
 | --- | --- | --- | --- |
-| **Instance** | Admins | **Settings → Instance → Name & version → Features of this instance** | Gone for everyone: no way in, and the server refuses it – also through the API and MCP; background work pauses. What exists opens read-only ([Features of this instance](/instance-features)). |
+| **Instance** | Admins | **Settings → Instance → Name & version → Features → Features of this instance** {since=0.14.1} | Gone for everyone: no way in, and the server refuses it – also through the API and MCP; background work pauses. What exists opens read-only ([Features of this instance](/instance-features)). |
 | **Workspace** | The workspace's owners | **Settings → Workspace → Features** | Nobody in the workspace can create anything of it, also through the API and MCP; members see the card greyed with **Switched off in this workspace**. What exists stays readable and editable ([Workspace features](/workspace-appearance#workspace-features)). |
 | **You** | Everyone | **Settings → Features** | Only hidden for you: the ways to create it disappear, what exists – also other people's – still shows and opens ([Show and hide features](/settings#show-and-hide-features)). |
 
@@ -80,7 +80,7 @@ Admins switch the feature off under **Settings → Instance → AI**, you yourse
 
 ## For the whole instance {since=0.13.0}
 
-In the introduction, admins see the step **What does your instance need?** after **Set up the instance**; any time it is under **Settings → Instance → Name & version → Features of this instance → Open assistant**. Two questions join them:
+In the introduction, admins see the step **What does your instance need?** after **Set up the instance**; any time it is under **Settings → Instance → Name & version → Features → Features of this instance → Open assistant** {since=0.14.1}. Two questions join them:
 
 - **Who can sign up on your instance?** Invited people only, or anyone.
 - **Roughly how many people will use it?** Up to 10, up to 100 or more than 100.
@@ -103,7 +103,7 @@ Afterwards your own step **What do you need?** starts right at the proposal with
 
 A proposal for the instance can be passed on without changing anything: as a **setup link** or as a settings file. That way the [configurator on flowplan.org](#the-configurator-on-flowplan-org), an AI assistant through [MCP](#with-ai-assistants-mcp) or another instance sends you a ready proposal.
 
-- **Copy as link** and **Download as settings file** sit below the proposal in **What does your instance need?**. They carry the cards as they are now, **How to apply?**, the protective settings the instance would have with it (ticked and already in effect) and your answers. The file is a [settings file](/move-instance#export-import-settings) with only these values (`modulesOff` or `modulesDefault` and the protective settings); import it under **Settings → Instance → Name & version → Export / import settings**.
+- **Copy as link** and **Download as settings file** sit below the proposal in **What does your instance need?**. They carry the cards as they are now, **How to apply?**, the protective settings the instance would have with it (ticked and already in effect) and your answers. The file is a [settings file](/move-instance#export-import-settings) with only these values (`modulesOff` or `modulesDefault` and the protective settings); import it under **Settings → Instance → Name & version → Settings file → Export / import settings** {since=0.14.1}.
 - A setup link looks like this: `https://flowplan.example.com/#setup?config=v1.…`. The proposal is in the link itself – nothing is stored on the server, and a link never carries secrets such as passwords or keys (a link with such a field is refused).
 
 **Who opens the link:**
@@ -134,6 +134,6 @@ Optionally, **Describe it in your own words** lets an AI propose features from a
 
 Under **Take it to your instance** you choose **How to apply?** as in the app and take the proposal along in three ways, all made in your browser:
 
-- **Settings file** – for a running instance: import it under **Settings → Instance → Name & version → Export / import settings**, check and apply. Holds only the features and the protective settings.
+- **Settings file** – for a running instance: import it under **Settings → Instance → Name & version → Settings file → Export / import settings** {since=0.14.1}, check and apply. Holds only the features and the protective settings.
 - **docker-compose.yml + .env** – for a new instance with Docker: the [installation](/installation) guide's Compose setup with what your answers need – a Whisper container for meetings, Ollama for AI, e-mail for teams, the calendar apps for calendar sync. Secrets stay empty, with the command to make each one. The .env downloads as `flowplan.env`; save it as `.env` next to `docker-compose.yml`.
 - **Setup link** – enter your instance's https address (it also goes into the .env as `APP_URL`) and copy the link. An admin opens it and applies the proposal there ([Pass it on as a link](#pass-it-on-as-a-link)).

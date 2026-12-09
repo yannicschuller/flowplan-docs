@@ -57,7 +57,7 @@ Zwei Buchstaben nacheinander – erst <kbd>G</kbd>, dann den zweiten – bringen
 
 ## Eigene Tastenkürzel
 
-<kbd>?</kbd> (außerhalb von Textfeldern), <kbd>⌘</kbd> <kbd>/</kbd>, **Tastenkürzel** im Hilfe-Menü des <kbd>?</kbd> unten in der Seitenleiste {since=0.13.0} oder **Tastenkürzel anzeigen** unter **Einstellungen → Darstellung & Sprache** öffnen die Übersicht. Unter **Überall** hat jede Aktion den Knopf **Ändern**: Danach die neue Kombination drücken – <kbd>Esc</kbd> bricht ab. Die Kombination gilt sofort und für dein Konto auf allen Geräten und Browsern.
+<kbd>?</kbd> (außerhalb von Textfeldern), <kbd>⌘</kbd> <kbd>/</kbd>, **Tastenkürzel** im Hilfe-Menü des <kbd>?</kbd> unten in der Seitenleiste {since=0.13.0} oder **Tastenkürzel anzeigen** unter **Einstellungen → Darstellung & Sprache → Editor** {since=0.14.1} öffnen die Übersicht. Unter **Überall** hat jede Aktion den Knopf **Ändern**: Danach die neue Kombination drücken – <kbd>Esc</kbd> bricht ab. Die Kombination gilt sofort und für dein Konto auf allen Geräten und Browsern.
 
 Das Suchfeld oben in der Übersicht filtert beim Tippen nach dem Namen einer Aktion oder nach Tasten – <kbd>Strg</kbd>, <kbd>Ctrl</kbd>, <kbd>Cmd</kbd> und <kbd>⌘</kbd> gelten dabei als dieselbe Taste, ebenso <kbd>Shift</kbd>/<kbd>⇧</kbd> und <kbd>Alt</kbd>/<kbd>Option</kbd>/<kbd>⌥</kbd>, „strg l“ findet also <kbd>⌘</kbd> <kbd>L</kbd>; <kbd>Esc</kbd> leert das Feld zuerst, ein zweites <kbd>Esc</kbd> schließt die Übersicht.
 

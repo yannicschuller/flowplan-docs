@@ -66,7 +66,7 @@ Um schnell etwas nachzulesen oder zu ändern und danach zur Seite zurückzukehre
 - Die Adresse behält das Fenster (`?center=…`), nach dem Neuladen ist es wieder da. Ein Link, dem du darin folgst, öffnet ganz.
 - Auf dem Handy füllt das Fenster den Bildschirm.
 
-**Einstellungen → Darstellung & Sprache → Seiten öffnen** legt fest, wie ein einfacher Klick in Übersichten, Datenbankansichten und Suchergebnissen öffnet: **Ganz** (die Voreinstellung), **In der Mitte** oder **Daneben**. Bei **Ganz** öffnen Einträge so, wie ihre Ansicht es festlegt; bei **In der Mitte** oder **Daneben** gilt deine Wahl für jede Datenbank. Der Seitenbaum in der Seitenleiste öffnet Seiten immer ganz, und <kbd>⌘</kbd>/<kbd>Strg</kbd>-Klick öffnet weiter einen neuen Tab. Deine Wahl gilt auf allen deinen Geräten.
+**Einstellungen → Darstellung & Sprache → Seitenleiste & Öffnen → Seiten öffnen** {since=0.14.1} legt fest, wie ein einfacher Klick in Übersichten, Datenbankansichten und Suchergebnissen öffnet: **Ganz** (die Voreinstellung), **In der Mitte** oder **Daneben**. Bei **Ganz** öffnen Einträge so, wie ihre Ansicht es festlegt; bei **In der Mitte** oder **Daneben** gilt deine Wahl für jede Datenbank. Der Seitenbaum in der Seitenleiste öffnet Seiten immer ganz, und <kbd>⌘</kbd>/<kbd>Strg</kbd>-Klick öffnet weiter einen neuen Tab. Deine Wahl gilt auf allen deinen Geräten.
 
 > [!NOTE]
 > <kbd>⌘</kbd>/<kbd>Strg</kbd>-Klick öffnet jetzt einen neuen Tab statt der geteilten Ansicht; für die geteilte Ansicht nimm <kbd>⌘</kbd> <kbd>⇧</kbd>-Klick. {since=0.9.6} Eine Mehrfachauswahl im Seitenbaum beginnt mit <kbd>⇧</kbd>-Klick oder dem Häkchen-Symbol am Bereich; danach fügt auch <kbd>⌘</kbd>/<kbd>Strg</kbd>-Klick weitere Seiten hinzu.

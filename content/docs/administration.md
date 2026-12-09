@@ -41,7 +41,7 @@ Alle Arbeitsbereiche mit Mitgliedern, Seiten, Belegung (Balken bei einem Konting
 
 ## Speicher & Sicherung
 
-Der eine Ort für Sicherungen:
+Der eine Ort für Sicherungen, in drei Tabs: **Sicherung** (Sicherungen, SFTP-Ziel, gesamte Instanz), **Belegung** (Auf einen Blick, Belegung, Inhalte) und **Umzug & Wiederherstellen**. {since=0.14.1}
 
 - **Sicherungen**: **S3-Spiegel** und **Litestream** mit ihrem Zustand, die geplante **Tägliche Datenbanksicherung** – eine konsistente Kopie der Datenbank pro Tag, mit S3 in den Bucket unter `backups/`, sonst in den Datenordner –, **Stündlich statt täglich** (gedacht für verschlüsselte Sicherungen anstelle von Litestream, siehe [Verschlüsselung](/storage-encryption#verschluesselung); dann mehr Kopien aufbewahren, etwa 72 für drei Tage), **Aufbewahrte Sicherungen**, die letzte Sicherung und **Jetzt sichern**. Der Markdown-Export läuft weiterhin einmal am Tag.
 - **Belegung**: was lokal und was im Bucket liegt, nach Art, und die Aufteilung der Datenbank. Darüber zeigt ein Balken live, wie viel auf Datenbank und Dateien entfällt, daneben die fünf Konten mit den meisten Dateien. {since=0.11.6}
@@ -97,7 +97,7 @@ Das Ändern des Bots wird als Sicherheitsereignis „Telegram-Bot der Instanz ge
 
 Optional und standardmäßig aus: Anbieter (Ollama, OpenAI-kompatibel, Anthropic, Gemini), wer KI nutzen darf, einzelne Funktionen und eigene Schlüssel der Nutzer. Eigener Schalter: **KI auf dem Gerät (Apple)** – standardmäßig erlaubt, weil nichts das Gerät verlässt. Alles dazu unter [KI](/ai#fuer-admins).
 
-**Kontingente** begrenzen die KI über den Anbieter der Instanz je Tag, Woche, Monat und Jahr – für die ganze Instanz, Gruppen und Personen ([KI-Kontingente](/ai-quotas)). {since=0.11.0}
+Drei Tabs: **Anbieter & Zugriff**, **Kontingente & Preise** und **Nutzung** (Verbrauch und Statistik). {since=0.14.1} **Kontingente** begrenzen die KI über den Anbieter der Instanz je Tag, Woche, Monat und Jahr – für die ganze Instanz, Gruppen und Personen ([KI-Kontingente](/ai-quotas)). {since=0.11.0}
 
 ## Erweiterungen & Domains
 
@@ -126,7 +126,7 @@ Zustand, Nutzung und Ereignisse der Instanz – live: oben fünf Kennzahlen (**A
 
 ## Instanz
 
-Der Abschnitt **Instanz** steht in der Gruppe **Betrieb** (`/#settings/instance/general`).
+Der Abschnitt **Instanz** steht in der Gruppe **Betrieb** (`/#settings/instance/general`). Er hat fünf Tabs: **Instanz** (Name bis Einstellungsstufe), **Funktionen** (Funktionen dieser Instanz und für neue Konten), **Neue Konten** (Standard-Formatierungsleiste und Startinhalt), **Anrufe** ([Aufzeichnungen und Transkripte](/media-server)) und **Einstellungsdatei** ([exportieren / importieren](/move-instance)). {since=0.14.1}
 
 | Einstellung | Wirkung |
 | --- | --- |
@@ -143,8 +143,6 @@ Der Abschnitt **Instanz** steht in der Gruppe **Betrieb** (`/#settings/instance/
 | Funktionen für neue Konten | Welche [Funktionen](/settings#funktionen-ein-und-ausblenden) neue Konten sehen, je Funktion ein Schalter. Ausgeblendet fehlt nur der Einstieg; vorhandene Seiten und Rechte bleiben. Jede Person kann es selbst ändern; bestehende Konten sehen alles. **Allen zuweisen** setzt nach einer Rückfrage alle bestehenden Konten auf diese Vorgabe, eigene Auswahlen gehen dabei verloren. {since=0.11.0} |
 
 Version, Lizenz und Quellcode sehen alle Personen unter **Einstellungen → Über Flowplan**; dort steht bei unseren Images auch, ob es eine Beta oder ein Release ist (eigene Builds: `--build-arg FLOWPLAN_CHANNEL=beta` oder `release`). Wer veränderten Code betreibt, nennt dessen Quellcode mit `FLOWPLAN_SOURCE_URL`; den Link zu GitHub Sponsors blendet `FLOWPLAN_HIDE_SPONSOR=true` aus ([Konfiguration](/configuration-storage#rechtliches-und-oberflaeche)).
-
-Darunter führt **Weitere Einstellungen der Instanz** zu den Bereichen, in die frühere Einstellungen der Instanz umgezogen sind.
 
 ## Demo
 

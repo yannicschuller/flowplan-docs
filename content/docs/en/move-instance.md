@@ -114,7 +114,7 @@ With `FLOWPLAN_LITESTREAM=off` there is no continuous copy: use the newest sched
 
 ## Going back if something goes wrong
 
-Until the DNS switch nothing is lost: on the old instance **Settings → Instance → Storage & backup → Move instance → Lift read-only**, and everything runs as before. After the switch: switch DNS back and lift the read-only state – what was changed on the new instance in the meantime only comes back with a move in the other direction. The new instance itself returns to its previous state when you replace `flowplan.sqlite*` and `uploads/` with the contents of `pre-move-…` while the container is stopped.
+Until the DNS switch nothing is lost: on the old instance **Settings → Instance → Storage & backup → Move & restore → Move instance → Lift read-only** {since=0.14.1}, and everything runs as before. After the switch: switch DNS back and lift the read-only state – what was changed on the new instance in the meantime only comes back with a move in the other direction. The new instance itself returns to its previous state when you replace `flowplan.sqlite*` and `uploads/` with the contents of `pre-move-…` while the container is stopped.
 
 ## Another domain
 
@@ -258,7 +258,7 @@ Prefer Kubernetes? The repository's [Helm chart](/installation#kubernetes-helm) 
 
 ## Export / import settings {since=0.11.4}
 
-Under **Settings → Instance → Name & version → Export / import settings** you save the instance's settings as one JSON file – to move them to another instance, keep them in version control or restore them after a mistake. The file has three parts: `instance` (everything under Instance, sign-up, limits, maintenance, workflow limits and the options of the SFTP backup target), `ai` (provider, default model, prices, features, quotas and the model and quota rules of roles and directory groups) and `limits` (the file from [Limits & retention](/administration#limits-retention), unchanged).
+Under **Settings → Instance → Name & version → Settings file → Export / import settings** {since=0.14.1} you save the instance's settings as one JSON file – to move them to another instance, keep them in version control or restore them after a mistake. The file has three parts: `instance` (everything under Instance, sign-up, limits, maintenance, workflow limits and the options of the SFTP backup target), `ai` (provider, default model, prices, features, quotas and the model and quota rules of roles and directory groups) and `limits` (the file from [Limits & retention](/administration#limits-retention), unchanged).
 
 - **From the feature assistant** {since=0.13.0}: **Download as settings file** in the proposal of [What does your instance need?](/feature-assistant#pass-it-on-as-a-link) saves a file with only `modulesOff` or `modulesDefault` and the protective settings (`allowSignup`, `publicMinAgeDays`, `publicDailyLimit`). On import everything else stays as it is.
 - **No secrets:** passwords and keys are never in it – the file only says whether one is set (`{"set": true}`). A real value in that place is refused. If the target instance lacks a secret the file marks as set, the check lists it under **Still to enter**.

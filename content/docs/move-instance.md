@@ -114,7 +114,7 @@ Mit `FLOWPLAN_LITESTREAM=off` gibt es keine laufende Kopie: dann die neueste gep
 
 ## Zurück, falls etwas schiefgeht
 
-Bis zum DNS-Wechsel ist nichts verloren: Auf der alten Instanz **Einstellungen → Instanz → Speicher & Sicherung → Instanz umziehen → Schreibschutz aufheben**, und alles läuft weiter wie vorher. Nach dem Wechsel: DNS zurückstellen und den Schreibschutz aufheben – was auf der neuen Instanz inzwischen geändert wurde, kommt nur mit einem Umzug in die Gegenrichtung zurück. Die neue Instanz selbst kehrt zu ihrem vorherigen Stand zurück, indem du bei gestopptem Container `flowplan.sqlite*` und `uploads/` durch den Inhalt von `pre-move-…` ersetzt.
+Bis zum DNS-Wechsel ist nichts verloren: Auf der alten Instanz **Einstellungen → Instanz → Speicher & Sicherung → Umzug & Wiederherstellen → Instanz umziehen → Schreibschutz aufheben** {since=0.14.1}, und alles läuft weiter wie vorher. Nach dem Wechsel: DNS zurückstellen und den Schreibschutz aufheben – was auf der neuen Instanz inzwischen geändert wurde, kommt nur mit einem Umzug in die Gegenrichtung zurück. Die neue Instanz selbst kehrt zu ihrem vorherigen Stand zurück, indem du bei gestopptem Container `flowplan.sqlite*` und `uploads/` durch den Inhalt von `pre-move-…` ersetzt.
 
 ## Andere Domain
 
@@ -258,7 +258,7 @@ Lieber Kubernetes? Das [Helm-Chart](/installation#kubernetes-helm) aus dem Repos
 
 ## Einstellungen exportieren / importieren {since=0.11.4}
 
-Unter **Einstellungen → Instanz → Name & Version → Einstellungen exportieren / importieren** speicherst du die Einstellungen der Instanz als eine JSON-Datei – um sie auf eine andere Instanz zu übertragen, in einer Versionsverwaltung aufzubewahren oder nach einem Fehler wiederherzustellen. Die Datei hat drei Teile: `instance` (alles unter Instanz, Anmeldung, Grenzen, Wartung, Workflow-Grenzen und die Optionen des SFTP-Sicherungsziels), `ai` (Anbieter, Standardmodell, Preise, Funktionen, Kontingente sowie Modell- und Kontingentregeln für Rollen und Verzeichnisgruppen) und `limits` (die Datei aus [Grenzen & Aufbewahrung](/administration#grenzen-aufbewahrung), unverändert).
+Unter **Einstellungen → Instanz → Name & Version → Einstellungsdatei → Einstellungen exportieren / importieren** {since=0.14.1} speicherst du die Einstellungen der Instanz als eine JSON-Datei – um sie auf eine andere Instanz zu übertragen, in einer Versionsverwaltung aufzubewahren oder nach einem Fehler wiederherzustellen. Die Datei hat drei Teile: `instance` (alles unter Instanz, Anmeldung, Grenzen, Wartung, Workflow-Grenzen und die Optionen des SFTP-Sicherungsziels), `ai` (Anbieter, Standardmodell, Preise, Funktionen, Kontingente sowie Modell- und Kontingentregeln für Rollen und Verzeichnisgruppen) und `limits` (die Datei aus [Grenzen & Aufbewahrung](/administration#grenzen-aufbewahrung), unverändert).
 
 - **Aus dem Funktionsassistenten** {since=0.13.0}: **Als Einstellungsdatei herunterladen** im Vorschlag von [Was braucht deine Instanz?](/feature-assistant#als-link-weitergeben) speichert eine Datei mit nur `modulesOff` oder `modulesDefault` und den Schutz-Einstellungen (`allowSignup`, `publicMinAgeDays`, `publicDailyLimit`). Beim Import bleibt alles andere, wie es ist.
 - **Keine Geheimnisse:** Passwörter und Schlüssel stehen nie darin – die Datei sagt nur, ob einer gesetzt ist (`{"set": true}`). Ein echter Wert an dieser Stelle wird abgelehnt. Fehlt der Ziel-Instanz ein Geheimnis, das die Datei als gesetzt nennt, zeigt die Prüfung es unter **Noch einzutragen**.

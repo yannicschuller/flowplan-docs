@@ -125,7 +125,7 @@ Je Tabelle stehen Zeilenzahl und die Prüfsummen von Quelle und Ziel nebeneinand
 
 - **Vor dem ersten Arbeiten in der neuen Instanz:** Flowplan stoppen, die Einstellung zurücknehmen (`DATABASE_URL` entfernen bzw. wieder setzen) und starten. Die Quelle ist unverändert.
 - **Wenn schon gearbeitet wurde:** in die Gegenrichtung umziehen (Abschnitt oben), damit nichts verloren geht.
-- **Notfalls:** die heruntergeladene Instanzsicherung unter **Einstellungen → Instanz → Speicher & Sicherung → Aus Sicherung wiederherstellen** oder auf dem Einrichtungsbildschirm einspielen – sie passt auf beide Datenbanken.
+- **Notfalls:** die heruntergeladene Instanzsicherung unter **Einstellungen → Instanz → Speicher & Sicherung → Umzug & Wiederherstellen → Aus Sicherung wiederherstellen** {since=0.14.1} oder auf dem Einrichtungsbildschirm einspielen – sie passt auf beide Datenbanken.
 
 Ist ein Kopiervorgang abgebrochen, setzt das Werkzeug nicht fort: Zieldatenbank leeren (bzw. die angefangene Datei löschen) und neu beginnen.
 

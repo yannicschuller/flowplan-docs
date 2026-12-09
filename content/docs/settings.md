@@ -26,7 +26,7 @@ Nach dem Anlegen eines Kontos führt Flowplan einmal kurz durch das Wichtigste. 
 
 :::
 
-Später öffnet **Einstellungen → Darstellung & Sprache → Einführung ansehen** (oder „Einführung“ in der Suche mit ++⌘/Strg K++) sie wieder. Konten, die es schon vor der Einführung gab, sehen sie nicht automatisch.
+Später öffnet **Einstellungen → Darstellung & Sprache → Editor → Einführung ansehen** {since=0.14.1} (oder „Einführung“ in der Suche mit ++⌘/Strg K++) sie wieder. Konten, die es schon vor der Einführung gab, sehen sie nicht automatisch.
 
 > [!TIP]
 > Du ziehst von Notion, AFFiNE, Obsidian, Evernote, Confluence oder Google Docs um? Das geht in der Einführung (Schritt **Woher kommst du?**) und jederzeit unter **Einstellungen → Import & Export**. Was mitkommt und wie du am besten vorgehst, steht unter [Umzug zu Flowplan](/migrate).
@@ -74,7 +74,7 @@ Neue Konten beginnen mit dem Standard der Instanz – **Normal**, solange Admins
 
 ## Symbole unten in der Seitenleiste {since=0.12.1}
 
-Welche Symbole unten stehen, wählst du selbst: unter **Einstellungen → Darstellung & Sprache → Seitenleiste** mit einem Häkchen je Symbol, oder per Rechtsklick auf ein Symbol – auf Touchscreens langes Drücken – mit **Aus Leiste ausblenden**. **Leiste anpassen …** im selben Menü führt zur Einstellung, **Alle anzeigen** holt alles zurück. Die Wahl gilt für dich auf allen Geräten.
+Welche Symbole unten stehen, wählst du selbst: unter **Einstellungen → Darstellung & Sprache → Seitenleiste & Öffnen → Seitenleiste** {since=0.14.1} mit einem Häkchen je Symbol, oder per Rechtsklick auf ein Symbol – auf Touchscreens langes Drücken – mit **Aus Leiste ausblenden**. **Leiste anpassen …** im selben Menü führt zur Einstellung, **Alle anzeigen** holt alles zurück. Die Wahl gilt für dich auf allen Geräten.
 
 Ausgeblendetes bleibt über die [Schnellsuche](/search-and-notifications) erreichbar. Auf dem Telefon fehlt es auch unter **Mehr**, nur **Einstellungen** bleibt dort immer. Blendest du **Einstellungen** aus, steht der Eintrag im Menü des Arbeitsbereichs oben links. Was der Arbeitsbereich für alle ausblendet (Lernen, Graph), bleibt ausgeblendet.
 
