@@ -105,6 +105,8 @@ Die geplante Sicherung kann zusätzlich auf einen eigenen Server gehen – ein N
 
 Die SFTP-Sicherung läuft mit jeder geplanten Sicherung (täglich oder stündlich, **Geplante Datenbanksicherung** muss an sein); **Jetzt sichern** im SFTP-Ziel überträgt sofort. Letzte Übertragung und letzter Fehler stehen darunter und in der Statuszeile oben.
 
+**Jetzt sichern** läuft im Hintergrund weiter, auch wenn du die Seite schließt; solange es läuft, zeigt die Karte Schritt, Fortschritt (Dateien und Megabytes) und Dauer – auch nach dem Neuladen oder auf einem anderen Gerät. Es läuft immer nur eine SFTP-Sicherung zugleich: Eine geplante wird ausgelassen, solange eine andere läuft. **Platz auf dem SFTP-Ziel** zeigt den freien Platz, wenn der Server ihn nennt (`statvfs@openssh.com`, etwa OpenSSH oder eine Storage Box), sonst nur, was die Sicherungen im Ordner belegen. {since=0.14.1}
+
 Auf dem Server reicht ein eingeschränkter Zugang, etwa mit OpenSSH:
 
 ```text

@@ -105,6 +105,8 @@ The scheduled backup can also go to a server of your own – a NAS, a backup ser
 
 The SFTP backup runs with every scheduled backup (daily or hourly; **Scheduled database backup** must be on); **Back up now** in the SFTP target transfers right away. The last transfer and the last error are shown below it and in the status line at the top.
 
+**Back up now** keeps running in the background even when you close the page; while it runs, the card shows the step, the progress (files and megabytes) and the time so far – after a reload or on another device too. Only one SFTP backup runs at a time: a scheduled one is skipped while another is running. **Space on the SFTP target** shows the free space when the server reports it (`statvfs@openssh.com`, e.g. OpenSSH or a Storage Box), otherwise only what the backups take in the folder. {since=0.14.1}
+
 A restricted account on the server is enough, e.g. with OpenSSH:
 
 ```text
