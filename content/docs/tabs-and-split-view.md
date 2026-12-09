@@ -1,10 +1,10 @@
 ---
-keywords: Tabs, geteilte Ansicht, nebeneinander, untereinander, horizontal teilen, vier Ansichten, Ansicht teilen, Trennlinie, Verlauf, mittlere Maustaste, Split View, in der Mitte öffnen, daneben öffnen, ganz öffnen
+keywords: Tabs, geteilte Ansicht, Dokumentliste, Seitenliste, Notizenliste, drei Spalten, nebeneinander, untereinander, horizontal teilen, vier Ansichten, Ansicht teilen, Trennlinie, Verlauf, mittlere Maustaste, Split View, in der Mitte öffnen, daneben öffnen, ganz öffnen
 ---
 
 # Tabs und geteilte Ansicht
 
-Mehrere Seiten offen halten: in Tabs über der Seite, in bis zu vier Ansichten nebeneinander und untereinander und in einem Fenster in der Mitte.
+Mehrere Seiten offen halten: in Tabs über der Seite, in bis zu vier Ansichten nebeneinander und untereinander und in einem Fenster in der Mitte – und mit der Dokumentliste neben dem Seitenbaum durch viele Seiten blättern.
 
 ## Tabs {since=0.9.6}
 
@@ -70,3 +70,15 @@ Um schnell etwas nachzulesen oder zu ändern und danach zur Seite zurückzukehre
 
 > [!NOTE]
 > <kbd>⌘</kbd>/<kbd>Strg</kbd>-Klick öffnet jetzt einen neuen Tab statt der geteilten Ansicht; für die geteilte Ansicht nimm <kbd>⌘</kbd> <kbd>⇧</kbd>-Klick. {since=0.9.6} Eine Mehrfachauswahl im Seitenbaum beginnt mit <kbd>⇧</kbd>-Klick oder dem Häkchen-Symbol am Bereich; danach fügt auch <kbd>⌘</kbd>/<kbd>Strg</kbd>-Klick weitere Seiten hinzu.
+
+## Dokumentliste {since=0.14.1}
+
+Für viele Notizen an einem Ort: Die **Dokumentliste** ist eine Spalte zwischen Seitenbaum und Seite. Im Seitenbaum wählst du, *wo* du suchst – einen Bereich oder eine Seite mit Unterseiten –, die Liste zeigt, *was* dort liegt, und ein Klick öffnet die Seite rechts daneben. Die Liste bleibt dabei, wo sie ist.
+
+- **Ein- und ausblenden:** das Listen-Symbol oben links neben dem Knopf der Seitenleiste, ++⌘ ⌥ V++ oder **Dokumentliste anzeigen** in der Schnellsuche. Im Menü `⋯` einer Seite mit Unterseiten zeigt **Unterseiten in der Dokumentliste** genau diese. Dein Gerät merkt sich, ob die Liste an ist und wie breit du sie gezogen hast.
+- **Ort wählen:** Ein Klick auf den Namen eines Bereichs oder auf eine Seite mit Unterseiten im Seitenbaum macht sie zum Ort der Liste; ein zweiter Klick auf den Bereich klappt ihn wie gewohnt zu. Öffnest du Seiten aus der Liste – auch solche mit Unterseiten –, bleibt der Ort. Ohne Wahl zeigt die Liste den Bereich der geöffneten Seite; den Ort merkt sich das Fenster.
+- **Was sie zeigt:** die Seiten direkt unter dem Ort, mit **Mit Unterseiten** auch alle darunter (mit dem Weg dorthin in einer kleinen Zeile). Jede Zeile hat Symbol, Titel, den Anfang des Texts und das Datum der letzten Änderung. Eine Datenbank erscheint als ein Eintrag, ihre Einträge nicht. Gesperrte und geschützte Seiten tragen ihr Schloss; von geschützten Seiten, Seiten in Journalen mit PIN und in [verschlüsselten Bereichen](/encrypted-spaces) zeigt die Liste keinen Text. Archiv und Papierkorb fehlen, und du siehst nur, was du auch im Seitenbaum siehst.
+- **Filtern und sortieren:** Das Feld oben filtert nach Titel und Text. Sortiert wird nach **Zuletzt geändert** (Voreinstellung), **Am längsten unverändert** oder nach Titel A–Z und Z–A. Mit <kbd>↓</kbd> geht es aus dem Feld in die Liste, <kbd>↑</kbd> / <kbd>↓</kbd> wandern, <kbd>Enter</kbd> öffnet. Die geöffnete Seite ist markiert und bleibt im Blick.
+- **Tabs:** Die Liste gehört zum Fenster. Ein Klick öffnet in der Ansicht, in der du arbeitest, <kbd>⌘</kbd>/<kbd>Strg</kbd>-Klick oder die mittlere Maustaste in einem neuen [Tab](#tabs).
+- **Breite:** an der rechten Kante ziehen, ein Doppelklick setzt sie zurück. In Fenstern unter 1024 Pixel Breite und im Fokusmodus blendet sich die Liste aus; deine Wahl bleibt.
+- **Smartphone:** Dort ist die Liste ein eigener Bildschirm zwischen Navigation und Seite. Ist sie an, öffnet ein Tipp auf einen Bereich oder eine Seite mit Unterseiten in der Navigation ihre Liste (der Pfeil davor klappt weiter auf und zu); **←** führt zurück zum Seitenbaum, das Listen-Symbol oben auf einer Seite zurück zur Liste.

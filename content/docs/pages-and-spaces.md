@@ -130,8 +130,9 @@ Flowplan merkt sich, was du auf- und zugeklappt hast – in deinem Konto, je Arb
 Bei vielen verschachtelten Seiten wird der Baum lang. Rechtsklick auf eine Seite mit Unterseiten (auf dem Smartphone langes Drücken) → **Im Seitenbaum fokussieren**, oder `⋯` auf der geöffneten Seite → **Im Seitenbaum fokussieren**: Der Seitenbaum zeigt dann nur diese Seite und ihre Unterseiten, die Seite selbst oben und immer aufgeklappt.
 
 - Über dem Baum führt **←** eine Ebene höher, und der Pfad zeigt, wo du bist: Ein Klick auf eine Seite darüber fokussiert sie, ein Klick auf den Bereich zeigt den ganzen Baum. **×** (oder <kbd>Esc</kbd> im Baum) beendet den Fokus.
-- Öffnest du eine Seite außerhalb des Zweigs – über die Suche, einen Link oder Zurück/Vor –, zeigt der Seitenbaum wieder alles, mit einem kurzen Hinweis und **Wieder fokussieren**. So steht die geöffnete Seite immer in der Seitenleiste.
+- Öffnest du eine Seite außerhalb des Zweigs – über die Suche, einen Link oder Zurück/Vor –, zeigt der Seitenbaum wieder alles, mit einem kurzen Hinweis und **Wieder fokussieren**.
 - Flowplan merkt sich den Fokus je Arbeitsbereich auf diesem Gerät, auch nach dem Neuladen. Ziehen und Ablegen funktioniert innerhalb des Zweigs.
+- Einen Ort beim Blättern festhalten: die [Dokumentliste](/tabs-and-split-view#dokumentliste). {since=0.14.1}
 
 ## Papierkorb
 

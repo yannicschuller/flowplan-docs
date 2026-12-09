@@ -20,7 +20,7 @@ Letter shortcuts also work with non-Latin keyboard layouts (Cyrillic, Greek …)
 | <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>Space</kbd> / <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> | Desktop app: quick capture from any app ([Quick capture (desktop)](/desktop-capture)) |
 | <kbd>?</kbd> or <kbd>⌘</kbd> <kbd>/</kbd> | Keyboard shortcut overview |
 | <kbd>⌘</kbd> <kbd>⌥</kbd> <kbd>E</kbd> | Read or edit the document |
-| <kbd>⌘</kbd> <kbd>⌥</kbd> <kbd>B</kbd> | Show or hide the sidebar |
+| <kbd>⌘</kbd> <kbd>⌥</kbd> <kbd>B</kbd> / <kbd>V</kbd> | Show or hide the sidebar / the [document list](/tabs-and-split-view#document-list) {since=0.14.1} |
 | <kbd>⌘</kbd> <kbd>⌥</kbd> <kbd>Z</kbd> | Focus mode on or off |
 | <kbd>⌘</kbd> <kbd>⌥</kbd> <kbd>K</kbd> | Show or hide comments |
 | <kbd>⌘</kbd> <kbd>⌥</kbd> <kbd>A</kbd> | Open or close [Ask AI](/ask-ai) (when the panel is open, focus moves into it; from there the shortcut closes it) |
@@ -43,7 +43,7 @@ Every shortcut in this table except <kbd>Esc</kbd> and <kbd>⌘</kbd> <kbd>Z</kb
 
 ### Go to: key sequences {since=0.14.0}
 
-Two letters one after the other – first <kbd>G</kbd>, then the second – take you to a place. After the <kbd>G</kbd> a small hint shows “G …”; the second key has to follow within about a second. Like all shortcuts without <kbd>⌘</kbd>, <kbd>Ctrl</kbd> or <kbd>⌥</kbd>, they only work outside text fields, the editor and open menus, on the Mac as on Windows and Linux.
+Two letters one after the other – first <kbd>G</kbd>, then the second – take you to a place. After the <kbd>G</kbd> a small hint shows “G …”; the second key has to follow within about a second. Like all shortcuts without <kbd>⌘</kbd>, <kbd>Ctrl</kbd> or <kbd>⌥</kbd>, they only work outside text fields, the editor and open menus.
 
 | Shortcut | Effect |
 | --- | --- |
@@ -59,7 +59,7 @@ Two letters one after the other – first <kbd>G</kbd>, then the second – take
 
 <kbd>?</kbd> (outside text fields), <kbd>⌘</kbd> <kbd>/</kbd>, **Keyboard shortcuts** in the help menu of the <kbd>?</kbd> at the bottom of the sidebar {since=0.13.0} or **Show keyboard shortcuts** under **Settings → Appearance & language → Editor** open the overview. Under **Everywhere**, every action has a **Change** button: press the new combination after it – <kbd>Esc</kbd> cancels. The combination applies at once and for your account on all devices and browsers.
 
-The search field at the top of the overview filters as you type, by action name or by keys – <kbd>Ctrl</kbd>, <kbd>Cmd</kbd> and <kbd>⌘</kbd> count as the same key, as do <kbd>Shift</kbd>/<kbd>⇧</kbd> and <kbd>Alt</kbd>/<kbd>Option</kbd>/<kbd>⌥</kbd>, so "ctrl l" finds <kbd>⌘</kbd> <kbd>L</kbd>; <kbd>Esc</kbd> clears the field first, a second <kbd>Esc</kbd> closes the overview.
+The search field at the top of the overview filters as you type, by action name or by keys – <kbd>Ctrl</kbd>, <kbd>Cmd</kbd> and <kbd>⌘</kbd> count as the same key, as do <kbd>Shift</kbd>/<kbd>⇧</kbd> and <kbd>Alt</kbd>/<kbd>Option</kbd>/<kbd>⌥</kbd>; <kbd>Esc</kbd> clears the field first, a second <kbd>Esc</kbd> closes the overview.
 
 - The overview shows **conflicts**: if the combination already belongs to another action, it asks (**Use it anyway** takes it away from the other action). If it collides with an editor shortcut (such as <kbd>⌘</kbd> <kbd>B</kbd> for bold) or the browser usually keeps it for itself (such as <kbd>⌘</kbd> <kbd>W</kbd>), a note appears below it.
 - The arrow resets an action to its default, **×** removes its shortcut altogether, **Reset all** restores every default. Your own shortcuts are marked **Custom**.

@@ -128,8 +128,9 @@ Flowplan remembers what you expanded and collapsed – in your account, per work
 With many nested pages the tree gets long. Right-click a page with sub-pages (a long press on a phone) → **Focus in sidebar**, or `⋯` on the open page → **Focus in sidebar**: the page tree then shows only this page and its sub-pages, the page itself at the top and always expanded.
 
 - Above the tree, **←** goes up one level, and the path shows where you are: a click on a page above focuses it, a click on the space shows the whole tree. **×** (or <kbd>Esc</kbd> in the tree) ends the focus.
-- Opening a page outside the branch – via search, a link or back/forward – shows the whole tree again, with a short note and **Focus again**. That way the open page is always in the sidebar.
+- Opening a page outside the branch – via search, a link or back/forward – shows the whole tree again, with a short note and **Focus again**.
 - Flowplan remembers the focus per workspace on this device, also after reloading. Drag and drop works within the branch.
+- Browsing one place: the [document list](/tabs-and-split-view#document-list). {since=0.14.1}
 
 ## Trash
 

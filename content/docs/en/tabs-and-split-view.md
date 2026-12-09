@@ -1,10 +1,10 @@
 ---
-keywords: tabs, split view, side by side, stacked, horizontal split, top and bottom, four views, split a view, divider, history, middle mouse button, open centred, open beside, open full, peek
+keywords: tabs, split view, document list, page list, notes list, three panes, three columns, side by side, stacked, horizontal split, top and bottom, four views, split a view, divider, history, middle mouse button, open centred, open beside, open full, peek
 ---
 
 # Tabs and split view
 
-Keep several pages open: in tabs above the page, in up to four views side by side and stacked, and in a window in the middle.
+Keep several pages open: in tabs above the page, in up to four views side by side and stacked, and in a window in the middle – and browse many pages with the document list beside the page tree.
 
 ## Tabs {since=0.9.6}
 
@@ -70,3 +70,15 @@ To read or change something quickly and then go back to the page you are working
 
 > [!NOTE]
 > <kbd>⌘</kbd>/<kbd>Ctrl</kbd>-click now opens a new tab instead of the split view; use <kbd>⌘</kbd> <kbd>⇧</kbd>-click for the split view. {since=0.9.6} A multiple selection in the page tree starts with <kbd>⇧</kbd>-click or the tick icon of the space; after that, <kbd>⌘</kbd>/<kbd>Ctrl</kbd>-click adds more pages too.
+
+## Document list {since=0.14.1}
+
+For many notes in one place: the **document list** is a column between the page tree and the page. In the page tree you choose *where* to look – a space or a page with sub-pages –, the list shows *what* is there, and a click opens the page beside it. The list stays where it is.
+
+- **Show and hide:** the list icon at the top left next to the sidebar button, ++⌘ ⌥ V++ or **Show the document list** in the quick search. In the `⋯` menu of a page with sub-pages, **Sub-pages in the document list** shows exactly those. Your device remembers whether the list is on and how wide you dragged it.
+- **Choosing the place:** a click on a space's name or on a page with sub-pages in the page tree makes it the list's place; a second click on the space collapses it as usual. Opening pages from the list – including ones with sub-pages – keeps the place. Without a choice the list shows the open page's space; the window remembers the place.
+- **What it shows:** the pages right below the place, with **Include sub-pages** every page below it as well (with the way there in a small line). Each row has the icon, the title, the start of the text and the date of the last change. A database shows as one entry, its records do not. Locked and protected pages carry their lock; for protected pages, pages in journals with a PIN and pages in [encrypted spaces](/encrypted-spaces) the list shows no text. Archive and trash are left out, and you only see what you see in the page tree.
+- **Filter and sort:** the field at the top filters by title and text. Sort by **Last updated** (the default), **Least recently updated** or by title A–Z and Z–A. <kbd>↓</kbd> moves from the field into the list, <kbd>↑</kbd> / <kbd>↓</kbd> move through it, <kbd>Enter</kbd> opens. The open page is marked and stays in view.
+- **Tabs:** the list belongs to the window. A click opens in the view you are working in, <kbd>⌘</kbd>/<kbd>Ctrl</kbd>-click or the middle mouse button in a new [tab](#tabs).
+- **Width:** drag its right edge, a double-click resets it. In windows narrower than 1024 pixels and in focus mode the list hides; your choice stays.
+- **Phones:** there the list is a screen of its own between the navigation and the page. While it is on, tapping a space or a page with sub-pages in the navigation shows its list (the arrow in front still expands and collapses); **←** leads back to the page tree, the list icon at the top of a page back to the list.
