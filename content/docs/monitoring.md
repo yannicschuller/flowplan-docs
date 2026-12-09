@@ -13,15 +13,15 @@ Darüber steht, wie viel Arbeitsspeicher Flowplan belegt und was die Zahl umfass
 
 ## Einstellungen → Instanz → Überwachung
 
-**Einstellungen → Instanz → Überwachung** zeigt die Instanz live – alle 15 Sekunden aktualisiert, pausiert, solange der Tab im Hintergrund liegt:
+**Einstellungen → Instanz → Überwachung** zeigt die Instanz live in fünf Tabs, jeder mit eigener Adresse und nur seinen eigenen Daten – alle 15 Sekunden aktualisiert, pausiert, solange der Browser-Tab im Hintergrund liegt. Teilen Diagramme einen Zeitraum, steht er einmal oben. Zwischen den Tabs wechselst du auch mit den Pfeiltasten; alte Links auf eine Karte öffnen ihren Tab. {since=0.14.1}
 
-- **Zustand**: Datenbank, Dateispeicher (mit Belegung des Datenträgers), S3-Spiegel, Sicherung, E-Mail, KI-Anbieter (erreichbar und Antwortzeit, höchstens alle fünf Minuten geprüft), Push-Relay (erreichbar, höchstens jede Minute geprüft, siehe [Push-Benachrichtigungen](/administration#push-benachrichtigungen)), Hintergrunddienste und Aktualisierung. Jede Kachel führt zum zuständigen Bereich.
-- **Kennzahlen**: fünf Kacheln in einer Reihe, jede mit Wert und kleinem Verlauf; Speicher, KI-Tokens und Fehler vergleichen mit dem Zeitraum davor, sobald er erfasst ist: **Aktiv 24 Std.** (dazu gerade aktiv und seit Mitternacht), **Speicher** (Veränderung in 7 Tagen, mit Belegung des Datenträgers), **Zustellungen 7 Tage** (dazu aufgegebene), **KI-Tokens 14 Tage** (zur Vorwoche) und **Fehler 24 Std.** (5xx, zum Vortag, mit Fehlerquote). Jede Kachel springt zu ihrer Karte.
-- **Diagramme**: über die volle Breite **Anfragen & Fehler** (5xx) – 1 Stunde, 24 Stunden oder 7 Tage, mit Anfragen pro Minute und p95-Antwortzeit –, darunter die Karten in zwei Spalten (auf schmalen Bildschirmen in einer): **Aktive Personen** je Stunde (7 Tage), **Anmeldungen** erfolgreich und fehlgeschlagen je Tag (14 Tage), **Abgewiesene Anfragen**, **Speicher** nach Art und die größten Arbeitsbereiche, **Zustellungen** (Webhooks, Push, E-Mail) je Tag und **KI-Nutzung** (Tokens je Tag und je Funktion). Jedes Diagramm zeigt beim Zeigen, Tippen oder mit den Pfeiltasten die Werte und hat **Als Tabelle**.
-- **Warteschlangen**: was gerade auf Bearbeitung wartet – Suchindex, E-Mail-Warteschlange, Push-Zustellung, KI-Felder und KI-Suchindex, S3-Upload, Webhooks in Wiederholung.
-- **Ereignisse**: Fehler, Warnungen und Hinweise der letzten 14 Tage, filterbar.
-- **Schnellzugriff**: **Jetzt sichern**, **KI-Anbieter prüfen**, **Warnungen prüfen**, **Testwarnung**, der Weg zu Wartung & Hinweise und das Aktivitätsprotokoll als CSV.
-- Darunter **Hintergrunddienste**, **Instanz in Zahlen** (Größe von Datenbank und Uploads, Versionen, Laufzeit, Demos …), **Warnungen per Webhook** und **Statistik**.
+- **Übersicht**: **Zustand** – Datenbank, Dateispeicher (mit Belegung des Datenträgers), S3-Spiegel, Sicherung, E-Mail, KI-Anbieter (erreichbar, Antwortzeit), Push-Relay (siehe [Push-Benachrichtigungen](/administration#push-benachrichtigungen)), Hintergrunddienste und Aktualisierung; jede Kachel führt zum zuständigen Bereich. Dazu fünf **Kennzahlen** mit kleinem Verlauf – **Aktiv 24 Std.**, **Speicher**, **Zustellungen 7 Tage**, **KI-Tokens 14 Tage** und **Fehler 24 Std.** (5xx, mit Fehlerquote); jede springt zu ihrer Karte. Darunter **Empfehlungen**, die **neuesten Ereignisse** und der **Schnellzugriff**: **Jetzt sichern**, **KI-Anbieter prüfen**, **Warnungen prüfen**, **Testwarnung**, der Weg zu Wartung & Hinweise und das Aktivitätsprotokoll als CSV.
+- **Nutzung**: **Anfragen & Fehler** (5xx) mit Anfragen pro Minute und p95-Antwortzeit, **Aktive Personen** je Stunde (7 Tage), **Anmeldungen** erfolgreich und fehlgeschlagen je Tag (14 Tage), **KI-Nutzung** (Tokens je Tag und je Funktion) und **Speicher** nach Art mit den größten Arbeitsbereichen.
+- **Fehler & Sicherheit**: **Fehler im Detail**, **Fehler bei Fremddiensten**, **Abgewiesene Anfragen**, **Neustarts** und alle **Ereignisse** der letzten 14 Tage, filterbar.
+- **Chat & Anrufe**: siehe unten.
+- **Betrieb**: **Server** (CPU, Arbeitsspeicher, Datenträger), **System** (ein Container oder Cluster), die Litestream-Replik, **Warteschlangen** (Suchindex, E-Mail, Push, KI, S3, Webhooks), **Hintergrunddienste**, **Zustellungen** je Tag, **Instanz in Zahlen**, **Warnungen per Webhook** und **Statistik**.
+
+Jedes Diagramm zeigt beim Zeigen, Tippen oder mit den Pfeiltasten die Werte und hat **Als Tabelle**.
 
 Im Einzelnen:
 
@@ -32,7 +32,7 @@ Im Einzelnen:
 
 ### Fehler im Detail {since=0.10.0}
 
-Unter dem Fehlerdiagramm zeigt **Fehler im Detail**, woher die Fehler (5xx) kommen – je Art eines Fehlers eine Zeile mit Route oder Befehl (etwa `POST /api/command · row.update`), Fehlername und kurzer Meldung, Anzahl und Verlauf im gewählten Zeitraum und wann er zuletzt auftrat; sortiert nach zuletzt aufgetreten oder Anzahl. Ein Klick ins Fehlerdiagramm zeigt nur die Fehler dieses Zeitabschnitts. Die Kachel **Fehler 24 Std.** springt hierher.
+Unter **Fehler & Sicherheit** zeigt **Fehler im Detail**, woher die Fehler (5xx) kommen – je Art eines Fehlers eine Zeile mit Route oder Befehl (etwa `POST /api/command · row.update`), Fehlername und kurzer Meldung, Anzahl und Verlauf im gewählten Zeitraum und wann er zuletzt auftrat; sortiert nach zuletzt aufgetreten oder Anzahl. Ein Klick ins Fehlerdiagramm (Tab **Nutzung**) öffnet hier nur die Fehler dieses Zeitabschnitts. {since=0.14.1} Die Kachel **Fehler 24 Std.** springt hierher.
 
 Aufgeklappt stehen die **Stelle im Code** (die obersten Stack-Frames in Flowplans eigenem Code, zum Kopieren) und die letzten 20 **Vorkommen** mit Zeit, Fehler-ID, Status, Instanz (im Cluster), Version und Rolle. **Intern kopieren** kopiert einen Bericht als Text mit Fehler-IDs für das Log dieser Instanz, ohne persönliche Daten. Im Docker-Image stehen kompilierte Dateien und Funktionsnamen da; Quelldateien mit Zeile nur, wenn die Source-Maps des Builds daneben liegen. **Zurücksetzen** löscht alle Fehlerdetails; die Zählung im Diagramm bleibt.
 
@@ -50,7 +50,7 @@ Jede Fehlerart hat eine **Signatur** (`fp-err-v1-…`), die in jedem Build gleic
 
 ### Neustarts {since=0.10.0}
 
-Startet der Container neu, ohne dass ein Fehler zu sehen war, hilft **Neustarts** unter **Einstellungen → Instanz → Überwachung** hinterher: Jeder Neustart der letzten 30 Tage steht da mit Zeitpunkt, wie lange Flowplan davor lief, dem Grund und dem Speicher beim letzten Lebenszeichen (Prozess bzw. Container gegen seine Grenze).
+Startet der Container neu, ohne dass ein Fehler zu sehen war, hilft **Neustarts** unter **Einstellungen → Instanz → Überwachung → Fehler & Sicherheit** hinterher: Jeder Neustart der letzten 30 Tage steht da mit Zeitpunkt, wie lange Flowplan davor lief, dem Grund und dem Speicher beim letzten Lebenszeichen (Prozess bzw. Container gegen seine Grenze).
 
 Die Liste zeigt neueste zuerst, 20 auf einmal (**Weitere laden**); **Nur unerwartete** blendet sauber beendete Neustarts aus. {since=0.11.6}
 
@@ -89,11 +89,11 @@ Für die Diagramme zählt Flowplan Anfragen, Fehler und Antwortzeiten je Minute,
 | Stunden | 35 Tage |
 | Tage (Speicher, KI-Tokens) | 400 Tage |
 
-Ausschalten lässt sich die Statistik unter **Einstellungen → Instanz → Überwachung → Statistik** (**Nutzungsstatistik erfassen**) oder für die ganze Instanz mit `FLOWPLAN_METRICS=off` (siehe [Konfiguration](/configuration#betrieb)); dann ist der Schalter gesperrt. **Statistik löschen** entfernt alle gezählten Anfragen, aktiven Personen, Speicherstände, KI-Tokens und erfolgreichen Anmeldungen; die Zähler der abgewiesenen Anfragen bleiben.
+Ausschalten lässt sich die Statistik unter **Einstellungen → Instanz → Überwachung → Betrieb → Statistik** (**Nutzungsstatistik erfassen**) oder für die ganze Instanz mit `FLOWPLAN_METRICS=off` (siehe [Konfiguration](/configuration#betrieb)); dann ist der Schalter gesperrt. **Statistik löschen** entfernt alle gezählten Anfragen, aktiven Personen, Speicherstände, KI-Tokens und erfolgreichen Anmeldungen; die Zähler der abgewiesenen Anfragen bleiben.
 
 ### Warnungen per Webhook
 
-Unter **Einstellungen → Instanz → Überwachung → Warnungen per Webhook** trägst du eine `https://`-Adresse ein (mit `FLOWPLAN_WEBHOOK_ALLOW_PRIVATE=true` auch `http://` und interne Adressen) und wählst die Ereignisse:
+Unter **Einstellungen → Instanz → Überwachung → Betrieb → Warnungen per Webhook** trägst du eine `https://`-Adresse ein (mit `FLOWPLAN_WEBHOOK_ALLOW_PRIVATE=true` auch `http://` und interne Adressen) und wählst die Ereignisse:
 
 | Ereignis | Wann |
 | --- | --- |

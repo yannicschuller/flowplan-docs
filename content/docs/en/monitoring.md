@@ -13,15 +13,15 @@ The memory figure above it covers the whole container once (with its file cache)
 
 ## Settings → Instance → Monitoring
 
-**Settings → Instance → Monitoring** shows the instance live – refreshed every 15 seconds, paused while the tab is in the background:
+**Settings → Instance → Monitoring** shows the instance live in five tabs, each with its own address and only its own data – refreshed every 15 seconds, paused while the browser tab is in the background. Charts that share a range have it once at the top. The arrow keys move between the tabs; old links to a card open its tab. {since=0.14.1}
 
-- **Health**: database, file storage (with disk usage), S3 mirror, backup, e-mail, AI provider (reachable and response time, checked at most every five minutes), push relay (reachable, checked at most every minute, see [Push notifications](/administration#push-notifications)), background workers and update. Each tile leads to the section in charge.
-- **Key figures**: five tiles in a row, each with a value and a small trend; storage, AI tokens and errors compare with the period before once it has been collected: **Active 24 h** (plus active now and since midnight), **Storage** (change over 7 days, with disk usage), **Deliveries 7 days** (plus those given up), **AI tokens 14 days** (vs. last week) and **Errors 24 h** (5xx, vs. the day before, with the error rate). Each tile jumps to its card.
-- **Charts**: across the full width **Requests & errors** (5xx) – 1 hour, 24 hours or 7 days, with requests per minute and p95 response time –, below it the cards in two columns (one on narrow screens): **Active people** per hour (7 days), **Sign-ins** successful and failed per day (14 days), **Refused requests**, **Storage** by kind and the largest workspaces, **Deliveries** (webhooks, push, e-mail) per day and **AI usage** (tokens per day and per feature). Every chart shows its values on hover, tap or with the arrow keys and has **As a table**.
-- **Queues**: what is waiting to be processed right now – search index, mail queue, push delivery, AI fields and AI search index, S3 upload, webhooks retrying.
-- **Events**: errors, warnings and notes of the last 14 days, filterable.
-- **Quick actions**: **Back up now**, **Check AI provider**, **Check alerts**, **Test alert**, the way to Maintenance & notices and the activity log as CSV.
-- Below: **Background workers**, **Instance in numbers** (size of the database and uploads, versions, uptime, demos …), **Alerts by webhook** and **Statistics**.
+- **Overview**: **Health** – database, file storage (with disk usage), S3 mirror, backup, e-mail, AI provider (reachable, response time), push relay (see [Push notifications](/administration#push-notifications)), background workers and update; each tile leads to the section in charge. Then five **key figures** with a small trend – **Active 24 h**, **Storage**, **Deliveries 7 days**, **AI tokens 14 days** and **Errors 24 h** (5xx, with the error rate); each jumps to its card. Below, **Recommendations**, the **recent events** and **Quick actions**: **Back up now**, **Check AI provider**, **Check alerts**, **Test alert**, the way to Maintenance & notices and the activity log as CSV.
+- **Usage**: **Requests & errors** (5xx) with requests per minute and p95 response time, **Active people** per hour (7 days), **Sign-ins** successful and failed per day (14 days), **AI usage** (tokens per day and per feature) and **Storage** by kind with the largest workspaces.
+- **Errors & security**: **Errors in detail**, **Errors from external services**, **Refused requests**, **Restarts** and all **Events** of the last 14 days, filterable.
+- **Chat & calls**: see below.
+- **Operations**: **Server** (CPU, memory, disk), **System** (one container or a cluster), the Litestream replica, **Queues** (search index, mail, push, AI, S3, webhooks), **Background workers**, **Deliveries** per day, **Instance in numbers**, **Alerts by webhook** and **Statistics**.
+
+Every chart shows its values on hover, tap or with the arrow keys and has **As a table**.
 
 In detail:
 
@@ -32,7 +32,7 @@ In detail:
 
 ### Errors in detail {since=0.10.0}
 
-Below the error chart, **Errors in detail** shows where the errors (5xx) come from – one row per kind of error with route or command (such as `POST /api/command · row.update`), error name and short message, count and trend in the chosen range, and when it last happened; sorted by last seen or count. A click into the error chart shows only that time slot. The **Errors 24 h** tile jumps here.
+Under **Errors & security**, **Errors in detail** shows where the errors (5xx) come from – one row per kind of error with route or command (such as `POST /api/command · row.update`), error name and short message, count and trend in the chosen range, and when it last happened; sorted by last seen or count. A click into the error chart (**Usage** tab) opens it with only that time slot. {since=0.14.1} The **Errors 24 h** tile jumps here.
 
 Opened, a row shows the **place in the code** (the top stack frames in Flowplan's own code, to copy) and the last 20 **occurrences** with time, error ID, status, instance (in a cluster), version and role. **Copy internal report** copies a plain-text report with error IDs, without personal data. In the Docker image you see compiled files and function names; source files with line only when the build's source maps are next to them. **Clear** deletes all error details; the count in the chart stays.
 
@@ -50,7 +50,7 @@ Each kind of error has a **signature** (`fp-err-v1-…`), the same in every buil
 
 ### Restarts {since=0.10.0}
 
-When the container restarts without any visible error, **Restarts** under **Settings → Instance → Monitoring** helps after the fact: every restart of the last 30 days is listed with its time, how long Flowplan ran before, the reason and the memory at the last heartbeat (process and container against its limit).
+When the container restarts without any visible error, **Restarts** under **Settings → Instance → Monitoring → Errors & security** helps after the fact: every restart of the last 30 days is listed with its time, how long Flowplan ran before, the reason and the memory at the last heartbeat (process and container against its limit).
 
 The list shows the newest first, 20 at a time (**Load more**); **Unexpected only** hides clean restarts. {since=0.11.6}
 
@@ -89,11 +89,11 @@ For the charts, Flowplan counts requests, errors and response times per minute, 
 | Hours | 35 days |
 | Days (storage, AI tokens) | 400 days |
 
-Switch the statistics off under **Settings → Instance → Monitoring → Statistics** (**Collect usage statistics**) or for the whole instance with `FLOWPLAN_METRICS=off` (see [Configuration](/configuration#operations)); the switch is then locked. **Delete statistics** removes all counted requests, active people, storage history, AI tokens and successful sign-ins; the counters of refused requests stay.
+Switch the statistics off under **Settings → Instance → Monitoring → Operations → Statistics** (**Collect usage statistics**) or for the whole instance with `FLOWPLAN_METRICS=off` (see [Configuration](/configuration#operations)); the switch is then locked. **Delete statistics** removes all counted requests, active people, storage history, AI tokens and successful sign-ins; the counters of refused requests stay.
 
 ### Alerts by webhook
 
-Under **Settings → Instance → Monitoring → Alerts by webhook**, enter an `https://` address (with `FLOWPLAN_WEBHOOK_ALLOW_PRIVATE=true` also `http://` and internal addresses) and choose the events:
+Under **Settings → Instance → Monitoring → Operations → Alerts by webhook**, enter an `https://` address (with `FLOWPLAN_WEBHOOK_ALLOW_PRIVATE=true` also `http://` and internal addresses) and choose the events:
 
 | Event | When |
 | --- | --- |
