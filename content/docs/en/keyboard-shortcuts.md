@@ -55,22 +55,26 @@ Two letters one after the other – first <kbd>G</kbd>, then the second – take
 
 ++⌘ ⇧ 1++ … ++⌘ ⇧ 9++ open the 1st … 9th workspace in [your order](/workspaces-and-permissions#your-own-order); holding ++⌘ ⇧++ shows the numbers. On the Mac also ++⌃ ⇧++ (macOS keeps ++⌘ ⇧ 3++ to ++5++ for screenshots).
 
+++⌘ ⌥ 1++ … ++⌘ ⌥ 9++ open your first nine **Favourites**; holding ++⌘ ⌥++ shows their numbers. {since=0.14.1}
+
 ## Your own shortcuts
 
 <kbd>?</kbd> (outside text fields), <kbd>⌘</kbd> <kbd>/</kbd>, **Keyboard shortcuts** in the help menu of the <kbd>?</kbd> at the bottom of the sidebar {since=0.13.0} or **Show keyboard shortcuts** under **Settings → Appearance & language → Editor** open the overview. Under **Everywhere**, every action has a **Change** button: press the new combination after it – <kbd>Esc</kbd> cancels. The combination applies at once and for your account on all devices and browsers.
 
 The search field at the top of the overview filters as you type, by action name or by keys – <kbd>Ctrl</kbd>, <kbd>Cmd</kbd> and <kbd>⌘</kbd> count as the same key, as do <kbd>Shift</kbd>/<kbd>⇧</kbd> and <kbd>Alt</kbd>/<kbd>Option</kbd>/<kbd>⌥</kbd>; <kbd>Esc</kbd> clears the field first, a second <kbd>Esc</kbd> closes the overview.
 
-- The overview shows **conflicts**: if the combination already belongs to another action, it asks (**Use it anyway** takes it away from the other action). If it collides with an editor shortcut (such as <kbd>⌘</kbd> <kbd>B</kbd> for bold) or the browser usually keeps it for itself (such as <kbd>⌘</kbd> <kbd>W</kbd>), a note appears below it.
+- The shortcuts of the editor, page tree, presentations and split view are fixed and listed for reference.
 - The arrow resets an action to its default, **×** removes its shortcut altogether, **Reset all** restores every default. Your own shortcuts are marked **Custom**.
 - Combinations without <kbd>⌘</kbd>, <kbd>Ctrl</kbd> or <kbd>⌥</kbd> (like <kbd>?</kbd>) only work outside text fields and the editor.
-- The shortcuts of the editor, the page tree, presentations and the split view are fixed; the overview lists them for reference.
+- The shortcuts of the editor, page tree, presentations and split view are fixed and listed for reference.
+
+For **Open workspace 1–9**, **Open favourite 1–9** and **Tab 1–9 (desktop app)**, hold the new keys and press any digit. {since=0.14.1}
 
 When changing a shortcut, a letter or digit becomes a [key sequence](#go-to-key-sequences) if you press a second key right away; otherwise it counts on its own. {since=0.14.0}
 
-In the [iPad app](/mobile-capture#ipad-windows-keyboard-and-handoff) with a hardware keyboard, holding <kbd>⌘</kbd> lists the shortcuts with <kbd>⌘</kbd>, <kbd>⌃</kbd> or <kbd>⌥</kbd> – your own combinations included – in the iPad's overlay.
+In the [iPad app](/mobile-capture#ipad-windows-keyboard-and-handoff) with a hardware keyboard, holding <kbd>⌘</kbd> lists the shortcuts with <kbd>⌘</kbd>, <kbd>⌃</kbd> or <kbd>⌥</kbd>, your own included.
 
-The overview names the keys as your device does: <kbd>⌘</kbd> and <kbd>⌥</kbd> on a Mac, <kbd>Ctrl</kbd> and <kbd>Alt</kbd> elsewhere. Through the API, the command `shortcuts.save` stores the same settings (see [API and webhooks](/api-and-webhooks)).
+The overview names the keys as your device does (<kbd>⌘</kbd> <kbd>⌥</kbd> on a Mac, <kbd>Ctrl</kbd> <kbd>Alt</kbd> elsewhere); the API command `shortcuts.save` stores the same settings ([API and webhooks](/api-and-webhooks)).
 
 ## In a document
 
@@ -126,7 +130,7 @@ Markdown shortcuts such as `##`, `-`, `[]` or ` ``` ` are listed under [Markdown
 
 ## Move page {since=0.13.3}
 
-In the **Move page** dialog (the `…` menu of a page) the field at the top searches all spaces, sub-spaces, pages and databases by name and path: every word has to be there, case and accents aside ("uber" finds "Über"). Each match shows its path. Without a search, **Recently used** at the top lists up to five destinations you moved pages to last – stored only in this browser, per workspace.
+The **Move page** dialog (the `…` menu of a page) searches spaces, sub-spaces, pages and databases by name and path, every word, case and accents aside ("uber" finds "Über"); each match shows its path. Without a search, **Recently used** lists your last five destinations (this browser, per workspace).
 
 | Shortcut | Effect |
 | --- | --- |

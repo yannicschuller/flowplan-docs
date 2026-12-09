@@ -55,6 +55,8 @@ Zwei Buchstaben nacheinander – erst <kbd>G</kbd>, dann den zweiten – bringen
 
 ++⌘ ⇧ 1++ … ++⌘ ⇧ 9++ öffnet den 1. … 9. Arbeitsbereich in [deiner Reihenfolge](/workspaces-and-permissions#eigene-reihenfolge); hältst du ++⌘ ⇧++, siehst du die Nummern. Das klappt mit jeder Tastaturbelegung. Auf dem Mac geht auch ++⌃ ⇧++ (macOS nimmt ++⌘ ⇧ 3++ bis ++5++ für Bildschirmfotos).
 
+Ebenso öffnet ++⌘ ⌥ 1++ … ++⌘ ⌥ 9++ den 1. … 9. Eintrag deiner **Favoriten** in der Seitenleiste – in der gezeigten Reihenfolge, auch wenn die Liste eingeklappt ist; hältst du ++⌘ ⌥++, stehen die Nummern daneben. Im Editor bleiben ++⌘ ⌥ 1++ bis ++6++ die Überschriften. Unter Windows ist <kbd>Strg</kbd> <kbd>Alt</kbd> zugleich <kbd>AltGr</kbd>: Schreibt eine Ziffer damit ein Zeichen (etwa `{` auf deutschen Tastaturen), bleibt es beim Zeichen. {since=0.14.1}
+
 ## Eigene Tastenkürzel
 
 <kbd>?</kbd> (außerhalb von Textfeldern), <kbd>⌘</kbd> <kbd>/</kbd>, **Tastenkürzel** im Hilfe-Menü des <kbd>?</kbd> unten in der Seitenleiste {since=0.13.0} oder **Tastenkürzel anzeigen** unter **Einstellungen → Darstellung & Sprache → Editor** {since=0.14.1} öffnen die Übersicht. Unter **Überall** hat jede Aktion den Knopf **Ändern**: Danach die neue Kombination drücken – <kbd>Esc</kbd> bricht ab. Die Kombination gilt sofort und für dein Konto auf allen Geräten und Browsern.
@@ -65,6 +67,8 @@ Das Suchfeld oben in der Übersicht filtert beim Tippen nach dem Namen einer Akt
 - Der Pfeil setzt eine Aktion auf ihre Vorgabe zurück, **×** entfernt ihr Kürzel ganz, **Alle zurücksetzen** stellt alle Vorgaben wieder her. Eigene Kürzel sind mit **Eigene** markiert.
 - Kombinationen ohne <kbd>⌘</kbd>, <kbd>Strg</kbd> oder <kbd>⌥</kbd> (wie <kbd>?</kbd>) wirken nur außerhalb von Textfeldern und dem Editor.
 - Die Kürzel des Editors, des Seitenbaums, der Präsentation und der geteilten Ansicht sind fest; die Übersicht listet sie zum Nachschlagen.
+
+Bei **Arbeitsbereich 1–9 öffnen**, **Favorit 1–9 öffnen** und **Tab 1–9 (Desktop-App)** änderst du die Tasten, die du zu den Ziffern hältst: Halte sie und drück eine beliebige Ziffer – mindestens <kbd>⌘</kbd>, <kbd>⌃</kbd> oder <kbd>⌥</kbd> muss dabei sein. Die Nummern erscheinen dann beim Halten der neuen Tasten; das ++⌃ ⇧++ des Mac gilt nur, solange die Arbeitsbereiche ihre Vorgabe haben. Die Suche findet sie auch mit einer Ziffer („Arbeitsbereich 3“). {since=0.14.1}
 
 Beim Ändern wird ein Buchstabe oder eine Ziffer zur [Tastenfolge](#gehe-zu-tastenfolgen), wenn du gleich eine zweite Taste drückst; sonst gilt er allein. {since=0.14.0}
 
