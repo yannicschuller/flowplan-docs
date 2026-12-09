@@ -16,6 +16,8 @@ Meetings sind für Mitglieder des Arbeitsbereichs; Gäste des Arbeitsbereichs k�
 
 Öffne **Meetings** in der Seitenleiste und klicke **Planen** – oder **Meeting planen** in der Werkzeugleiste einer Kalenderansicht. Dann bekommt das Meeting dort auch einen Eintrag, der sich mit dem Meeting verschiebt.
 
+Geplant wird in Schritten: **Was** (Titel, fester Termin oder Terminabstimmung), **Wann**, **Wer**, **Extras** und **Übersicht**, auf breiten Bildschirmen mit einer Vorschau daneben. Ein Titel genügt: **Planen** legt das Meeting gleich zur nächsten halben Stunde an, 30 Minuten lang; bei einer Terminabstimmung schlägt **Abstimmung starten** drei Zeiten an den nächsten Werktagen vor. **Weiter einrichten** führt durch die übrigen Schritte, **Wer** und **Extras** lassen sich überspringen. **Jetzt planen** legt alles in einem Zug an – schlägt etwas fehl, bleibt nichts davon gespeichert. {since=0.14.1}
+
 | Feld | Was es bewirkt |
 | --- | --- |
 | **Titel**, **Beginn**, **Dauer**, **Zeitzone** | Wann das Meeting stattfindet. Die Zeit gilt in der gewählten Zeitzone; jede Person sieht sie in ihrer eigenen. |
@@ -26,7 +28,7 @@ Meetings sind für Mitglieder des Arbeitsbereichs; Gäste des Arbeitsbereichs k�
 | **Erinnerung** | Wie lange vor dem Beginn alle eine Benachrichtigung bekommen (Standard 10 Minuten). |
 | **Gastlink erstellen** | Mit dem Baustein Gastlinks: ein Link, über den Menschen ohne Konto teilnehmen ([unten](#gastlinks-und-warteraum)). |
 
-**Einladen** schickt allen Eingeladenen eine Benachrichtigung und eine E-Mail mit einer Kalenderdatei (`.ics`), die Kalender-Apps als Einladung erkennen. Als Absender steht die Adresse der Instanz mit deinem Namen – deine eigene Adresse geht an niemanden, und jede Person sieht in ihrer Datei nur sich selbst.
+**Planen** schickt allen Eingeladenen eine Benachrichtigung und eine E-Mail mit einer Kalenderdatei (`.ics`), die Kalender-Apps als Einladung erkennen. Als Absender steht die Adresse der Instanz mit deinem Namen – deine eigene Adresse geht an niemanden, und jede Person sieht in ihrer Datei nur sich selbst.
 
 ### Ändern und absagen
 
@@ -66,7 +68,7 @@ Sichtbar sind nur **belegte Zeiten** – nie Titel, Inhalte, Kalender oder Daten
 
 ### Termin abstimmen lassen
 
-Statt einer Zeit schlägst du mit **Termin abstimmen lassen** mehrere Zeiten vor (bis zu 20). Alle Eingeladenen stimmen mit **Ja**, **Vielleicht** oder **Nein** ab – Mitglieder im Meeting, Eingeladene ohne Konto über den Link in ihrer E-Mail, ohne die Stimmen der anderen zu sehen. Wer das Meeting verwaltet, sieht die Summen und klickt **Diese Zeit nehmen**: Dann gehen die Einladungen mit Kalenderdatei hinaus.
+Statt einer Zeit schlägst du mit der Art **Terminabstimmung** mehrere Zeiten vor (bis zu 20). Alle Eingeladenen stimmen mit **Ja**, **Vielleicht** oder **Nein** ab – Mitglieder im Meeting, Eingeladene ohne Konto über den Link in ihrer E-Mail, ohne die Stimmen der anderen zu sehen. Wer das Meeting verwaltet, sieht die Summen und klickt **Diese Zeit nehmen**: Dann gehen die Einladungen mit Kalenderdatei hinaus.
 
 ## Gastlinks und Warteraum {since=0.14.0}
 

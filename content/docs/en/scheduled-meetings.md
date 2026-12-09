@@ -16,6 +16,8 @@ Meetings are for members of the workspace; workspace guests cannot be invited. P
 
 Open **Meetings** in the sidebar and click **Plan** – or **Plan a meeting** in the toolbar of a calendar view. Then the meeting also gets a record there that moves with the meeting.
 
+Planning goes in steps: **What** (title, a fixed time or a poll), **When**, **Who**, **Extras** and **Summary**, on wide screens with a preview beside them. A title is enough: **Plan** creates the meeting right away at the next half hour, 30 minutes long; for a poll, **Start the poll** proposes three times on the next working days. **Continue setting up** goes through the other steps; **Who** and **Extras** can be skipped. **Plan now** creates everything in one go – if something fails, none of it is saved. {since=0.14.1}
+
 | Field | What it does |
 | --- | --- |
 | **Title**, **Start**, **Length**, **Time zone** | When the meeting takes place. The time is in the chosen time zone; everyone sees it in their own. |
@@ -26,7 +28,7 @@ Open **Meetings** in the sidebar and click **Plan** – or **Plan a meeting** in
 | **Reminder** | How long before the start everyone gets a notification (10 minutes by default). |
 | **Create a guest link** | With the Guest links block: a link through which people without an account take part ([below](#guest-links-and-the-waiting-room)). |
 
-**Invite** sends everyone invited a notification and an e-mail with a calendar file (`.ics`) that calendar apps recognise as an invitation. The sender is the instance's address with your name – your own address goes to nobody, and everyone sees only themselves in their file.
+**Plan** sends everyone invited a notification and an e-mail with a calendar file (`.ics`) that calendar apps recognise as an invitation. The sender is the instance's address with your name – your own address goes to nobody, and everyone sees only themselves in their file.
 
 ### Changing and cancelling
 
@@ -66,7 +68,7 @@ Only **busy times** are visible – never titles, contents, calendars or databas
 
 ### Letting people vote
 
-Instead of one time, **Let people vote** proposes several (up to 20). Everyone invited votes **Yes**, **Maybe** or **No** – members in the meeting, people without an account through the link in their e-mail, without seeing the others' votes. Whoever manages the meeting sees the totals and clicks **Take this time**: then the invitations with their calendar files go out.
+Instead of one time, the kind **Poll** proposes several (up to 20). Everyone invited votes **Yes**, **Maybe** or **No** – members in the meeting, people without an account through the link in their e-mail, without seeing the others' votes. Whoever manages the meeting sees the totals and clicks **Take this time**: then the invitations with their calendar files go out.
 
 ## Guest links and the waiting room {since=0.14.0}
 
