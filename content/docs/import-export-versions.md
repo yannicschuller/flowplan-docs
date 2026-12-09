@@ -119,3 +119,5 @@ Konten, Sitzungen und Anmeldung gehören nicht dazu – die sichert der Betrieb 
 - **Datenbanken** kommen beim Wiederherstellen mit Eigenschaften, Optionen und Einträgen zurück – und mit den Einstellungen, die Optionen beim Namen nennen: Erledigt-Regel, Workflow, Automationen und die Status-Zuordnung der Issue-Synchronisierung, so wie sie damals waren. Die Version von vor einer [umbenannten Option](/properties-and-formulas#optionen-umbenennen-und-zusammenfuehren) lässt die Erledigt-Regel also nicht beim neuen Namen stehen. Kommt eine Automation dabei verändert zurück, handelt sie danach im Namen der Person, die wiederhergestellt hat. Ältere und importierte Versionen lassen die Einstellungen, wie sie sind.
 
 Automatische Versionen werden nach sieben Tagen auf eine je Tag verdichtet und nach 180 Tagen gelöscht (einstellbar unter **Einstellungen → Instanz → Grenzen & Aufbewahrung**).
+
+Versionen von Datenbanken speichert Flowplan komprimiert, in etwa einem Zehntel der Größe; ältere werden nach dem Update im Hintergrund komprimiert. {since=0.14.1}
