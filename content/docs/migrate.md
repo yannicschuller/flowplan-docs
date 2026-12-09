@@ -13,7 +13,7 @@ Flowplan ist eine Open-Source-Alternative zu Notion, Confluence und AppFlowy unt
 Drei Wege führen herüber:
 
 - **In der Einführung:** Gleich nach dem Anlegen des Kontos fragt die [Einführung](/settings#die-einfuehrung) **Woher kommst du?** – Notion, AFFiNE, Obsidian, Evernote, Confluence, Google Docs / Word, BookStack {since=0.10.0} oder **Neu anfangen**. Sie zeigt Schritt für Schritt, wo das Werkzeug seinen Export hat, importiert die Datei gleich in deinen ersten Bereich und erklärt danach unter **So heißt das hier**, wie die gewohnten Dinge in Flowplan heißen ([Begriffe beim Umzug](/migrate-glossary)).
-- **Jederzeit** unter **Einstellungen → Import & Export → Import**, mit Zielbereich, Vorschau und allen Quellen – siehe unten.
+- **Jederzeit** mit **Importieren** (**Einstellungen → Import & Export → Importieren …** oder die Schnellsuche): ein Assistent mit Quelle, Datei oder Verbindung, Vorschau, Zielbereich und Optionen. Ziehst du die Datei gleich hinein, erkennt Flowplan die Quelle. {since=0.14.1}
 - **Notion und BookStack ohne Export:** direkt über die Notion-API mit einem Integrations-Token ([Über die Notion-API](#ueber-die-notion-api)) oder über die BookStack-API mit einem API-Token ([Von BookStack](/migrate-office#von-bookstack)). {since=0.10.0}
 
 | Von | Was du brauchst | Anleitung |
@@ -32,7 +32,7 @@ Was ein Import nicht oder nur angenähert übernehmen konnte, steht danach im [I
 
 ## Confluence, Evernote, Google Docs und Obsidian
 
-Unter **Einstellungen → Import & Export → Import** wählst du oben den Zielbereich und bei **AFFiNE, Confluence, Evernote, Google Docs, GoodNotes, Microsoft Word oder Obsidian** die Quelle (oder lässt sie erkennen) und ob eine Seitenstruktur oder eine **neue Datenbank** entstehen soll. Dann die Datei auswählen:
+In **Importieren** wählst du die Quelle **AFFiNE, Confluence, Evernote, Google Docs, GoodNotes, Microsoft Word oder Obsidian** – oder ziehst die Datei gleich hinein, dann erkennt Flowplan sie. Unter **Optionen** wählst du, ob eine Seitenstruktur oder eine **neue Datenbank** entstehen soll. {since=0.14.1}
 
 1. Flowplan lädt die Datei hoch (mit Fortschrittsanzeige) und zeigt eine **Vorschau**: wie viele Seiten, Ordner, Dateien (mit Größe) und Tags übernommen werden und was nicht geht – etwa verschlüsselter Text, nicht unterstützte Makros oder Bilder, die im Export fehlen.
 2. **Importieren** legt alles in einem Schritt an. Schlägt etwas fehl, bleibt nichts halb importiert zurück.
@@ -57,7 +57,7 @@ Für alle Quellen gilt:
 ::: steps
 
 1. In Notion: **Einstellungen → Exportieren** (für den ganzen Arbeitsbereich) oder im Menü **…** einer Seite **Exportieren**. Als Format **HTML** (empfohlen) oder **Markdown & CSV** wählen und **Unterseiten einschließen** aktivieren. Nur der HTML-Export enthält Toggles (aufklappbare Blöcke), Toggle-Überschriften und Farben.
-2. In Flowplan: **Einstellungen → Import & Export → Import**, oben den Zielbereich wählen und bei **Notion, AppFlowy oder Markdown-Export (ZIP)** das ZIP auswählen.
+2. In Flowplan: **Importieren** öffnen und das ZIP hineinziehen – Flowplan erkennt den Export aus Notion und zeigt, was kommt. Zielbereich prüfen, **Jetzt importieren**. {since=0.14.1}
 3. Fertig – der Import läuft in einem Schritt. Schlägt er fehl, bleibt nichts halb importiert zurück.
 
 :::
@@ -86,8 +86,8 @@ Statt über eine Export-Datei holt Flowplan Seiten und Datenbanken auch direkt a
 1. In Notion **notion.so/profile/integrations** öffnen und mit **Neue Integration** („New integration“) eine **interne** Integration für deinen Arbeitsbereich anlegen.
 2. Als Berechtigung **Inhalte lesen** („Read content“) geben; mit **Benutzerinformationen lesen** („Read user information“) kann Flowplan Personen-Eigenschaften den Mitgliedern deines Arbeitsbereichs zuordnen. Unter **Konfiguration** das Secret kopieren – es beginnt mit `ntn_`.
 3. In Notion die Seiten und Datenbanken mit der Integration teilen: auf der Seite oben rechts **…** → **Verbindungen** („Connections“) → die Integration wählen. Unterseiten gehören dazu.
-4. In Flowplan: **Einstellungen → Import & Export → Import**, oben den Zielbereich wählen, als Quelle **Notion (API)**, das Token in das Feld **Integrations-Token** einfügen und **Geteilte Seiten laden**.
-5. Unter **Was importiert werden soll** stehen die obersten geteilten Seiten und Datenbanken, alle angehakt. Abwählen, was nicht mit soll, dann **… importieren**. Sieht die Integration nichts, sagt Flowplan, dass du die Seiten erst über **Verbindungen** teilen sollst.
+4. In Flowplan: **Importieren** öffnen, die Quelle **Notion (API)** wählen, das Token in das Feld **Integrations-Token** einfügen und **Verbindung testen**. {since=0.14.1}
+5. Unter **Was & wohin** stehen die obersten geteilten Seiten und Datenbanken, alle angehakt. Abwählen, was nicht mit soll, den Zielbereich wählen, dann **Jetzt importieren**. Sieht die Integration nichts, sagt Flowplan, dass du die Seiten erst über **Verbindungen** teilen sollst.
 
 :::
 
@@ -104,7 +104,7 @@ Antwortet Notion nicht oder mit einem Fehler, versucht Flowplan es mehrmals, bei
 
 1. In AppFlowy Seiten als **Markdown** und Datenbanken als **CSV** exportieren.
 2. Die Dateien in einen Ordner legen – Unterordner werden zu Unterseiten – und als ZIP packen.
-3. In Flowplan unter **Einstellungen → Import & Export → Import** importieren.
+3. In Flowplan das ZIP in **Importieren** ziehen.
 
 :::
 

@@ -177,7 +177,7 @@ The time report sums up the time entries of a database or of the whole workspace
 
 ## Import from Jira and Trello
 
-**Settings → Import & export → Import → Jira or Trello** takes a Jira CSV export (all fields) or a Trello JSON export.
+**Import** (or drop the file in) takes a Jira CSV export (all fields) or a Trello JSON export. {since=0.14.1}
 
 It becomes a new database with a table and a board. It brings over:
 - status or list, priority, type, labels, dates and story points,

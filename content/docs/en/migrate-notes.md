@@ -8,7 +8,7 @@ Markdown folders such as an Obsidian vault become pages or databases, handwritte
 
 ## From Obsidian and other Markdown folders
 
-- **A vault as pages:** make a ZIP of the vault folder (with its `.obsidian` folder) and import it under **Settings → Import & export → Import** – via **AFFiNE, Confluence, Evernote, Google Docs, GoodNotes, Microsoft Word or Obsidian** with a preview, or via the Notion/Markdown import, which recognises a vault as well.
+- **A vault as pages:** make a ZIP of the vault folder (with its `.obsidian` folder) and drop it into **Import** – Flowplan recognises the vault (by its `.obsidian` folder) and shows a preview; you can also choose the source **Obsidian** yourself, or the Notion/Markdown import, which recognises a vault as well.
   - **Folders** become pages with their notes below. A **folder note** (`Projects/Projects.md` or `Projects.md` next to the folder) becomes the folder's page itself – {since=0.12.3} also in another letter case (`Projects/projects.md`) and as `.markdown`.
   - **Wikilinks** `[[Page]]`, `[[Page|text]]`, `[[Folder/Page]]` and `[[Page#Heading]]` become links to the imported pages – resolved like Obsidian does, by path or file name. Links to notes that do not exist stay text. {since=0.12.3} When several notes or files share a name, the link leads to the closest one: the same folder first, then the one with the fewest folders in between. `[[Page.md]]` shows the page's title without `.md`, and in tables `[[Page\|text]]` with the escaped bar works too.
   - `[[Page#Heading]]`, `[[Page#^id]]`, `[[#Heading]]` and Markdown links with `#^id` become links to that heading or block; the `^id` markers at line ends leave the text and become the block's id.
@@ -59,14 +59,14 @@ Bring notebooks over from GoodNotes (5 and 6, on iPad, iPhone and Mac) as **PDF*
 
 ::: steps
 
-1. Open **Settings → Import & export → Import** and choose the target space.
-2. Choose **GoodNotes** as the source (a PDF is also detected automatically).
-3. Click **Choose and check file** and pick the PDF – or several PDFs at once, or a ZIP of PDFs.
-4. The preview shows how many notebooks and sheets will be created and what is skipped. **Import** creates the notebooks and opens the first one.
+1. Open **Import** and choose **GoodNotes** as the source.
+2. Drop or choose the PDF – or several PDFs at once, or a ZIP of PDFs.
+3. **What & where** shows how many notebooks and sheets will be created and what is skipped; choose the target space there.
+4. **Import now** creates the notebooks, **Open** shows the first one. {since=0.14.1}
 
 :::
 
-{since=0.13.3} **PDFs detected automatically:** with the source left on **Detect automatically**, the preview asks how the PDF is imported – **As a file page** (the default: a page with the PDF viewer, as when you drop the PDF into the sidebar; from a ZIP one page per PDF) or **As a notebook to write on**. With the source **GoodNotes**, notebooks are created without asking.
+{since=0.13.3} **PDFs detected automatically:** drop a PDF without choosing a source and the **Options** ask how the PDF is imported – **As a file page** (the default: a page with the PDF viewer, as when you drop the PDF into the sidebar; from a ZIP one page per PDF) or **As a notebook to write on**. With the source **GoodNotes**, notebooks are created without asking.
 
 Good to know:
 

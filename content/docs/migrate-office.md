@@ -42,7 +42,7 @@ Seiten aus BookStack holt Flowplan einmalig über die REST-API von BookStack –
 
 1. In BookStack braucht die Rolle deines Kontos die Berechtigung **Access system API** (**Settings → Roles**, bei den Systemberechtigungen). Importiert wird genau das, was dein Konto sehen darf.
 2. In deinem Profil (oben rechts → **My Account** → **Access & Security**, in älteren Versionen **Edit Profile**) unter **API Tokens** mit **Create Token** ein Token anlegen und **Token ID** und **Token Secret** kopieren – das Secret zeigt BookStack nur einmal.
-3. In Flowplan: **Einstellungen → Import & Export → Import**, oben den Zielbereich wählen, als Quelle **BookStack (API)**, die **Adresse von BookStack** (etwa `https://wiki.example.org`, auch mit Pfad wie `https://example.org/wiki`), **Token-ID** und **Token-Secret** eintragen und **Regale und Bücher laden**.
+3. In Flowplan: **Importieren** öffnen, die Quelle **BookStack (API)** wählen, die **Adresse von BookStack** (etwa `https://wiki.example.org`, auch mit Pfad wie `https://example.org/wiki`), **Token-ID** und **Token-Secret** eintragen und **Verbindung testen**. {since=0.14.1}
 4. Unter **Was importiert werden soll** stehen die Regale mit ihren Büchern und die **Bücher ohne Regal**, alle angehakt. Abwählen, was nicht mit soll – ein Regal ab- oder anhaken nimmt seine Bücher mit –, dann **Prüfen**.
 5. Die **Vorschau** zählt Regale, Bücher, Kapitel, Seiten, Bilder, Anhänge und Tags und nennt Hinweise, etwa Bücher in mehreren Regalen. **Importieren** legt alles an; danach öffnet sich die erste importierte Seite.
 
@@ -104,7 +104,7 @@ Was daraus wird:
 
 ## Von Microsoft Word
 
-Word-Dokumente (`.docx`) importierst du unter **Einstellungen → Import & Export → Import** mit der Quelle **Microsoft Word** (eine `.docx`-Datei wird auch automatisch erkannt):
+Word-Dokumente (`.docx`) ziehst du in **Importieren** – Flowplan erkennt sie – oder wählst dort die Quelle **Microsoft Word**:
 
 - **Ein Dokument:** die `.docx`-Datei auswählen. Sie wird eine Seite mit dem Dateinamen als Titel.
 - **Mehrere Dokumente:** die `.docx`-Dateien als ZIP packen und das ZIP auswählen. Jedes Dokument wird eine Seite, **Ordner** im ZIP werden zu übergeordneten Seiten. Liegt alles in einem einzigen Ordner, entfällt dieser.

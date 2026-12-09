@@ -42,7 +42,7 @@ Flowplan brings pages over from BookStack once, through BookStack's REST API –
 
 1. In BookStack, your account's role needs the permission **Access system API** (**Settings → Roles**, among the system permissions). Exactly what your account may see is imported.
 2. In your profile (top right → **My Account** → **Access & Security**, in older versions **Edit Profile**), create a token under **API Tokens** with **Create Token** and copy the **Token ID** and **Token Secret** – BookStack shows the secret only once.
-3. In Flowplan: **Settings → Import & export → Import**, choose the target space at the top, **BookStack (API)** as the source, enter the **BookStack address** (such as `https://wiki.example.org`, also with a path like `https://example.org/wiki`), the **Token ID** and **Token secret** and choose **Load shelves and books**.
+3. In Flowplan: open **Import**, choose **BookStack (API)** as the source, enter the **BookStack address** (such as `https://wiki.example.org`, also with a path like `https://example.org/wiki`), the **Token ID** and **Token secret** and choose **Test connection**. {since=0.14.1}
 4. **What to import** lists the shelves with their books and the **Books without a shelf**, all ticked. Untick what should stay behind – ticking or unticking a shelf takes its books along –, then **Check**.
 5. The **preview** counts shelves, books, chapters, pages, images, attachments and tags and names notes, such as books on several shelves. **Import** creates everything; then the first imported page opens.
 
@@ -104,7 +104,7 @@ What it turns into:
 
 ## From Microsoft Word
 
-Import Word documents (`.docx`) under **Settings → Import & export → Import** with the source **Microsoft Word** (a `.docx` file is also detected automatically):
+Drop Word documents (`.docx`) into **Import** – Flowplan recognises them – or choose the source **Microsoft Word** there:
 
 - **One document:** choose the `.docx` file. It becomes a page titled by its file name.
 - **Several documents:** put the `.docx` files into a ZIP and choose the ZIP. Every document becomes a page, **folders** in the ZIP become parent pages. When everything sits in a single folder, that folder is left out.

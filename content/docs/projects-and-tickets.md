@@ -177,7 +177,7 @@ Der Zeitbericht fasst die Zeiteinträge einer Datenbank oder des ganzen Arbeitsb
 
 ## Import aus Jira und Trello
 
-**Einstellungen → Import & Export → Import → Jira oder Trello** nimmt einen Jira-CSV-Export (alle Felder) oder einen Trello-JSON-Export.
+**Importieren** (oder die Datei hineinziehen) nimmt einen Jira-CSV-Export (alle Felder) oder einen Trello-JSON-Export. {since=0.14.1}
 
 Daraus entsteht eine neue Datenbank mit Tabelle und Board. Übernommen werden:
 - Status bzw. Liste, Priorität, Typ, Labels, Termine und Story Points,

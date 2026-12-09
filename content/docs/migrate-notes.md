@@ -8,7 +8,7 @@ Markdown-Ordner wie ein Obsidian-Tresor werden zu Seiten oder Datenbanken, hands
 
 ## Von Obsidian und anderen Markdown-Ordnern
 
-- **Ein Tresor als Seiten:** den Tresor-Ordner (mit dem Ordner `.obsidian`) als ZIP packen und unter **Einstellungen → Import & Export → Import** importieren – über **AFFiNE, Confluence, Evernote, Google Docs, GoodNotes, Microsoft Word oder Obsidian** mit Vorschau oder über den Notion-/Markdown-Import, der einen Tresor ebenfalls erkennt.
+- **Ein Tresor als Seiten:** den Tresor-Ordner (mit dem Ordner `.obsidian`) als ZIP packen und in **Importieren** ziehen – Flowplan erkennt den Tresor (am Ordner `.obsidian`) und zeigt eine Vorschau; die Quelle **Obsidian** lässt sich auch von Hand wählen, ebenso der Notion-/Markdown-Import, der einen Tresor ebenfalls erkennt.
   - **Ordner** werden zu Seiten mit ihren Notizen darunter. Eine **Ordnernotiz** (`Projekte/Projekte.md` oder `Projekte.md` neben dem Ordner) wird selbst zur Seite des Ordners – {since=0.12.3} auch in anderer Groß- und Kleinschreibung (`Projekte/projekte.md`) und als `.markdown`.
   - **Wikilinks** `[[Seite]]`, `[[Seite|Text]]`, `[[Ordner/Seite]]` und `[[Seite#Überschrift]]` werden zu Links auf die importierten Seiten – aufgelöst wie in Obsidian über den Pfad oder den Dateinamen. Links auf Notizen, die es nicht gibt, bleiben Text. {since=0.12.3} Gibt es mehrere Notizen oder Dateien gleichen Namens, führt der Link zur nächstgelegenen: zuerst im selben Ordner, dann die mit den wenigsten Ordnern dazwischen. `[[Seite.md]]` zeigt den Titel der Seite ohne `.md`, und in Tabellen funktioniert auch `[[Seite\|Text]]` mit dem maskierten Strich.
   - `[[Seite#Überschrift]]`, `[[Seite#^id]]`, `[[#Überschrift]]` und Markdown-Links mit `#^id` werden zu Links auf die Überschrift bzw. den Block; die Markierungen `^id` am Zeilenende verschwinden aus dem Text und werden zur Kennung des Blocks.
@@ -59,14 +59,14 @@ Notizbücher aus GoodNotes (5 und 6, iPad, iPhone und Mac) holst du als **PDF** 
 
 ::: steps
 
-1. **Einstellungen → Import & Export → Import** öffnen und den Zielbereich wählen.
-2. Als Quelle **GoodNotes** wählen (ein PDF wird auch automatisch erkannt).
-3. **Datei auswählen und prüfen** und das PDF wählen – oder mehrere PDFs auf einmal oder ein ZIP mit PDFs.
-4. Die Vorschau zeigt, wie viele Notizbücher und Blätter entstehen und was übersprungen wird. **Importieren** legt die Notizbücher an und öffnet das erste.
+1. **Importieren** öffnen und als Quelle **GoodNotes** wählen.
+2. Das PDF hineinziehen oder auswählen – oder mehrere PDFs auf einmal oder ein ZIP mit PDFs.
+3. **Was & wohin** zeigt, wie viele Notizbücher und Blätter entstehen und was übersprungen wird; dort wählst du den Zielbereich.
+4. **Jetzt importieren** legt die Notizbücher an, **Öffnen** zeigt das erste. {since=0.14.1}
 
 :::
 
-{since=0.13.3} **Automatisch erkannte PDFs:** Lässt du die Quelle auf **Automatisch erkennen**, fragt die Vorschau, wie das PDF übernommen wird – **Als Datei-Seite** (voreingestellt: eine Seite mit dem PDF-Viewer, wie wenn du das PDF in die Seitenleiste ziehst; aus einem ZIP eine Seite je PDF) oder **Als Notizbuch zum Beschriften**. Mit der Quelle **GoodNotes** entstehen ohne Rückfrage Notizbücher.
+{since=0.13.3} **Automatisch erkannte PDFs:** Ziehst du ein PDF ohne gewählte Quelle hinein, fragen die **Optionen**, wie das PDF übernommen wird – **Als Datei-Seite** (voreingestellt: eine Seite mit dem PDF-Viewer, wie wenn du das PDF in die Seitenleiste ziehst; aus einem ZIP eine Seite je PDF) oder **Als Notizbuch zum Beschriften**. Mit der Quelle **GoodNotes** entstehen ohne Rückfrage Notizbücher.
 
 Dabei gilt:
 
