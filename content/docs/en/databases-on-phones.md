@@ -11,7 +11,7 @@ On phones Flowplan shows table views as a list of cards instead of a wide grid. 
 - Every card shows the title and, below it, up to four properties as small chips – status, due date, person and the like.
 - Flowplan picks them itself, in this order: status or select, date, person, checkbox, tags. Properties the view hides, or that have no value in any record, are left out.
 - To choose them yourself: **View and properties** → **Display** → **Show on phones**. Turn off **Choose automatically** and tick up to four properties. The choice belongs to the view and applies to everyone.
-- The table symbol in the tools row shows the real table, **Cards** goes back. Flowplan remembers this per view on this device.
+- The table symbol in the tools row (**Show as a table**) shows the real table; in the same place **Show as cards** goes back. The table keeps the views as chips, the same tools row and the round **+** button. Flowplan remembers this per view on this device. {since=0.14.1}
 - Linked databases in documents stay tables.
 - Large databases load their cards bit by bit while you scroll, like the table.
 

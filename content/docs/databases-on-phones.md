@@ -11,7 +11,7 @@ Auf dem Handy zeigt Flowplan Tabellenansichten als Liste von Karten statt als br
 - Jede Karte zeigt den Titel und darunter bis zu vier Eigenschaften als kleine Chips – Status, Fälligkeit, Person und Ähnliches.
 - Flowplan wählt sie selbst, in dieser Reihenfolge: Status oder Auswahl, Datum, Person, Kontrollkästchen, Tags. Eigenschaften, die die Ansicht ausblendet oder die in keinem Eintrag einen Wert haben, lässt es aus.
 - Selbst wählen: **Ansicht und Eigenschaften** → **Darstellung** → **Auf dem Handy zeigen**. **Automatisch wählen** ausschalten und bis zu vier Eigenschaften ankreuzen. Die Wahl gehört zur Ansicht und gilt für alle.
-- Das Tabellensymbol in der Werkzeugzeile zeigt die echte Tabelle, **Karten** führt zurück. Flowplan merkt sich das pro Ansicht auf diesem Gerät.
+- Das Tabellensymbol in der Werkzeugzeile (**Als Tabelle zeigen**) zeigt die echte Tabelle, an derselben Stelle führt **Als Karten zeigen** zurück. Die Tabelle behält die Ansichten als Chips, dieselbe Werkzeugzeile und den runden **+**-Knopf. Flowplan merkt sich das pro Ansicht auf diesem Gerät. {since=0.14.1}
 - Verknüpfte Datenbanken in Dokumenten bleiben Tabellen.
 - Große Datenbanken laden ihre Karten beim Scrollen nach und nach, wie die Tabelle.
 
