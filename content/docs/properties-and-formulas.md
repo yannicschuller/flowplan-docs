@@ -103,6 +103,8 @@ Was Termine in Kalender-Apps neben dem Titel zeigen – im [Abo, über CalDAV](/
 
 Jede Person sieht nur Eigenschaften, die sie lesen darf. Benennst du einen Termin im Kalender um, bekommt der Eintrag nur den neuen Titel ohne den Zusatz; die Zeilen der Beschreibung landen nie im Dokument. Ändert sich eine Eigenschaft, wird der Termin aktualisiert.
 
+{since=0.14.2} **Ort und Teilnehmer** gelten nur für den [Kalender-Sync](/views#mit-google-kalender-oder-outlook-synchronisieren) mit einem CalDAV-Kalender: Eine Text- oder URL-Eigenschaft wird zum Ort des Termins, in beide Richtungen. **Teilnehmer eintragen** ist aus, bis du es einschaltest; dann kommen die Adressen von E-Mail-, Personen- oder Relations-Eigenschaften als Teilnehmer in den Termin und dein Kalender-Konto als Organisator – **der Kalender-Server kann ihnen Einladungen schicken**. Personen zählen nur, wenn du die Adressen der Mitglieder sehen darfst; höchstens 100, ungültige fallen weg. Antworten ändern die Liste nicht; aus dem Termin fällt nur, wen du in Flowplan entfernst.
+
 ## Relationen
 
 ::: steps

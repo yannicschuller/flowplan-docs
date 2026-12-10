@@ -103,6 +103,8 @@ What events in calendar apps show besides the title – in the [subscription, ov
 
 Everyone sees only the properties they may read. When you rename an event in the calendar, the record gets the new title without the added part; the description's lines never reach the document. When a property changes, the event is updated.
 
+{since=0.14.2} **Location and attendees** apply to the [calendar sync](/views#sync-with-google-calendar-or-outlook) with a CalDAV calendar only: a text or URL property becomes the event's location, both ways. **Add attendees** is off until you switch it on; then the addresses of e-mail, person or relation properties become attendees and your calendar account the organizer – **your calendar server may send them invitations**. People count only if you may see members' addresses; at most 100, invalid ones skipped. Replies don't change the list; only those you remove in Flowplan leave the event.
+
 ## Relations
 
 ::: steps
