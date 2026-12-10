@@ -21,6 +21,8 @@ Every way leads to the app's capture screen: type a note or task, record a voice
 
 **Quick capture** (tile and shortcut on Android) opens a compact window: choose where it goes – the **inbox** (your default capture database, see [Capture into a database](/offline-and-apps#capture-into-a-database)) or another page or database, with search –, type title and text, take or choose photos if you like, **Save**.
 
+**Shorthand when capturing** {since=0.14.1}: the app's capture screen reads tasks like **My tasks**: "tomorrow 3pm", "every Monday" or "!1h" show as 📅, 🔁 and 🔔 under the title and become due date, repeat and reminder on saving. When the text names a date, **Due today** turns off. **Save to** searches all targets and remembers the last one. In the app, quick capture (⌘⇧N or Ctrl+Shift+N, command palette, home page) opens this screen too.
+
 What Siri does without opening the app:
 
 - **Add a task:** Siri asks for the task; in the Shortcuts app you can also set a **due date** and the **list or database** it goes to (otherwise your capture default). In a database the due date goes into its first date property.

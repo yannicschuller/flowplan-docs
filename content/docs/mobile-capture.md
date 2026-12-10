@@ -21,6 +21,8 @@ Alle Wege führen in das Erfassen der App: Notiz oder Aufgabe tippen, Sprachnoti
 
 **Schnell erfassen** (Kachel und Verknüpfung auf Android) öffnet ein kompaktes Fenster: Ziel wählen – den **Eingang** (deine Standard-Datenbank zum Erfassen, siehe [Erfassen in eine Datenbank](/offline-and-apps#erfassen-in-eine-datenbank)) oder eine andere Seite oder Datenbank, mit Suche –, Titel und Text tippen, auf Wunsch Fotos aufnehmen oder auswählen, **Sichern**.
 
+**Kürzel beim Erfassen** {since=0.14.1}: Im Erfassen-Fenster der App liest Flowplan Aufgaben wie in **Meine Aufgaben**: „morgen 15 Uhr“, „jeden Montag“ oder „!1h“ erscheinen als 📅, 🔁 und 🔔 unter dem Titel und werden beim Sichern Fälligkeit, Wiederholung und Erinnerung. Nennt der Text ein Datum, geht **Heute fällig** aus. **Speichern in** sucht unter allen Zielen und merkt sich das letzte. In der App öffnet auch die Schnellerfassung (⌘⇧N bzw. Strg+Umschalt+N, Befehlspalette, Startseite) dieses Fenster.
+
 Was Siri erledigt, ohne die App zu öffnen:
 
 - **Aufgabe hinzufügen:** Siri fragt nach der Aufgabe; in der Kurzbefehle-App legst du zusätzlich ein **Fälligkeitsdatum** und die **Liste oder Datenbank** fest (sonst dein Erfassungs-Ziel). In einer Datenbank landet das Datum in ihrer ersten Datums-Eigenschaft.
