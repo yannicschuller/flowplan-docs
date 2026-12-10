@@ -73,6 +73,8 @@ Was ein Chip übernimmt, verschwindet aus dem Titel. Ein **×** am Chip lässt d
 - Ohne Verbindung zeigt das Fenster keine Chips; die Kürzel werden beim Senden ausgewertet – mit dem Tag und der Zeitzone des Erfassens.
 - Die Kürzel liest der Server (eine Stelle für alle Apps). Ältere Server ohne diese Funktion nehmen nur Text in den Eingang – das Fenster sagt das.
 
+Ein Tag ohne Uhrzeit (`morgen`) füllt auch das Enddatum der Kalender- oder Timeline-Ansicht mit demselben Tag – ein ganztägiger Eintrag, auch in der Kalender-Synchronisierung. Ist das Fälligkeitsdatum das Ende, bekommt der Beginn den Tag. Genauso in „Aufgabe hinzufügen“ von Meine Aufgaben. {since=0.14.1}
+
 ### Einträge verknüpfen mit >
 
 **>** und ein Titel verknüpfen einen Eintrag der Datenbank, auf die eine Relation des Ziels zeigt: „Drehtag morgen >094 - Højkant“ setzt das Projekt „094 - Højkant“. Flowplan nimmt den längsten Titel nach dem **>**, Groß- und Kleinschreibung und Akzente zählen nicht (`>hojkant`); ohne gleichen Titel reicht ein eindeutiger Anfang oder Teil (`>Højkant`). Bei mehreren Relationen nennst du eine mit Doppelpunkt: `>Projekt: 094 - Højkant`. Passt kein Eintrag oder passen mehrere, bleibt der Text stehen. Es zählen nur Einträge, die du lesen darfst. {since=0.13.0}

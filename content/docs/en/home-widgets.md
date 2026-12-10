@@ -45,7 +45,7 @@ With the source **My tasks** (the default) the widget is a compact version of [M
 - **Filter**: the chip next to the title shows the due range (such as **Today** or **Next 7 days**) and opens the same filters as My tasks – due date, source, person and **Show completed**. The choice applies to this widget only and is saved with it, on all your devices.
 - **Rows**: box, title, the page or record the task is in, status and date – overdue first, within a day by time. How many rows the widget shows is set in the gear under **Number**; **All** opens My tasks.
 - **Ticking off**: a notice then offers **Undo**. ⌘Z or Ctrl + Z brings back the task last ticked off in the widget.
-- **⋯** at the end of a row opens its menu: status, **Move to …** (another date), **Edit title**, **Reminder**, **Repeat …**, **Move to page …** (to another document or a database), **Open** and **Delete task**. On touch screens a long press on the row opens it too.
+- **⋯** at the end of a row opens its menu: status, **Move to …** (another date), **Edit title**, **Reminder**, **Repeat …**, **Move to page …** (to another document or a database; **Today (journal)** at the top puts it into today's journal day and creates the day if needed {since=0.14.1}), **Open** and **Delete task**. On touch screens a long press on the row opens it too.
 
 Selecting several tasks, dragging, the search and the board are only in My tasks itself. With the source **Database view** the widget shows the open records of that view to tick off, as before; what it shows is then set in the gear.
 
