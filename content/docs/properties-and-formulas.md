@@ -157,6 +157,8 @@ if(prop("Erledigt"), "✓", concat(format(dateBetween(prop("Fällig"), today(), 
 - **Erstellt am** und **Bearbeitet am** lesen Formeln als Zeitpunkt in UTC (etwa `2026-11-05T17:39:02Z`), sodass alle Datumsfunktionen damit rechnen, z. B. `formatDate(prop("Erstellt am"), "DD.MM.", "Europe/Berlin")`.
 - Formeln führen kein JavaScript aus; Länge, Verschachtelung und Ergebnisgröße sind begrenzt.
 
+Liefert eine Formel eine Adresse, wähle als **Format** **Link** – dann lässt sie sich anklicken und öffnet in einem neuen Tab, wie bei einer URL-Eigenschaft: in der Tabelle, im Eintrag, auf Karten und im Markdown-Export. So wird etwa `concat("https://shop.example/rechnungen/", prop("Vorname"), ".pdf")` zum Link auf die Rechnung. Nur `http`- und `https`-Adressen werden zu Links; jedes andere Ergebnis bleibt Text. {since=0.14.1}
+
 ### Funktionsgruppen
 
 | Gruppe | Beispiele |

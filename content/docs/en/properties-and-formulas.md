@@ -157,6 +157,8 @@ if(prop("Done"), "✓", concat(format(dateBetween(prop("Due"), today(), "days"))
 - Formulas read **Created at** and **Edited at** as an instant in UTC (such as `2026-11-05T17:39:02Z`), so every date function works with them, e.g. `formatDate(prop("Created at"), "MM/DD", "America/New_York")`.
 - Formulas do not run JavaScript; length, nesting and result size are limited.
 
+If a formula returns an address, choose **Link** as its **Format** – it then opens in a new tab when clicked, like a URL property: in the table, the record, on cards and in the Markdown export. For example, `concat("https://shop.example/invoices/", prop("First name"), ".pdf")` becomes a link to the invoice. Only `http` and `https` addresses become links; any other result stays text. {since=0.14.1}
+
 ### Function groups
 
 | Group | Examples |
