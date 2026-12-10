@@ -20,7 +20,7 @@ How to add, move and set up widgets is described under [Customize your home page
 | **Activity** | Who changed what in the workspace lately. |
 | **My activity** | Pages you created and edited – per week, month or year, visible only to you. |
 | **This week** | Pages edited, records completed, open tasks and time tracked since Monday. Completed records only count if you may see them and their status. {since=0.11.5} |
-| **My tasks** | Due tasks to tick off – yours or those of a database view. |
+| **My tasks** | Your tasks as in My tasks – add, filter, tick off and move them (see below) – or the open records of a database view. |
 | **Agenda** | The next days from calendar views and connected calendars. |
 | **Database view** | A view as a compact list, table or board. |
 | **Habits** | Today's habits to tick off. |
@@ -36,6 +36,18 @@ How to add, move and set up widgets is described under [Customize your home page
 | **Instance status** | Backups, error rate, background workers and storage – for administrators only. |
 
 In the gallery they sit in four groups: **Overview**, **Plan**, **Write & capture** and **Tools**.
+
+## My tasks {since=0.14.1}
+
+With the source **My tasks** (the default) the widget is a compact version of [My tasks](/tasks-in-documents#tasks-with-assignee-and-date): the same tasks from documents and records from databases, the same rows and commands.
+
+- **Add a task …**: write the task in natural language – “tomorrow”, “Friday 3 pm”, “every Monday” or “!1h” show as 📅, 🔁 and 🔔 chips before you save. **Tab** opens the search for the destination (your page “Tasks”, a task database or today's day of a journal), **Enter** adds the task.
+- **Filter**: the chip next to the title shows the due range (such as **Today** or **Next 7 days**) and opens the same filters as My tasks – due date, source, person and **Show completed**. The choice applies to this widget only and is saved with it, on all your devices.
+- **Rows**: box, title, the page or record the task is in, status and date – overdue first, within a day by time. How many rows the widget shows is set in the gear under **Number**; **All** opens My tasks.
+- **Ticking off**: a notice then offers **Undo**. ⌘Z or Ctrl + Z brings back the task last ticked off in the widget.
+- **⋯** at the end of a row opens its menu: status, **Move to …** (another date), **Edit title**, **Reminder**, **Repeat …**, **Move to page …** (to another document or a database), **Open** and **Delete task**. On touch screens a long press on the row opens it too.
+
+Selecting several tasks, dragging, the search and the board are only in My tasks itself. With the source **Database view** the widget shows the open records of that view to tick off, as before; what it shows is then set in the gear.
 
 ## Focus & time
 

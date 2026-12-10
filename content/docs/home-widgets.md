@@ -20,7 +20,7 @@ Wie du Widgets hinzufügst, verschiebst und einstellst, steht unter [Startseite 
 | **Aktivität** | Wer zuletzt was im Arbeitsbereich geändert hat. |
 | **Meine Aktivität** | Seiten, die du erstellt und bearbeitet hast – pro Woche, Monat oder Jahr, nur für dich sichtbar. |
 | **Diese Woche** | Bearbeitete Seiten, erledigte Einträge, offene Aufgaben und erfasste Zeit seit Montag. Erledigte Einträge zählen nur, wenn du sie und ihren Status sehen darfst. {since=0.11.5} |
-| **Meine Aufgaben** | Fällige Aufgaben zum Abhaken – deine oder die einer Datenbankansicht. |
+| **Meine Aufgaben** | Deine Aufgaben wie unter Meine Aufgaben – erfassen, filtern, abhaken und verschieben (siehe unten) – oder die offenen Einträge einer Datenbankansicht. |
 | **Termine** | Die nächsten Tage aus Kalenderansichten und verbundenen Kalendern. |
 | **Datenbankansicht** | Eine Ansicht als kompakte Liste, Tabelle oder Board. |
 | **Gewohnheiten** | Die Gewohnheiten von heute zum Abhaken. |
@@ -36,6 +36,18 @@ Wie du Widgets hinzufügst, verschiebst und einstellst, steht unter [Startseite 
 | **Instanz-Status** | Sicherungen, Fehlerquote, Hintergrunddienste und Speicher – nur für Admins. |
 
 In der Auswahl stehen sie in vier Gruppen: **Überblick**, **Planen**, **Schreiben & erfassen** und **Werkzeuge**.
+
+## Meine Aufgaben {since=0.14.1}
+
+Mit der Quelle **Meine Aufgaben** (Standard) ist das Widget eine kompakte Fassung von [Meine Aufgaben](/tasks-in-documents#aufgaben-mit-person-und-datum): dieselben Aufgaben aus Dokumenten und Einträge aus Datenbanken, dieselben Zeilen und Befehle.
+
+- **Aufgabe hinzufügen …**: Schreib die Aufgabe in natürlicher Sprache – „morgen“, „Freitag 15:00“, „jeden Montag“ oder „!1h“ zeigen sich vor dem Speichern als 📅-, 🔁- und 🔔-Chips. **Tab** öffnet die Suche nach dem Ziel (deine Seite „Aufgaben“, eine Aufgaben-Datenbank oder der heutige Tag eines Journals), **Enter** legt die Aufgabe an.
+- **Filter**: Der Chip neben dem Titel zeigt die Fälligkeit (etwa **Heute** oder **Nächste 7 Tage**) und öffnet dieselben Filter wie in Meine Aufgaben – Fälligkeit, Quelle, Person und **Erledigte zeigen**. Die Wahl gilt nur für dieses Widget und wird mit ihm gespeichert, auf allen Geräten.
+- **Zeilen**: Kästchen, Titel, die Seite oder der Eintrag, in dem die Aufgabe steht, Status und Datum – Überfälliges zuerst, innerhalb eines Tages nach Uhrzeit. Wie viele Zeilen das Widget zeigt, stellst du im Zahnrad unter **Anzahl** ein; **Alle** öffnet Meine Aufgaben.
+- **Abhaken**: Danach bietet ein Hinweis **Rückgängig** an. ⌘Z bzw. Strg + Z holt die zuletzt im Widget abgehakte Aufgabe zurück.
+- **⋯** am Ende einer Zeile öffnet ihr Menü: Status, **Verschieben nach …** (ein anderes Datum), **Titel bearbeiten**, **Erinnerung**, **Wiederholen …**, **In Seite verschieben …** (in ein anderes Dokument oder eine Datenbank), **Öffnen** und **Aufgabe löschen**. Auf Touchscreens öffnet es auch ein langes Drücken auf die Zeile.
+
+Auswahl mehrerer Aufgaben, Ziehen, Suche und Board gibt es nur in Meine Aufgaben selbst. Mit der Quelle **Ansicht einer Datenbank** zeigt das Widget wie bisher die offenen Einträge dieser Ansicht zum Abhaken; was es zeigt, stellst du dann im Zahnrad ein.
 
 ## Fokus & Zeit
 
