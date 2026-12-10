@@ -1,5 +1,5 @@
 ---
-keywords: phone, smartphone, iPhone, Android, mobile, cards, card view, swipe, swipe gesture, quick add, multi-select, long press, database on the phone
+keywords: checklist, shopping list, packing list, tick off, phone, smartphone, iPhone, Android, mobile, cards, card view, swipe, swipe gesture, quick add, multi-select, long press, database on the phone
 ---
 
 # Databases on phones
@@ -54,5 +54,17 @@ On phones Flowplan shows table views as a list of cards instead of a wide grid. 
 
 - Grouped views show sections with the number of their records. A tap on the heading folds a section and opens it again.
 - What you fold is remembered for you – on all your phones. The view's folded groups for everyone are left as they are.
+
+## Checklist {since=0.14.2}
+
+The **Checklist** view turns a task database – one with a done checkbox or a status – into a list to tick off: for shopping, packing or next actions. It is under **+** next to the views, only for such databases; on large screens it works the same.
+
+- Every record is one line with a large box; tapping the title opens it. Up to three small details below it – quantity, due date, assignee – are chosen under **Configure view** in **Show below the title**.
+- **Group by** (also there) takes a select property, such as the aisle in the shop or a context like @errands; groups follow the order of its options. **Hide empty groups** leaves out options without records.
+- Ticked records fold into **Completed (n)** at the end of their group – or, with **Completed records → Folded at the end of the list**, at the end of the whole list. Unticked, a record moves back up. What you fold or open is kept per view for you, on every device.
+- **+ Add** below each group: type, <kbd>Enter</kbd> – the record gets the group's value and the values the view's filters ask for. A view filtered on *Location = Chalet* adds to the chalet. Several pasted lines become one record each.
+- **Delete completed** moves the ticked records to the trash, **Mark all as open** unticks them for the next trip. Both ask first and offer **Undo**.
+- Ticking, adding and deleting work offline too and are sent once the device is online again. People who may only read see the boxes greyed out, without **+ Add** and the buttons above.
+- Published, the checklist shows read-only, ticked and open, when its done property is public.
 
 More about views: [Views](/views). About the apps: [Apps for iPhone, iPad and Android](/mobile-apps).

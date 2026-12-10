@@ -119,7 +119,7 @@ Backlog, sprints with goal and period, burndown and velocity – see [Projects, 
 
 ## Study {since=0.10.0}
 
-Flashcards with spaced repetition: every record is a card, the view shows what is due today and quizzes you in focus mode. Its filters pick a sub-deck – see [Flashcards](/flashcards).
+Flashcards with spaced repetition; the view's filters pick a sub-deck – see [Flashcards](/flashcards).
 
 ## Timeline
 
@@ -144,6 +144,10 @@ Records with their document below each other, like a blog. Title, **Open record*
 {since=0.13.4} **Compact** shows documents formatted but cut to a fixed height; **Show full content** expands them.
 
 {since=0.14.0} A record's arrow folds it to title and properties, **Collapse all** folds all – kept per view across devices.
+
+## Checklist {since=0.14.2}
+
+Tick off tasks with large boxes, grouped: [Checklist](/databases-on-phones#checklist).
 
 ## Chart
 

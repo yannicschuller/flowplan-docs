@@ -119,7 +119,7 @@ Backlog, Sprints mit Ziel und Zeitraum, Burndown und Velocity – siehe [Projekt
 
 ## Lernen {since=0.10.0}
 
-Karteikarten mit Wiederholung in Abständen: Jeder Eintrag ist eine Karte, die Ansicht zeigt, was heute fällig ist, und fragt dich im Fokusmodus ab. Ihre Filter wählen einen Teilstapel – siehe [Lernkarten](/flashcards).
+Karteikarten mit Wiederholung in Abständen; die Filter der Ansicht wählen einen Teilstapel – siehe [Lernkarten](/flashcards).
 
 ## Timeline
 
@@ -144,6 +144,10 @@ Einträge samt Dokumentinhalt untereinander, wie ein Blog oder ein Protokoll. Ti
 {since=0.13.4} **Kompakt** zeigt Dokumente formatiert – mit Codeblöcken, Tabellen und Listen –, aber auf eine feste Höhe gekürzt und unten ausgeblendet; **Vollständigen Inhalt anzeigen** klappt sie auf.
 
 {since=0.14.0} Der Pfeil eines Eintrags klappt ihn auf Titel und Eigenschaften ein, **Alle einklappen** / **Alle ausklappen** gilt für alle – gemerkt je Ansicht, auf allen Geräten.
+
+## Checkliste {since=0.14.2}
+
+Aufgaben groß abhaken, gruppiert: [Checkliste](/databases-on-phones#checkliste).
 
 ## Diagramm
 
