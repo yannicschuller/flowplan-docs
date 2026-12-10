@@ -1,5 +1,5 @@
 ---
-keywords: Vorschau, 3D, CAD, STL, STEP, OBJ, glTF, 3MF, IGES, DXF, DWG, Zeichnung, Layer, Messen, HTML, Skripte, Tabelle, CSV, Excel, XLSX, Numbers, Apple, Pages
+keywords: Vorschau, 3D, CAD, STL, STEP, OBJ, glTF, 3MF, IGES, DXF, DWG, Zeichnung, Layer, Messen, HTML, Skripte, Tabelle, CSV, Excel, XLSX, Numbers, Apple, Pages, Bild vergrößern, Diagramm, Zoom
 ---
 
 # Dateien ansehen
@@ -9,6 +9,10 @@ keywords: Vorschau, 3D, CAD, STL, STEP, OBJ, glTF, 3MF, IGES, DXF, DWG, Zeichnun
 ## Volle Breite oder kompakt {since=0.14.0}
 
 Neu hochgeladene Dateien – PDFs, 3D- und CAD-Dateien, HTML-Dateien, Tabellen, Präsentationen und Textdokumente – nehmen in einem Dokument die ganze Breite ein, mit gleichem Rand, gleichen Ecken und gleichem Abstand wie Bilder. So bleibt eine Seite ruhig und einheitlich. Wer lieber die kleine Karte möchte, wählt im Blockmenü der Datei **Kompakt**; noch einmal **Kompakt** macht sie wieder breit. Dateien, die schon vorher in einem Dokument standen, bleiben kompakt.
+
+## Bilder und Diagramme vergrößern {since=0.14.2}
+
+⤢ oben rechts an einem Bild oder Mermaid-Diagramm in einem Dokument – beim Lesen auch ein Doppelklick aufs Bild – öffnet es fensterfüllend: Bilder aus der Originaldatei in voller Auflösung, Diagramme gestochen scharf. Zoome mit **+** und **−**, ⌘/Strg + Mausrad oder zwei Fingern und verschiebe durch Ziehen; **An Bildschirm anpassen** (++0++) und **Originalgröße** (++1++) springen zurück. ++←++ und ++→++ blättern durch alle Bilder und Diagramme der Seite, oben steht die Beschriftung und z. B. „3 / 7“. Bilder lassen sich im Original öffnen und herunterladen, Diagramme als SVG oder PNG laden und ihr Quelltext kopieren. ++Esc++, ✕ oder ein Klick daneben schließt. Kleine Bilder, die schon in voller Größe zu sehen sind, und Emojis haben keinen Knopf. Das gilt auch auf geteilten und veröffentlichten Seiten; das Dokument ändert sich dabei nicht.
 
 ## 3D- und CAD-Dateien {since=0.11.0}
 

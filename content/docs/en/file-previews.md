@@ -1,5 +1,5 @@
 ---
-keywords: preview, 3d, cad, stl, step, obj, gltf, 3mf, iges, dxf, dwg, drawing, layer, measure, html, scripts, spreadsheet, csv, excel, xlsx, numbers, apple, pages
+keywords: preview, 3d, cad, stl, step, obj, gltf, 3mf, iges, dxf, dwg, drawing, layer, measure, html, scripts, spreadsheet, csv, excel, xlsx, numbers, apple, pages, expand image, diagram, zoom
 ---
 
 # File previews
@@ -9,6 +9,10 @@ Open 3D models, CAD and 2D drawings, HTML files and spreadsheets right in Flowpl
 ## Full width or compact {since=0.14.0}
 
 Newly uploaded files – PDFs, 3D and CAD files, HTML files, spreadsheets, presentations and text documents – take the full width of a document, with the same border, corners and spacing as pictures, so a page stays calm and uniform. If you prefer the small card, choose **Compact** in the file's block menu; choosing **Compact** again makes it wide again. Files that were in a document before stay compact.
+
+## Expand images and diagrams {since=0.14.2}
+
+⤢ at the top right of an image or Mermaid diagram in a document – or, while reading, a double-click on an image – opens it filling the window: images from the original file at full resolution, diagrams sharp at any zoom. Zoom with **+** and **−**, ⌘/Ctrl + wheel or two fingers, and drag to pan; **Fit to screen** (++0++) and **Actual size** (++1++) jump back. ++←++ and ++→++ step through all images and diagrams on the page, with the caption and a counter such as “3 / 7” at the top. Images can be opened as the original and downloaded, diagrams downloaded as SVG or PNG and their source copied. ++Esc++, ✕ or a click beside the picture closes it. Small images already shown at full size, and emoji, have no button. This works on shared and published pages too, and never changes the document.
 
 ## 3D and CAD files {since=0.11.0}
 

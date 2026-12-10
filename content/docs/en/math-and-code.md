@@ -33,6 +33,8 @@ LaTeX formulas, Mermaid diagrams and code blocks with highlighting, calculating 
 - A language's highlighting loads with the first code block of that language; until then the code shows briefly without colours. Very long code blocks (more than 50,000 characters) stay without highlighting.
 - **Fractions**: `/Fraction` (or `/Bruch`) inserts a formula inside the sentence.
 
+⤢ at the top right of a Mermaid diagram opens it filling the window, sharp at any zoom, with SVG/PNG and **Copy source** – see [Expand images and diagrams](/en/file-previews#expand-images-and-diagrams). {since=0.14.2}
+
 ![A Markdown code block in the split view: the code with line numbers and a highlighted line on the left, the rendered release notes on the right](/screenshots/code-preview.webp "A code block in Markdown, with line numbers, a highlighted line and the preview beside it.")
 
 ## Calculating in text
