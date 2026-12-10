@@ -14,7 +14,7 @@ So that guides, policies and knowledge pages do not go stale unnoticed, every pa
 - **Next review on**: a fixed date, once, or
 - **Then every … days**: a rhythm such as 30, 90, 180 days or yearly. Without a date it starts today.
 
-Once the review date has come, the page shows the hint “This page is waiting for a review (owner: …)” at the top. **Reviewed** moves the date on by the rhythm, counted from today; a one-off date disappears. The owner gets a reminder on the due day (““Title” is waiting for your review”) – once per review date, in the inbox and, depending on the settings, as push or e-mail (kind “Date reminders”).
+Once the review date has come, the page shows the hint “This page is waiting for a review (owner: …)” at the top. **Reviewed** moves the date on by the rhythm, counted from today; a one-off date disappears. The owner gets a reminder on the due day (““Title” is waiting for your review”) – once per review date, in the inbox and, depending on the settings, as push or e-mail (kind “Due tasks and date reminders” {since=0.14.1}).
 
 When the owner marks the review themselves (**Mark as verified**), every reader sees “Verified until …” up to the next review date; the list of all overdue reviews is in content upkeep – see [Verified pages](/archive-and-upkeep#verified-pages). Archived pages get no reminders. {since=0.13.0}
 

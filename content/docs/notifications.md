@@ -13,6 +13,7 @@ Der **Posteingang** sammelt:
 - Erwähnungen,
 - Kommentare, die dich betreffen (siehe [unten](#wer-von-kommentaren-erfaehrt)), und Antworten in Textkommentaren, an denen du beteiligt bist,
 - [Datums-Erinnerungen](/databases#datums-erinnerungen) – nur für Datumsfelder, die du sehen darfst: Verbirgt eine Leseregel das Feld, lässt sich keine Erinnerung setzen, und eine vorhandene bleibt stumm; bei wiederkehrenden Einträgen holt Flowplan verpasste Termine höchstens ein Jahr zurück nach, {since=0.11.5}
+- **Heute fällig** – keine Erinnerung: Ab 8 Uhr kommt einmal jede offene Aufgabe aus einem Dokument (auch aus dem Dokument eines Eintrags), die dir zugewiesen ist und heute fällig wird – auch ohne gesetzte Erinnerung. Die Zeile nennt den Grund und bei Einträgen deren Titel; die Glocke mit Strich (auf dem Telefon im Menü `⋯`) führt zur Einstellung **Fällige Aufgaben und Datums-Erinnerungen**, wo du es ausschaltest. {since=0.14.1}
 - Kommentare und Einträge von Gästen über Freigabelinks,
 - mit dir geteilte Seiten und Arbeitsbereiche,
 - Anfragen, jemandem Zugang zu einer Seite zu geben, die du teilen darfst, und wie über deine eigenen entschieden wurde, {since=0.12.5}

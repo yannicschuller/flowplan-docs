@@ -14,7 +14,7 @@ Damit Anleitungen, Richtlinien und Wissensseiten nicht unbemerkt veralten, kann 
 - **Nächste Prüfung am**: ein festes Datum, einmalig oder
 - **Danach alle … Tage**: ein Rhythmus, z. B. 30, 90, 180 Tage oder jährlich. Ohne Datum beginnt er heute.
 
-Ist das Prüfdatum erreicht, zeigt die Seite oben den Hinweis „Diese Seite wartet auf eine Prüfung (Besitzer: …)“. **Geprüft** verschiebt das Datum um den Rhythmus ab heute; ein einmaliges Datum verschwindet. Der Besitzer bekommt am Fälligkeitstag eine Erinnerung („„Titel“ wartet auf deine Prüfung“) – einmal je Prüfdatum, im Posteingang und je nach Einstellung als Push oder E-Mail (Art „Datums-Erinnerungen“).
+Ist das Prüfdatum erreicht, zeigt die Seite oben den Hinweis „Diese Seite wartet auf eine Prüfung (Besitzer: …)“. **Geprüft** verschiebt das Datum um den Rhythmus ab heute; ein einmaliges Datum verschwindet. Der Besitzer bekommt am Fälligkeitstag eine Erinnerung („„Titel“ wartet auf deine Prüfung“) – einmal je Prüfdatum, im Posteingang und je nach Einstellung als Push oder E-Mail (Art „Fällige Aufgaben und Datums-Erinnerungen“ {since=0.14.1}).
 
 Markiert der Besitzer selbst die Prüfung (**Als geprüft markieren**), sehen alle Leser „Geprüft bis …“ bis zum nächsten Prüfdatum; die Liste aller überfälligen Prüfungen steht in der Inhaltspflege – siehe [Geprüfte Seiten](/archive-and-upkeep#gepruefte-seiten). Archivierte Seiten bekommen keine Erinnerungen. {since=0.13.0}
 
