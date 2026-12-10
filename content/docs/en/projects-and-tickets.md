@@ -15,10 +15,10 @@ Most of them sit in the **…** menu on the right of a database's toolbar: recor
 
 A property of the type **ID (ticket number)** shows a running number for every record, such as `WEB-123`.
 
-- You choose the **prefix** when adding the property; it is unique in the workspace. A copied database, one created from a template and a restored one whose prefix has been taken meanwhile get the next free one (`WEB2`, `WEB3`, …).
-- **Without a prefix** {since=0.9.8}: the prefix is optional – clear the field and the ID simply counts up (1, 2, 3 …). References like `WEB-123` in text and Git commits only work with a prefix. Setting one later keeps the numbers (3 becomes `WEB-3`), and the other way round.
+- You choose the **prefix** when adding the property; it is unique in the workspace. Copied databases, ones from templates and restored ones whose prefix is taken meanwhile get the next free one (`WEB2`, `WEB3`, …).
+- **Without a prefix** {since=0.9.8}: clear the field and the ID just counts up (1, 2, 3 …). References like `WEB-123` in text and Git commits only work with a prefix. Setting one later keeps the numbers (3 becomes `WEB-3`), and the other way round.
 - Numbers are never handed out twice, not even after deleting. A restored record keeps its number.
-- **In text**, `WEB-123` is highlighted in every document: hovering shows title and status, <kbd>⌘</kbd>/<kbd>Ctrl</kbd>-click opens the record. This also works for text written before the ID property existed.
+- **In text**, `WEB-123` is highlighted in every document: hovering shows title and status, <kbd>⌘</kbd>/<kbd>Ctrl</kbd>-click opens the record. Also in text written before the ID property existed.
 - **Search** finds records by their number, and **Git commits** can refer to them (see below).
 
 ## Subtasks and epics
@@ -33,7 +33,7 @@ The type **Parent record (subtasks)** lets records sit below another record of t
 ## When is a record done?
 
 Sprints, progress, overdue records and “My tasks” need to know when a record is done. Flowplan detects it:
-- from a status select with an option like “Done”, “Erledigt”, “Terminé”, “Fermé”, “Completato”, “Hecho” or “已完成”,
+- from a status select with an option like “Done”, “Erledigt”, “Terminé” or “已完成”,
 - otherwise from a “Done” checkbox (or “Erledigt”, “Terminé” …).
 
 Set it under **… → Status rules and done** when it should be different. Statuses such as “Expired”, “Expiré” or “Utilisé” do not count as done by themselves – tick them there if they should.
@@ -41,7 +41,7 @@ Set it under **… → Status rules and done** when it should be different. Stat
 ## When is a record due?
 
 “My tasks”, reminders of due records (including the daily summary for chat apps and webhooks), the app's widgets and quick capture use a database's due date. Under **… → Status rules and done → Due date** you choose:
-- **Automatic** (default): a date property named like a due date – such as “Due”, “Deadline”, “Fällig”, “Échéance”, “Date limite”, “Scadenza”, “Vencimiento” or “截止日期”, then names like “Termin”, “Valid until” or “Fin de validité” –, otherwise the first date property. The option shows which one that currently is.
+- **Automatic** (default): a date property named like a due date – such as “Due”, “Deadline”, “Fällig”, “Échéance” or “截止日期”, then names like “Termin”, “Valid until” or “Fin de validité” –, otherwise the first date property. The option shows the current one.
 - **A specific date property**, e.g. “Fin de validité” rather than “Date d'achat”.
 - **No due date**: records show without a date in “My tasks” and the widgets and trigger no due reminders.
 
@@ -142,11 +142,13 @@ A view of the type **Sprints (backlog and planning)** plans work in time boxes. 
 
 A property of the type **Time tracking** adds up the time worked on a record. Optionally it shows an estimate from a number property in hours next to it.
 
-- **In the record**: **Start** and **Stop** – each person has at most one running timer, a new one stops the old one.
+- **In the record**: **Start** and **Stop** – one running timer per person; a new one stops the old one.
 - **In the view**: **Configure view → Show time tracking button** (table, list, board, gallery; off by default) puts ▶️ on every record to start your timer; the running one shows ⏹️ and the time. {since=0.14.0}
 - **Add time**: a duration as `45m`, `1h 30m` or `1.5h`, with a date and a note.
 - **Correcting**: you delete your own entries; owners can correct everyone's.
-- **… → Time report**: the time report of this database, switchable to the whole workspace (see [Time reports and billing](#time-reports-and-billing)). The report across all databases is also under **Settings → Time**; there the filters carry their labels above the report, two side by side on phones.
+- **… → Time report**: the time report of this database, switchable to the whole workspace (see [Time reports and billing](#time-reports-and-billing)). The report across all databases is also under **Settings → Time**, with labelled filters.
+
+Wrong record? **Undo** in the brief **Timer started: …** notice (or ⌘Z / Ctrl+Z) stops the timer, deletes its entry and resumes the one it had stopped. {since=0.14.2}
 
 ### Time reports and billing
 

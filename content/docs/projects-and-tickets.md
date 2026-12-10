@@ -148,6 +148,8 @@ Eine Eigenschaft vom Typ **Zeiterfassung** summiert die Zeit, die an einem Eintr
 - **Korrigieren**: Eigene Einträge löschst du selbst; Verantwortliche können alle korrigieren.
 - **… → Zeiten auswerten**: der Zeitbericht dieser Datenbank, umschaltbar auf den ganzen Arbeitsbereich (siehe [Zeitberichte und Abrechnung](#zeitberichte-und-abrechnung)). Den Bericht über alle Datenbanken findest du auch unter **Einstellungen → Zeiten**; dort stehen die Filter mit Beschriftung über der Auswertung, auf dem Handy zwei nebeneinander.
 
+Timer am falschen Eintrag gestartet? **Rückgängig** im kurzen Hinweis **Timer gestartet: …** (oder ⌘Z / Strg+Z, nicht beim Tippen) stoppt ihn, löscht seinen Zeiteintrag und lässt den Timer weiterlaufen, den der Start gestoppt hatte. {since=0.14.2}
+
 ### Zeitberichte und Abrechnung
 
 Der Zeitbericht fasst die Zeiteinträge einer Datenbank oder des ganzen Arbeitsbereichs zusammen.
