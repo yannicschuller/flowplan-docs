@@ -118,6 +118,8 @@ Eine Mehrfachauswahl kann statt einer eigenen Liste die **Tags des Arbeitsbereic
 - Gäste sehen als Optionen nur die Tags, die in den für sie freigegebenen Einträgen vorkommen, und legen keine an. Über Freigabelinks bietet ein Eintrag nur seine eigenen Tags an.
 - In [verschlüsselten Bereichen](/encrypted-spaces) gibt es diese Option nicht (wie Tags auf Seiten).
 
+Verschachtelte Tags wie `Gesundheit/Haut` zählen beim Filtern mit **ist eines von**, **enthält alle** und **ist keines von** auch für den Tag darüber ([Verschachtelte Tags](/page-tags#verschachtelte-tags)). {since=0.14.2}
+
 ### Eigenschaften pro Datenbank
 
 Die Eigenschaften eines Eintrags gehören zu seiner Datenbank – globale Eigenschaften, die sich mehrere Datenbanken teilen, gibt es nicht. ([Seiteneigenschaften](/page-tags#tags-und-eigenschaften) können im ganzen Arbeitsbereich gelten, aber nur für Seiten.) Stattdessen:

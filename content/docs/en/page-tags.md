@@ -122,6 +122,18 @@ You can also mention a tag right in your text: type `#` and the first letters in
 
 Text that already contains `#word` does not turn into chips afterwards.
 
+### Nested tags {since=0.14.2}
+
+A tag can be a path with `/`, such as `Health/Skin/Eczema`. It then also counts as every tag above it (`Health/Skin`, `Health`) – no need to add those too.
+
+- **Creating:** type the path like any tag. Flowplan creates missing tags above it; spaces around `/` are dropped. `Health/` suggests the tags right below first.
+- **Finding:** `#Health` in search and collections also finds `Health/Skin/Eczema`, `-#Health` leaves it out. The [tag view](#tag-view) shows a tree; a tag's count and list include the tags below.
+- **Filtering:** in databases, **is any of**, **contains all** and **is none of** also match the tags below; **is** compares exactly.
+- **Display:** from three levels a chip shows the last two (`…/Skin/Eczema`), the full path in its tooltip.
+- **Renaming:** when `Health` becomes `Wellbeing`, the tags below follow (`Wellbeing/Skin` …) – on pages, in records and filters.
+
+Tags without `/` stay as they are; older tags with spaces around `/` only count as a path once renamed.
+
 ### Tags in databases
 
 Database records can carry the same tags as pages: give a multi-select property the **workspace's tags** as its options – see [Multi-select with the workspace tags](/database-properties#multi-select-with-the-workspace-tags). Record properties themselves belong to one database; there are no properties shared across databases ([Properties per database](/database-properties#properties-per-database)).

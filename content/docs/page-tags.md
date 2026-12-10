@@ -122,6 +122,18 @@ Einen Tag kannst du auch mitten im Text erwähnen: Tipp im Editor `#` und die er
 
 Text, der schon `#Wort` enthält, wird nicht nachträglich zum Chip.
 
+### Verschachtelte Tags {since=0.14.2}
+
+Ein Tag kann ein Pfad mit `/` sein, etwa `Gesundheit/Haut/Ekzem`. Er zählt dann auch als jeder Tag darüber (`Gesundheit/Haut`, `Gesundheit`) – die musst du nicht zusätzlich setzen.
+
+- **Anlegen:** Tipp den Pfad wie jeden Tag. Fehlende Tags darüber legt Flowplan mit an, Leerzeichen um `/` fallen weg. `Gesundheit/` schlägt zuerst die Tags direkt darunter vor.
+- **Finden:** `#Gesundheit` in Suche und Sammlungen findet auch `Gesundheit/Haut/Ekzem`, `-#Gesundheit` lässt es weg. Die [Tag-Ansicht](#tag-ansicht) zeigt einen Baum; Zahl und Liste eines Tags enthalten die Tags darunter.
+- **Filtern:** In Datenbanken finden **ist eines von**, **enthält alle** und **ist keines von** auch die Tags darunter; **ist** vergleicht genau.
+- **Anzeigen:** Ab drei Ebenen zeigt ein Chip die letzten zwei (`…/Haut/Ekzem`), den ganzen Pfad im Tooltip.
+- **Umbenennen:** Wird `Gesundheit` zu `Wohlbefinden`, folgen die Tags darunter (`Wohlbefinden/Haut` …) – auf Seiten, in Einträgen und Filtern.
+
+Tags ohne `/` bleiben, wie sie sind; ältere Tags mit Leerzeichen um `/` zählen erst nach dem Umbenennen als Pfad.
+
 ### Tags in Datenbanken
 
 Einträge einer Datenbank können dieselben Tags tragen wie Seiten: Gib einer Mehrfachauswahl die **Tags des Arbeitsbereichs** als Optionen – siehe [Mehrfachauswahl mit den Tags des Arbeitsbereichs](/database-properties#mehrfachauswahl-mit-den-tags-des-arbeitsbereichs). Die Eigenschaften von Einträgen selbst gehören zu einer Datenbank; Eigenschaften, die sich mehrere Datenbanken teilen, gibt es nicht ([Eigenschaften pro Datenbank](/database-properties#eigenschaften-pro-datenbank)).

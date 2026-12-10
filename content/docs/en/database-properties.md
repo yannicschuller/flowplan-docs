@@ -118,6 +118,8 @@ Instead of its own list, a multi-select can have the **workspace's tags** as its
 - Guests only see the tags used in the records shared with them as options and create none. Through share links a record only offers its own tags.
 - In [encrypted spaces](/encrypted-spaces) the option does not exist (like tags on pages).
 
+Nested tags such as `Health/Skin` also count for the tag above them when filtering with **is any of**, **contains all** and **is none of** ([Nested tags](/page-tags#nested-tags)). {since=0.14.2}
+
 ### Properties per database
 
 A record's properties belong to its database – there are no global properties shared by several databases. ([Page properties](/page-tags#tags-and-properties) can apply workspace-wide, but only to pages.) Instead:

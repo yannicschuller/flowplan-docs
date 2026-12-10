@@ -55,6 +55,8 @@ Names with spaces go in quotes: `"Next step":Offer`. Several filters apply toget
 
 Tags and properties can [apply in one space only](/page-tags#scope-workspace-or-space), and two spaces may have ones of the same name. `#Urgent` is a name: it finds the pages with any tag of that name you may see – in each space the one that applies there. The **Tag …** field next to the search field shows, with a space chosen, only its tags and the workspace's; for all spaces all of them with the space's name as a hint. The [tag view](/page-tags#tag-view), in contrast, shows exactly one tag (same-named ones of other spaces on request).
 
+A tag with `/` is a path and also counts as the tags above it: `#Health` also finds pages and records with `Health/Skin/Eczema`, `-#Health` leaves them out – see [Nested tags](/page-tags#nested-tags). {since=0.14.2}
+
 Recognised filters appear as chips under the search field; ✕ removes one. The **Tag …** field next to the space adds a tag filter: type a few letters and the list shows only the matching tags – case and accents do not matter, tags that start with them come first. <kbd>↑</kbd> and <kbd>↓</kbd> choose, <kbd>Enter</kbd> or <kbd>Tab</kbd> take the tag, <kbd>Esc</kbd> closes the list. {since=0.10.0} The search field itself suggests tags the same way as soon as you type `#` and a letter: <kbd>Enter</kbd> or <kbd>Tab</kbd> replace what you typed with the tag, in quotes for names with spaces; without suggestions the arrow keys move through the matches as usual. Command mode (`>`) shows no suggestions. {since=0.10.0} Collections keep the filters. Tag names and values are also ordinary words of the page: “customer” also finds pages tagged “customer”.
 
 ### Combine: AND, OR, NOT
