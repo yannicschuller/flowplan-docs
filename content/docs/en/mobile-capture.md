@@ -21,7 +21,9 @@ Every way leads to the app's capture screen: type a note or task, record a voice
 
 **Quick capture** (tile and shortcut on Android) opens the app's capture screen, into the **inbox** ([your default capture database](/offline-and-apps#capture-into-a-database)) or, with **Save to**, another target. Files come through **Share** (below).
 
-**Shorthand when capturing** {since=0.14.1}: the app's capture screen reads tasks like **My tasks**: "tomorrow 3pm", "every Monday" or "!1h" show as 📅, 🔁 and 🔔 under the title and become due date, repeat and reminder on saving. When the text names a date, **Due today** turns off. **Save to** searches all targets and remembers the last one. In the app, quick capture (⌘⇧N or Ctrl+Shift+N, command palette, home page) opens this screen too. Offline, captures wait on the device and are sent once you are online.
+**Shorthand when capturing** {since=0.14.1}: the app's capture screen reads tasks like **My tasks**: "tomorrow 3pm", "every Monday" or "!1h" show as 📅, 🔁 and 🔔 under the title and become due date, repeat and reminder on saving. A date in the text turns **Due today** off. **Save to** searches all targets and remembers the last one. Quick capture in the app (⌘⇧N or Ctrl+Shift+N) opens it too. Offline, captures wait on the device until you are online.
+
+**#tag, @person, !priority and >record** {since=0.14.2}: as in the [desktop app](/desktop-capture#shorthand-in-the-text), it also shows what the chosen target takes – 🏷️ an option, 👤 someone who may open it, ❗ a priority, 🔗 a record you may read – and saves it as properties. In a document only @person counts, as the assignee. App 1.3.3.
 
 What Siri does without opening the app:
 
@@ -36,7 +38,7 @@ Siri, Shortcuts and the controls use the **active** profile. Pages of end-to-end
 
 ## Capture right on opening {since=0.9.7}
 
-Under **Settings → Appearance & language → Sidebar & opening → On opening** {since=0.14.1} you choose for **When opening on a phone** between **Home** (the default) and **Quick capture** (from the Normal [level](/settings#settings-levels) on). With **Quick capture**, Flowplan on a phone – in the app, as an installed web app or in the browser – opens with capturing over the full screen: the title has the cursor, the target is your default capture database, and **Improve text** works as in the [capture window](/offline-and-apps#capture-into-a-database). After saving it shows "Captured." with **One more** and **To the app** (the workspace's home page). This applies when you open or reload the plain address; links to a page, notifications, quick actions, invitations, sharing to Flowplan and back/forward still open their target, and tablets and computers always open the app. Without a connection the record waits on the device ("Saved on this device …"). The choice applies to your account on all devices.
+Under **Settings → Appearance & language → Sidebar & opening → On opening** {since=0.14.1} you choose for **When opening on a phone** between **Home** (the default) and **Quick capture** (from the Normal [level](/settings#settings-levels) on). With **Quick capture**, Flowplan on a phone (app, web app or browser) opens with capturing over the full screen: the title has the cursor, the target is your default capture database, and **Improve text** works as in the [capture window](/offline-and-apps#capture-into-a-database). After saving: **One more** or **To the app**. Links, notifications and shares still open their target; tablets and computers always open the app. Offline the record waits on the device. The choice applies on all your devices.
 
 ## Share from other apps
 

@@ -38,6 +38,8 @@ The lists to choose from (databases, views, properties, calendars, forms …) co
 
 "My tasks" shows, besides tasks from documents, the open records of databases in which you are in a person property (such as "Assignee") – with the database and due date (the [database's due date](/projects-and-tickets#when-is-a-record-due)), and you can check them off right away if you may edit the record. By the same rules these records also appear in the **Flowplan** widget (including the count on the app icon and the reminders without push), with their due date in the **Today** widget and so in Siri's "What's on today in Flowplan", and in Spotlight on iPhone and iPad. Private records of others, databases behind a journal PIN, end-to-end encrypted spaces and properties hidden from you stay out everywhere; a record that a chosen calendar view in the **Today** widget already shows appears there only once.
 
+**What a task belongs to:** under each task the **Tasks** widget shows its record (from its document or a record's first linked one, e.g. "Projects › Website relaunch") and up to two #tags, only what you may read (off: *Show tags and relations*). {since=0.14.2}
+
 Good to know:
 
 - **History of a key figure from a database:** Flowplan keeps the value of every day. Days before the widget was set up are estimated and drawn lighter and dashed; the trend compares the last day with the first of the 14.
@@ -92,17 +94,17 @@ Round, rectangular and as a line above the clock: **Tasks** (open, overdue), **T
 In the settings of every widget:
 
 - **Profile:** which profile the widget shows – by default the active one. So a widget can show your work tasks while the personal profile is open in the app. A profile that is not active stays signed in for this; only the active profile gets notifications. Its widgets go only when you remove the profile or sign out.
-- **Colour:** *Accent* (default: the accent colour of the workspace the content comes from), *Profile colour* (the profile's colour dot), *System* (Material You from the wallpaper or theme on Android 12 and later, the system tint on iPhone) or *Flowplan*. You choose the profile colour in the app under *Manage profiles*; it also shows in the profile list and when switching.
+- **Colour:** *Accent* (default: the accent colour of the workspace the content comes from), *Profile colour* (the profile's colour dot), *System* (Material You from the wallpaper or theme on Android 12 and later, the system tint on iPhone) or *Flowplan*. You choose the profile colour under *Manage profiles*; it also shows in the profile list and when switching.
 - On iPhone the widgets also look right tinted, accented and in the clear Liquid Glass look of iOS 26.
 
 ### Accent colour, "Widgets only" and instant updates {since=0.11.0}
 
-- **Accent colour:** the instance sends every widget the accent colour of its workspace (*Settings → Workspace → Appearance*), checked for legibility in light and dark mode like the web app. Workspaces without their own colour, and people who chose Flowplan's own look, get Flowplan's colours. Older servers send no accent colour; the widgets then use Flowplan's colours.
+- **Accent colour:** the instance sends every widget the accent colour of its workspace (*Settings → Workspace → Appearance*), checked for legibility in light and dark mode like the web app. Workspaces without their own colour, people who chose Flowplan's own look and older servers get Flowplan's colours.
 - **"Widgets only":** under *Settings → Account & security → Signed-in devices*, a profile that is not active in the app right now shows as *Widgets only*; the test notification sends it nothing.
 
 #### Instant updates on iPhone
 
-From iOS 26 the instance tells your iPhones as soon as something changes that your widgets could show – new notifications, tasks, records and pages in your workspaces, time tracking, focus, flashcards, dashboards. The widgets then reload. To stay within what iOS allows, the instance collects changes for about 30 seconds and sends **at most one push per device every 5 minutes**; when nothing changes, none is sent. The push goes through the [push relay](/configuration-ai-push) like notifications and carries **no content** – only the signal to reload; the widget fetches its data from your instance itself. Without the push relay (`PUSH_RELAY=off`, `MOBILE_PUSH=off`) the background updates remain.
+From iOS 26 the instance has your iPhones reload their widgets as soon as something changes that they could show – new notifications, tasks, records and pages, time tracking, focus, flashcards, dashboards. To stay within what iOS allows, the instance collects changes for about 30 seconds and sends **at most one push per device every 5 minutes**; when nothing changes, none is sent. The push goes through the [push relay](/configuration-ai-push) like notifications and carries **no content** – only the signal to reload; the widget fetches its data from your instance itself. Without the push relay (`PUSH_RELAY=off`, `MOBILE_PUSH=off`) the background updates remain.
 
 ## Widgets for administrators
 

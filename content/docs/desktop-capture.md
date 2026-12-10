@@ -23,7 +23,7 @@ Schnell erfassen gehört zur [Desktop-App für macOS, Windows und Linux](/deskto
 | <kbd>↓</kbd> im leeren Feld | **Zuletzt erfasst** |
 | <kbd>Esc</kbd> | schließt die offene Liste, sonst das Fenster – der Text bleibt als Entwurf |
 
-Die Knöpfe im Fenster machen dasselbe: **Einfügen**, **Anhängen …**, **Ausschnitt**, **Halten zum Sprechen**, **Vorschlag** und **Als Aufgabe für heute**. Die erste Zeile wird zum Titel, der Rest zum Text.
+Die Knöpfe im Fenster machen dasselbe: **Einfügen**, **Anhängen …**, **Ausschnitt**, **Halten zum Sprechen**, **Vorschlag** und **Als Aufgabe**. Die erste Zeile wird zum Titel, der Rest zum Text.
 
 ## Wohin: Ziele
 
@@ -41,9 +41,11 @@ Die Liste zeigt nur, wo du schreiben darfst. Zuletzt benutzte Ziele stehen oben;
 > [!NOTE]
 > **Ende-zu-Ende-verschlüsselte Bereiche fehlen in der Liste.** In sie kann der Server nicht schreiben, und das Erfassen-Fenster hat – anders als das Flowplan-Fenster – keine Schlüssel. Die Liste sagt, wie viele Seiten deshalb fehlen. Für verschlüsselte Bereiche erfasse direkt im Flowplan-Fenster. Journale hinter einer PIN fehlen ebenfalls.
 
-**Als Aufgabe für heute** macht aus der ersten Zeile eine offene Aufgabe – fällig heute oder am Tag aus dem Text, zugewiesen dir oder der Person aus dem Text. Sie erscheint sofort unter **Meine Aufgaben** und im Symbol der App.
+**Als Aufgabe** macht aus der ersten Zeile eine offene Aufgabe, zugewiesen dir oder der Person aus dem Text. Sie erscheint sofort unter **Meine Aufgaben**.
 
-Die App merkt sich **Als Aufgabe für heute** je Ziel: Hakst du es einmal fürs Journal an, wird dort jede Erfassung eine Aufgabe, bis du es wieder abwählst – das Senden setzt es nicht zurück. Der Eingang und deine anderen Ziele behalten ihre eigene Wahl; *(gemerkt)* neben dem Kästchen zeigt das. Ohne das Kästchen bleibt eine Erfassung ins Journal eine Notiz.
+Sie bekommt **kein Datum von selbst** – fällig wird sie nur durch ein Datum im Text (`heute`, `morgen 15 Uhr`), angezeigt als Chip **📅 Fällig**. Wo du es angehakt hattest, entstehen weiter Aufgaben, nur nicht mehr fällig heute. {since=0.14.2}
+
+Die App merkt sich **Als Aufgabe** je Ziel, zu sehen an *(gemerkt)*: Hakst du es einmal fürs Journal an, wird dort jede Erfassung eine Aufgabe, bis du es abwählst. Ohne bleibt eine Erfassung ins Journal eine Notiz.
 
 Was du in deine eigene Seite **Aufgaben** von Meine Aufgaben erfasst, wird immer eine Aufgabe – angehakt oder nicht. Dort ist das Kästchen angehakt und ausgegraut, mit *(hier immer)*. {since=0.12.5}
 
@@ -129,7 +131,7 @@ Unter **Einstellungen → Schnellaktionen** legst du weitere Tastenkürzel an, d
 
 | Schnellaktion | Öffnet das Fenster … |
 | --- | --- |
-| **Aufgabe** | mit **Als Aufgabe für heute** und dem gewählten Ziel |
+| **Aufgabe** | mit **Als Aufgabe** und dem gewählten Ziel |
 | **Journal-Eintrag** | mit dem gewählten Journal – angehängt an den heutigen Eintrag |
 | **Lesezeichen** | mit dem Link aus der Zwischenablage samt Titel |
 | **Besprechungsnotiz** | mit einer gewählten Datenbank und einer ihrer Vorlagen (Standard oder z. B. „Besprechung“), Text beginnt mit „Besprechung: “ |
@@ -161,4 +163,4 @@ Wer die App schon vorher hatte und noch nie erfasst hat, sieht einmal unten link
 
 ## Voraussetzungen
 
-Die Desktop-App nach 1.2.0 und ein Flowplan-Server neuer als 0.7.0. Mit einem älteren Server nimmt das Fenster Text (und **Als Aufgabe für heute**) in den Eingang und sagt, dass Ziele, Kürzel, Links und Anhänge ein Update des Servers brauchen. Sprachnotizen als Text brauchen eine Transkription auf dem Server, der KI-Vorschlag eingeschaltete KI-Aktionen oder Apple Intelligence auf dem Mac. **>** für verknüpfte Einträge braucht Flowplan 0.13.0, **+ Eigenschaft** dazu die Desktop-App 1.4.0.
+Die Desktop-App nach 1.2.0 und ein Flowplan-Server neuer als 0.7.0. Mit einem älteren Server nimmt das Fenster Text (und **Als Aufgabe**, fällig heute) in den Eingang und sagt, dass Ziele, Kürzel, Links und Anhänge ein Update des Servers brauchen. Sprachnotizen als Text brauchen eine Transkription auf dem Server, der KI-Vorschlag eingeschaltete KI-Aktionen oder Apple Intelligence auf dem Mac. **>** für verknüpfte Einträge braucht Flowplan 0.13.0, **+ Eigenschaft** dazu die Desktop-App 1.4.0.

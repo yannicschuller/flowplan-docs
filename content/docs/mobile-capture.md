@@ -23,6 +23,8 @@ Alle Wege führen in das Erfassen der App: Notiz oder Aufgabe tippen, Sprachnoti
 
 **Kürzel beim Erfassen** {since=0.14.1}: Im Erfassen-Fenster der App liest Flowplan Aufgaben wie in **Meine Aufgaben**: „morgen 15 Uhr“, „jeden Montag“ oder „!1h“ erscheinen als 📅, 🔁 und 🔔 unter dem Titel und werden beim Sichern Fälligkeit, Wiederholung und Erinnerung. Nennt der Text ein Datum, geht **Heute fällig** aus. **Speichern in** sucht unter allen Zielen und merkt sich das letzte. In der App öffnet auch die Schnellerfassung (⌘⇧N bzw. Strg+Umschalt+N, Befehlspalette, Startseite) dieses Fenster. Ohne Verbindung bleibt das Erfasste auf dem Gerät („Wartet auf diesem Gerät“) und geht von selbst raus, sobald du wieder online bist; was der Server ablehnt, kannst du woanders speichern oder verwerfen.
 
+**#Schlagwort, @Person, !Priorität und >Eintrag** {since=0.14.2}: Wie in der [Desktop-App](/desktop-capture#kuerzel-im-text) zeigt das Fenster auch, was das gewählte Ziel aufnimmt – 🏷️ eine Option, 👤 jemanden, der es öffnen darf, ❗ eine Priorität, 🔗 einen Eintrag, den du lesen darfst – und übernimmt es in die Eigenschaften der Datenbank. In einem Dokument zählt nur @Person: Sie bekommt die Aufgabe. App 1.3.3.
+
 Was Siri erledigt, ohne die App zu öffnen:
 
 - **Aufgabe hinzufügen:** Siri fragt nach der Aufgabe; in der Kurzbefehle-App legst du zusätzlich ein **Fälligkeitsdatum** und die **Liste oder Datenbank** fest (sonst dein Erfassungs-Ziel). In einer Datenbank landet das Datum in ihrer ersten Datums-Eigenschaft.
@@ -36,7 +38,7 @@ Siri, Kurzbefehle und Steuerelemente nutzen das **aktive** Profil. Seiten aus En
 
 ## Beim Öffnen gleich erfassen {since=0.9.7}
 
-Unter **Einstellungen → Darstellung & Sprache → Seitenleiste & Öffnen → Beim Öffnen** {since=0.14.1} wählst du für **Beim Öffnen auf dem Handy** zwischen **Startseite** (Standard) und **Schnellerfassung** (ab der [Stufe](/settings#einstellungsstufen) Normal). Mit **Schnellerfassung** öffnet Flowplan auf dem Handy – in der App, als installierte Web-App oder im Browser – zuerst das Erfassen über den ganzen Bildschirm: Der Titel hat den Cursor, Ziel ist deine Standard-Datenbank zum Erfassen, **Text verbessern** gibt es wie im [Erfassen-Fenster](/offline-and-apps#erfassen-in-eine-datenbank). Nach dem Speichern zeigt es „Erfasst.“ mit **Noch eins** und **Zur App** (zur Startseite des Arbeitsbereichs). Das gilt beim Öffnen und Neuladen der normalen Adresse; Links auf eine Seite, Mitteilungen, Schnellaktionen, Einladungen, Teilen an Flowplan und Zurück/Vorwärts öffnen weiter ihr Ziel, Tablets und Computer immer die App. Ohne Verbindung wartet der Eintrag auf dem Gerät („Gespeichert auf diesem Gerät …“). Die Wahl gilt für dein Konto auf allen Geräten.
+Unter **Einstellungen → Darstellung & Sprache → Seitenleiste & Öffnen → Beim Öffnen** {since=0.14.1} wählst du für **Beim Öffnen auf dem Handy** zwischen **Startseite** (Standard) und **Schnellerfassung** (ab der [Stufe](/settings#einstellungsstufen) Normal). Mit **Schnellerfassung** öffnet Flowplan auf dem Handy (App, Web-App oder Browser) zuerst das Erfassen über den ganzen Bildschirm: Der Titel hat den Cursor, Ziel ist deine Standard-Datenbank zum Erfassen, **Text verbessern** gibt es wie im [Erfassen-Fenster](/offline-and-apps#erfassen-in-eine-datenbank). Nach dem Speichern: **Noch eins** oder **Zur App**. Links, Mitteilungen und Geteiltes öffnen weiter ihr Ziel, Tablets und Computer immer die App. Ohne Verbindung wartet der Eintrag auf dem Gerät. Die Wahl gilt auf allen deinen Geräten.
 
 ## Teilen aus anderen Apps
 

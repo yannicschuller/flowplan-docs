@@ -23,7 +23,7 @@ Quick capture is part of the [desktop app for macOS, Windows and Linux](/desktop
 | <kbd>↓</kbd> in the empty field | **Recently captured** |
 | <kbd>Esc</kbd> | closes an open list, otherwise the window – the text stays as a draft |
 
-The buttons in the window do the same: **Paste**, **Attach…**, **Region**, **Hold to talk**, **Suggest** and **As a task for today**. The first line becomes the title, the rest the text.
+The buttons in the window do the same: **Paste**, **Attach…**, **Region**, **Hold to talk**, **Suggest** and **As a task**. The first line becomes the title, the rest the text.
 
 ## Where it goes: targets
 
@@ -41,9 +41,11 @@ The list only shows where you may write. Recently used targets come first; the a
 > [!NOTE]
 > **End-to-end encrypted spaces are not in the list.** The server cannot write into them, and the capture window – unlike the Flowplan window – has no keys. The list says how many pages are missing for that reason. For encrypted spaces, capture directly in the Flowplan window. Journals behind a PIN are left out too.
 
-**As a task for today** turns the first line into an open task – due today or on the day from the text, assigned to you or to the person from the text. It shows up at once under **My tasks** and in the app's tray icon.
+**As a task** turns the first line into an open task, assigned to you or to the person from the text. It shows up at once under **My tasks**.
 
-The app remembers **As a task for today** for each target: tick it once for the journal, and every capture there becomes a task until you untick it – sending does not clear it. The inbox and your other targets keep their own choice; *(remembered)* next to the box shows it. Without the box, a journal capture stays a note.
+It gets **no due date of its own** – only a date in the text (`today`, `tomorrow 3pm`) makes it due, shown as a **📅 Due** chip. Targets ticked before keep making tasks, no longer due today. {since=0.14.2}
+
+The app remembers **As a task** per target, shown by *(remembered)*: tick it once for the journal and every capture there is a task until you untick it. Without it, a journal capture stays a note.
 
 Everything you capture into your own page **Tasks** of My tasks is a task, with the box ticked or not. There the box is ticked and greyed out, with *(always here)*. {since=0.12.5}
 
@@ -129,7 +131,7 @@ Under **Settings → Quick actions** you add more shortcuts that open the window
 
 | Quick action | Opens the window … |
 | --- | --- |
-| **Task** | with **As a task for today** and the chosen target |
+| **Task** | with **As a task** and the chosen target |
 | **Journal entry** | with the chosen journal – appended to today's entry |
 | **Bookmark** | with the link from the clipboard and its title |
 | **Meeting note** | with a chosen database and one of its templates (default, or e.g. “Meeting”), the text starting with “Meeting: ” |
@@ -161,4 +163,4 @@ People who had the app before and never captured see “New: quick capture with 
 
 ## Requirements
 
-The desktop app after 1.2.0 and a Flowplan server newer than 0.7.0. With an older server the window takes text (and **As a task for today**) into the inbox and says that targets, shorthand, links and attachments need a server update. Voice notes as text need transcription on the server; the AI suggestion needs AI actions switched on, or Apple Intelligence on the Mac. **>** for linked records needs Flowplan 0.13.0, **+ Property** also the desktop app 1.4.0.
+The desktop app after 1.2.0 and a Flowplan server newer than 0.7.0. With an older server the window takes text (and **As a task**, due today) into the inbox and says that targets, shorthand, links and attachments need a server update. Voice notes as text need transcription on the server; the AI suggestion needs AI actions switched on, or Apple Intelligence on the Mac. **>** for linked records needs Flowplan 0.13.0, **+ Property** also the desktop app 1.4.0.

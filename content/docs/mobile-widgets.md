@@ -38,6 +38,8 @@ Die Auswahllisten (Datenbanken, Ansichten, Eigenschaften, Kalender, Formulare �
 
 „Meine Aufgaben“ zeigt neben den Aufgaben aus Dokumenten auch offene Einträge aus Datenbanken, in denen du in einer Personen-Eigenschaft (z. B. „Verantwortlich“) stehst – mit Datenbank und Fälligkeit (dem [Fälligkeitsdatum der Datenbank](/projects-and-tickets#wann-ist-ein-eintrag-faellig)), direkt abhakbar, wenn du den Eintrag bearbeiten darfst. Nach denselben Regeln erscheinen diese Einträge auch im Widget **Flowplan** (samt der Zahl am App-Symbol und den Erinnerungen ohne Push), mit ihrem Fälligkeitsdatum im Widget **Heute** und damit bei Siri „Was steht heute in Flowplan an“ sowie in Spotlight auf iPhone und iPad. Private Einträge anderer, Datenbanken hinter einer Journal-PIN, Ende-zu-Ende-verschlüsselte Bereiche und für dich ausgeblendete Eigenschaften bleiben überall draußen; einen Eintrag, den eine gewählte Kalender-Ansicht im Widget **Heute** schon zeigt, gibt es dort nur einmal.
 
+**Wozu eine Aufgabe gehört:** Unter jeder Aufgabe zeigt das Widget **Aufgaben** ihren Eintrag (aus dessen Dokument sie stammt oder bei einem Eintrag den ersten verknüpften, z. B. „Projekte › Website-Relaunch“) und bis zu zwei #Tags – nur, was du lesen darfst; *Tags und Relationen zeigen* schaltet es ab. {since=0.14.2}
+
 Gut zu wissen:
 
 - **Verlauf einer Kennzahl aus einer Datenbank:** Flowplan merkt sich den Wert jeden Tag. Tage, bevor das Widget eingerichtet war, werden geschätzt und heller/gestrichelt gezeichnet; der Trend vergleicht den letzten Tag mit dem ersten der 14.
@@ -97,7 +99,7 @@ In den Einstellungen jedes Widgets:
 
 ### Akzentfarbe, „Nur Widgets“ und sofortige Aktualisierung {since=0.11.0}
 
-- **Akzentfarbe:** Die Instanz liefert zu jedem Widget die Akzentfarbe seines Arbeitsbereichs (*Einstellungen → Arbeitsbereich → Erscheinungsbild*), für hell und dunkel auf Lesbarkeit geprüft wie in der Web-App. Arbeitsbereiche ohne eigene Farbe und Personen, die Flowplans eigenes Aussehen gewählt haben, bekommen Flowplans Farben. Ältere Server liefern keine Akzentfarbe; die Widgets zeigen dann Flowplans Farben.
+- **Akzentfarbe:** Die Instanz liefert zu jedem Widget die Akzentfarbe seines Arbeitsbereichs (*Einstellungen → Arbeitsbereich → Erscheinungsbild*), für hell und dunkel auf Lesbarkeit geprüft wie in der Web-App. Arbeitsbereiche ohne eigene Farbe, Personen, die Flowplans eigenes Aussehen gewählt haben, und ältere Server bekommen Flowplans Farben.
 - **„Nur Widgets“:** Unter *Einstellungen → Konto & Sicherheit → Angemeldete Geräte* steht ein Profil, das in der App gerade nicht aktiv ist, als *Nur Widgets*; die Testbenachrichtigung schickt ihm nichts.
 
 #### Sofort aktuell auf dem iPhone
