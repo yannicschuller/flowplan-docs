@@ -19,9 +19,9 @@ Every way leads to the app's capture screen: type a note or task, record a voice
 | **Long-press the app icon** (Android) | *New note* and *Quick capture* (always there, even before the first sign-in), then the **pages you opened last**, Inbox, My tasks, Search, Voice memo and Switch profile. Most launchers show four of them; every shortcut can be dragged to the home screen. Shortcuts to pages of another profile are greyed out until that profile is active again. |
 | **Android Quick Settings** | "New note" and "Quick capture" tiles (also from the lock screen). From Android 13, **App settings → Widgets → Add “Quick capture” to Quick Settings** adds the tile with one tap; otherwise use the pencil of Quick Settings. |
 
-**Quick capture** (tile and shortcut on Android) opens a compact window: choose where it goes – the **inbox** (your default capture database, see [Capture into a database](/offline-and-apps#capture-into-a-database)) or another page or database, with search –, type title and text, take or choose photos if you like, **Save**.
+**Quick capture** (tile and shortcut on Android) opens the app's capture screen, into the **inbox** ([your default capture database](/offline-and-apps#capture-into-a-database)) or, with **Save to**, another target. Files come through **Share** (below).
 
-**Shorthand when capturing** {since=0.14.1}: the app's capture screen reads tasks like **My tasks**: "tomorrow 3pm", "every Monday" or "!1h" show as 📅, 🔁 and 🔔 under the title and become due date, repeat and reminder on saving. When the text names a date, **Due today** turns off. **Save to** searches all targets and remembers the last one. In the app, quick capture (⌘⇧N or Ctrl+Shift+N, command palette, home page) opens this screen too.
+**Shorthand when capturing** {since=0.14.1}: the app's capture screen reads tasks like **My tasks**: "tomorrow 3pm", "every Monday" or "!1h" show as 📅, 🔁 and 🔔 under the title and become due date, repeat and reminder on saving. When the text names a date, **Due today** turns off. **Save to** searches all targets and remembers the last one. In the app, quick capture (⌘⇧N or Ctrl+Shift+N, command palette, home page) opens this screen too. Offline, captures wait on the device and are sent once you are online.
 
 What Siri does without opening the app:
 
