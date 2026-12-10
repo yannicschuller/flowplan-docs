@@ -18,6 +18,7 @@ On phones Flowplan shows table views as a list of cards instead of a wide grid. 
 ## Views and tools {since=0.14.0}
 
 - At the top the views are chips you swipe sideways. Below them **Search**, **Filter**, **Sort** and **Group** – each opens a sheet from the bottom of the screen. Further right in the same row: export, import and the database's tools.
+- The open view's chip shows a **⋯**: tapping it opens the view's menu from the bottom – **Rename**, **Duplicate**, **Settings …**, **Set as default view**, **Move left**, **Move right** and **Delete view** (it asks first), like a tab's menu on a computer. A long press on any chip opens that view's menu. Views such as Board or Calendar keep their tabs on phones; there a long press on a tab opens the same menu. People who may only read the database get no menu. {since=0.14.1}
 - In the filter sheet each condition reads as a sentence above its fields, such as “Status is not Done”. **Add condition** adds another, **Reset** removes them all, **Done** closes the sheet; beside them you see how many records remain. Sort and Group have the same buttons at the bottom.
 - Active filters are chips below the bar; a chip's ✕ removes its filter.
 - Scrolling down folds the bar away, scrolling up brings it back.
