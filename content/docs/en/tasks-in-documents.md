@@ -14,11 +14,13 @@ To give a task (`/todo` or `[]` + space) to someone, type `@` in its line – pe
 
 **My tasks** shows everything in one list, grouped by due date (Overdue, Today, Next 7 days, Later, No date): tasks from documents, journals and your page "Tasks", plus records from databases that have a status or a done checkbox. Records of databases without one (e.g. contacts) are not tasks. {since=0.9.8} **From other workspaces** below lists the rest, per workspace; clicking the page switches there. Ticking off and changing the date take effect right in the document, also for others who have it open. Tasks in a record name it too (“Projects › Website relaunch”, a click opens it). {since=0.14.1} On the due date a reminder arrives in the morning; the number next to "My tasks" shows how many are due today or overdue.
 
-**All workspaces:** With several workspaces, **All workspaces** (under **Filters**) lists the tasks and records of all of them, grouped by due date and labelled with their workspace; the workspace chips narrow the list, a click opens the task in its workspace. With **Board** instead of **List**, the due groups become columns; drag a card to another column or use **Move to …** (the way on phones): Today → today, Next 7 days → tomorrow, Later → in 8 days, No date → no date. Records move only if you may edit their due date. Remembered on this device. {since=0.12.0}
+**All workspaces:** With several workspaces, **All workspaces** (under **Filters**) lists the tasks and records of all of them, grouped by due date and labelled with their workspace; the workspace chips narrow the list, a click opens the task in its workspace. With **Board** instead of **List**, the due groups become columns; drag a card to another column (Today → today, Next 7 days → tomorrow, Later → in 8 days, No date → no date) or use **Move to …** (the way on phones). Records move only if you may edit their due date. Remembered on this device. {since=0.12.0}
 
 **Moving in the list:** {since=0.13.2} In the **List** too, drag a task or record into another group, by the row or its `⋮⋮` handle. The date follows the board's rules; within a group nothing changes (sorted by date; on a day untimed first, then by time {since=0.14.1}), and **Overdue** and **Completed** take nothing. With the keyboard and on phones, use **Move to …** at the end of the row.
 
 **A task's menu:** {since=0.13.2} Right-click a task in the list or on the board (++Shift+F10++, a long press on phones): a task from a document offers the editor's [states](#task-status), a record its status options; then **Move to …**, **Open**, and **Delete task** (with its subtasks) or **Move to trash**, both with **Undo**. Read-only: **Open**.
+
+**Move to …:** {since=0.14.2} It offers **Today**, the options you switch on under Settings → Appearance & language → Editor → **Postponing tasks** – later today, this evening, tomorrow, tomorrow evening, later this week, weekend, next week, in a week, each with its time – then **Pick a date …** and **No date**. Each shows its target ("Fri, 09:00"); past ones are hidden. Tasks in documents get only a date; all-day records stay all-day unless the option is later today, this evening or tomorrow evening.
 
 **Search:** {since=0.13.2} **Search …** next to **Filters** keeps what has every word you type in its title or its page's or database's name. `/` jumps into the field, `Esc` clears it; on phones, the magnifying glass opens it.
 
@@ -43,11 +45,11 @@ To give a task (`/todo` or `[]` + space) to someone, type `@` in its line – pe
 - **Due:** Any date, Overdue, Today, Next 7 days, With a date or No date. "Today" and "Next 7 days" also include everything overdue.
 - **Show completed.**
 
-Flowplan remembers the filters on this device. The database picker, search and **Save as view** sit there under **Databases only:** and apply only to records; saved views show as chips above the list. You can tick records off right in the list. {since=0.9.8} **Open the page "Tasks"** (under **Filters**) takes you there.
+Flowplan remembers the filters on this device. The database picker, search and **Save as view** sit there under **Databases only:** and apply only to records; saved views show as chips above the list. {since=0.9.8} **Open the page "Tasks"** (under **Filters**) takes you there.
 
-**New tasks:** When someone gives you a task, a blue number appears next to "My tasks" in the sidebar (on a phone on **Navigation**) until you open My tasks; there the new tasks carry a small **New** while that view is open. The light number next to it still counts what is due today or overdue.
+**New tasks:** Tasks given to you show a blue number next to "My tasks" (on a phone on **Navigation**) and a **New** badge until you open My tasks. The light number counts what is due today or overdue.
 
-**A chime when ticking off:** {since=0.14.0} Ticking off a task in **My tasks** or the start page's widget bounces the box and plays a quiet chime – not when unticking, nor in documents or databases. Turn it off under **Settings → Notifications → Sound** (**Sound when ticking off tasks**); the bounce follows **Animations** and the system's reduced motion.
+**A chime when ticking off:** {since=0.14.0} Ticking off a task in **My tasks** or the start page's widget bounces the box and plays a quiet chime (not when unticking). Turn it off under **Settings → Notifications → Sound**; the bounce follows **Animations** and the system's reduced motion.
 
 **Fold groups:** {since=0.14.0} Click a group's heading to fold or unfold it; its count stays visible, on all your devices.
 
@@ -69,7 +71,6 @@ A task has one of five statuses, as in Obsidian: **Open** `[ ]`, **In progress**
 - **Reset a whole checklist** {since=0.9.8}: in a task's [block menu](/blocks#block-menu) (the `⋮⋮` handle; on a phone tap the task first), **Mark all as open** sets every task of that list, subtasks included, back to **Open** – handy for reusable packing lists. **Check all** marks them all done; cancelled ones stay cancelled. One undo restores it. With [several blocks selected](/blocks#selecting-several-blocks) it applies only to the chosen tasks; on a computer also in a checklist's right-click menu.
 - **In progress** and **Deferred** count as open: they are listed under **My tasks** (with their status) and in the app's widgets, get the reminder on their due date and move on to the next day in a journal. **Cancelled** counts as closed but not as done: the task leaves "My tasks", does not move to the next day and is not listed among the completed tasks in the journal review.
 - Ticking off a task in progress under **My tasks** or in a widget makes it done.
-- Older app and desktop versions show the statuses as ticked (done, cancelled) or open (all others).
 
 ## Recurring tasks {since=0.13.0}
 
@@ -85,9 +86,9 @@ In Markdown a rule is written as in Obsidian Tasks, before the date: `- [ ] Bins
 
 ## Reminders for pages {since=0.13.0}
 
-**⋯ → Remind me …** in a page's menu (for a record: in its **⋯** menu or the right-click menu in the table) reminds you of the page at a time you choose: **In 1 hour**, **Tomorrow, 9:00**, **Next Monday, 9:00** or **Custom …** with date and time, in your device's time zone. An optional note shows in the reminder. At that minute you get a notification of the kind **Page reminders** – in the inbox, as push and by e-mail as set under [notifications](/notifications); a click opens the page.
+**⋯ → Remind me …** in a page's menu (for a record: in its **⋯** menu or the right-click menu in the table) reminds you of the page at a time you choose: **In 1 hour**, **Tomorrow, 9:00**, **Next Monday, 9:00** or **Custom …** with date and time, in your device's time zone. At that minute a **Page reminders** notification arrives with your optional note (as set under [notifications](/notifications)); a click opens the page.
 
-Reminders are only yours: nobody else sees them, and they are not in the page's activity. **My reminders** at the top of **My tasks** lists your open ones, soonest first – change the time or note, open the page or delete one. Anyone who can read a page may set reminders on it. Without read access by then, or with the page in the trash, it lapses unseen; reminders of [archived pages](/archive-and-upkeep) still arrive. Deleting the page for good removes them.
+Reminders are only yours: nobody else sees them, and they are not in the page's activity. **My reminders** at the top of **My tasks** lists your open ones, soonest first – change the time or note, open the page or delete one. Without read access by then, or with the page in the trash, it lapses unseen; reminders of [archived pages](/archive-and-upkeep) still arrive. Deleting the page for good removes them.
 
 **A task's reminder:** {since=0.14.0} The bell at the end of a row in **My tasks** (on phones in the task's menu) reminds you at the due time, 10 min, 1 hour or 1 day before, or at a time of your own; without a time, 9:00 counts. In **Add a task …** a single `!` reminds at the due time (`Meeting tomorrow 9:00 !`), `!30m`, `!1h` or `!1d` that long before. {since=0.14.1} Tick a task off early – also a record by status or checkbox – and its reminder does not come; it stays, struck through ("Done – reminder paused"), until the task is open again. Recurring tasks pass it on.
 
@@ -100,4 +101,4 @@ When a document gets crowded with tasks, move them into a task database: **⋯**
 - The due date goes into a date property, the mentioned person into a person property. The database's default values apply to everything else.
 - Sub-tasks become records of their own – linked to their parent task if the database has a property for parent records.
 
-In the document, Flowplan replaces each task with a link to its record; you can remove them instead or keep them unchanged. **Undo** in the message brings the tasks back and moves the new records to the trash. This is not available in encrypted spaces, because the server cannot read their content.
+In the document, Flowplan replaces each task with a link to its record; you can remove them instead or keep them unchanged. **Undo** in the message brings the tasks back and moves the new records to the trash. Not available in encrypted spaces.
