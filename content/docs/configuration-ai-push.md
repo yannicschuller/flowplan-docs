@@ -107,6 +107,8 @@ Alles optional; die Werte gelten, bis ein Admin unter **Einstellungen → Instan
 | `FLOWPLAN_AI_EMBED_PER_HOUR` | `5000` | Höchstzahl eingebetteter Abschnitte pro Stunde für die Suche nach Bedeutung. |
 | `FLOWPLAN_AI_REQUESTS_PER_HOUR` | `300` | Höchstzahl an KI-Anfragen pro Person und Stunde (zusätzlich 30 pro Minute, 3 gleichzeitig). |
 
+{since=0.14.2} `FLOWPLAN_AI_REASONING_EFFORT` (Standard: *leer*) setzt den [Denkaufwand](/ai#anbieter) eines OpenAI-kompatiblen Anbieters aus den Variablen, z. B. `none` oder `low`: Er geht als `reasoning_effort` mit jeder Anfrage mit. Leer wird nichts mitgeschickt; erlaubt sind nur Kleinbuchstaben, `_` und `-`.
+
 ## Push-Benachrichtigungen
 
 | Variable | Bedeutung |

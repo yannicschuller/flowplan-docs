@@ -69,6 +69,8 @@ Leere Felder fallen auf die [Umgebungsvariablen](/configuration) zurück. Jede P
 
 Unter **Grenzen & Aufbewahrung → Workflows** stehen die Grenzen für [Workflows](/workflows): Läufe je Minute (je Workflow und Arbeitsbereich), Schritte je Lauf, Kaskadentiefe, Elemente je „Für jedes“, KI-Tokens und E-Mails je Workflow und Tag, Aufbewahrung der Läufe, längstes Warten, aktive Workflows je Arbeitsbereich, HTTP-Knoten (an/aus, nur bestimmte Hosts, interne Adressen) und E-Mails an Adressen außerhalb der Mitglieder. **… auch an Adressen aus Platzhaltern** {since=0.10.0} erlaubt solche E-Mails auch an Adressen aus Formularantworten, eingehenden E-Mails oder KI-Antworten – standardmäßig aus, weil sonst jeder, der diese Daten schickt, die E-Mails der Instanz an eine Adresse seiner Wahl lenken könnte. Beim Update auf 0.10.0 bleibt der Schalter eingeschaltet, wenn aktive oder pausierte Workflows solche E-Mails schon schicken; ein Hinweis nennt sie, bis du hier entscheidest. Ein Wert aus der Umgebung oder eine frühere Entscheidung bleibt unangetastet. Leer gelassen gilt der Wert aus der [Umgebung](/configuration-integrations#workflows). Daneben zeigt die Überwachung die Auslastung: aktive Workflows, Läufe je Minute, wartende und laufende Schritte, die älteste fällige Aufgabe, Fehlerquote und KI-Tokens von heute.
 
+{since=0.14.2} **KI-Tokens pro Workflow und Tag** zeigt den geltenden Wert; **Auf Standard des Servers zurücksetzen** löscht deinen. Unabhängig von den [KI-Kontingenten](/ai-actions#ki-in-workflows).
+
 ## Markdown- & Git-Export
 
 Seiten und Datenbanken für den Markdown-Export wählen, den Git-Export der Bereiche einschalten und das (veraltete) Git-Repository der Instanz – siehe [Markdown-Export und Git](/markdown-git-export).

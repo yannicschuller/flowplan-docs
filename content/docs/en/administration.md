@@ -69,6 +69,8 @@ Empty fields fall back to the [environment variables](/configuration). Everyone 
 
 **Limits & retention → Workflows** holds the limits of [workflows](/workflows): runs per minute (per workflow and workspace), steps per run, cascade depth, items per “For each”, AI tokens and e-mails per workflow and day, how long runs are kept, the longest wait, active workflows per workspace, the HTTP node (on/off, only certain hosts, internal addresses) and e-mails to addresses outside the members. **… also to addresses from placeholders** {since=0.10.0} allows such e-mail to addresses from form answers, inbound e-mails or AI answers as well – off by default, because otherwise anyone sending such data could direct the instance's e-mail to an address of their choice. After the update to 0.10.0 the switch stays on where workflows already send such e-mail. Left empty, the value from the [environment](/configuration-integrations#workflows) applies. Next to it, monitoring shows the load: active workflows, runs per minute, waiting and running steps, the oldest step due, the failure rate and today's AI tokens.
 
+{since=0.14.2} **AI tokens per workflow per day** shows the limit in force; **Reset to server default** clears yours. Separate from the [AI quotas](/ai-actions#ai-in-workflows).
+
 ## Markdown & Git export
 
 Choose pages and databases for the Markdown export, switch on the Git export of spaces, and the (deprecated) instance Git repository – see [Markdown export and Git](/markdown-git-export).

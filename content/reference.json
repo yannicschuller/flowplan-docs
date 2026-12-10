@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@44b34220",
+  "source": "github.com/yannicschuller/flowplan@032d81f4",
   "slash": {
     "groups": {
       "recent": [
@@ -2318,6 +2318,7 @@
     "FLOWPLAN_AI_GUESTS",
     "FLOWPLAN_AI_MODEL",
     "FLOWPLAN_AI_PROVIDER",
+    "FLOWPLAN_AI_REASONING_EFFORT",
     "FLOWPLAN_AI_REQUESTS_PER_HOUR",
     "FLOWPLAN_AI_SEMANTIC_SEARCH",
     "FLOWPLAN_AI_TOKENS",
