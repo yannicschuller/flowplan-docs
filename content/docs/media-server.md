@@ -144,6 +144,8 @@ Die [Überwachung](/monitoring) zeigt eine Kachel **Medienserver**: erreichbar (
 > Damit sich zwei Browser finden, fragen sie einen STUN-Server nach ihrer öffentlichen Adresse. Ohne weitere Einstellung ist das `stun:stun.l.google.com:19302`. Das reicht hinter den meisten Routern. Hinter strengen Firewalls (manche Firmen- und Hotelnetze) kommt eine direkte Verbindung nicht zustande; dann leitet ein **TURN-Server** die verschlüsselten Daten weiter. Ohne TURN zeigt der Anruf dann „Keine Verbindung zu …“ mit dem Hinweis, dass die Administration einen TURN-Server einrichten kann. Solche Fehlschläge zählt Flowplan je Tag (nur die Zahl); ohne TURN empfiehlt die [Überwachung](/monitoring) dann, einen TURN-Server einzurichten. Ton und Bild leitet Flowplan selbst nie weiter.
 >
 > Googles STUN-Server sieht die IP-Adressen der Teilnehmenden: Dann zeigen die Einstellungen der Anrufe einen Hinweis, und die [Überwachung](/monitoring) empfiehlt einen eigenen TURN/STUN (Compose-Profil `calls`) oder `STUN_URLS=none`. {since=0.14.0}
+>
+> Telefonieren Leute aus verschiedenen Netzen, plane einen TURN-Server ein: Ein Handy im Mobilfunk sitzt meist hinter Carrier-Grade-NAT, durch das keine direkte Verbindung zustande kommt. Wo Googles STUN-Server nicht erreichbar ist (etwa in Festlandchina), setz zusätzlich einen eigenen STUN/TURN. Kommt eine Verbindung nach 15 Sekunden nicht zustande, zeigt die Kachel der Person statt „verbindet …“ eine Warnung, und der Anruf sagt, dass vermutlich ein TURN-Server fehlt. {since=0.14.1}
 
 Mit Docker Compose bringt Flowplan coturn im Profil `calls` mit:
 
