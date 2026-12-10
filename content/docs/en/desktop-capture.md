@@ -68,6 +68,8 @@ What a chip takes over disappears from the title. The **×** on a chip keeps the
 | Priority | `!hoch`, `!niedrig` · `!high`, `!urgent`, `!low` · `!haute`, `!basse` · `!1`–`!4`, `!!!`, `!!` | an option of a “Priority” select (or one with priority options) |
 | Linked record | `>094 - Højkant`, `>Højkant`, `>Project: 094 - Højkant` | a record of a relation that you may read {since=0.13.0} |
 
+A day without a time (`tomorrow`) also fills the end date of the calendar or timeline view with that day: an all-day entry, in calendar sync too. {since=0.14.1}
+
 - The due date goes into the first date property (first one named “Due”, “Fällig”, “Échéance” …). A time counts in your computer's time zone, also when the record is only sent later from the queue.
 - `#27` is a number, not a tag; `name@example.org` stays an e-mail address; an exclamation mark at the end of a sentence stays one.
 - Offline the window shows no chips; the shorthand is read when the capture is sent – with the day and time zone of capturing.
@@ -87,11 +89,11 @@ Only properties you may see and change are offered – never the title, computed
 
 ## Clipboard and links
 
-++⌘/Ctrl Shift V++ or **Paste** inserts the clipboard text. If it is a link (`https://…`), it appears as a link chip with title and provider – **your instance fetches the preview** (like link cards in the editor, protected against internal addresses), never the app itself. It is saved into the database's link property (otherwise into the text) and as a link card; with an empty text, the page's title becomes the title. Offline, the link is saved without a title.
+++⌘/Ctrl Shift V++ or **Paste** inserts the clipboard text. If it is a link (`https://…`), it appears as a link chip with title and provider – **your instance fetches the preview**, never the app itself. It is saved into the database's link property (otherwise into the text) and as a link card; with an empty text, the page's title becomes the title. Offline, the link is saved without a title.
 
 ## Files, screen regions and voice notes
 
-- **Files:** drop images (PNG, JPEG, GIF, WebP, AVIF, HEIC), PDFs, Markdown and text files on the window, or choose them with **Attach…**. They are checked as when [dropping files on the main window](/desktop-app#more-from-the-desktop-app): extension **and** content, images and PDFs up to 50 MB, text up to 5 MB (the instance may allow less), at most 10 attachments. The list below the text shows them, **×** removes one. Images and PDFs go into the database's files property and into the text; Markdown and text become text.
+- **Files:** drop images, PDFs, Markdown and text files on the window, or choose them with **Attach…**. They are checked as when [dropping files on the main window](/desktop-app#more-from-the-desktop-app), at most 10 attachments. The list below the text shows them, **×** removes one. Images and PDFs go into the files property and the text, Markdown and text files into the text.
 - **Screen region:** **Region** – the window steps aside and you drag a region; it is attached as a PNG. On the Mac this uses the system's screenshot tool (Space picks a window, <kbd>Esc</kbd> cancels); on Windows and Linux Flowplan shows the screen under the pointer, you drag the region, <kbd>Enter</kbd> takes the whole screen, <kbd>Esc</kbd> cancels. Temporary files are deleted right away.
 - **Voice note:** press and hold **Hold to talk** (or ++⌘/Ctrl Shift R++), release to stop. If your instance has transcription (Whisper, see [Configuration](/configuration)), the recording becomes text there and appears in the field – to check before saving; the recording stays attached as well (switch this off in the settings with **Keep the recording**, desktop app 1.4.3 or later). Without transcription, offline or if it fails, the recording is attached; the instance tries again when it is saved.
 
