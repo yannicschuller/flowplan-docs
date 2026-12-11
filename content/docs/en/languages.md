@@ -1,11 +1,11 @@
 ---
-keywords: language, translation, German, English, French, Chinese, Russian, Polish, Portuguese, help translate, translate.flowplan.org, community, time format, 24-hour clock, 12-hour clock, AM/PM
+keywords: language, translation, German, English, French, Chinese, Russian, Polish, Portuguese, Traditional Chinese, 繁體中文, zh-Hant, Taiwan, Hong Kong, help translate, translate.flowplan.org, community, time format, 24-hour clock, 12-hour clock, AM/PM
 new: help-translate 2026-11-17
 ---
 
 # Languages and translations
 
-Flowplan is available in {{facts.languages|word}} languages: **German, English, French, Polish** (Polski), **European Portuguese** (Português), **Simplified Chinese** (简体中文) **and Russian** (Русский). English also comes as **English (US)**: the same texts, but dates with the month first and weeks starting on Sunday. Further languages can be added without changing the app's code – with any translation tool that understands JSON files.
+Flowplan is available in {{facts.languages|word}} languages: **German, English, French, Polish** (Polski), **European Portuguese** (Português), **Simplified Chinese** (简体中文), **Russian** (Русский) **and Traditional Chinese** (繁體中文, [translation in progress](#traditional-chinese)). English also comes as **English (US)**: the same texts, but dates with the month first and weeks starting on Sunday. Further languages can be added without changing the app's code – with any translation tool that understands JSON files.
 
 > [!TIP]
 > Help bring Flowplan to your language: at [translate.flowplan.org](https://translate.flowplan.org) you translate right in the browser, signed in with GitHub – [here’s how](#help-translate).
@@ -13,6 +13,8 @@ Flowplan is available in {{facts.languages|word}} languages: **German, English, 
 ## Choosing a language
 
 Flowplan follows your browser's language; languages Flowplan does not know show English. Under **Settings → Appearance & language → Language** you pick a language (with its flag) from the list – it then applies on all devices, also to e-mails and push notifications; **Automatic (follows the browser)** undoes the choice and picks English (US) for browsers set to US English (`en-US`), English for other English browsers. On the sign-in page the small button in the footer (e.g. **🇬🇧 EN**) opens a menu with all languages.
+
+Chinese browsers set to Taiwan, Hong Kong or Macau (`zh-TW`, `zh-HK`, `zh-MO`) or to Traditional script (`zh-Hant`) get Traditional Chinese, with dates and numbers in `zh-Hant-TW`; other Chinese browsers (`zh`, `zh-CN`, `zh-SG`, `zh-Hans`) get Simplified Chinese. {since=0.14.2}
 
 Dates, times and numbers follow the language (French: `fr-FR`, e.g. “15 oct. 2026” and “2 400,5”; Chinese: `zh-CN`, e.g. “2026年10月15日”; Russian: `ru-RU`, e.g. “15 окт. 2026 г.” and “2 400,5”; Polish: `pl-PL`; Portuguese: `pt-PT`). Calculations in notes use the decimal comma in French, Polish, Portuguese and Russian as well. Calendars start the week on Sunday in English (US) and on Monday in every other language – unless the view sets its own week start.
 
@@ -24,9 +26,13 @@ This applies to times all over the interface, such as “Completed this day” i
 
 What you create yourself – pages, databases, properties – stays in the language it was made in. Templates and example content exist in German and English; accounts in the other languages get the English ones.
 
+### Traditional Chinese {since=0.14.2}
+
+Traditional Chinese (繁體中文) is a language of its own with its own catalogue, not a variant of Simplified Chinese. Its translation is **in progress**: texts not translated yet show in English, never in Simplified Chinese – in the web app as well as in e-mails, push notifications and messages from the server. For now it covers the web app; the app for iPhone, iPad and Android and the desktop app follow. The AI features, the release notes and this documentation use English for it. You can help translate at [translate.flowplan.org](#help-translate).
+
 ## Help translate
 
-At **[translate.flowplan.org](https://translate.flowplan.org)** the community translates Flowplan right in the browser – no Git, no tools of your own, no need to touch the catalogues. It covers the texts of the web app, the app for iPhone, iPad and Android (with widgets, Siri commands and the app store texts) and the desktop app. Today that means **French**, **Simplified Chinese**, **Russian**, **Polish** and **Portuguese**; German and English are the originals and are only shown there. The tool is free, without tracking and open source ([flowplan-translate on GitHub](https://github.com/yannicschuller/flowplan-translate)).
+At **[translate.flowplan.org](https://translate.flowplan.org)** the community translates Flowplan right in the browser – no Git, no tools of your own, no need to touch the catalogues. It covers the texts of the web app, the app for iPhone, iPad and Android (with widgets, Siri commands and the app store texts) and the desktop app. Today that means **French**, **Simplified Chinese**, **Russian**, **Polish**, **Portuguese** and, for the web app, **Traditional Chinese** {since=0.14.2}; German and English are the originals and are only shown there. The tool is free, without tracking and open source ([flowplan-translate on GitHub](https://github.com/yannicschuller/flowplan-translate)).
 
 ::: steps
 

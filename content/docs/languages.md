@@ -1,11 +1,11 @@
 ---
-keywords: Sprache, Übersetzung, Deutsch, Englisch, Französisch, Chinesisch, Russisch, Polnisch, Portugiesisch, übersetzen helfen, translate.flowplan.org, Community, Uhrzeit, 24 Stunden, 12 Stunden, AM/PM
+keywords: Sprache, Übersetzung, Deutsch, Englisch, Französisch, Chinesisch, Russisch, Polnisch, Portugiesisch, traditionelles Chinesisch, 繁體中文, zh-Hant, Taiwan, Hongkong, übersetzen helfen, translate.flowplan.org, Community, Uhrzeit, 24 Stunden, 12 Stunden, AM/PM
 new: beim-uebersetzen-helfen 2026-11-17
 ---
 
 # Sprachen und Übersetzungen
 
-Flowplan gibt es in {{facts.languages|word}} Sprachen: **Deutsch, Englisch, Französisch, Polnisch** (Polski), **europäisches Portugiesisch** (Português), **vereinfachtes Chinesisch** (简体中文) **und Russisch** (Русский). Englisch gibt es zusätzlich als **English (US)**: dieselben Texte, aber Datumsangaben mit dem Monat zuerst und Wochen ab Sonntag. Weitere Sprachen lassen sich ohne Änderungen am Code der App hinzufügen – mit jedem Übersetzungswerkzeug, das JSON-Dateien versteht.
+Flowplan gibt es in {{facts.languages|word}} Sprachen: **Deutsch, Englisch, Französisch, Polnisch** (Polski), **europäisches Portugiesisch** (Português), **vereinfachtes Chinesisch** (简体中文), **Russisch** (Русский) **und traditionelles Chinesisch** (繁體中文, [Übersetzung in Arbeit](#traditionelles-chinesisch)). Englisch gibt es zusätzlich als **English (US)**: dieselben Texte, aber Datumsangaben mit dem Monat zuerst und Wochen ab Sonntag. Weitere Sprachen lassen sich ohne Änderungen am Code der App hinzufügen – mit jedem Übersetzungswerkzeug, das JSON-Dateien versteht.
 
 > [!TIP]
 > Hilf mit, Flowplan in deine Sprache zu bringen: Auf [translate.flowplan.org](https://translate.flowplan.org) übersetzt du direkt im Browser, angemeldet mit GitHub – [so geht’s](#beim-uebersetzen-helfen).
@@ -13,6 +13,8 @@ Flowplan gibt es in {{facts.languages|word}} Sprachen: **Deutsch, Englisch, Fran
 ## Sprache wählen
 
 Flowplan folgt der Sprache deines Browsers; Sprachen, die Flowplan nicht kennt, zeigen Englisch. Unter **Einstellungen → Darstellung & Sprache → Sprache** wählst du aus der Liste eine Sprache (mit Flagge) – sie gilt dann auf allen Geräten, auch für E-Mails und Push-Hinweise; **Automatisch (folgt dem Browser)** nimmt die Festlegung zurück und wählt für Browser auf amerikanischem Englisch (`en-US`) English (US), für andere englische Browser Englisch. Auf der Anmeldeseite öffnet der kleine Knopf in der Fußzeile (z. B. **🇩🇪 DE**) ein Menü mit allen Sprachen.
+
+Chinesische Browser für Taiwan, Hongkong oder Macau (`zh-TW`, `zh-HK`, `zh-MO`) oder mit Langzeichen (`zh-Hant`) bekommen traditionelles Chinesisch, mit Datum und Zahlen in `zh-Hant-TW`; andere chinesische Browser (`zh`, `zh-CN`, `zh-SG`, `zh-Hans`) bekommen vereinfachtes Chinesisch. {since=0.14.2}
 
 Datum, Uhrzeit und Zahlen folgen der Sprache (Französisch: `fr-FR`, z. B. „15 oct. 2026“ und „2 400,5“; Chinesisch: `zh-CN`, z. B. „2026年10月15日“; Russisch: `ru-RU`, z. B. „15 окт. 2026 г.“ und „2 400,5“; Polnisch: `pl-PL`; Portugiesisch: `pt-PT`). Beim Rechnen in Notizen gilt das Dezimalkomma auch für Französisch, Polnisch, Portugiesisch und Russisch. Kalender beginnen die Woche in English (US) am Sonntag, in allen anderen Sprachen am Montag – sofern die Ansicht keinen eigenen Wochenbeginn hat.
 
@@ -24,9 +26,13 @@ Das gilt für Uhrzeiten überall in der Oberfläche, etwa „An diesem Tag erled
 
 Was du selbst anlegst – Seiten, Datenbanken, Eigenschaften –, bleibt in der Sprache, in der es entstanden ist. Vorlagen und Beispielinhalte gibt es auf Deutsch und Englisch; Konten in den übrigen Sprachen bekommen die englischen.
 
+### Traditionelles Chinesisch {since=0.14.2}
+
+Traditionelles Chinesisch (繁體中文) ist eine eigene Sprache mit eigenem Katalog, keine Variante des vereinfachten Chinesisch. Die Übersetzung ist **in Arbeit**: Noch nicht übersetzte Texte erscheinen auf Englisch, nie in Kurzzeichen – in der Web-App ebenso wie in E-Mails, Push-Hinweisen und Meldungen des Servers. Vorerst gilt das für die Web-App; die App für iPhone, iPad und Android und die Desktop-App folgen. Die KI-Funktionen, die Versionshinweise und diese Dokumentation nutzen dafür Englisch. Beim Übersetzen kannst du auf [translate.flowplan.org](#beim-uebersetzen-helfen) helfen.
+
 ## Beim Übersetzen helfen
 
-Auf **[translate.flowplan.org](https://translate.flowplan.org)** übersetzt die Community Flowplan direkt im Browser – ohne Git, ohne eigene Werkzeuge und ohne die Kataloge selbst anzufassen. Übersetzt werden die Texte der Web-App, der App für iPhone, iPad und Android (mit Widgets, Siri-Befehlen und den Texten in den App-Stores) und der Desktop-App. Heute sind das **Französisch**, **vereinfachtes Chinesisch**, **Russisch**, **Polnisch** und **Portugiesisch**; Deutsch und Englisch sind die Originale und werden dort nur angezeigt. Das Werkzeug ist kostenlos, ohne Tracking und Open Source ([flowplan-translate auf GitHub](https://github.com/yannicschuller/flowplan-translate)).
+Auf **[translate.flowplan.org](https://translate.flowplan.org)** übersetzt die Community Flowplan direkt im Browser – ohne Git, ohne eigene Werkzeuge und ohne die Kataloge selbst anzufassen. Übersetzt werden die Texte der Web-App, der App für iPhone, iPad und Android (mit Widgets, Siri-Befehlen und den Texten in den App-Stores) und der Desktop-App. Heute sind das **Französisch**, **vereinfachtes Chinesisch**, **Russisch**, **Polnisch**, **Portugiesisch** und, für die Web-App, **traditionelles Chinesisch** {since=0.14.2}; Deutsch und Englisch sind die Originale und werden dort nur angezeigt. Das Werkzeug ist kostenlos, ohne Tracking und Open Source ([flowplan-translate auf GitHub](https://github.com/yannicschuller/flowplan-translate)).
 
 ::: steps
 

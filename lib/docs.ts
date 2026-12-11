@@ -24,8 +24,8 @@ export type DocArea = { id: AreaId; title: string; short: string; intro: string;
 // The languages of Flowplan's interface, in both languages of the docs; the
 // llms.txt blurb and the overview are written from this list.
 export const INTERFACE_LANGUAGES: Record<Locale, string[]> = {
-  de: ["Deutsch", "Englisch", "Französisch", "Polnisch", "europäisches Portugiesisch", "vereinfachtes Chinesisch", "Russisch"],
-  en: ["German", "English", "French", "Polish", "European Portuguese", "Simplified Chinese", "Russian"],
+  de: ["Deutsch", "Englisch", "Französisch", "Polnisch", "europäisches Portugiesisch", "vereinfachtes Chinesisch", "Russisch", "traditionelles Chinesisch"],
+  en: ["German", "English", "French", "Polish", "European Portuguese", "Simplified Chinese", "Russian", "Traditional Chinese"],
 };
 // "Deutsch, Englisch, … und Russisch" / "German, English, … and Russian".
 export const languageList = (locale: Locale) => {
