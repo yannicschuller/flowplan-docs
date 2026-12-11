@@ -6,7 +6,7 @@ keywords: database, table, records, rows, airtable, recurring, reminder
 
 A database is a collection of records with properties. The same records can be shown as a table, board, calendar, timeline, gallery, list, feed, chart or form.
 
-![A roadmap database as a board: the views Table, Board, Calendar and Timeline, below them filter, sort and grouping by status, and the columns Backlog, Planned, In progress and Done with cards showing person, priority, team and date](/screenshots/database-light.webp "A database in the board view, grouped by status.")
+![A roadmap database as a board with the columns Backlog, Planned, In progress and Done](/screenshots/database-light.webp "A database in the board view, grouped by status.")
 
 **More on this topic:** [Database properties](/database-properties)
 
@@ -89,7 +89,7 @@ A **right-click** on a record – in a table, board, list, gallery, calendar or 
 
 In the dialog you choose the target database in the same workspace:
 
-- **Copy** creates new records – with properties, content, icon and cover. Files and images of the source database are copied too, so the copy does not depend on the source. Only files that belong to the source database, that you may see and that are not in the trash are copied; a reference to any other file stays a reference and keeps that file's permissions.
+- **Copy** creates new records – with properties, content, icon and cover. Files and images of the source database that you may see and that are not in the trash are copied too; a reference to any other file stays a reference and keeps that file's permissions.
 - **Move** takes the record itself: content, comments, version history, tracked time and Git links stay with it. In the new database it gets the next number (ticket ID).
 - Properties are matched **by name**, the title always to the title. Compatible types are converted (text ↔ e-mail, select ↔ multi-select, number → text …); missing select options are added to the target. **Create missing properties in the target** adds properties the target does not have yet.
 - Calculated values (formulas, rollups, progress, created/edited) are worked out again in the target.
@@ -99,6 +99,8 @@ Dragging is quicker: **drag records by their handle (with the mouse also by the 
 ## Large databases
 
 Tables, lists and galleries first show 100 records; the next 100 follow as you scroll, and groups and board columns have **Show more**. Search, filters, sorting and column calculations still apply to all records; above 10,000, see [large databases](/sizing#large-databases).
+
+**Compact header** {since=0.14.2}: **Page actions → Appearance → Compact header** puts the title, small, beside the views, the toolbar next to them if there is room. Cover, icon and properties are only hidden. For everyone, also when published; embedded databases stay unchanged.
 
 ## Filter, sort, group
 

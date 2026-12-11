@@ -6,7 +6,7 @@ keywords: Datenbank, Tabelle, Einträge, Notion-Datenbank, Airtable, wiederkehre
 
 Eine Datenbank ist eine Sammlung von Einträgen mit Eigenschaften. Dieselben Einträge lassen sich als Tabelle, Board, Kalender, Timeline, Galerie, Liste, Feed, Diagramm oder Formular zeigen.
 
-![Eine Roadmap-Datenbank als Board: Ansichten Tabelle, Board, Kalender und Zeitleiste, darunter Filter, Sortierung und Gruppierung nach Status und die Spalten Backlog, Planned, In progress und Done mit Karten, die Person, Priorität, Team und Datum zeigen](/screenshots/database-light.webp "Eine Datenbank in der Board-Ansicht, gruppiert nach Status.")
+![Eine Roadmap-Datenbank als Board mit den Spalten Backlog, Planned, In progress und Done](/screenshots/database-light.webp "Eine Datenbank in der Board-Ansicht, gruppiert nach Status.")
 
 **Mehr zum Thema:** [Eigenschaften von Datenbanken](/database-properties)
 
@@ -89,7 +89,7 @@ Ein **Rechtsklick** auf einen Eintrag – in Tabelle, Board, Liste, Galerie, Kal
 
 Im Dialog wählst du die Ziel-Datenbank desselben Arbeitsbereichs:
 
-- **Kopieren** legt neue Einträge an – mit Eigenschaften, Inhalt, Symbol und Cover. Dateien und Bilder der Quell-Datenbank werden mitkopiert, die Kopie hängt also nicht an der Quelle. Kopiert werden nur Dateien, die zur Quell-Datenbank gehören, die du sehen darfst und die nicht im Papierkorb liegen; ein Verweis auf eine andere Datei bleibt ein Verweis und behält deren Berechtigungen.
+- **Kopieren** legt neue Einträge an – mit Eigenschaften, Inhalt, Symbol und Cover. Dateien und Bilder der Quell-Datenbank, die du sehen darfst und die nicht im Papierkorb liegen, werden mitkopiert; ein Verweis auf eine andere Datei bleibt ein Verweis und behält deren Berechtigungen.
 - **Verschieben** nimmt den Eintrag selbst mit: Inhalt, Kommentare, Versionsverlauf, erfasste Zeiten und Git-Verknüpfungen bleiben erhalten. In der neuen Datenbank bekommt er die nächste Nummer (Ticket-ID).
 - Eigenschaften werden **nach Namen** zugeordnet, der Titel immer zum Titel. Passende Typen werden umgewandelt (Text ↔ E-Mail, Auswahl ↔ Mehrfachauswahl, Zahl → Text …); fehlende Auswahloptionen kommen im Ziel dazu. **Fehlende Eigenschaften im Ziel anlegen** erstellt Eigenschaften, die das Ziel noch nicht hat.
 - Berechnete Werte (Formeln, Rollups, Fortschritt, Erstellt/Geändert) entstehen im Ziel neu.
@@ -99,6 +99,8 @@ Schneller geht es per Ziehen: Einträge am Griff (mit der Maus auch an der Karte
 ## Große Datenbanken
 
 Tabellen, Listen und Galerien zeigen zuerst 100 Einträge; beim Scrollen folgen die nächsten 100, Gruppen und Board-Spalten haben **Weitere anzeigen**. Suche, Filter, Sortierung und Spaltenberechnungen gelten trotzdem für alle Einträge; ab 10.000 siehe [große Datenbanken](/sizing#grosse-datenbanken).
+
+**Kompakter Kopf** {since=0.14.2}: **Seitenaktionen → Darstellung → Kompakter Kopf** stellt den Titel klein neben die Ansichten, die Werkzeugleiste daneben, wo Platz ist. Cover, Symbol und Eigenschaften sind nur ausgeblendet. Gilt für alle, auch veröffentlicht; eingebettete Datenbanken bleiben unverändert.
 
 ## Filtern, sortieren, gruppieren
 
