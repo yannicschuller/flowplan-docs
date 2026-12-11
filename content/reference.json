@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@032d81f4",
+  "source": "github.com/yannicschuller/flowplan@5babbcf9",
   "slash": {
     "groups": {
       "recent": [
@@ -2343,6 +2343,7 @@
     "FLOWPLAN_ENCRYPTION_KEY",
     "FLOWPLAN_ENCRYPTION_KEY_FILE",
     "FLOWPLAN_ENCRYPTION_KEY_PREVIOUS",
+    "FLOWPLAN_FILE_TEXT_IDLE_MS",
     "FLOWPLAN_GIT_ALLOW_HTTP",
     "FLOWPLAN_HIDE_SPONSOR",
     "FLOWPLAN_HTML_PREVIEW_MB",
