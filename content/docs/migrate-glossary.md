@@ -1,10 +1,10 @@
 ---
-keywords: Begriffe, Glossar, Umzug, Notion, AFFiNE, Obsidian, Evernote, Confluence, Google Docs, Word, BookStack, Entsprechung
+keywords: Begriffe, Glossar, Umzug, Notion, AFFiNE, Anytype, Obsidian, Evernote, Confluence, Google Docs, Word, BookStack, Entsprechung
 ---
 
 # Begriffe beim Umzug
 
-Was du aus Notion, AFFiNE, Obsidian, Evernote, Confluence, Google Docs oder BookStack kennst – und wie es in Flowplan heißt.
+Was du aus Notion, AFFiNE, Anytype, Obsidian, Evernote, Confluence, Google Docs oder BookStack kennst – und wie es in Flowplan heißt.
 
 Dieselbe Übersicht zeigt die [Einführung](/settings#die-einfuehrung) im Schritt **So heißt das hier**, nachdem du unter **Woher kommst du?** ein Werkzeug gewählt hast. **Gleich** heißt: dieselbe Idee unter diesem Namen; **ähnlich**: nah dran, mit dem Unterschied im Hinweis; **keine Entsprechung**: Flowplan hat nichts Vergleichbares – der Hinweis sagt, was du stattdessen nimmst. Wie du die Inhalte herüberholst, steht unter [Umzug zu Flowplan](/migrate).
 
@@ -59,6 +59,28 @@ So ziehst du um: [AFFiNE](/migrate-affine).
 | Templates | Vorlagen | gleich |  |
 | Favorites | Favoriten | gleich |  |
 | Trash | Papierkorb | gleich |  |
+
+## Anytype {since=0.14.2}
+
+So ziehst du um: [Anytype](/migrate-affine#von-anytype).
+
+| In Anytype | Flowplan | Passt | Hinweis |
+| --- | --- | --- | --- |
+| Space | Bereich | gleich |  |
+| Object | Seite | ähnlich | Jedes Objekt wird eine Seite – oder ein Eintrag, wenn ein Set oder eine Sammlung es enthält. |
+| Page / Note | Seite | gleich |  |
+| Type | Datenbank | ähnlich | Objekte anderer Typen als Seite und Notiz (Aufgaben, Lesezeichen, Personen …) werden beim Import eine Datenbank je Typ. |
+| Relations / Properties | Eigenschaften | gleich |  |
+| Tag | Tags | gleich | Mit den Farben aus Anytype. |
+| Set | Datenbank | ähnlich | Ein Set zeigt alle Objekte eines Typs; der Import macht daraus eine Datenbank mit diesen Objekten – neue kommen nicht von selbst hinzu. |
+| Collection | Datenbank | ähnlich | Sammlungen werden Datenbanken mit ihren Objekten und Ansichten (Tabelle, Liste, Galerie, Board, Kalender). |
+| Link / Mention | Seitenlink (@ oder [[) | gleich |  |
+| Backlinks | Verlinkt von | gleich |  |
+| Graph | Graph | gleich |  |
+| Templates | Vorlagen | gleich |  |
+| Favorites | Favoriten | gleich |  |
+| Bin | Papierkorb | gleich |  |
+| Local-first sync | – | keine Entsprechung | Flowplan speichert auf dem Server, den du oder dein Team betreibt, statt auf jedem Gerät; Export jederzeit möglich. |
 
 ## Obsidian {since=0.9.7}
 

@@ -1,10 +1,10 @@
 ---
-keywords: terms, glossary, moving, Notion, AFFiNE, Obsidian, Evernote, Confluence, Google Docs, Word, BookStack, counterpart
+keywords: terms, glossary, moving, Notion, AFFiNE, Anytype, Obsidian, Evernote, Confluence, Google Docs, Word, BookStack, counterpart
 ---
 
 # Terms when moving
 
-What you know from Notion, AFFiNE, Obsidian, Evernote, Confluence, Google Docs or BookStack – and what it is called in Flowplan.
+What you know from Notion, AFFiNE, Anytype, Obsidian, Evernote, Confluence, Google Docs or BookStack – and what it is called in Flowplan.
 
 The [introduction](/settings#the-introduction) shows the same overview in the step **What it's called here**, after you picked a tool under **Where are you coming from?**. **The same** means the same idea under this name; **similar**: close, with the difference in the note; **no counterpart**: Flowplan has nothing comparable – the note says what to use instead. How to bring your content over is in [Moving to Flowplan](/migrate).
 
@@ -59,6 +59,28 @@ How to move: [AFFiNE](/migrate-affine).
 | Templates | Templates | the same |  |
 | Favorites | Favourites | the same |  |
 | Trash | Trash | the same |  |
+
+## Anytype {since=0.14.2}
+
+How to move: [Anytype](/migrate-affine#from-anytype).
+
+| In Anytype | Flowplan | Match | Note |
+| --- | --- | --- | --- |
+| Space | Space | the same |  |
+| Object | Page | similar | Every object becomes a page – or a record when a set or collection holds it. |
+| Page / Note | Page | the same |  |
+| Type | Database | similar | Objects of other types than page and note (tasks, bookmarks, people …) become one database per type on import. |
+| Relations / Properties | Properties | the same |  |
+| Tag | Tags | the same | With Anytype's colours. |
+| Set | Database | similar | A set shows every object of a type; the import turns it into a database with these objects – new ones are not added by themselves. |
+| Collection | Database | similar | Collections become databases with their objects and views (table, list, gallery, board, calendar). |
+| Link / Mention | Page link (@ or [[) | the same |  |
+| Backlinks | Linked from | the same |  |
+| Graph | Graph | the same |  |
+| Templates | Templates | the same |  |
+| Favorites | Favourites | the same |  |
+| Bin | Trash | the same |  |
+| Local-first sync | – | no counterpart | Flowplan stores on the server you or your team runs instead of on every device; export at any time. |
 
 ## Obsidian {since=0.9.7}
 
