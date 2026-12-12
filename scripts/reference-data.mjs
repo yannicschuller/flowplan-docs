@@ -230,7 +230,7 @@ function environment() {
   // Set by Node, Next.js, the test runner or the build itself – not settings.
   const internal = new Set([
     "NODE_ENV", "NODE_OPTIONS", "NODE_TEST_CONTEXT", "NEXT_PHASE", "NEXT_RUNTIME", "NEXT_MANUAL_SIG_HANDLE", "PATH", "HOME", "PWD", "TZ",
-    "FLOWPLAN_BUILT_AT", "FLOWPLAN_COMMIT", "FLOWPLAN_CHANNEL", "FLOWPLAN_LITESTREAM_ACTIVE", "CI", "GITHUB_ACTIONS", "TMPDIR", "USER", "HOSTNAME_OVERRIDE",
+    "FLOWPLAN_BUILT_AT", "FLOWPLAN_COMMIT", "FLOWPLAN_CHANNEL", "FLOWPLAN_ZH_HANT_AUTO", "FLOWPLAN_LITESTREAM_ACTIVE", "CI", "GITHUB_ACTIONS", "TMPDIR", "USER", "HOSTNAME_OVERRIDE",
     // Set by the process supervisor for each server process (FLOWPLAN_PROCESSES).
     "FLOWPLAN_PROCESSES_TOTAL", "FLOWPLAN_PROCESS_INDEX", "FLOWPLAN_PROCESS_RESPAWN", "FLOWPLAN_PROCESS_ROLE",
     // Set by the platform, read only to detect it (Copy for bug report).
