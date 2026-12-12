@@ -1,5 +1,5 @@
 ---
-keywords: Mindmap, Flussdiagramm, UML, BPMN, Mermaid, PlantUML, Excalidraw, draw.io, Wireframe, Roadmap
+keywords: Mindmap, Flussdiagramm, UML, BPMN, Mermaid, PlantUML, Excalidraw, draw.io, Wireframe, Roadmap, Stammbaum, Organigramm, Relationen
 ---
 
 # Diagramme, Mindmaps und Prototypen
@@ -38,6 +38,29 @@ Alle Formen sind Vektorgrafiken, übernehmen Füllung, Linienfarbe und -stärke 
 ## Automatisch anordnen
 
 Mehrere verbundene Formen auswählen → **Automatisch anordnen** → **Von oben nach unten** oder **Von links nach rechts**. Flowplan ordnet das Diagramm in Ebenen an (mit möglichst wenig Kreuzungen), die linke obere Ecke bleibt, wo sie war, und die Verbindungslinien bleiben angeheftet. Ein ++⌘ Z++ macht alles auf einmal rückgängig. Gesperrte Elemente bleiben stehen.
+
+## Relationen als Diagramm {since=0.14.2}
+
+Aus verknüpften Einträgen einer Datenbank wird ein Diagramm auf dem Board – etwa ein **Stammbaum** (Eltern, Kinder, Partner), ein **Organigramm** („Berichtet an“) oder ein Baum von Abhängigkeiten („Hängt ab von“).
+
+::: steps
+
+1. **Relationen als Diagramm …** unter **+** wählen. Ist eine Eintragskarte ausgewählt, ist sie gleich der Start.
+2. Sonst Datenbank und Start-Eintrag wählen.
+3. Die [Relationen](/properties-and-formulas#relationen) ankreuzen, denen Flowplan folgen soll, und für jede die Richtung: **führt nach oben** (Eltern, Vorgesetzte), **führt nach unten** (Kinder) oder **daneben** (Partner). Flowplan schlägt die Richtung nach dem Namen vor.
+4. **Ebenen nach oben** und **nach unten** (je 0 bis 5), die **Anordnung** (Baum von oben nach unten oder von links nach rechts) und ob die Linien den Namen der Relation tragen → **Einfügen**.
+
+:::
+
+Die Einträge kommen als Eintragskarten, die aktuell bleiben, in einen Rahmen mit dem Namen des Start-Eintrags. Verbindungslinien zeigen die Relationen, jede Relation in einer eigenen Farbe: von oben nach unten mit Pfeil, Partner gestrichelt. Vom Start geht es nach oben zu den Vorfahren und nach unten zu den Nachkommen, nicht zu Geschwistern oder Cousins; Einträge daneben werden gezeigt, aber nicht weiterverfolgt. Eine Relation in nur eine Richtung genügt: Wer den Start als Elternteil nennt, erscheint als Kind darunter. Bei einer Relation in beide Richtungen steht jede Verbindung einmal da, auch wenn du beide Seiten ankreuzt. Jeder Eintrag erscheint nur einmal, auch bei Kreisen; Relationen in andere Datenbanken lassen sich genauso verfolgen.
+
+Du siehst nur Einträge, die du lesen darfst. Ausgeblendete Eigenschaften werden nicht verfolgt, und ein verborgener Eintrag dient auch nicht als Zwischenschritt. Höchstens 200 Einträge: Sind es mehr, zeigt Flowplan die 200 nächsten und sagt es – mit weniger Ebenen oder Relationen siehst du alles.
+
+Ist der Rahmen ausgewählt, stehen in seiner Leiste:
+
+- **Aktualisieren** holt neu verknüpfte Einträge und fehlende Verbindungen dazu. Was du verschoben hast, bleibt, wo es ist; Neues kommt daneben, der Rahmen wächst mit. Entfernt wird nichts – Karten, deren Relation nicht mehr besteht, löschst du selbst.
+- **Neu anordnen** ordnet alle Einträge des Diagramms neu an.
+- **Bearbeiten …** ändert Start, Relationen, Ebenen und Anordnung.
 
 ## Mermaid und PlantUML importieren
 

@@ -1,5 +1,5 @@
 ---
-keywords: mind map, flowchart, uml, bpmn, mermaid, plantuml, excalidraw, draw.io, wireframe, roadmap
+keywords: mind map, flowchart, uml, bpmn, mermaid, plantuml, excalidraw, draw.io, wireframe, roadmap, family tree, org chart, relations
 ---
 
 # Diagrams, mind maps and prototypes
@@ -38,6 +38,29 @@ All shapes are vector graphics, take fill, line colour and width from the bar, c
 ## Arrange automatically
 
 Select several connected shapes → **Arrange automatically** → **Top to bottom** or **Left to right**. Flowplan arranges the diagram in layers (with as few crossings as it can), the top left corner stays where it was and connectors stay attached. One ++⌘ Z++ undoes it all at once. Locked elements stay put.
+
+## Relations as diagram {since=0.14.2}
+
+Linked records of a database become a diagram on the board – such as a **family tree** (parents, children, partners), an **org chart** (“Reports to”) or a tree of dependencies (“Depends on”).
+
+::: steps
+
+1. Choose **Relations as diagram …** under **+**. If a record card is selected, it is the start right away.
+2. Otherwise choose the database and the start record.
+3. Tick the [relations](/properties-and-formulas#relations) Flowplan should follow, and the direction of each: **leads up** (parents, manager), **leads down** (children) or **beside** (partner). Flowplan suggests the direction from the name.
+4. **Levels up** and **Levels down** (0 to 5 each), the **Layout** (tree top to bottom or left to right) and whether the lines carry the relation's name → **Insert**.
+
+:::
+
+The records arrive as record cards that stay up to date, in a frame named after the start record. Connectors show the relations, each relation in a colour of its own: top to bottom with an arrow, partners dashed. From the start the diagram goes up to the ancestors and down to the descendants, not to siblings or cousins; records beside are shown but not followed further. A relation in one direction is enough: whoever names the start as a parent appears below it as a child. With a relation in both directions every link shows once, even when you tick both sides. Each record appears only once, cycles included; relations into other databases can be followed the same way.
+
+You only see records you may read. Hidden properties are not followed, and a hidden record is not used as a step in between either. At most 200 records: if there are more, Flowplan shows the 200 closest and says so – with fewer levels or relations you see everything.
+
+With the frame selected, its bar offers:
+
+- **Refresh** adds newly linked records and missing links. What you moved stays where it is; new records go beside, and the frame grows with them. Nothing is removed – delete cards whose relation no longer exists yourself.
+- **Rearrange** lays out all records of the diagram again.
+- **Edit …** changes the start, relations, levels and layout.
 
 ## Import Mermaid and PlantUML
 
