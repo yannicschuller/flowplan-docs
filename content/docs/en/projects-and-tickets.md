@@ -18,6 +18,8 @@ A property of the type **ID (ticket number)** shows a running number for every r
 - You choose the **prefix** when adding the property; it is unique in the workspace. Copied databases, ones from templates and restored ones whose prefix is taken meanwhile get the next free one (`WEB2`, `WEB3`, …).
 - **Without a prefix** {since=0.9.8}: clear the field and the ID just counts up (1, 2, 3 …). References like `WEB-123` in text and Git commits only work with a prefix. Setting one later keeps the numbers (3 becomes `WEB-3`), and the other way round.
 - Numbers are never handed out twice, not even after deleting. A restored record keeps its number.
+- **Next number** {since=0.14.3}: set in the ID property's settings, at least the highest number + 1.
+- **Keeping existing numbers** {since=0.14.3}: turning a text or number property into the ID can make values like `17`, `0042` or `PRJ-17` the records' numbers. A preview counts numbers kept, invalid values and duplicates; those get new numbers after the highest, the old values stay in “Name (old)”, and a shared prefix is suggested. Changed numbers change references like `WEB-17`; linked Git commits stay put. The [version](/import-export-versions#version-history) from before brings the old numbers back; the [CSV import](/import-export-versions#import) works alike.
 - **In text**, `WEB-123` is highlighted in every document: hovering shows title and status, <kbd>⌘</kbd>/<kbd>Ctrl</kbd>-click opens the record. Also in text written before the ID property existed.
 - **Search** finds records by their number, and **Git commits** can refer to them (see below).
 
@@ -41,7 +43,7 @@ Set it under **… → Status rules and done** when it should be different. Stat
 ## When is a record due?
 
 “My tasks”, reminders of due records (including the daily summary for chat apps and webhooks), the app's widgets and quick capture use a database's due date. Under **… → Status rules and done → Due date** you choose:
-- **Automatic** (default): a date property named like a due date – such as “Due”, “Deadline”, “Fällig”, “Échéance” or “截止日期”, then names like “Termin”, “Valid until” or “Fin de validité” –, otherwise the first date property. The option shows the current one.
+- **Automatic** (default): a date property named like a due date – such as “Due”, “Deadline”, “Fällig”, “Échéance” or “截止日期”, then names like “Termin”, “Valid until” or “Fin de validité” –, otherwise the first date property. The option shows which one.
 - **A specific date property**, e.g. “Fin de validité” rather than “Date d'achat”.
 - **No due date**: records show without a date in “My tasks” and the widgets and trigger no due reminders.
 
@@ -85,37 +87,37 @@ Each rule can be switched off on its own.
 **Create task** turns an event into a task someone can tick off – in one of two places:
 
 - **into the record’s document**: a task with a person and a due date at the end of the record’s text or below a heading you name (made at the end if it is missing). It shows in [My tasks](/tasks-in-documents#tasks-with-assignee-and-date) like any task.
-- **as a record in a database**: a new record in a task database of your workspace. You choose which person and date properties get the person and the due date, can preset select properties such as priority or status and – if the task database has a relation to this database – link the new record to the triggering one. If the task database has a status or a done checkbox, the record shows in My tasks too.
+- **as a record in a database**: a new record in a task database of your workspace. You choose the person and date properties for the person and the due date, can preset select properties such as priority or status and – given a relation to this database – link the new record to the triggering one. With a status or done checkbox it shows in My tasks too.
 
-The **text** takes [placeholders](/templates#placeholders) as record templates do: “Follow up: {{Title}} ({{Status}})” is filled in with the record’s values. The **person** is nobody, the person in a person property of the record, the person who triggered it, the record’s creator or a specific member. **Due** counts days from the trigger (“+3”); empty means no due date.
+The **text** takes [placeholders](/templates#placeholders) as record templates do: “Follow up: {{Title}} ({{Status}})” is filled in with the record’s values. The **person** is nobody, one in a person property of the record, whoever triggered it, the record’s creator or a specific member. **Due** counts days from the trigger (“+3”); empty means no due date.
 
 The **{}** button beside **Task** and **Below the heading** – or typing `{{` – lists the properties and built-in placeholders to insert; the heading takes placeholders too. {since=0.11.1}
 
 Example: *When* Status changes to “Done”, *then* create the task “Write the invoice for {{Title}}” in the database “Accounting”, person “Anna”, due +2 days, linked through “Project”.
 
 > [!NOTE]
-> A rule creates its task once per record, even if the status goes back and forth. It acts with the rights of whoever saved it: they must be able to create records in the task database (forms and guests still trigger it); if that right lapses, the triggering change is refused with a message naming the rule. Records they may not see get no task, and linked titles in the task text follow their rights. {since=0.11.5} Its records run through their database’s rules once, but those rules' tasks create nothing further. “Create task” rules can't be opened in the canvas yet.
+> A rule creates its task once per record, even if the status goes back and forth. It acts with the rights of whoever saved it, who must be able to create records in the task database (forms and guests still trigger it); if that right lapses, the triggering change is refused, naming the rule. Records they may not see get no task, and linked titles in the task text follow their rights. {since=0.11.5} Its records run through their database’s rules once, without further tasks. “Create task” rules can't be opened in the canvas yet.
 
 ### Open in canvas: a rule becomes a workflow
 
-When a rule is not enough any more – several steps, waits, approvals, AI, e-mails or other services –, the **Open in canvas** icon next to the rule opens it as a [workflow](/workflows): a workflow page next to the database with the rule as its draft. The rule keeps running until you activate the workflow; then it is replaced by a reference in the same change (“Extended as a workflow”). So both never run at once, and never neither.
+For more than a rule can do – several steps, waits, approvals, AI, e-mails or other services –, the **Open in canvas** icon next to the rule opens it as a [workflow](/workflows) draft on a page next to the database. The rule runs until you activate the workflow, which replaces it in the same change (“Extended as a workflow”): never both, never neither.
 
 The difference: a rule acts for the database, a workflow runs as the person who activates it – the activate dialog says so.
 
 > [!NOTE]
-> Rules run on the server, however a record changes. What a rule changes does not trigger further rules, so rules cannot loop. Flowplan checks overdue records every few minutes; each rule fires once per record and date. Notifications appear as “Database automations” and can be switched off in the settings.
+> Rules run on the server, however a record changes; what they change triggers no further rules, so they cannot loop. Overdue records are checked every few minutes; each rule fires once per record and date. Notifications appear as “Database automations” (can be switched off in the settings).
 
 ### Scheduled automations
 
 With the trigger **it is time (schedule)** a rule creates a new record regularly, for weekly reports, monthly closings or maintenance:
 
-- **When**: daily or every N days, weekly or every N weeks on a weekday, or monthly or every N months on a day (the 31st becomes the last day in shorter months), each at a time in your time zone. Examples: “Every Monday at 09:00”, “Monthly on day 1”, “Every 3 days”.
-- **Then**: **Create a record** from a record template (properties and text) or empty. Date fields can be set relative to the run, e.g. “Due: +3 days”; 0 means the same day. Or **create a task** as a record in a task database, such as “Standup {{Today}}” for the person who saves the rule {since=0.11.0}. If that fails once, the date counts as done and the message is in your inbox.
+- **When**: every N days, every N weeks on a weekday or every N months on a day (the 31st becomes the last day of shorter months), at a time in your time zone. Examples: “Every Monday at 09:00”, “Monthly on day 1”, “Every 3 days”.
+- **Then**: **Create a record** from a record template (properties and text) or empty. Date fields can be set relative to the run, e.g. “Due: +3 days”; 0 means the same day. Or **create a task** as a record in a task database, such as “Standup {{Today}}” for the person who saves the rule {since=0.11.0}. If that fails, the date counts as done and the message goes to your inbox.
 
 The suggestion “Create a record every Monday at 09:00” sets this up with the default template.
 
 > [!NOTE]
-> A scheduled rule runs once per date – also after a restart – and only from the moment it was saved. Dates on which the server was not running are not made up one by one; the latest missed one runs once. The rule creates records on behalf of the person who last changed it; if they lose edit rights or the database is locked, the rule rests. Switching it on or off does not change the person.
+> A scheduled rule runs once per date – also after a restart – and only from when it was saved. Of the dates the server missed, only the latest runs, once. It creates records on behalf of whoever last changed it; if they lose edit rights or the database is locked, it rests. Switching it on or off keeps that person.
 
 Repeating tasks, whose next record only appears once the previous one is done, are set in the record, see [Repeating tasks](/databases#repeating-tasks).
 
@@ -131,7 +133,7 @@ On a board, **View → WIP limits** sets a maximum per column, e.g. “In progre
 
 A view of the type **Sprints (backlog and planning)** plans work in time boxes. **Set up sprints** adds the “Sprint” property and the first sprint the first time.
 
-- **Planning**: drag records from the **backlog** into a sprint – with the mouse by the record, on touch devices hold the ⋮⋮ handle briefly and drag – or use **Move to**, also on phones. With the keyboard: focus the handle, press <kbd>Space</kbd>, choose the section with <kbd>↑</kbd>/<kbd>↓</kbd>, <kbd>Space</kbd> or <kbd>Enter</kbd> drops, <kbd>Esc</kbd> cancels.
+- **Planning**: drag records from the **backlog** into a sprint (on touch devices, hold the ⋮⋮ handle briefly first) or use **Move to**. With the keyboard: focus the handle, press <kbd>Space</kbd>, choose the section with <kbd>↑</kbd>/<kbd>↓</kbd>, <kbd>Space</kbd> or <kbd>Enter</kbd> drops, <kbd>Esc</kbd> cancels.
 - **A sprint** has a name, start, end and goal; **+ Sprint** adds the next one.
 - **Start** and **Complete**: when completing, choose where unfinished records go – the next sprint or back to the backlog.
 - **Measure size in**: number of records or a number property such as story points.
@@ -155,17 +157,17 @@ Wrong record? **Undo** in the brief **Timer started: …** notice (or ⌘Z / Ctr
 The time report sums up the time entries of a database or of the whole workspace.
 
 - **Period**: This week (from Monday), This month, Last month or a custom period with start and end date (at most three years). The server's time zone applies.
-- **Filters**: person, database (in the workspace), project, billing status and billable yes/no. **Project** is the record a record's first relation points to (not the parent relation of subtasks) – such as the project of a task. Records without a relation are listed under **No project**.
-- **Group** by person, project, record, database, day or week. The totals come first (total, open, billed, not billable and – with hourly rates – the amount), then a bar chart and a table per group. Clicking a bar filters by that person, project or database.
+- **Filters**: person, database (in the workspace), project, billing status and billable yes/no. **Project** is the record a record's first relation points to (not the parent of subtasks), such as a task's project. Records without a relation are listed under **No project**.
+- **Group** by person, project, record, database, day or week. The totals come first (total, open, billed, not billable and – with hourly rates – the amount), then a bar chart and a table per group. Clicking a bar filters by it.
 - **Time entries**: the single entries with date, person, record, project, note, duration and billing status (the first 1000; the export contains all).
-- **Export**: **CSV** (commas, decimal points) for spreadsheets and scripts, **CSV for Excel** with semicolons, decimal commas and a BOM, as a German Excel opens it correctly with a double click. Cells a spreadsheet would run as a formula start with an apostrophe.
+- **Export**: **CSV** (commas, decimal points) for spreadsheets and scripts, **CSV for Excel** with semicolons, decimal commas and a BOM, which a German Excel opens with a double click. Cells a spreadsheet would run as a formula start with an apostrophe.
 - **Print** outputs totals, chart and table (also save as PDF); expanded time entries come along.
 
-**Who sees what**: everyone sees their own time entries and the entries of others on records they may read. If the permissions of the property (who may read it, see [Property visibility](/properties-and-formulas#property-visibility)) hide the time property from someone, they only see their own time there. Own time on a record that has become private since appears without a title as “Record without access”.
+**Who sees what**: everyone sees their own time entries and the entries of others on records they may read. If the [property's visibility](/properties-and-formulas#property-visibility) hides the time property from someone, they only see their own time there. Own time on a record made private since shows as “Record without access”.
 
-**Billing status**: every time entry is **open**, **billed** or **not billable**. Whoever may edit the record and the time property changes the status – one by one in the list of time entries, or with **Mark as billed** for all open entries of the current selection. Entries that are not billable stay as they are, as do running timers. Every change is in the activity log (`time.billing`).
+**Billing status**: every time entry is **open**, **billed** or **not billable**. Whoever may edit the record and the time property changes the status – one by one in the list of time entries, or with **Mark as billed** for all open entries of the current selection. Not billable entries and running timers stay as they are. Every change is in the activity log (`time.billing`).
 
-**Hourly rates** (optional): workspace owners set a rate per person and/or per project under **Hourly rates**, plus the currency (e.g. EUR, CHF). A project's rate takes precedence over the person's. Members with edit rights in the workspace see amounts; readers and guests see hours only.
+**Hourly rates** (optional): workspace owners set a rate per person and/or per project under **Hourly rates**, plus the currency (e.g. EUR, CHF). A project's rate wins over the person's. Members with edit rights in the workspace see amounts; readers and guests see hours only.
 
 > Through the API: `GET /api/time-reports` with `page` or `workspace` and the same filters (`format=csv` or `format=excel` for the files), `POST /api/time-reports` with `{ "action": "billing", "status": "billed", "filter": { … } }`.
 
