@@ -14,12 +14,12 @@ You'll find more templates – from the community and official ones from Flowpla
 
 | Category | Templates |
 | --- | --- |
-| Projects | Project planning, product roadmap, sprint board, project brief |
+| Projects | Project planning, product roadmap, sprint board, project brief, novel / book project |
 | Meetings | Meeting notes, meeting note, 1:1 conversation, retrospective, meeting minutes |
 | Knowledge & documentation | Team wiki, how-to guide, diagram page, decision log, FAQ |
 | Planning & goals | OKRs, quarterly planning, content calendar, budget planning |
 | Personal | To-do list, reading list, habit tracker, travel planning |
-| Other | Contacts & customers, job applications, inventory, event planning |
+| Other | Contacts & customers, job applications, inventory, event planning, service desk |
 
 A click opens the **New page** dialog with the template chosen. If you already typed a name there, it stays; otherwise the template's name is in the field – selected, so you simply type over it. **Enter** creates the page. Dates in the examples are set relative to today.
 
@@ -30,6 +30,15 @@ As soon as there are [templates of your own](#your-own-templates), the category 
 If you open the gallery from the **New page** dialog, the page goes where you were creating it – in the chosen space and under the chosen page – with your own templates too. Closing the gallery takes you back to the dialog.
 
 The same goes for your own templates: **Use** leads to the **New page** dialog, where you give the page its own name before it is created. The template's name is only the suggestion.
+
+### Templates of several databases {since=0.14.2}
+
+Two built-in templates create a start page with several [databases](/databases) below it, connected through two-way [relations](/properties-and-formulas#relations). The start page explains how they fit together and links to them; the example records show it in action and are easy to delete.
+
+- **Novel / book project** (Projects): *Scenes* with number, chapter, act, status, point of view, characters, place, plotline and word count; *Chapters* that add up the words of their scenes; *Characters* with role, age, relationships and a picture; *Places & world* – place, building, region, world, object or organisation, nested through **Part of**; *Research* with author, year, link or DOI and a quote, attached to scenes and characters through **Sources**. The board **Plot matrix** shows chapters as columns and plotlines as rows. [Mentions](/links-and-mentions#coloured-mentions) of characters take the colour of their role, scenes that of their plotline.
+- **Service desk** (Other): *Tickets* with status, priority, category, assignee, requester and devices; *Contacts* as a [contacts database](/contacts) with department and location; *Devices* with type, model, serial number, user, purchase date, warranty and status. A ticket opens in the side panel next to the board – with the requester's email, phone, department and location and the devices concerned.
+
+These two templates are only created with a connection to the server and are not available as marketplace packages.
 
 ### Flashcards as templates {since=0.10.0}
 

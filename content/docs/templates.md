@@ -14,12 +14,12 @@ Mehr Vorlagen – aus der Community und offizielle von Flowplan, auch für Workf
 
 | Kategorie | Vorlagen |
 | --- | --- |
-| Projekte | Projektplanung, Produkt-Roadmap, Sprint-Board, Projektsteckbrief |
+| Projekte | Projektplanung, Produkt-Roadmap, Sprint-Board, Projektsteckbrief, Roman / Buchprojekt |
 | Meetings | Meeting-Notizen, Besprechungsnotiz, 1:1-Gespräch, Retrospektive, Besprechungsprotokolle |
 | Wissen & Dokumentation | Team-Wiki, Anleitung, Diagramm-Seite, Entscheidungsprotokoll, FAQ |
 | Planung & Ziele | OKR-Ziele, Quartalsplanung, Content-Kalender, Budgetplanung |
 | Persönlich | Aufgabenliste, Leseliste, Gewohnheiten-Tracker, Reiseplanung |
-| Sonstiges | Kontakte & Kunden, Bewerbungen, Inventar, Eventplanung |
+| Sonstiges | Kontakte & Kunden, Bewerbungen, Inventar, Eventplanung, Service-Desk |
 
 Ein Klick öffnet den Dialog **Neue Seite** mit der gewählten Vorlage. Hast du dort schon einen Namen eingegeben, bleibt er stehen; sonst steht der Name der Vorlage im Feld – markiert, sodass du ihn einfach überschreibst. **Enter** legt die Seite an. Datumswerte der Beispiele werden relativ zum heutigen Tag gesetzt.
 
@@ -30,6 +30,15 @@ Sobald es [eigene Vorlagen](#eigene-vorlagen) gibt, steht gleich nach **Alle** d
 Öffnest du die Galerie aus dem Dialog **Neue Seite**, landet die Seite dort, wo du sie anlegen wolltest – im gewählten Bereich und unter der gewählten Seite –, auch mit einer eigenen Vorlage. Schließt du die Galerie, bist du wieder im Dialog.
 
 Das gilt genauso für eigene Vorlagen: **Verwenden** führt in den Dialog **Neue Seite**, wo du der Seite einen eigenen Namen gibst, bevor sie entsteht. Der Name der Vorlage ist nur der Vorschlag.
+
+### Vorlagen aus mehreren Datenbanken {since=0.14.2}
+
+Zwei eingebaute Vorlagen legen eine Startseite an und darunter mehrere [Datenbanken](/databases), verbunden über beidseitige [Relationen](/properties-and-formulas#relationen). Die Startseite erklärt den Aufbau und verlinkt die Datenbanken; die Beispieleinträge zeigen, wie alles zusammenhängt, und lassen sich einfach löschen.
+
+- **Roman / Buchprojekt** (Projekte): *Szenen* mit Nummer, Kapitel, Akt, Status, Perspektive, Figuren, Ort, Handlungsstrang und Wortzahl; *Kapitel*, die die Wörter ihrer Szenen zählen; *Figuren* mit Rolle, Alter, Beziehungen und Bild; *Orte & Welt* – Ort, Gebäude, Region, Welt, Gegenstand oder Organisation, verschachtelt über **Gehört zu**; *Quellen* mit Autor:in, Jahr, Link oder DOI und Zitat, an Szenen und Figuren gehängt über **Belege**. Das Board **Plot-Matrix** zeigt Kapitel als Spalten und Handlungsstränge als Zeilen. [Erwähnungen](/links-and-mentions#erwaehnungen-in-farbe) von Figuren tragen die Farbe ihrer Rolle, Szenen die ihres Handlungsstrangs.
+- **Service-Desk** (Sonstiges): *Tickets* mit Status, Priorität, Kategorie, Bearbeitung, anfragender Person und Geräten; *Kontakte* als [Kontakte-Datenbank](/contacts) mit Abteilung und Standort; *Geräte* mit Art, Modell, Seriennummer, Person, Kaufdatum, Garantie und Status. Ein Ticket öffnet in der Seitenleiste neben dem Board – mit E-Mail, Telefon, Abteilung und Standort der anfragenden Person und den betroffenen Geräten.
+
+Diese beiden Vorlagen entstehen nur mit Verbindung zum Server und gibt es nicht als Marketplace-Paket.
 
 ### Lernkarten als Vorlage {since=0.10.0}
 
