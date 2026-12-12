@@ -65,10 +65,12 @@ Sticky notes, shapes and texts know a few formats right in the text:
 
 | You write | Result |
 | --- | --- |
-| `- item` | Bulleted list (the **Bulleted list** and **Numbered list** buttons in the bar set it for the marked lines) |
-| `1. item` | Numbered list; <kbd>Enter</kbd> continues the list, an empty line ends it |
-| `**bold**`, `*italic*`, `__underline__` | Emphasise single words – while typing with ++⌘ B++, ++⌘ I++, ++⌘ U++ |
-| `[text](https://…)` | Link – **Insert a link into the text** in the bar puts it around the marked text |
+| `# Title` | Heading line, larger and bold – or the **Heading** button {since=0.14.2} |
+| `- item` | Bulleted list – also a button in the bar |
+| `1. item` | Numbered list; <kbd>Enter</kbd> continues, an empty line ends it |
+| `**bold**`, `*italic*`, `__underline__` | Emphasis, while typing ++⌘ B++, ++⌘ I++, ++⌘ U++ |
+| `[text](https://…)` | Link – or **Insert a link into the text** in the bar |
+| **More** (**…** next to the lists) | Size of the marked text (small to extra large), an emoji or icon at the caret, the element's font (standard, serif, mono, handwriting) and a cover picture on sticky notes {since=0.14.2} |
 
 Links may only point to `https://`, `http://` and `mailto:` or to an element of the same board (see below); other addresses stay plain text. Web links open in a new tab. In addition, every element can carry a **link** of its own (chain icon in the bar); a small icon at its corner leads there.
 
@@ -133,17 +135,16 @@ Exports show a card with the provider and link instead of the player; YouTube an
 - Zoom with <kbd>⌘</kbd> + scroll wheel, trackpad gestures or the buttons in the bar at the bottom left.
 - **Show everything** (++⇧ 1++) fits the view to all elements, ++⇧ 2++ to the selection – a smooth camera move that any input stops.
 - Undo ++⌘ Z++, redo ++⇧ ⌘ Z++.
-- **Dark canvas** (in the **…** menu of the bottom bar, **View and actions**, only in dark mode): in dark mode the board sits on a dark canvas. Black strokes, text and outlines appear light, light notes and shapes toned down with readable text; images, embeds and PDFs stay as they are. Only the display changes: stored colours stay, others see their own setting, exports are always light. Turned off, your boards stay light (the same setting as **Settings → Appearance & language → Whiteboard canvas**). {since=0.11.0}
-- **Minimap** (in the **…** menu of the bottom bar, **View and actions**): a small overview of all elements with the visible part. Click or drag to go there; focused, it moves the view with the arrow keys. The browser remembers whether it is open.
-- **Search the board** (++⌘ F++ on the board, or in the **…** menu at the bottom): searches sticky notes, shapes, texts, tables, frames, comments, embeds and page and record cards. <kbd>Enter</kbd> and ++⇧ Enter++ (or the arrows) jump to the next or previous highlighted match; <kbd>Esc</kbd> closes it.
+- **Dark canvas** (in the **…** menu of the bottom bar, **View and actions**, only in dark mode): in dark mode the board sits on a dark canvas. Black strokes, text and outlines appear light, light notes and shapes toned down with readable text; images, embeds and PDFs stay as they are. Only the display changes: stored colours stay, others see their own setting, exports are always light. Also under **Settings → Appearance & language → Whiteboard canvas**. {since=0.11.0}
+- **Minimap** (in the **…** menu of the bottom bar, **View and actions**): a small overview of all elements with the visible part. Click or drag to go there; focused, it moves the view with the arrow keys.
+- **Search the board** (++⌘ F++ on the board, or in the **…** menu at the bottom): searches every text, comment and card. <kbd>Enter</kbd> and ++⇧ Enter++ (or the arrows) jump to the next or previous highlighted match; <kbd>Esc</kbd> closes it.
 
 Zoomed far out, the dot grid stays visible: it shows only every 5th (later every 25th) dot, fading smoothly between steps. {since=0.13.4}
 
 ## Embed and export
 
 - With `/board` in a document, a whiteboard becomes part of a page; the button at the top right opens it large.
-- **Export as PNG** or **Export as SVG** saves the whole whiteboard as a picture – with the same pictures and styles as the export dialog. {since=0.11.4}
+- **Export as PNG** or **Export as SVG** saves the whole whiteboard as a picture. {since=0.11.4}
 - **Export … (PNG, SVG, PDF)** opens the export dialog: what (**Whole board**, **Selection** or a single frame), the format and, for PNG, the **Resolution** 1×, 2× or 4×. As a **PDF** the board comes **Everything on one page** or with **One page per frame** in presentation order (hidden frames left out). The export is made in the browser; the server sees nothing of it.
 - In the [Markdown export](/export), every whiteboard comes along as an SVG automatically.
-- The text on the board is searchable and appears in exports.
 - **Copy as Mermaid** takes shapes and connectors along as a Mermaid flowchart (see above).

@@ -65,10 +65,12 @@ In Zetteln, Formen und Texten gibt es einfache Formatierungen im Text selbst:
 
 | Schreibweise | Ergebnis |
 | --- | --- |
-| `- Punkt` | Aufzählung (die Knöpfe **Aufzählung** und **Nummerierte Liste** in der Leiste setzen sie für die markierten Zeilen) |
+| `# Titel` | Überschriftzeile, größer und fett – oder der Knopf **Überschrift** {since=0.14.2} |
+| `- Punkt` | Aufzählung (oder die Knöpfe **Aufzählung** und **Nummerierte Liste**) |
 | `1. Punkt` | Nummerierte Liste; <kbd>Enter</kbd> setzt die Liste fort, eine leere Zeile beendet sie |
 | `**fett**`, `*kursiv*`, `__unterstrichen__` | Einzelne Wörter hervorheben – beim Schreiben mit ++⌘ B++, ++⌘ I++, ++⌘ U++ |
-| `[Text](https://…)` | Link – **Link in den Text einfügen** in der Leiste fügt ihn um die Markierung ein |
+| `[Text](https://…)` | Link – oder **Link in den Text einfügen** in der Leiste |
+| **Mehr** (**…** neben den Listen) | Größe des markierten Texts (klein bis sehr groß), ein Emoji oder Symbol an der Schreibmarke, die Schrift des ganzen Elements (Standard, Serif, Mono, Handschrift) und bei Zetteln ein Titelbild über dem Text {since=0.14.2} |
 
 Links dürfen nur auf `https://`, `http://` und `mailto:` zeigen oder auf ein Element desselben Boards (siehe unten); andere Adressen bleiben einfacher Text. Web-Links öffnen sich in einem neuen Tab. Daneben kann jedes Element einen eigenen **Link** tragen (Kettensymbol in der Leiste); ein kleines Symbol an der Ecke führt dorthin.
 
@@ -133,17 +135,16 @@ Exporte zeigen statt des Players eine Karte mit Anbieter und Link; Videos von Yo
 - Zoomen mit <kbd>⌘</kbd> + Mausrad, Trackpad-Geste oder den Knöpfen in der Leiste unten links.
 - **Alles anzeigen** (++⇧ 1++) passt die Ansicht an alle Elemente an, ++⇧ 2++ an die Auswahl – mit einer weichen Kamerafahrt, die jede Eingabe sofort beendet.
 - Rückgängig ++⌘ Z++, Wiederholen ++⇧ ⌘ Z++.
-- **Dunkle Fläche** (im Menü **…** der Leiste unten, **Ansicht und Aktionen**, nur im Dunkelmodus): Im Dunkelmodus liegt das Board auf einer dunklen Fläche. Schwarze Striche, Texte und Umrisse erscheinen hell, helle Notizen und Formen gedämpft, Text darauf bleibt gut lesbar; Bilder, Einbettungen und PDFs bleiben unverändert. Nur die Anzeige ändert sich: die Farben werden unverändert gespeichert, andere sehen das Board nach ihrer Einstellung, Exporte sind immer hell. Ausgeschaltet bleiben deine Boards hell (dieselbe Einstellung wie **Einstellungen → Darstellung & Sprache → Whiteboard-Fläche**). {since=0.11.0}
-- **Minikarte** (im Menü **…** der Leiste unten, **Ansicht und Aktionen**): eine kleine Übersicht aller Elemente mit dem sichtbaren Ausschnitt. Klicken oder Ziehen springt dorthin; mit dem Fokus auf der Minikarte verschieben die Pfeiltasten die Ansicht. Ob sie offen ist, merkt sich der Browser.
-- **Auf dem Board suchen** (++⌘ F++ auf dem Board, oder im Menü **…** unten): durchsucht Zettel, Formen, Texte, Tabellen, Rahmen, Kommentare, Einbettungen sowie Seiten- und Eintragskarten. <kbd>Enter</kbd> und ++⇧ Enter++ (oder die Pfeile) springen zum nächsten bzw. vorigen Treffer, der hervorgehoben wird; <kbd>Esc</kbd> schließt die Suche.
+- **Dunkle Fläche** (im Menü **…** der Leiste unten, **Ansicht und Aktionen**, nur im Dunkelmodus): Im Dunkelmodus liegt das Board auf einer dunklen Fläche. Schwarze Striche, Texte und Umrisse erscheinen hell, helle Notizen und Formen gedämpft, Text darauf bleibt gut lesbar; Bilder, Einbettungen und PDFs bleiben unverändert. Nur die Anzeige ändert sich: die Farben werden unverändert gespeichert, andere sehen das Board nach ihrer Einstellung, Exporte sind immer hell. Auch unter **Einstellungen → Darstellung & Sprache → Whiteboard-Fläche**. {since=0.11.0}
+- **Minikarte** (im Menü **…** der Leiste unten, **Ansicht und Aktionen**): eine kleine Übersicht aller Elemente mit dem sichtbaren Ausschnitt. Klicken oder Ziehen springt dorthin; mit dem Fokus auf der Minikarte verschieben die Pfeiltasten die Ansicht.
+- **Auf dem Board suchen** (++⌘ F++ auf dem Board, oder im Menü **…** unten): durchsucht alle Texte, Kommentare und Karten. <kbd>Enter</kbd> und ++⇧ Enter++ (oder die Pfeile) springen zum nächsten bzw. vorigen Treffer, der hervorgehoben wird; <kbd>Esc</kbd> schließt die Suche.
 
 Weit herausgezoomt bleibt das Punktraster sichtbar: Es zeigt dann nur jeden 5. (später jeden 25.) Punkt und blendet weich zwischen den Stufen über. {since=0.13.4}
 
 ## Einbetten und exportieren
 
 - Mit `/board` im Dokument wird ein Whiteboard Teil einer Seite; der Knopf oben rechts öffnet es groß.
-- **Als PNG exportieren** oder **Als SVG exportieren** speichert das ganze Whiteboard als Bild – mit denselben Bildern und Stilen wie der Export-Dialog. {since=0.11.4}
+- **Als PNG exportieren** oder **Als SVG exportieren** speichert das ganze Whiteboard als Bild. {since=0.11.4}
 - **Exportieren … (PNG, SVG, PDF)** öffnet den Export-Dialog: Was (**Ganzes Board**, **Auswahl** oder ein einzelner Rahmen), Format und bei PNG die **Auflösung** 1×, 2× oder 4×. Als **PDF** kommt das Board **Alles auf einer Seite** oder mit **Eine Seite pro Rahmen** in der Reihenfolge der Präsentation (ausgeblendete Rahmen fehlen). Der Export entsteht im Browser; der Server sieht davon nichts.
 - Im [Markdown-Export](/export) kommt jedes Whiteboard automatisch als SVG mit.
-- Die Texte auf dem Board sind durchsuchbar und erscheinen in Exporten.
 - **Als Mermaid kopieren** übernimmt Formen und Verbindungen als Mermaid-Flussdiagramm (siehe oben).
