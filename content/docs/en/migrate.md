@@ -1,12 +1,12 @@
 ---
-keywords: move, import, Notion, AppFlowy, AFFiNE, Obsidian, Evernote, Confluence, BookStack, switch, migration, Notion API, import report, Slack, Teams, Zoom
+keywords: move, import, Notion, AppFlowy, AFFiNE, Anytype, Obsidian, Evernote, Confluence, BookStack, switch, migration, Notion API, import report, Slack, Teams, Zoom
 ---
 
 # Moving to Flowplan
 
 Flowplan is an open-source alternative to Notion, Confluence and AppFlowy under the AGPL-3.0. This is how you bring over pages, databases, images and files from the tool you use now.
 
-**More on this topic:** [Terms when moving](/migrate-glossary) · [From AFFiNE](/migrate-affine) · [From Confluence, BookStack, Evernote, Google Docs and Word](/migrate-office) · [From Obsidian and GoodNotes](/migrate-notes)
+**More on this topic:** [Terms when moving](/migrate-glossary) · [From AFFiNE and Anytype](/migrate-affine) · [From Confluence, BookStack, Evernote, Google Docs and Word](/migrate-office) · [From Obsidian and GoodNotes](/migrate-notes)
 
 ## How to move {since=0.9.7}
 
@@ -19,7 +19,8 @@ Three ways lead over:
 | From | What you need | Guide |
 | --- | --- | --- |
 | Notion | ZIP export (HTML is best) or an integration token | [From Notion](#from-notion) |
-| AFFiNE | the workspace's `.affine` file or a snapshot ZIP | [From AFFiNE](/migrate-affine) |
+| AFFiNE | the workspace's `.affine` file or a snapshot ZIP | [From AFFiNE](/migrate-affine#from-affine) |
+| Anytype | Any-Block export (JSON) {since=0.14.2} | [From Anytype](/migrate-affine#from-anytype) |
 | Obsidian | the vault's folder as a ZIP | [From Obsidian](/migrate-notes#from-obsidian-and-other-markdown-folders) |
 | Evernote | an `.enex` file or a ZIP with several | [From Evernote](/migrate-office#from-evernote) |
 | Confluence | the space export's ZIP | [From Confluence](/migrate-office#from-confluence) |
@@ -32,7 +33,7 @@ What an import could not carry over, or only approximately, is listed afterwards
 
 ## Confluence, Evernote, Google Docs and Obsidian
 
-In **Import** choose the source **AFFiNE, Confluence, Evernote, Google Docs, GoodNotes, Microsoft Word or Obsidian** – or drop the file in right away and Flowplan recognises it. Under **Options** you choose a page tree or a **new database**. {since=0.14.1}
+In **Import** choose the source **AFFiNE, Anytype, Confluence, Evernote, Google Docs, GoodNotes, Microsoft Word or Obsidian** – or drop the file in right away and Flowplan recognises it. Under **Options** you choose a page tree or a **new database**. {since=0.14.1}
 
 1. Flowplan uploads the file (with a progress bar) and shows a **preview**: how many pages, folders, files (with their size) and tags will be imported, and what will not work – such as encrypted text, unsupported macros or images missing from the export.
 2. **Import** creates everything in one step. If something fails, nothing is left half imported.
@@ -41,13 +42,13 @@ For all sources:
 
 - End-to-end encrypted spaces cannot be targets (the server sees no plaintext there).
 - You need write access to the target space; the workspace's storage quota and your personal limit are checked first (the preview already warns).
-- Limits per import: by default 10,000 pages (documents, folders, databases, whiteboards and collections each count as a page; as a database: 10,000 records) and 20,000 files, 5,000 records per table, per file in the ZIP as much as the largest upload, at least 10 MB (PDFs and ZIPs inside the ZIP, such as Notion's “Export-…-Part-1.zip”, up to 100 MB – all within the import's overall limits). The operator sets pages and files with `FLOWPLAN_IMPORT_MAX_DOCS` and `FLOWPLAN_IMPORT_MAX_FILES` ([Configuration](/configuration#operations)). When a file brings more pages, the preview shows how many, names the limit and the variable, and **Import** stays disabled; files above the limit are left out (the preview says how many). Other ZIP exports and single files may be up to 100 MB. The **AFFiNE workspace file (`.affine`)**, **Obsidian and Confluence ZIPs** and **Notion, AppFlowy and Markdown ZIPs** {since=0.12.3} may be as large as the **largest upload** (Settings → Instance → [Limits & retention](/administration#limits-retention), can differ per person), but at least 100 MB; `FLOWPLAN_IMPORT_MAX_MB` sets the limit for the whole instance ([Configuration](/configuration#operations)). Your limit shows by the file buttons; a larger file is refused before uploading, saying what helps (splitting the export, leaving out large attachments, a higher limit). {since=0.13.1}
+- Limits per import: by default 10,000 pages (documents, folders, databases, whiteboards and collections each count as a page; as a database: 10,000 records) and 20,000 files, 5,000 records per table, per file in the ZIP as much as the largest upload, at least 10 MB (PDFs and ZIPs inside the ZIP, such as Notion's “Export-…-Part-1.zip”, up to 100 MB – within the import's limits). The operator sets pages and files with `FLOWPLAN_IMPORT_MAX_DOCS` and `FLOWPLAN_IMPORT_MAX_FILES` ([Configuration](/configuration#operations)). When a file brings more pages, the preview shows how many, names the limit and the variable, and **Import** stays disabled; files above the limit are left out (the preview counts them). Other ZIP exports and single files may be up to 100 MB. The **AFFiNE workspace file (`.affine`)**, **Obsidian and Confluence ZIPs** and **Notion, AppFlowy and Markdown ZIPs** {since=0.12.3} may be as large as the **largest upload** (Settings → Instance → [Limits & retention](/administration#limits-retention), per person), but at least 100 MB; `FLOWPLAN_IMPORT_MAX_MB` sets the limit for the whole instance ([Configuration](/configuration#operations)). Your limit shows by the file buttons; a larger file is refused before uploading, saying what helps (splitting the export, leaving out large attachments, a higher limit). {since=0.13.1}
 - **Large Obsidian, Confluence, Notion and Markdown ZIPs** are read where they lie after the upload – also the part ZIPs inside a large Notion export: notes and pages at once, pictures, PDFs, videos and other attachments only when they are saved – so memory stays low even for a vault of several GB. Unpacked, the content may be at most 2 GB (or twice the ZIP file, if that is more), notes and other text at most 512 MB together; the per-file limits and the zip-bomb protection apply as for every ZIP. {since=0.12.3}
-- **Preview and import run in the background.** After the upload the page shows the progress and then the preview or the result. A reverse proxy timeout (such as a 504) no longer cancels the import. Other settings may be opened meanwhile. {since=0.13.1} Each person can run one import at a time. On large imports you see which page Flowplan is at (“Preparing page 812 of 2000”). {since=0.12.1} Flowplan saves in short steps, so the server stays responsive for everybody; if an import fails halfway, its saved pages are removed again. {since=0.12.3}
-- If there isn't enough memory for a very large workspace, Flowplan refuses the import with a message naming what it needs, instead of crashing. Give Flowplan more memory with `NODE_OPTIONS=--max-old-space-size=<MB>` (e.g. `4096`) in the container, or export the workspace in several parts.
-- The file is uploaded only once: the preview keeps it on the server and **Import** uses it. Cancelling deletes it; otherwise it is deleted after six hours at the latest.
+- **Preview and import run in the background.** After the upload the page shows the progress, then the preview or the result. A reverse proxy timeout (such as a 504) no longer cancels the import. Other settings may be opened meanwhile. {since=0.13.1} Each person can run one import at a time. On large imports you see which page Flowplan is at (“Preparing page 812 of 2000”). {since=0.12.1} Flowplan saves in short steps, so the server stays responsive for everybody; if an import fails halfway, its saved pages are removed again. {since=0.12.3}
+- Without enough memory for a very large workspace, Flowplan refuses the import and names what it needs. Give Flowplan more memory with `NODE_OPTIONS=--max-old-space-size=<MB>` (e.g. `4096`) in the container, or export the workspace in several parts.
+- The file is uploaded only once: the preview keeps it on the server for **Import**. Cancelling deletes it, otherwise it goes after six hours.
 - The content is cleaned like when pasting: scripts, forms and embedded foreign pages are dropped. File names are cleaned; files a browser could run (HTML, SVG) are only stored for download.
-- Links between imported pages point to the new pages. Images and attachments are uploaded – every file once, even if several pages show it.
+- Links between imported pages point to the new pages. Images and attachments are uploaded once each, even if several pages show them.
 - **As a new database**, every note becomes a record with the properties *Tags*, *Created*, *Updated*, *Folder* (the folder path) and – where present – *Source*. As pages, tags become the [page's tags](/page-tags#tags-and-properties); missing ones are created in the workspace.
 
 **Properties from Obsidian:** as pages, the further keys in the notes' frontmatter become the page's properties. Flowplan takes their type from Obsidian (`.obsidian/types.json` in the vault): **List** becomes a multi-select, **Number**, **Checkbox** and **Date** stay what they are (**Date & time** as a date with time), **Text** stays text. For keys without an entry there, Flowplan looks at the values of all notes: a list on any note makes a multi-select; a few short values that repeat – at most 12 different ones, each in at least two notes, such as `status: open` – make a select. The options are every value of the vault, exactly as written, in the order they first appear. Values with `[[links]]`, values over 60 characters, sentences and values that differ only in upper and lower case stay text. A property the workspace already has keeps its type. {since=0.12.1}

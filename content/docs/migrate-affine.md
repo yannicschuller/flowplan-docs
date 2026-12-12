@@ -1,10 +1,13 @@
 ---
-keywords: AFFiNE, Import, Umzug, Snapshot, Whiteboard
+keywords: AFFiNE, Anytype, Any-Block, Import, Umzug, Snapshot, Whiteboard, Set, Sammlung
+new: von-anytype 2026-12-12
 ---
 
-# Von AFFiNE
+# Von AFFiNE und Anytype
 
-Aus AFFiNE kommen Dokumente, Datenbanken und Whiteboards samt Bildern und Anhängen nach Flowplan – über den Export des Arbeitsbereichs.
+Aus AFFiNE und Anytype kommen Dokumente, Datenbanken und Whiteboards samt Bildern und Anhängen nach Flowplan – über den Export des Arbeitsbereichs.
+
+## Von AFFiNE
 
 ::: steps
 
@@ -41,3 +44,30 @@ Was daraus wird:
 - Whiteboards, Datenbanken und Journal-Tage gibt es nur beim Import **als Seiten**; als neue Datenbank wird jedes Dokument ein Eintrag.
 - **Große Arbeitsbereiche:** Die `.affine`-Datei darf größer als 100 MB sein (siehe [Grenzen oben](/migrate#confluence-evernote-google-docs-und-obsidian)). Der Server schreibt sie beim Hochladen direkt auf die Platte, liest die Dokumente beim Umwandeln einzeln und Bilder und Anhänge erst beim Schreiben einzeln – der Arbeitsspeicher hält immer nur ein Dokument und eine Datei. Arbeitsbereiche mit tausenden Dokumenten gehen in einem Import (bis `FLOWPLAN_IMPORT_MAX_DOCS`, standardmäßig 10.000 Seiten); Ordner tiefer als 50 Ebenen werden zusammengefasst. Steht ein Reverse-Proxy davor, muss er so große Anfragen durchlassen (siehe [Coolify und Reverse Proxy](/coolify-and-proxy#pangolin-traefik-und-andere-proxys)).
 - Sicherheit: Die Datei wird nur gelesen; Größe, Anzahl und Verschachtelung der Dokumente sind begrenzt, Text wird nie als HTML übernommen, Links behalten nur `http`, `https` und `mailto`.
+
+## Von Anytype {since=0.14.2}
+
+Aus Anytype kommen Seiten, Notizen, Aufgaben, Sets und Sammlungen samt Bildern und Dateien – über den Export des Bereichs im Format **Any-Block**, nicht über den verlustbehafteten Markdown-Export.
+
+::: steps
+
+1. In Anytype die **Einstellungen des Bereichs** öffnen, **Exportieren** wählen und das Format **Any-Block** nehmen – als **JSON**, mit **Zip** und **Dateien einschließen**. Es entsteht eine ZIP-Datei mit einer Datei je Objekt (`objects/…pb.json`, dazu `types`, `relations`, `relationsOptions`, `filesObjects` und `files`).
+2. In Flowplan: **Importieren** öffnen und die ZIP-Datei hineinziehen (oder die Quelle **Anytype** wählen); Flowplan erkennt den Export an seinem Aufbau. Unter **Was & wohin** den Zielbereich wählen.
+3. Die Vorschau zeigt Seiten, Datenbanken, Dateien, Tags, Eigenschaften und Vorlagen – und was nicht übernommen werden kann. **Importieren** legt alles in einem Schritt an.
+
+:::
+
+Was daraus wird:
+
+- **Wohin es kommt:** Liegt mehr als eine Seite oben, kommt alles unter **eine Seite mit dem Namen des Anytype-Bereichs**. Anytype hat keinen Seitenbaum: Eine Seite, auf die genau eine andere Seite verlinkt, kommt unter diese (Schalter **Dokumente mit genau einem Verweis darunter einordnen** in der Vorschau). Bei gegenseitigen Links kommt die neuere Seite unter die ältere.
+- **Seiten, Notizen und Aufgaben** werden Seiten mit ihren Blöcken: Überschriften, Absätze, Aufzählungen, nummerierte Listen und Checkboxen (auch eingerückt), Aufklapper, Zitate, Code mit Sprache, Callouts (Art nach Farbe, das Emoji als Symbol), Trennlinien, Tabellen, LaTeX, Mermaid, Spalten (nacheinander), Inhaltsverzeichnis, Fett, Kursiv, Unterstrichen, Durchgestrichen, Code, Text- und Hintergrundfarben. Eine Notiz ohne Namen heißt nach ihrer ersten Zeile.
+- **Links, Erwähnungen und Link-Blöcke** auf andere Objekte zeigen auf die importierten Seiten oder Einträge. Lesezeichen und Einbettungen (YouTube, Figma, Miro …) werden Links.
+- **Bilder und Dateien** aus dem Ordner `files` werden hochgeladen und an ihrer Stelle gezeigt – Bilder als Bild, PDFs mit Vorschau, Audio und Video mit Abspieler. Ein Titelbild wird das Titelbild der Seite, ein Emoji das Symbol.
+- **Relationen** eines Objekts werden [Eigenschaften der Seite](/page-tags#tags-und-eigenschaften) mit ihrem Namen und passender Art (Text, Zahl, Datum, Kontrollkästchen, Status als Auswahl, Link, E-Mail, Telefon); die Relation **Tag** wird zu Tags der Seite, mit den Farben aus Anytype. Verweise auf Objekte und Dateien kommen als Text mit ihren Namen. Anytypes eigene und ausgeblendete Relationen bleiben weg.
+- **Sets und Sammlungen** werden Datenbanken: eine Sammlung mit ihren Objekten, ein Set mit allen Objekten seiner Typen (oder mit seiner Relation). Spalten sind die Relationen der Ansichten und der Objekte – Status und Tag als Auswahl und Mehrfachauswahl mit Optionen und Farben, Verweise auf Objekte einer anderen Datenbank als Verknüpfung. Ansichten werden Tabellen (mit Spaltenreihenfolge, ausgeblendeten Spalten und Breiten), Listen, Galerien, Boards (Kanban, nach derselben Spalte) und Kalender; Sortierungen bleiben, Filter fallen weg. Ein in eine Seite eingebettetes Set erscheint dort als eingebettete Datenbank.
+- **Objekte in Datenbanken** sind der **Inhalt ihres Eintrags** und bekommen keine eigene Seite; Links auf sie führen zum Eintrag. Steht ein Objekt in mehreren Sets oder Sammlungen, hat es den Inhalt in der ersten (Sammlungen zuerst), die anderen verlinken darauf.
+- **Objekttypen:** Objekte anderer Typen als Seite und Notiz – etwa Aufgaben, Lesezeichen, Personen oder eigene Typen –, die in keinem Set und keiner Sammlung stehen, kommen je Typ in eine Datenbank mit dem Namen des Typs.
+- **Vorlagen** werden [Vorlagen des Arbeitsbereichs](/templates#eigene-vorlagen).
+- Archivierte Objekte, Chats und Widgets fehlen, Graph-Ansichten werden Tabellen; unbekannte Blöcke stehen als kurzer Hinweis im Text. Die Vorschau und der [Importbericht](/migrate#importbericht) nennen das.
+- **Andere Formate:** Den Any-Block-Export im Format **Protobuf** und das neue Format **AnyBlock 2.0** (`*.anyblock.json`) erkennt Flowplan und bittet, noch einmal als JSON zu exportieren. Der Markdown-Export von Anytype geht über **Markdown (ZIP)**, verliert aber Relationen, Sets und Links.
+- **Grenzen** wie bei den anderen Importen ([Grenzen](/migrate#confluence-evernote-google-docs-und-obsidian)). Die ZIP darf so groß sein wie die größte Datei beim Hochladen (mindestens 100 MB); der Server liest sie dort, wo sie nach dem Hochladen liegt, und Dateien erst, wenn sie gespeichert werden.

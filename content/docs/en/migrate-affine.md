@@ -1,10 +1,13 @@
 ---
-keywords: AFFiNE, import, move, snapshot, whiteboard
+keywords: AFFiNE, Anytype, Any-Block, import, move, snapshot, whiteboard, set, collection
+new: from-anytype 2026-12-12
 ---
 
-# From AFFiNE
+# From AFFiNE and Anytype
 
-Documents, databases and whiteboards come over from AFFiNE with their images and attachments – through the workspace export.
+Documents, databases and whiteboards come over from AFFiNE and Anytype with their images and attachments – through the workspace export.
+
+## From AFFiNE
 
 ::: steps
 
@@ -41,3 +44,30 @@ What it becomes:
 - Whiteboards, databases and journal days only come along when importing **as pages**; as a new database every document becomes a record.
 - **Large workspaces:** the `.affine` file may be larger than 100 MB (see the [limits above](/migrate#confluence-evernote-google-docs-and-obsidian)). The server writes it straight to disk while it is uploaded, reads the documents one at a time while converting them, and images and attachments one at a time while writing them – memory only ever holds one document and one file. Workspaces with thousands of documents go in one import (up to `FLOWPLAN_IMPORT_MAX_DOCS`, 10,000 pages by default); folders nested deeper than 50 levels are merged into the level above. A reverse proxy in front must let such large requests through (see [Coolify and reverse proxies](/coolify-and-proxy#pangolin-traefik-and-other-proxies)).
 - Safety: the file is only read; the size, number and nesting of documents are limited, text never comes in as HTML, and links keep only `http`, `https` and `mailto`.
+
+## From Anytype {since=0.14.2}
+
+Pages, notes, tasks, sets and collections come over from Anytype with their images and files – through the space export in the **Any-Block** format, not the lossy Markdown export.
+
+::: steps
+
+1. In Anytype, open the **space settings**, choose **Export** and the format **Any-Block** – as **JSON**, with **Zip** and **Include files**. This gives a ZIP file with one file per object (`objects/…pb.json`, plus `types`, `relations`, `relationsOptions`, `filesObjects` and `files`).
+2. In Flowplan: open **Import** and drop the ZIP file (or choose the source **Anytype**); Flowplan recognises the export by its structure. Choose the target space under **What & where**.
+3. The preview shows pages, databases, files, tags, properties and templates – and what cannot be imported. **Import** creates everything in one step.
+
+:::
+
+What it becomes:
+
+- **Where it goes:** when more than one page is at the top, everything arrives below **one page named after the Anytype space**. Anytype has no page tree: a page that exactly one other page links to goes below that page (the switch **Place documents with exactly one link below it** in the preview). When two pages link to each other, the newer one goes below the older.
+- **Pages, notes and tasks** become pages with their blocks: headings, paragraphs, bulleted and numbered lists and checkboxes (indented too), toggles, quotes, code with its language, callouts (kind by colour, the emoji as symbol), dividers, tables, LaTeX, Mermaid, columns (one after the other), table of contents, bold, italic, underline, strike-through, code, text and background colours. A note without a name is titled by its first line.
+- **Links, mentions and link blocks** to other objects point to the imported pages or records. Bookmarks and embeds (YouTube, Figma, Miro …) become links.
+- **Images and files** from the `files` folder are uploaded and shown in their place – images as images, PDFs with a preview, audio and video with a player. A cover image becomes the page's cover, an emoji its icon.
+- **Relations** of an object become [page properties](/page-tags#tags-and-properties) with their name and a matching type (text, number, date, checkbox, status as select, URL, e-mail, phone); the relation **Tag** becomes the page's tags, with the colours from Anytype. References to objects and files come as text with their names. Anytype's own and hidden relations are left out.
+- **Sets and collections** become databases: a collection with its objects, a set with all objects of its types (or with its relation). Columns are the relations of the views and of the objects – status and tag as select and multi-select with options and colours, references to objects in another database as a relation. Views become tables (with column order, hidden columns and widths), lists, galleries, boards (Kanban, by the same column) and calendars; sorts are kept, filters are left out. A set embedded in a page appears there as an embedded database.
+- **Objects in databases** are the **content of their record** and get no page of their own; links to them lead to the record. An object in several sets or collections has its content in the first (collections first); the others link to it.
+- **Object types:** objects of other types than page and note – such as tasks, bookmarks, people or your own types – that are in no set and no collection go into one database per type, named after the type.
+- **Templates** become [templates of the workspace](/templates#your-own-templates).
+- Archived objects, chats and widgets are left out, graph views become tables; unknown blocks remain as a short note in the text. The preview and the [import report](/migrate#import-report) name them.
+- **Other formats:** Flowplan recognises the Any-Block export in the **Protobuf** format and the new **AnyBlock 2.0** format (`*.anyblock.json`) and asks you to export again as JSON. Anytype's Markdown export goes through **Markdown (ZIP)** but loses relations, sets and links.
+- **Limits** as for the other imports ([limits](/migrate#confluence-evernote-google-docs-and-obsidian)). The ZIP may be as large as the largest upload (at least 100 MB); the server reads it where it lies after the upload, and files only when they are stored.

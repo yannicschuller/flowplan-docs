@@ -1,12 +1,12 @@
 ---
-keywords: Umzug, Import, Notion, AppFlowy, AFFiNE, Obsidian, Evernote, Confluence, BookStack, wechseln, Migration, Notion-API, Importbericht, Slack, Teams, Zoom
+keywords: Umzug, Import, Notion, AppFlowy, AFFiNE, Anytype, Obsidian, Evernote, Confluence, BookStack, wechseln, Migration, Notion-API, Importbericht, Slack, Teams, Zoom
 ---
 
 # Umzug zu Flowplan
 
 Flowplan ist eine Open-Source-Alternative zu Notion, Confluence und AppFlowy unter der AGPL-3.0. So holst du Seiten, Datenbanken, Bilder und Dateien aus dem bisherigen Werkzeug herüber.
 
-**Mehr zum Thema:** [Begriffe beim Umzug](/migrate-glossary) · [Von AFFiNE](/migrate-affine) · [Von Confluence, BookStack, Evernote, Google Docs und Word](/migrate-office) · [Von Obsidian und GoodNotes](/migrate-notes)
+**Mehr zum Thema:** [Begriffe beim Umzug](/migrate-glossary) · [Von AFFiNE und Anytype](/migrate-affine) · [Von Confluence, BookStack, Evernote, Google Docs und Word](/migrate-office) · [Von Obsidian und GoodNotes](/migrate-notes)
 
 ## So ziehst du um {since=0.9.7}
 
@@ -19,7 +19,8 @@ Drei Wege führen herüber:
 | Von | Was du brauchst | Anleitung |
 | --- | --- | --- |
 | Notion | ZIP-Export (am besten HTML) oder ein Integrations-Token | [Von Notion](#von-notion) |
-| AFFiNE | `.affine`-Datei des Arbeitsbereichs oder Snapshot-ZIP | [Von AFFiNE](/migrate-affine) |
+| AFFiNE | `.affine`-Datei des Arbeitsbereichs oder Snapshot-ZIP | [Von AFFiNE](/migrate-affine#von-affine) |
+| Anytype | Any-Block-Export (JSON) {since=0.14.2} | [Von Anytype](/migrate-affine#von-anytype) |
 | Obsidian | den Ordner des Tresors als ZIP | [Von Obsidian](/migrate-notes#von-obsidian-und-anderen-markdown-ordnern) |
 | Evernote | `.enex`-Datei oder eine ZIP mit mehreren | [Von Evernote](/migrate-office#von-evernote) |
 | Confluence | ZIP des Bereichsexports | [Von Confluence](/migrate-office#von-confluence) |
@@ -32,7 +33,7 @@ Was ein Import nicht oder nur angenähert übernehmen konnte, steht danach im [I
 
 ## Confluence, Evernote, Google Docs und Obsidian
 
-In **Importieren** wählst du die Quelle **AFFiNE, Confluence, Evernote, Google Docs, GoodNotes, Microsoft Word oder Obsidian** – oder ziehst die Datei gleich hinein, dann erkennt Flowplan sie. Unter **Optionen** wählst du, ob eine Seitenstruktur oder eine **neue Datenbank** entstehen soll. {since=0.14.1}
+In **Importieren** wählst du die Quelle **AFFiNE, Anytype, Confluence, Evernote, Google Docs, GoodNotes, Microsoft Word oder Obsidian** – oder ziehst die Datei gleich hinein, dann erkennt Flowplan sie. Unter **Optionen** wählst du, ob eine Seitenstruktur oder eine **neue Datenbank** entstehen soll. {since=0.14.1}
 
 1. Flowplan lädt die Datei hoch (mit Fortschrittsanzeige) und zeigt eine **Vorschau**: wie viele Seiten, Ordner, Dateien (mit Größe) und Tags übernommen werden und was nicht geht – etwa verschlüsselter Text, nicht unterstützte Makros oder Bilder, die im Export fehlen.
 2. **Importieren** legt alles in einem Schritt an. Schlägt etwas fehl, bleibt nichts halb importiert zurück.
