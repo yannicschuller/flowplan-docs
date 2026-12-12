@@ -72,15 +72,17 @@ Zieh Dateien von deinem Computer auf die freie Fläche einer Datenbankansicht �
 
 ### Eintrag in eine Seite umwandeln
 
-Umgekehrt macht **In Seite umwandeln …** aus einem Eintrag wieder eine Dokumentseite – im Menü **…** oben im geöffneten Eintrag oder per Rechtsklick auf den Eintrag. Dafür brauchst du Bearbeitungsrechte am Eintrag und Schreibrechte am Zielort:
+**In Seite umwandeln …** (im Menü **…** des Eintrags oder per Rechtsklick) nimmt einen Eintrag aus seiner Datenbank und macht ihn zu einer eigenständigen Dokumentseite. Dafür brauchst du Bearbeitungsrechte am Eintrag und Schreibrechte am Zielort:
 
-- Titel, Symbol und Cover werden zu Titel, Symbol und Cover der Seite, das Dokument des Eintrags zu ihrem Inhalt; Dateien und Bilder bleiben dieselben (sie gehören dann zur Seite).
-- Die Eigenschaften bleiben als kurze Liste „Eigenschaft: Wert“ oben auf der Seite stehen (auch im Markdown-Export lesbar); im Dialog lassen sie sich stattdessen weglassen.
+- Titel, Symbol und Cover ziehen mit, das Dokument des Eintrags wird ihr Inhalt; Dateien und Bilder bleiben dieselben (sie gehören dann zur Seite).
+- Die Eigenschaften bleiben als Liste „Eigenschaft: Wert“ oben auf der Seite (auch im Markdown-Export); der Dialog kann sie weglassen.
 - Die Tags aus Mehrfachauswahlen mit den [Tags des Arbeitsbereichs](/database-properties#mehrfachauswahl-mit-den-tags-des-arbeitsbereichs) werden zu Tags der Seite.
 - Kommentare, Textkommentare, Aufgaben und Versionen ziehen mit; Eintrags-Favoriten werden Seiten-Favoriten.
-- Links auf den Eintrag in allen Seiten und Einträgen des Arbeitsbereichs zeigen danach auf die Seite – @-Links und Rückverweise funktionieren weiter.
-- Die Seite landet dort, wo die Datenbank liegt, oder an einem anderen Ort deiner Wahl, und folgt dessen Rechten. Eigene Rechte des Eintrags und Relationen anderer Einträge auf ihn enden – der Dialog nennt sie vorher.
+- Links auf den Eintrag folgen ihm zur Seite; @-Links und Rückverweise funktionieren weiter.
+- Die Seite landet dort, wo die Datenbank liegt, oder anderswo, und folgt den Rechten dieses Orts. Eigene Rechte des Eintrags und Relationen anderer Einträge auf ihn enden – der Dialog nennt sie vorher.
 - Der Eintrag selbst kommt in den Papierkorb der Datenbank und lässt sich zurückholen.
+
+Um einen Eintrag anderswo zu zeigen, etwa auf einem Whiteboard ([Seite verknüpfen](/whiteboards#bilder-symbole-und-eintraege)), verknüpfe oder erwähne ihn stattdessen. {since=0.14.3}
 
 ### Einträge kopieren und verschieben
 

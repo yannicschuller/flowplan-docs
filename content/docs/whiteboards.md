@@ -107,7 +107,7 @@ Im Stiftmenü wählst du **Stift** oder **Textmarker**, jeweils mit eigener Farb
 - **Bilder und Symbole** (unter **+**) sucht frei lizenzierte Bilder bei Openverse; ausgewählte Bilder werden auf den Server geladen, der Bildnachweis steht als Tooltip am Bild. Außerdem gibt es die Symbolbibliothek in zehn Farben.
 - **Zuschneiden** (in der Leiste eines Bildes): Ausschnitt mit Maus, Finger oder Pfeiltasten wählen (<kbd>⇧</kbd> ändert die Größe). Das Bild selbst bleibt unverändert – **Ganzes Bild zeigen** macht den Zuschnitt jederzeit rückgängig, und auch Exporte zeigen den Ausschnitt.
 - **GIFs**: Hat die Instanz einen Schlüssel für GIPHY oder Tenor (siehe [Konfiguration](/configuration-integrations#integrationen)), gibt es in **Bilder und Symbole** einen Reiter **GIFs**. Die Suche läuft über den Server; ein gewähltes GIF wird wie die Openverse-Bilder auf den Server geladen (bis 8 MB), danach lädt das Board nichts mehr vom Anbieter. Ohne Schlüssel fehlt der Reiter.
-- **Seite verknüpfen → Eintrag aus „…“** legt einen Datenbankeintrag als Karte ab. Die Karte zeigt Titel und bis zu drei Eigenschaften und bleibt aktuell, wenn sich der Eintrag ändert; ein Doppelklick öffnet ihn.
+- **Seite verknüpfen** findet auch Einträge über ihren Titel (oder **Eintrag aus „…“**); ein Eintrag wird zur Karte mit bis zu drei Eigenschaften, die aktuell bleibt. @-Erwähnungen zeigen das Symbol ihres Ziels. {since=0.14.3}
 
 Karten verknüpfter Dokumente zeigen, wenn sie hoch genug sind, die ersten Zeilen der Seite als kleine Vorschau.
 

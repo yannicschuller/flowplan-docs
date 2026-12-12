@@ -72,15 +72,17 @@ Drag files from your computer onto the empty area of a database view – or choo
 
 ### Turn a record into a page
 
-The other way round, **Turn into page …** makes a record a document page again – in the **…** menu at the top of the open record or with a right-click on the record. You need edit access to the record and write access at the target location:
+**Turn into page …** (in the record's **…** menu or with a right-click) takes a record out of its database and makes it a standalone document page. You need edit access to the record and write access at the target location:
 
-- Title, icon and cover become the page's title, icon and cover, the record's document its content; files and images stay the same files (they then belong to the page).
-- The properties stay as a short "Property: value" list at the top of the page (readable in a Markdown export too); in the dialog you can drop them instead.
+- Title, icon and cover come along, the record's document becomes the page's content; files and images stay the same (they then belong to the page).
+- The properties stay as a "Property: value" list at the top of the page (also in Markdown exports); the dialog can drop them.
 - The tags from multi-selects with the [workspace's tags](/database-properties#multi-select-with-the-workspace-tags) become the page's tags.
 - Comments, text comments, tasks and versions come along; record favourites become page favourites.
-- Links to the record in all pages and records of the workspace then point to the page – @ links and backlinks keep working.
-- The page goes where the database is, or to another location of your choice, and follows its permissions. The record's own permissions and relations from other records to it end – the dialog lists them first.
+- Links to the record follow it to the page; @ links and backlinks keep working.
+- The page goes where the database is, or elsewhere, and follows that location's permissions. The record's own permissions and relations from other records to it end – the dialog lists them first.
 - The record itself goes to the database's trash and can be brought back.
+
+To show a record elsewhere, such as on a whiteboard ([Link page](/whiteboards#images-icons-and-records)), link or mention it instead. {since=0.14.3}
 
 ### Copy and move records
 

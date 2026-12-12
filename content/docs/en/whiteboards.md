@@ -107,7 +107,7 @@ In the pen menu you choose **Pen** or **Highlighter**, each with its own colour,
 - **Images and icons** (under **+**) searches freely licensed images on Openverse; chosen images are uploaded to the server, and the credit shows as a tooltip on the image. There is also the icon library in ten colours.
 - **Crop** (in the bar of an image): choose the part with the mouse, a finger or the arrow keys (<kbd>⇧</kbd> resizes). The image itself stays unchanged – **Show the whole image** undoes the crop at any time, and exports show the cropped part too.
 - **GIFs**: when the instance has a key for GIPHY or Tenor (see [Configuration](/configuration-integrations#integrations)), **Images and icons** gets a **GIFs** tab. The search runs through the server; a chosen GIF is stored on the server like the Openverse images (up to 8 MB), and afterwards the board loads nothing from the provider. Without a key the tab is hidden.
-- **Link page → Record from "…"** places a database record as a card. The card shows the title and up to three properties and stays up to date when the record changes; a double click opens it.
+- **Link page** also finds records by title (or pick **Record from "…"**); a record becomes a live card with up to three properties. @ mentions show their target's icon. {since=0.14.3}
 
 Cards of linked documents that are tall enough show the first lines of the page as a small preview.
 
