@@ -12,7 +12,7 @@ To give a task (`/todo` or `[]` + space) to someone, type `@` in its line – pe
 
 **Dates while typing:** {since=0.14.0} End a task with a date – "Report tomorrow", "in 3 days", "every Monday" – and a chip offers it: <kbd>Enter</kbd>, <kbd>Tab</kbd> or a click set the due date (or repeat) and remove the words, <kbd>Esc</kbd> keeps them. Same words as **Add a task …**, without times.
 
-**My tasks** shows everything in one list, grouped by due date (Overdue, Today, Next 7 days, Later, No date): tasks from documents, journals and your page "Tasks", plus records from databases that have a status or a done checkbox. Records of databases without one (e.g. contacts) are not tasks. {since=0.9.8} **From other workspaces** below lists the rest, per workspace; clicking the page switches there. Ticking off and changing the date take effect right in the document, also for others who have it open. Tasks in a record name it too (“Projects › Website relaunch”, a click opens it). {since=0.14.1} On the due date a reminder arrives in the morning.
+**My tasks** shows everything in one list, grouped by due date (Overdue, Today, Next 7 days, Later, No date): tasks from documents, journals and your page "Tasks", plus records from databases that have a status or a done checkbox. {since=0.9.8} **From other workspaces** below lists the rest, per workspace; clicking the page switches there. Ticking off and changing the date take effect right in the document, also for others who have it open. Tasks in a record name it too (“Projects › Website relaunch”, a click opens it). {since=0.14.1} On the due date a reminder arrives in the morning.
 
 **All workspaces:** With several workspaces, **All workspaces** (under **Filters**) lists the tasks and records of all of them, grouped by due date and labelled with their workspace; the workspace chips narrow the list, a click opens the task in its workspace. With **Board** instead of **List**, the due groups become columns; drag a card to another column (Next 7 days → tomorrow, Later → in 8 days) or use **Move to …** (the way on phones). Records move only if you may edit their due date. Remembered on this device. {since=0.12.0}
 
@@ -28,13 +28,13 @@ To give a task (`/todo` or `[]` + space) to someone, type `@` in its line – pe
 
 **At the top** {since=0.12.1} are only **Add a task …**, **Filters** ("Filters (2)": two are set), **Search …** and **List / Board**. Set filters show as chips below the row ("Due: Today ×"); a click removes one, **Reset** all.
 
-**Properties of records:** {since=0.13.0} Records show below their title (list and board) the properties their database's board shows on its cards, such as a type, tags or the linked project. **Properties** next to **Filters** chooses per database which ones appear; **As on the board** goes back to the board's. Saved for you, on all devices. Formulas, rollups, files and checklists don't show here.
+**Properties of records:** {since=0.13.0} Records show below their title (list and board) the properties their database's board shows on its cards, such as a type, tags or the linked project. **Properties** next to **Filters** chooses per database which ones appear; **As on the board** goes back to the board's. Saved for you, on all devices.
 
 **Tasks without @name:** A task without a person appears under **My tasks** when it is in a day of your journal, on your page **Tasks** or – with a date – in a page you created. The switch **Also unassigned tasks from my pages** under **Filters** adds all open tasks without a person from your pages, also without a date. Off at first; saved for you on all devices. {since=0.11.5}
 
 **Tasks of your own, without a document:** **Add a task …** at the top of **My tasks** adds a task with <kbd>Enter</kbd> to your own page **Tasks**, created the first time in your private space. Quick capture's shorthand sets the date ("Pay taxes tomorrow"). A 📅 chip shows it as you type. {since=0.14.1} `@name` gives the task only to someone who can open the page – your page is private, so otherwise the name stays in the text with a note why; write tasks for others in a document you both see. Guests and read-only members do not see the field.
 
-**Where new tasks go:** The button at the end of **Add a task …** picks your page **Tasks** or a task database (with a status or done checkbox) you may add records to. The task then becomes a record as with **Move tasks to a database …**: text → title, date → due date, `@name` → person (if they can open the database), plus `#tag` and `!priority`; without `@name` it is you, the status gets the first open value. A database in the trash, closed to you or without a status sends it to your page **Tasks**, with a note why. Per workspace, only yours, also for quick capture and the apps' widgets. {since=0.11.5} <kbd>Tab</kbd> in the field opens the destination search as in [quick capture](/desktop-capture): typing filters, ++↑ ↓++ choose, <kbd>Enter</kbd> or <kbd>Tab</kbd> take it, <kbd>Esc</kbd> goes back; ++Alt ↑++ / <kbd>↓</kbd> switches directly. {since=0.14.1}
+**Where new tasks go:** The button at the end of **Add a task …** picks your page **Tasks** or a task database (with a status or done checkbox) you may add records to. The task then becomes a record as with **Move tasks to a database …**: text → title, date → due date, `@name` → person (if they can open the database), plus `#tag` and `!priority`; without `@name` it is you, the status gets the first open value. A database in the trash, closed to you or without a status sends it to your page **Tasks**, with a note why. Per workspace, only yours, also for quick capture and the apps' widgets. {since=0.11.5} <kbd>Tab</kbd> in the field opens the destination search as in [quick capture](/desktop-capture); ++Alt ↑++ / <kbd>↓</kbd> switches directly. {since=0.14.1}
 
 **Into today's journal day:** {since=0.12.5} The same button lists the journals you may write in, as **Journal · today**: each new task then goes into today's day of that journal (in your time zone). The task gets the date from its text ("tomorrow"), else today, and shows in **My tasks** at once. A journal behind a PIN not entered yet, read-only, in the trash or encrypted sends it to your page **Tasks**, with a note why – the choice stays.
 
@@ -47,9 +47,9 @@ To give a task (`/todo` or `[]` + space) to someone, type `@` in its line – pe
 
 Flowplan remembers the filters on this device. The database picker, search and **Save as view** sit there under **Databases only:** and apply only to records; saved views show as chips above the list. {since=0.9.8} **Open the page "Tasks"** (under **Filters**) takes you there.
 
-**New tasks:** Tasks given to you show a blue number next to "My tasks" (on a phone on **Navigation**) and a **New** badge until you open My tasks. The light number counts what is due today or overdue.
+**New tasks:** Tasks given to you show a blue number next to "My tasks" and a **New** badge until you open My tasks. The light number counts what is due today or overdue.
 
-**A chime when ticking off:** {since=0.14.0} Ticking off a task in **My tasks** or the start page's widget bounces the box and plays a quiet chime (not when unticking). Turn it off under **Settings → Notifications → Sound**; the bounce follows **Animations** and the system's reduced motion.
+**A chime when ticking off:** {since=0.14.0} Ticking off a task in **My tasks** or the start page's widget bounces the box and plays a quiet chime (not when unticking). Turn it off under **Settings → Notifications → Sound**.
 
 **Fold groups:** {since=0.14.0} Click a group's heading to fold or unfold it; its count stays visible, on all your devices.
 
@@ -57,7 +57,9 @@ Flowplan remembers the filters on this device. The database picker, search and *
 
 **Move to another page:** {since=0.14.0} A click or right click on a task's page – or **Move to page …** in its menu – moves it with status, date, person and subtasks to another document or task database; records become a task in a document. **Undo** brings it back.
 
-**Several at once:** {since=0.14.0} ++Ctrl/⌘++-click selects tasks, ++Shift++-click a range; on phones, **Select** in a task's menu. The bar below sets the due date, ticks off, moves or deletes them all; dragging one moves all. Locked ones are skipped; **Undo** reverts all.
+**Several at once:** {since=0.14.0} ++Ctrl/⌘++-click selects tasks, ++Shift++-click a range; on phones, **Select** in a task's menu. The bar below sets the due date, ticks off, assigns, moves or deletes them all; dragging one moves all. Locked ones are skipped; **Undo** reverts all.
+
+**Assign:** {since=0.14.3} **Assign …** in the menu gives a task to people who may see it, replacing the previous ones; they are notified as in the editor. Records set their first person property, several only with [Several people](/database-properties#several-people). A task you give away leaves your list; **Undo** brings it back.
 
 **Ticked off too soon?** {since=0.14.1} **Undo** or ++⌘ Z++ (++Ctrl Z++) brings back the last one ticked off, again the one before – records with their previous status. Not while typing.
 
@@ -67,7 +69,7 @@ A task has one of five statuses, as in Obsidian: **Open** `[ ]`, **In progress**
 
 - Clicking the box ticks the task off or opens it again, as before; a task **in progress** is done with one click.
 - **Right-click** the box (on tablets and phones: **long-press** it) to open a small menu with all five statuses.
-- ++⌘/Ctrl L++ turns the line with the cursor into a task; on a task it changes the status: open → in progress → done → open. Cancelled and deferred tasks become open again. With several lines selected, all of them get the next status of the first one. In a bulleted or numbered list only that line becomes a task; the list is split there.
+- ++⌘/Ctrl L++ turns the line with the cursor into a task; on a task it changes the status: open → in progress → done → open. Cancelled and deferred tasks become open again. With several lines selected, all of them get the next status of the first one.
 - **Reset a whole checklist** {since=0.9.8}: in a task's [block menu](/blocks#block-menu) (the `⋮⋮` handle; on a phone tap the task first), **Mark all as open** sets every task of that list, subtasks included, back to **Open** – handy for reusable packing lists. **Check all** marks them all done; cancelled ones stay cancelled. One undo restores it. With [several blocks selected](/blocks#selecting-several-blocks) it applies only to the chosen tasks; on a computer also in a checklist's right-click menu.
 - **In progress** and **Deferred** count as open: they are listed under **My tasks** (with their status) and in the app's widgets, get the reminder on their due date and move on to the next day in a journal. **Cancelled** counts as closed but not as done: the task leaves "My tasks", does not move to the next day and is not counted as completed in the journal review.
 - Ticking off a task in progress under **My tasks** or in a widget makes it done.
