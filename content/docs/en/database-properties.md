@@ -84,6 +84,7 @@ Every option of a select or multi-select can have its own colour – grey, blue,
 
 - **Changing it:** in the property's settings (click the column header), every option is listed as a chip below the options – click one to pick its colour. Faster, on the value itself: right-click a chip in the table or the header of a board column and choose a colour. It is saved at once; **Undo** in the notice brings the old colour back.
 - **New options** get the next free colour in turn by themselves – whether you type them in the settings, add a board column, [create them while picking](#finding-and-creating-options) or they come in through an import, the API, a template or AI; “Done”, “In progress”, “High” and “Medium” stay green, blue, red and yellow. {since=0.13.2} A renamed option keeps its colour.
+- **Order:** {since=0.14.3} drag an option's handle or press <kbd>Alt</kbd>+arrows; board columns and sorting follow.
 - **Assign colours automatically** colours all options of the property in turn at once (replacing the colours set so far). **Undo** next to it or closing without saving discards it, **Save** keeps it.
 - **Existing databases:** options without a colour got one once – their [timeline](/timeline) colour if still free. {since=0.13.2}
 - **Import:** Notion's HTML export brings the options' colours along (Notion's brown becomes orange, “default” grey), as does AFFiNE; CSV, Markdown, Jira and Trello get colours in turn. When records are moved or copied to another database, new options take their colour along. The CSV export has no colours.

@@ -8,6 +8,8 @@ A database can have as many views as you like. Every view shows the same records
 
 {since=0.12.0} Records without a value sort last, even descending.
 
+{since=0.14.3} Select and multi-select sort by the **order of options**, like the board columns. Older sorts stay alphabetical; switch them in the sort menu.
+
 ![The "Projects" database in the calendar view: the tabs Table, Board, Calendar, Timeline, Gallery at the top and November 2026](/screenshots/calendar.webp "A database in the calendar view, with the tabs of the other views.")
 
 New view: **+** next to the view tabs, then choose one of the {{facts.views|word}} layouts. **View and properties** controls which properties are visible and in which order.
