@@ -72,8 +72,8 @@ Change the shortcuts in Chrome at `chrome://extensions/shortcuts`, in Firefox un
 
 - **Chrome, Edge, Brave, Opera:** install it from the **[Chrome Web Store](https://chromewebstore.google.com/detail/flowplan-web-clipper/nfbdggkpnbofffgknafclhiiopjdgkfc)**. It then updates itself. In Edge, allow **extensions from other stores** once.
 - **Loading it yourself** (development, your own changes): the extension lives in the source code under `extensions/browser/` and needs no build step. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the folder `extensions/browser`. An extension loaded this way does not update itself: for a new version, replace the files in the folder and click **Reload** on the extension.
-- **Firefox:** open `about:debugging#/runtime/this-firefox` and **Load Temporary Add-on** → `extensions/browser/manifest.json`. For a permanent installation, have the ZIP signed at addons.mozilla.org.
-- **Building the package:** `npm run extension:zip` writes `extensions/browser/dist/flowplan-<version>.zip` – upload this file to the Chrome Web Store, Edge Add-ons or addons.mozilla.org.
+- **Firefox:** soon on addons.mozilla.org, where it then updates itself. Until then, open `about:debugging#/runtime/this-firefox` and **Load Temporary Add-on** → the Firefox ZIP (`flowplan-<version>-firefox.zip`) or `extensions/browser/manifest.json`; a temporary add-on is gone after a restart of Firefox. {since=0.14.3}
+- **Building the package:** `npm run extension:zip` writes `extensions/browser/dist/flowplan-<version>.zip` for the Chrome Web Store, `npm run extension:zip:firefox` writes `flowplan-<version>-firefox.zip` for addons.mozilla.org. {since=0.14.3}
 
 ## Privacy and permissions
 
