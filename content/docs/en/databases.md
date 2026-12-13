@@ -29,10 +29,11 @@ Below are **Your templates**: saved database templates, like your own "Notes (PA
 - **Editing:** in the table <kbd>Enter</kbd> saves numbers too; a double-click on a multi-select only opens it without ticking an option. <kbd>Esc</kbd> closes an open record – what you typed into the title or properties stays saved.
 - **Dates in the table** open in a popover beside the cell. <kbd>Enter</kbd> or a click elsewhere saves, <kbd>Esc</kbd> discards, <kbd>Tab</kbd> saves and moves on. {since=0.12.1}
 - A click on the title opens the record: the title to edit, the properties, then a full document with the page editor – comments, version history and editing together included.
+- **Content mark** {since=0.14.3}: records with content show a mark by their title in the table, the text's start as its tooltip (per view: **Show content mark**).
 - **Open records as** (sliders at the top → layout, for all records; a view can differ under **Configure view**): **Side peek** right of the view, **Centred** as a dialog (the default) or **Full page** – filling the content area like any page, with no database behind it.
 - **Position of properties** {since=0.14.2}: **Right of the text** shows them in a sticky, collapsible column beside the document; narrow windows, phones, the side peek and print keep them above.
 - **Side peek beside the view** {since=0.11.0}: in a timeline it docks beside the clickable view; <kbd>↑</kbd>/<kbd>↓</kbd> step through the view, <kbd>Esc</kbd> closes, the left edge sets its width. Tables, boards and lists choose **Beside** or **Over** under **Configure view → Side peek**. Below 1000 pixels the record opens as a page.
-- **Order of properties** {since=0.9.8}: whoever may change the database's structure reorders the properties in an open record – drag the handle (`⋮⋮`), or tap or click it for **To the top**, **Move up**, **Move down** and **To the end** (with the keyboard also ++⌥ ↑/↓++ on the handle). It applies to all records, also shared, printed or exported; views keep their column order.
+- **Order of properties** {since=0.9.8}: whoever may change the structure reorders the properties in an open record – drag the handle (`⋮⋮`), or tap or click it for **To the top**, **Move up**, **Move down** and **To the end** (with the keyboard also ++⌥ ↑/↓++ on the handle). It applies to all records, also shared, printed or exported; views keep their column order.
 - **Open as page** (arrows at the top of the record) shows a record once as a full page, in a new tab with ++⌘/Ctrl++-click or the middle mouse button. Path, back button or arrows lead back.
 - Also at the top right: the star for favourites, **Copy link**, **Share** for only this record ([Share a single record](/sharing#share-a-single-record)), the lock for its permissions and the sliders for the layout of all records. **Icon** (emoji, icon library in ten colours {since=0.12.4} or image) and **Cover** appear on hovering the title.
 - **Reading mode** (book icon or ++⌘ ⌥ E++) opens the text for reading only, remembered per record. As a full page, **Full width** gives the text the whole screen.
@@ -53,7 +54,7 @@ A record can hold pages of its own – call notes, a specification and flowchart
 - Move existing pages there with **Page actions → Move** (database as parent, then **Below record**) or by dragging them onto the record's sub-pages or onto the record in the sidebar – several at once too.
 - In the **sidebar**, an expanded database lists the records with sub-pages and their sub-pages. The top bar shows database → record → sub-page.
 - Sub-pages follow the **record's permissions**: whoever does not see a private record does not see its sub-pages either; a read-only record makes them read-only for editors. Adding or moving pages there needs edit rights on the record.
-- **Deleting** the record moves its sub-pages to the trash with it; **restoring** brings them back, deleting for good removes them. **Move to …** another database takes them along; **Convert to page** makes them sub-pages of the new page. **Duplicate** and **Copy to …** copy the record alone; a copy of the whole database includes the sub-pages.
+- **Deleting** the record moves its sub-pages to the trash too; **restoring** brings them back, deleting for good removes them. **Move to …** another database takes them along; **Convert to page** makes them sub-pages of the new page. **Duplicate** and **Copy to …** copy only the record; copying the database includes the sub-pages.
 - Stand-in pages from an earlier Notion migration: move their sub-pages below the record, then delete them.
 
 ### Move a page into a database
@@ -73,7 +74,7 @@ A record can hold pages of its own – call notes, a specification and flowchart
 
 ### Drop files onto a database {since=0.13.2}
 
-Drag files from your computer onto the empty area of a database view – or choose **Import → Files (one record each)**, also on phones {since=0.13.3}. Each file becomes a record titled with its name, with the file in the Files property and the default template; with several Files properties or none, Flowplan asks first. {since=0.13.4} Pictures, PDFs and videos also show in the record's document. **Undo** removes the new records. It needs the right to create records.
+Drag files from your computer onto the empty area of a database view – or choose **Import → Files (one record each)**, also on phones {since=0.13.3}. Each file becomes a record named after it, with the file in the Files property and the default template; with several Files properties or none, Flowplan asks. {since=0.13.4} Pictures, PDFs and videos also show in the record's document. **Undo** removes the new records. It needs the right to create records.
 
 ### Turn a record into a page
 
@@ -91,9 +92,9 @@ To show a record elsewhere, such as on a whiteboard ([Link page](/whiteboards#im
 
 ### Copy and move records
 
-A **right-click** on a record – in a table, board, list, gallery, calendar or timeline – opens its menu: **Open**, **Duplicate**, **Copy to …**, **Move to …**, **Turn into page …** and **Delete**. When several records are selected, the menu applies to all of them; the selection bar also has **Move / copy to …**.
+A **right-click** on a record – in a table, board, list, gallery, calendar or timeline – opens its menu: **Open**, **Duplicate**, **Copy to …**, **Move to …**, **Turn into page …** and **Delete**. With several records selected, it applies to all.
 
-**Copying records:** select records in the table and choose **Copy** in the selection bar (or ++⌘/Ctrl C++ with no text selected). They go to the clipboard with the visible columns as the header row and the values as the table shows them, one cell each in Excel, Numbers or Google Sheets, a table in a document.
+**Copying records:** select records and choose **Copy** in the selection bar (or ++⌘/Ctrl C++ with no text selected). They go to the clipboard with the visible columns as header row and the values as shown.
 
 In the dialog you choose the target database in the same workspace:
 
@@ -129,9 +130,9 @@ Date fields can repeat daily, weekly, monthly or yearly. Calendar and timeline s
 
 ### Repeating tasks
 
-For tasks ticked off one by one (“monthly closing”, “server updates”), set a rhythm in the record under **Repeating task**: daily, weekly (optionally on certain weekdays), monthly or yearly, every N days, weeks, months or years. With several date properties, **Counted from** sets which date the next record counts from; a hint says when it follows. {since=0.9.8}
+For tasks ticked off one by one (“monthly closing”, “server updates”), set a rhythm in the record under **Repeating task**: daily, weekly (also on certain weekdays), monthly or yearly, every N days, weeks, months or years. With several date properties, **Counted from** sets which date the next record counts from; a hint says when it follows. {since=0.9.8}
 
-As soon as the record is done (status or checkbox, see [When is a record done?](/projects-and-tickets#when-is-a-record-done)), Flowplan creates the next record: a copy with the status it had before, the chosen date on the next occurrence and every other date field moved by as many days. The rhythm moves to the new record; reopening and completing the old one again creates nothing more.
+As soon as the record is done (status or checkbox, see [When is a record done?](/projects-and-tickets#when-is-a-record-done)), Flowplan creates the next record: a copy with the status it had before, the chosen date on the next occurrence and every other date field moved by as many days. The rhythm moves to the new record; completing the old one again creates nothing.
 
 - Month ends are clamped but the day is kept: 31 January → 28 February → 31 March.
 - 29 February becomes the 28th in common years and the 29th again in leap years.
@@ -140,7 +141,7 @@ New records at fixed times – whether or not the last one is done – come from
 
 ## Date reminders
 
-In a record, everyone can set a personal reminder for every filled date field – for times at the appointment or 5 minutes to 1 week before, for all-day dates on the day or 1, 2 or 7 days before at 09:00. Reminders arrive in the inbox and as push notifications; the record stays unchanged.
+In a record, everyone can set a personal reminder for each filled date field – with a time at the appointment or 5 minutes to 1 week before, for all-day dates on the day or 1, 2 or 7 days before at 09:00. Reminders arrive in the inbox and as push notifications; the record stays unchanged.
 
 ## Permissions per record
 
