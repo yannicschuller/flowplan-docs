@@ -6,6 +6,8 @@ keywords: Chat, Kanal, Kanäle, Kanaleinstellungen, Kanal-Admin, Ankündigungska
 
 Kanäle in Bereichen, Direktnachrichten und Threads – mit den Rechten des Bereichs, ohne eigenes Berechtigungsmodell.
 
+{{screenshot:chat-general-desktop}}
+
 ## Chat einschalten {since=0.14.0}
 
 Der Chat ist ein optionaler Baustein und in jedem Arbeitsbereich zunächst aus. Eigentümer schalten ihn unter **Einstellungen → Arbeitsbereich → Funktionen** ein. Danach erscheint in der Seitenleiste der Abschnitt **Chat**.
@@ -26,6 +28,8 @@ Ein Kanal öffnet sich wie eine Seite: im Hauptbereich oder mit ⌘/Strg+Umschal
 ## Kanaleinstellungen {since=0.14.0}
 
 Das Zahnrad im Kopf einer Unterhaltung öffnet ihre Einstellungen in fünf Abschnitten; auf dem Telefon stehen sie als Reiter oben. Was du nicht ändern darfst, siehst du nur. Einzelne Einstellungen speichern sofort („Gespeichert“), Name, Thema und Beschreibung gemeinsam mit **Speichern**.
+
+{{screenshot:chat-channel-settings-desktop}}
 
 **Kanal-Admins** sind, wer den Bereich verwaltet, wer den Kanal angelegt hat, und wen ein Kanal-Admin unter **Mitglieder → Zum Admin machen** dazu macht. Sie legen die Rechte, die Sichtbarkeit und die Aufbewahrung fest und schreiben immer.
 

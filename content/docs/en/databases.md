@@ -42,6 +42,8 @@ Below are **Your templates**: saved database templates, like your own "Notes (PA
 - Deleted records sit in the database's trash and come back with their versions, visitor comments and reactions (a two-way link to a record deleted meanwhile is dropped). Quicker right after deleting: **Undo** in the notice (or ++⌘ Z++) – also for bulk edits, drags into another column, removed dates and deleted properties.
 - **Activity** {since=0.14.3}: Above the comments you choose **Comments**, **Activity** or **All**. The activity shows by day who changed which property when (old → new), plus created, duplicated, moved, imported, deleted and restored – only properties you may read, kept as long as the versions.
 
+{{screenshot:record-dialog-desktop}}
+
 ### Sub-pages of a record
 
 A record can hold pages of its own – call notes, a specification and flowcharts below a requirement, for example:
@@ -107,6 +109,8 @@ Tables, lists and galleries first show 100 records; the next 100 follow as you s
 **Compact header** {since=0.14.2}: **Page actions → Appearance → Compact header** puts the title, small, beside the views, the toolbar next to them if there is room. Cover, icon and properties are only hidden. For everyone, also when published; embedded databases stay unchanged.
 
 ## Filter, sort, group
+
+{{screenshot:database-filter-desktop}}
 
 Every view has its own settings:
 

@@ -14,6 +14,8 @@ To give a task (`/todo` or `[]` + space) to someone, type `@` in its line – pe
 
 **My tasks** shows everything in one list, grouped by due date (Overdue, Today, Next 7 days, Later, No date): tasks from documents, journals and your page "Tasks", plus records from databases that have a status or a done checkbox. {since=0.9.8} **From other workspaces** below lists the rest, per workspace; clicking the page switches there. Ticking off and changing the date take effect right in the document, also for others who have it open. Tasks in a record name it too (“Projects › Website relaunch”, a click opens it). {since=0.14.1} On the due date a reminder arrives in the morning.
 
+{{screenshot:tasks-desktop}}
+
 **All workspaces:** With several workspaces, **All workspaces** (under **Filters**) lists the tasks and records of all of them, grouped by due date and labelled with their workspace; the workspace chips narrow the list, a click opens the task in its workspace. With **Board** instead of **List**, the due groups become columns; drag a card to another column (Next 7 days → tomorrow, Later → in 8 days) or use **Move to …** (the way on phones). Records move only if you may edit their due date. Remembered on this device. {since=0.12.0}
 
 **Moving in the list:** {since=0.13.2} In the **List** too, drag a task or record into another group, by the row or its `⋮⋮` handle. The date follows the board's rules; within a group nothing changes (sorted by date; on a day untimed first, then by time {since=0.14.1}), and **Overdue** and **Completed** take nothing. Keyboard and phones: **Move to …** at the end of the row.

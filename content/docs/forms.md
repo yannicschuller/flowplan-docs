@@ -8,6 +8,8 @@ Eine Formularansicht sammelt Antworten direkt als Einträge in der Datenbank –
 
 ## Formular gestalten
 
+{{screenshot:database-form-desktop}}
+
 ::: steps
 
 1. In der Datenbank eine Ansicht vom Typ **Formular** anlegen.
@@ -80,6 +82,8 @@ In Formularen und Umfragen, die nicht anonym sind, speichert **Speichern und sp�
 ## Formular teilen
 
 Unter **Formular teilen** das Formular einschalten und den Link kopieren.
+
+{{screenshot:form-public-desktop}}
 
 **QR-Code** daneben zeigt den Link als QR-Code – als SVG oder PNG zum Herunterladen oder mit **Drucken** auf einem Blatt mit Titel und Link, etwa zum Aushängen. {since=0.11.1}
 

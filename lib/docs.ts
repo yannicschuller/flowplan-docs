@@ -14,6 +14,7 @@ import type { AnchorMap } from "./anchors";
 import { appUrl, DISCORD_URL, GITHUB_URL, marketplaceUrl, MARKETPLACE_DEFAULT, STATUS_DEFAULT, statusUrl, TRANSLATE_URL, websiteUrl } from "./links";
 import { outboundTarget } from "./track";
 import { envRows, fillReference, hasReference, REFERENCE, type EnvRow } from "./reference";
+import { fillScreenshots } from "./screenshots";
 import { calloutHtml, contentBlocks, type BlockState } from "./markdown-blocks";
 import { sinceText, stripSince, stripSinceHtml } from "./release";
 
@@ -499,9 +500,11 @@ export function readingMinutes(html: string) {
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
 }
 const raw = (slug: string, locale: Locale) => frontMatter(readFileSync(fileOf(slug, locale), "utf8"));
-// A page's Markdown without front matter, with the counts (lib/facts.ts) and
-// the reference tables (lib/reference.ts) filled in.
-const pageMarkdown = (slug: string, locale: Locale) => fillReference(fillFacts(raw(slug, locale).body, locale), locale, () => docEnvRows(locale));
+// A page's Markdown without front matter, with the counts (lib/facts.ts),
+// the reference tables (lib/reference.ts) and the gallery screenshots
+// (lib/screenshots.ts) filled in.
+const pageMarkdown = (slug: string, locale: Locale) =>
+  fillScreenshots(fillReference(fillFacts(raw(slug, locale).body, locale), locale, () => docEnvRows(locale)), locale);
 // … and with the version markers in words: "(new in 0.9.6, in the :beta
 // image)" or "(since 0.9.6)" (lib/release.ts). This is what tools read.
 export const docMarkdown = (slug: string, locale: Locale) => sinceText(pageMarkdown(slug, locale), locale);

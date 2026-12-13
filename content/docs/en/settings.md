@@ -39,6 +39,8 @@ After the introduction, the **Getting started** list waits in the sidebar with i
 
 You open **Settings** in the sidebar. Your personal settings and – if you are an admin – the instance's share one screen: the sidebar with every section on the left, and the start page or the section you opened on the right. {since=0.11.6} Every section has its own link, e.g. `/#settings/notifications`; the instance's sections start with `/#settings/instance/` ([Administering the instance](/administration)).
 
+{{screenshot:settings-home-desktop}}
+
 ### The sidebar {since=0.11.6}
 
 At the very top is **Overview**, the start page. Below it come the sections in the groups **Personal**, **Connections**, **Workspace** and **Help & info** – each up to your [level](#settings-levels). Admins then see the heading **Instance – admins only** with **Overview** ([Instance at a glance](/administration#instance-at-a-glance), {since=0.13.0}) and the groups **People**, **Data**, **Services**, **Security** and **Operations**. A dot next to a section means a warning is waiting there. A click on a group's heading folds and unfolds it, **Expand all** and **Collapse all** do so for every group; your device remembers it, the instance's groups start folded, and the group of the open section always stays open. {since=0.12.3} While a section is open, the sidebar has a search field of its own. There is no separate administration any more; in the command palette (++⌘/Ctrl K++), **Settings: Instance** takes you to the instance's settings.
@@ -103,6 +105,8 @@ The settings file holds the choice, not the form.
 ## Show and hide features {since=0.11.0}
 
 If you don't need something, hide it under **Settings → Features**. There is a switch per feature: **Flashcards**, **Whiteboards**, **Notebooks**, **Journal**, **Dashboards**, **Workflows**, **draw.io**, **AI**, **More views** (board, calendar, timeline, gallery, chart, feed and sprints – table and list always stay), **Forms**, **Meetings** and **Comments** – the comments switch also hides comments that exist ([Hide comments](/collaboration#hide-comments)).
+
+{{screenshot:settings-features-desktop}}
 
 ### Building blocks as cards {since=0.13.0}
 

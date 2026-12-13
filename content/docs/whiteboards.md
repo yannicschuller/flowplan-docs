@@ -28,6 +28,8 @@ Eine unendliche Fläche für Brainstorming, Abläufe und Workshops: Notizzettel,
 | Stempel | <kbd>E</kbd> | Schnelle Reaktion (👍 ❤️ ⭐ ✅ ❓ 🔥 💡 🎉) auf ein Element; noch einmal nimmt sie zurück |
 | Laserpointer | <kbd>K</kbd> | Zeigen, ohne etwas zu verändern: alle sehen eine kurz nachleuchtende rote Spur |
 
+{{screenshot:whiteboard-insert-desktop}}
+
 ### So ist die Leiste aufgebaut
 
 - **Oben links** eine Karte mit Symbol, Titel, Tags und Eigenschaften der Seite – das Board selbst füllt die ganze Seite unter der oberen Leiste. Den Titel änderst du direkt in der Karte; der Pfeil klappt sie auf den Titel ein. Das merkt sich das Gerät, auf dem Handy ist sie anfangs eingeklappt. {since=0.14.0}

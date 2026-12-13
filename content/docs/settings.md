@@ -39,6 +39,8 @@ Nach der Einführung wartet in der Seitenleiste die Liste **Erste Schritte** mit
 
 **Einstellungen** öffnest du in der Seitenleiste. Deine persönlichen Einstellungen und – wenn du Admin bist – die der Instanz liegen auf einem Bildschirm: links die Seitenleiste mit allen Abschnitten, rechts die Startseite oder der Abschnitt, den du geöffnet hast. {since=0.11.6} Jeder Abschnitt hat einen eigenen Link, z. B. `/#settings/notifications`; die Abschnitte der Instanz beginnen mit `/#settings/instance/` ([Die Instanz verwalten](/administration)).
 
+{{screenshot:settings-home-desktop}}
+
 ### Die Seitenleiste {since=0.11.6}
 
 Ganz oben steht **Übersicht**, die Startseite. Darunter folgen die Abschnitte in den Gruppen **Persönlich**, **Verbindungen**, **Arbeitsbereich** und **Hilfe & Info** – jeweils bis zu deiner [Stufe](#einstellungsstufen). Admins sehen danach die Überschrift **Instanz – nur für Admins** mit **Übersicht** ([Instanz auf einen Blick](/administration#instanz-auf-einen-blick), {since=0.13.0}) und den Gruppen **Personen**, **Daten**, **Dienste**, **Sicherheit** und **Betrieb**. Ein Punkt neben einem Abschnitt heißt: Dort wartet eine Warnung. Ein Klick auf die Überschrift einer Gruppe klappt sie zu und wieder auf, **Alle aufklappen** und **Alle zuklappen** alle auf einmal; das merkt sich dein Gerät, die Gruppen der Instanz sind anfangs zugeklappt, und die Gruppe des geöffneten Abschnitts bleibt immer offen. {since=0.12.3} Solange ein Abschnitt offen ist, hat die Seitenleiste ein eigenes Suchfeld. Eine eigene Administration gibt es nicht mehr; in der Befehlspalette (++⌘/Strg K++) führt **Einstellungen: Instanz** zu den Einstellungen der Instanz.
@@ -103,6 +105,8 @@ Die Einstellungsdatei enthält die Wahl, nicht das Formular.
 ## Funktionen ein- und ausblenden {since=0.11.0}
 
 Brauchst du etwas nicht, blendest du es unter **Einstellungen → Funktionen** aus. Je Funktion gibt es einen Schalter: **Lernkarten**, **Whiteboards**, **Notizbücher**, **Journal**, **Dashboards**, **Workflows**, **draw.io**, **KI**, **Weitere Ansichten** (Board, Kalender, Zeitleiste, Galerie, Diagramm, Feed und Sprints – Tabelle und Liste bleiben immer), **Formulare**, **Besprechungen** und **Kommentare** – Kommentare blendet der Schalter auch aus, wo es sie schon gibt ([Kommentare ausblenden](/collaboration#kommentare-ausblenden)).
+
+{{screenshot:settings-features-desktop}}
 
 ### Bausteine als Karten {since=0.13.0}
 

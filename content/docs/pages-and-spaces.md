@@ -31,6 +31,8 @@ Welche Ebene wofür: [Arbeitsbereich, Bereich oder Unterseite?](/workspaces-and-
 
 Das Menü `…` oben rechts auf jeder Seite ist in Abschnitte gegliedert – **Darstellung** (ein Untermenü, auf dem Handy ein eigener Abschnitt), **Bearbeiten**, **Teilen & Export**, **Ansicht** und **Verwaltung** – und bietet: {since=0.11.3}
 
+{{screenshot:page-menu-desktop}}
+
 | Aktion | Wirkung |
 | --- | --- |
 | Icon ändern, Cover ändern | **Emoji**, **Symbole** (Symbolbibliothek in zehn Farben), **Bild** oder **Symbol entfernen** {since=0.12.4}; Titelbild hochladen, ein vorhandenes Bild wählen oder mit **Zeichnen** selbst eines zeichnen (Stifte, Farben, Radierer; ein gezeichnetes Cover öffnet **Zeichnung bearbeiten** wieder {since=0.11.3}), die Position einstellen, es [zuschneiden oder drehen](/media-and-files#bilder-dateien-und-einbettungen) {since=0.13.0}. |
@@ -89,6 +91,8 @@ Der Stern in der Kopfzeile (auf dem Telefon **Favorit** im Menü `⋯`) legt ein
 **Heute als Favorit:** Im Menü `⋯` eines Journals oder eines seiner Tage – oder per Rechtsklick auf das Journal in der Seitenleiste – legt **Heute zu Favoriten** einen eigenen Eintrag „<Journal> – Heute“ unter **Favoriten** ab. Er öffnet immer den aktuellen Tag, legt ihn bei Bedarf an wie **Heute** und steht neben dem Stern der Journalseite. {since=0.11.6}
 
 ## Bereiche verwalten
+
+{{screenshot:space-manager-desktop}}
 
 Über `…` neben einem Bereich → **Bereich bearbeiten …** oder **Einstellungen → Bereiche**:
 

@@ -12,6 +12,8 @@ Content comes in as Markdown, CSV or an archive and goes out again as Markdown, 
 
 {since=0.14.1} Every import starts with **Import** (**Settings → Import & export → Import …**, “Import” in the quick search or in **Getting started**): an assistant in five steps – **Source** (drop a file and Flowplan recognises it, straight to the preview), **File** or **Connect** (Notion, BookStack: token, **Test connection**), **What & where** (what was found, with notes, and the **Target space**), the import's **Options** and **Import** with progress, result and **Open**. Anki packages and Slack exports continue in their own flow.
 
+{{screenshot:import-wizard-desktop}}
+
 - **Markdown, text or HTML**: **Markdown, text or HTML files**. Headings, lists, tasks, tables, code and formulas become blocks; Mermaid code (also from HTML) becomes a code block that shows the diagram – the code is one click away ([preview](/en/math-and-code#formulas-diagrams-and-code)). This applies to every import and to pasted Markdown. Image titles and `Table:`/`Listing:` lines become [captions](/en/formatting#captions), in HTML `<figure>`/`<figcaption>` and `<caption>`. The AFFiNE import takes over the captions of images and code blocks.
 - **Notion, AppFlowy or Markdown export (ZIP)** accepts a ZIP with Markdown and CSV files. Markdown becomes pages, CSV databases, days of a Flowplan journal (`…/2026/10/2026-10-27.md` below the journal) days of that journal again, Excalidraw and draw.io files [whiteboards](/whiteboard-diagrams#import-excalidraw-and-draw-io), folders sub-pages; linked images and files are uploaded, and Notion record pages are matched to their records. A [Markdown export from Flowplan](/export) comes back with its page tree and databases; comments and earlier versions are left out. Up to 100 MB, by default 10,000 pages (`FLOWPLAN_IMPORT_MAX_DOCS`) and 100,000 records per table; single files in the ZIP as large as the largest upload (at least 10 MB); ZIPs inside it – such as the “Export-…-Part-1.zip” of large Notion exports – are unpacked too, within the import's limits.
 - **Jira or Trello**: **Jira or Trello** – see [Projects, tickets and sprints](/projects-and-tickets#import-from-jira-and-trello).
@@ -107,6 +109,8 @@ The archive only holds what you may see yourself: other people's private records
 Accounts, sessions and sign-in are not part of it – operations back them up every day with the whole instance.
 
 ## Version history
+
+{{screenshot:version-history-desktop}}
 
 **Page actions → Version history**:
 

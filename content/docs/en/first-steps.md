@@ -84,6 +84,8 @@ A page of figures and charts that several people look at together is a [dashboar
 
 ## Your first page
 
+{{screenshot:new-page-desktop}}
+
 ::: steps
 
 1. Click **+** next to a space in the sidebar or choose **New page** on the home screen.
@@ -97,6 +99,8 @@ In a document, `/` opens the block menu: type `/h2`, `/todo` or `/table` and pre
 ## Find instead of search
 
 ++⌘ K++ (Windows/Linux: ++Ctrl K++) opens the quick search across titles, text, database records, comments and even the content of uploaded PDFs and Office files. More under [Search, inbox and push](/search-and-notifications).
+
+{{screenshot:search-palette-desktop}}
 
 ## Where to go next
 

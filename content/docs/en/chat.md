@@ -6,6 +6,8 @@ keywords: chat, channel, channels, channel settings, channel admin, announcement
 
 Channels in spaces, direct messages and threads – with the space's permissions, no permission model of its own.
 
+{{screenshot:chat-general-desktop}}
+
 ## Switching chat on {since=0.14.0}
 
 Chat is an optional building block and starts switched off in every workspace. Owners switch it on under **Settings → Workspace → Features**. The sidebar then shows a **Chat** section.
@@ -26,6 +28,8 @@ A channel opens like a page: in the main area, with ⌘/Ctrl+Shift-click in the 
 ## Channel settings {since=0.14.0}
 
 The gear in a conversation's header opens its settings in five sections; on a phone they are tabs at the top. What you may not change, you only see. Single settings save at once ("Saved"); name, topic and description together with **Save**.
+
+{{screenshot:chat-channel-settings-desktop}}
 
 **Channel admins** are the people who manage the space, whoever created the channel, and anyone a channel admin promotes under **Members → Make admin**. They set the permissions, the visibility and the retention, and may always write.
 

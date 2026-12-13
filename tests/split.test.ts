@@ -140,7 +140,8 @@ test("pages are at most about 2,600 words, in both languages", () => {
   for (const locale of LOCALES)
     // Reference pages (lib/reference.ts) are long tables to filter, not text to read.
     for (const slug of docSlugs.filter((slug) => !loadDoc(slug, locale)!.filter || !/\{\{\s*reference:/.test(readFileSync(docSource(slug, locale), "utf8")))) {
-      const words = docMarkdown(slug, locale).split(/\s+/).length;
+      // Screenshots do not count: their alt text and caption describe a picture.
+      const words = docMarkdown(slug, locale).replace(/^!\[[^\]]*\]\([^)]*\)$/gm, "").split(/\s+/).length;
       assert.ok(words <= 2800, `${locale}/${slug}: ${words} words`);
     }
 });

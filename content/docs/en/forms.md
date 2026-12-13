@@ -8,6 +8,8 @@ A form view collects answers directly as records in the database – from member
 
 ## Design a form
 
+{{screenshot:database-form-desktop}}
+
 ::: steps
 
 1. Create a view of the type **Form** in the database.
@@ -80,6 +82,8 @@ In forms and surveys that are not anonymous, **Save and continue later** keeps y
 ## Share a form
 
 Under **Share form**, switch the form on and copy the link.
+
+{{screenshot:form-public-desktop}}
 
 **QR code** next to it shows the link as a QR code – to download as SVG or PNG, or with **Print** on a sheet with the title and the link, e.g. to put up on a wall. {since=0.11.1}
 

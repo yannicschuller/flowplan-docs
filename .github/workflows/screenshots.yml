@@ -1,0 +1,69 @@
+# Refreshes the screenshots of the app in the pages (#914) from the nightly
+# UI gallery at gallery.flowplan.org (flowplan's gallery workflow, 03:47 UTC,
+# about half an hour): scripts/screenshots.mjs fetches the scenes listed in
+# content/screenshots.json, crops them and writes WebP to public/screenshots.
+# Only images that changed visibly are replaced; when nothing changed,
+# nothing is committed. Otherwise one commit on main with the images (and
+# content/screenshots.json, when a pending scene arrived).
+#
+# Runs every morning after the gallery, when flowplan publishes a release
+# (repository_dispatch "flowplan-release", sent by a workflow of flowplan's
+# with a token that may dispatch here), and by hand: Actions → Screenshots →
+# Run workflow. Never on forks.
+#
+# A commit made with the workflow's own token starts no other workflow, so
+# the refreshed images go live with the next push to main (CI → Docker image
+# → Coolify); the screenshot tests run here before committing.
+name: Screenshots
+
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  repository_dispatch:
+    types: [flowplan-release]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screenshots
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'yannicschuller/flowplan-docs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          # No token left in .git; the push below passes it for that one call.
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: Fetch and convert the gallery's scenes
+        run: npm run screenshots
+      - name: Check the screenshots
+        run: node --import tsx --test tests/screenshots.test.ts tests/docs.test.ts
+      - name: Commit changed images
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add public/screenshots content/screenshots.json
+          if git diff --cached --quiet; then
+            echo "No screenshot changed."
+            exit 0
+          fi
+          git diff --cached --stat
+          gallery=$(curl -fsS --max-time 30 https://gallery.flowplan.org/manifest.json | jq -r '.commitShort // "?"')
+          git -c user.name="github-actions[bot]" -c user.email="41898299+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Refresh screenshots from the UI gallery ($gallery)"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $auth" push origin HEAD:main

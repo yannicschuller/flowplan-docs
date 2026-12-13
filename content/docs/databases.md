@@ -42,6 +42,8 @@ Darunter stehen **Deine Vorlagen**: gespeicherte Datenbank-Vorlagen, etwa eine e
 - Gelöschte Einträge liegen im Papierkorb der Datenbank und lassen sich zurückholen – mit Versionen, Kommentaren und Reaktionen (eine beidseitige Verknüpfung zu einem inzwischen gelöschten Eintrag fällt weg). Schneller gleich nach dem Löschen: **Rückgängig** im Hinweis unten (oder ++⌘ Z++) – auch für eine gemeinsame Bearbeitung, einen in eine andere Spalte gezogenen Eintrag, ein entferntes Datum und eine gelöschte Eigenschaft.
 - **Aktivität** {since=0.14.3}: Über den Kommentaren wählst du **Kommentare**, **Aktivität** oder **Alles**. Die Aktivität zeigt nach Tagen, wer welche Eigenschaft wann geändert hat (alt → neu), dazu Anlegen, Duplizieren, Verschieben, Import, Löschen und Wiederherstellen – nur Eigenschaften, die du lesen darfst, so lange wie die Versionen.
 
+{{screenshot:record-dialog-desktop}}
+
 ### Unterseiten eines Eintrags
 
 Ein Eintrag kann eigene Seiten enthalten – etwa Gesprächsnotizen, eine Spezifikation und Flussdiagramme unter einer Anforderung:
@@ -107,6 +109,8 @@ Tabellen, Listen und Galerien zeigen zuerst 100 Einträge; beim Scrollen folgen 
 **Kompakter Kopf** {since=0.14.2}: **Seitenaktionen → Darstellung → Kompakter Kopf** stellt den Titel klein neben die Ansichten, die Werkzeugleiste daneben, wo Platz ist. Cover, Symbol und Eigenschaften sind nur ausgeblendet. Gilt für alle, auch veröffentlicht; eingebettete Datenbanken bleiben unverändert.
 
 ## Filtern, sortieren, gruppieren
+
+{{screenshot:database-filter-desktop}}
 
 Jede Ansicht hat eigene Einstellungen:
 

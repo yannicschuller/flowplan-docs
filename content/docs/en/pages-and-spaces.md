@@ -31,6 +31,8 @@ Which level for what: [Workspace, space or sub-page?](/workspaces-and-permission
 
 The `…` menu at the top right of every page is grouped in sections – **Appearance** (a submenu; on a phone a section of its own), **Edit**, **Share & export**, **View** and **Manage** – and offers: {since=0.11.3}
 
+{{screenshot:page-menu-desktop}}
+
 | Action | Effect |
 | --- | --- |
 | Change icon, change cover | The tabs **Emoji**, **Icons** (the icon library in ten colours) and **Image**, or **Remove icon** {since=0.12.4}; upload, choose or **Draw** a cover (**Edit drawing** reopens it {since=0.11.3}), position, [crop or rotate it](/media-and-files#images-files-and-embeds) {since=0.13.0}. |
@@ -87,6 +89,8 @@ The **Filter pages** field above the page tree hides what does not match; parent
 The star in the header (on a phone **Favourite** in the `⋯` menu) puts a page under your personal **Favourites** in the sidebar; a journal's **Add today to favourites** adds "<journal> – Today", which always opens the current day {since=0.11.6}. **Linked from** below a page lists what links to it.
 
 ## Manage spaces
+
+{{screenshot:space-manager-desktop}}
 
 Via `…` next to a space → **Edit space …** or **Settings → Spaces**:
 

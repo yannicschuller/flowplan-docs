@@ -84,6 +84,8 @@ Eine Seite mit Kennzahlen und Diagrammen, die mehrere Personen gemeinsam ansehen
 
 ## Die erste Seite
 
+{{screenshot:new-page-desktop}}
+
 ::: steps
 
 1. Neben einem Bereich in der Seitenleiste auf **+** klicken oder auf der Startseite **Neue Seite** wählen.
@@ -97,6 +99,8 @@ Im Dokument öffnet `/` das Blockmenü: `/h2`, `/todo` oder `/tabelle` tippen un
 ## Finden statt suchen
 
 ++⌘ K++ (Windows/Linux: ++Strg K++) öffnet die Schnellsuche über Titel, Texte, Datenbankeinträge, Kommentare und sogar den Inhalt hochgeladener PDFs und Office-Dateien. Mehr dazu unter [Suche, Posteingang und Push](/search-and-notifications).
+
+{{screenshot:search-palette-desktop}}
 
 ## Wie es weitergeht
 

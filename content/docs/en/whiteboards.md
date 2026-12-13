@@ -28,6 +28,8 @@ An infinite canvas for brainstorming, processes and workshops: sticky notes, sha
 | Stamp | <kbd>E</kbd> | A quick reaction (👍 ❤️ ⭐ ✅ ❓ 🔥 💡 🎉) on an element; once more takes it back |
 | Laser pointer | <kbd>K</kbd> | Point without changing anything: everyone sees a red trail that fades shortly |
 
+{{screenshot:whiteboard-insert-desktop}}
+
 ### How the toolbar is laid out
 
 - **At the top left** a card with the page's icon, title, tags and properties – the board fills the whole page. The arrow collapses the card to the title (remembered on this device; on phones it starts collapsed). {since=0.14.0}
