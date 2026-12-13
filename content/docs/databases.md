@@ -58,20 +58,22 @@ Ein Eintrag kann eigene Seiten enthalten – etwa Gesprächsnotizen, eine Spezif
 
 ### Seite in eine Datenbank verschieben
 
-**Seitenaktionen → In Datenbank verschieben …** macht aus einer Seite einen Eintrag einer Datenbank, in die du schreiben darfst; ziehst du die Seite auf eine Datenbankansicht oder die Datenbank in der Seitenleiste, öffnet er sich mit dieser Datenbank {since=0.13.2}. Der Dialog nennt vorher, was sich ändert.
+**Seitenaktionen → In Datenbank verschieben …** macht aus einer Seite einen Eintrag einer Datenbank, in die du schreiben darfst; ziehst du die Seite auf eine Datenbank (Ansicht oder Seitenleiste), ist sie gleich gewählt {since=0.13.2}. Der Dialog nennt vorher, was sich ändert.
 
 - **Dokumente:** Titel, Symbol, Cover und Inhalt werden die des Eintrags; Dateien und Bilder bleiben dieselben (sie gehören dann zur Datenbank).
-- **Dateiseiten** (ein Bild, PDF oder eine andere Datei, als Seite hochgeladen) {since=0.13.2}: Die Datei (dieselbe, keine Kopie) kommt in eine Eigenschaft **Dateien** – bei mehreren wählst du eine; gibt es keine, legt **Dateien-Eigenschaft anlegen** eine an, sofern du die Eigenschaften der Datenbank ändern darfst. {since=0.13.3} Ein Bild, PDF oder eine andere Datei, die die Seite zeigte, bleibt auch oben im Dokument des Eintrags.
+- **Dateiseiten** (eine als Seite hochgeladene Datei) {since=0.13.2}: Die Datei (dieselbe, keine Kopie) kommt in eine Eigenschaft **Dateien** – bei mehreren wählst du eine; gibt es keine, legt **Dateien-Eigenschaft anlegen** eine an, sofern du die Eigenschaften der Datenbank ändern darfst. {since=0.13.3} Was die Seite davon zeigte, bleibt auch oben im Dokument des Eintrags.
 - **Whiteboards, Notizbücher, Journale, Dashboards und Workflows** {since=0.13.2} bleiben Seiten: Ein neuer Eintrag mit demselben Titel und Symbol bekommt sie als [Unterseiten](#unterseiten-eines-eintrags), im Bereich der Datenbank. Eine Datenbank lässt sich nicht in eine Datenbank verschieben.
 - Die Tags der Seite kommen in die (erste) Mehrfachauswahl der Datenbank mit den [Tags des Arbeitsbereichs](/database-properties#mehrfachauswahl-mit-den-tags-des-arbeitsbereichs), sofern du sie ändern darfst. Kommentare, Textkommentare, Aufgaben, Versionen und Favoriten ziehen mit; Links auf die Seite zeigen danach auf den Eintrag.
 - Unterseiten werden [Unterseiten des Eintrags](#unterseiten-eines-eintrags); liegt die Datenbank in einem anderen Bereich, rücken sie eine Ebene nach oben und behalten die Rechte der Seite für Personen.
 - Freigaben nur dieser Seite (Rechte für Personen, Freigabelinks, Veröffentlichung) enden; der Eintrag folgt den Rechten der Datenbank und bekommt ihre Standardvorlage. Dokumente und Dateiseiten kommen in den Papierkorb.
 
-**Mehrere Seiten auf einmal** {since=0.13.3}: Ziehst du mehrere ausgewählte Seiten auf eine Datenbank oder verschiebst du eine Auswahl **Als Einträge** in eine Datenbank, fasst ein Dialog alles zusammen. Seiten, die nicht gehen (ohne Bearbeitungsrecht, gesperrt, verschlüsselt, Datenbanken, Dateiseiten ohne Dateien-Eigenschaft), werden übersprungen und mit Grund genannt.
+**Eigenschaften** {since=0.14.3}: Werte der Seite – auch die Liste von **In Seite umwandeln** – gehen in gleichnamige Eigenschaften, die du ändern darfst, wo der Typ passt, samt neuen Auswahloptionen; der Rest bleibt als **Weitere Eigenschaften** oben. Der Dialog zeigt beides. Zurück in derselben Datenbank stimmen die Werte genau.
+
+**Mehrere Seiten auf einmal** {since=0.13.3}: Ausgewählte Seiten (gezogen oder **Als Einträge** verschoben) fasst ein Dialog zusammen; Seiten, die nicht gehen (ohne Bearbeitungsrecht, gesperrt, verschlüsselt, Datenbanken, Dateiseiten ohne Dateien-Eigenschaft), werden mit Grund übersprungen.
 
 ### Dateien auf eine Datenbank ziehen {since=0.13.2}
 
-Zieh Dateien von deinem Computer auf die freie Fläche einer Datenbankansicht – oder wähle **Importieren → Dateien (je ein Eintrag)**, auch auf dem Smartphone {since=0.13.3}. Jede Datei wird ein Eintrag mit dem Dateinamen als Titel, der Datei in der Dateien-Eigenschaft und der Standardvorlage; gibt es mehrere Dateien-Eigenschaften oder keine, fragt Flowplan vorher. {since=0.13.4} Bilder, PDFs und Videos zeigt auch das Dokument des Eintrags. **Rückgängig** entfernt die neuen Einträge wieder. Auf Eintrag, Zelle oder Text fallen gelassen, bleibt alles wie bisher; Ordner werden abgelehnt, Pakete (Pages-Dokumente) gezippt. Du brauchst das Recht, Einträge anzulegen.
+Zieh Dateien von deinem Computer auf die freie Fläche einer Datenbankansicht – oder wähle **Importieren → Dateien (je ein Eintrag)**, auch auf dem Smartphone {since=0.13.3}. Jede Datei wird ein Eintrag mit dem Dateinamen als Titel, der Datei in der Dateien-Eigenschaft und der Standardvorlage; gibt es mehrere Dateien-Eigenschaften oder keine, fragt Flowplan vorher. {since=0.13.4} Bilder, PDFs und Videos zeigt auch das Dokument des Eintrags. **Rückgängig** entfernt die neuen Einträge wieder. Ordner werden abgelehnt, Pakete (Pages-Dokumente) gezippt. Du brauchst das Recht, Einträge anzulegen.
 
 ### Eintrag in eine Seite umwandeln
 
@@ -81,9 +83,9 @@ Zieh Dateien von deinem Computer auf die freie Fläche einer Datenbankansicht �
 - Die Eigenschaften bleiben als Liste „Eigenschaft: Wert“ oben auf der Seite (auch im Markdown-Export); der Dialog kann sie weglassen.
 - Die Tags aus Mehrfachauswahlen mit den [Tags des Arbeitsbereichs](/database-properties#mehrfachauswahl-mit-den-tags-des-arbeitsbereichs) werden zu Tags der Seite.
 - Kommentare, Textkommentare, Aufgaben und Versionen ziehen mit; Eintrags-Favoriten werden Seiten-Favoriten.
-- Links auf den Eintrag folgen ihm zur Seite; @-Links und Rückverweise funktionieren weiter.
-- Die Seite landet dort, wo die Datenbank liegt, oder anderswo, und folgt den Rechten dieses Orts. Eigene Rechte des Eintrags und Relationen anderer Einträge auf ihn enden – der Dialog nennt sie vorher.
-- Der Eintrag selbst kommt in den Papierkorb der Datenbank und lässt sich zurückholen.
+- Links, @-Links und Rückverweise auf den Eintrag führen zur Seite.
+- Die Seite landet bei der Datenbank oder anderswo und folgt den Rechten dieses Orts. Eigene Rechte des Eintrags und Relationen anderer Einträge auf ihn enden – der Dialog nennt sie vorher.
+- Der Eintrag kommt in den Papierkorb der Datenbank (wiederherstellbar).
 
 Um einen Eintrag anderswo zu zeigen, etwa auf einem Whiteboard ([Seite verknüpfen](/whiteboards#bilder-symbole-und-eintraege)), verknüpfe oder erwähne ihn stattdessen. {since=0.14.3}
 
