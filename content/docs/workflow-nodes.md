@@ -52,6 +52,7 @@ Diese Liste wird aus dem Knotenkatalog von Flowplan erzeugt; die Einstellungen j
 | Eintrag ändern ⚡ | `action.record.update` | Ändert Eigenschaften eines Eintrags. | out | `record`, `before` |
 | Einträge finden | `action.record.find` | Sucht Einträge nach Bedingungen. | out | `records`, `first`, `count` |
 | Vorlage anwenden ⚡ | `action.record.template` | Wendet eine Eintragsvorlage auf einen Eintrag an. | out | `record` |
+| Antwort an Anfragende | `action.record.reply` | Schickt der anfragenden Person eines Eintrags eine [Antwort per E-Mail](/inbound-email#antworten-an-anfragende), als die Person, die den Workflow aktiviert hat. Ohne Adresse im Eintrag wird der Schritt übersprungen. {since=0.14.3} | out | `record`, `sent` |
 
 ## Seiten
 

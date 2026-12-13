@@ -52,6 +52,7 @@ This list is generated from Flowplan's node catalogue; `GET /api/workflows/catal
 | Update record ⚡ | `action.record.update` | Changes properties of a record. | out | `record`, `before` |
 | Find records | `action.record.find` | Finds records by conditions. | out | `records`, `first`, `count` |
 | Apply template ⚡ | `action.record.template` | Applies a record template to a record. | out | `record` |
+| Reply to requester | `action.record.reply` | Sends the requester of a record a [reply by e-mail](/inbound-email#replies-to-requesters), as the person who activated the workflow. Without an address in the record the step is skipped. {since=0.14.3} | out | `record`, `sent` |
 
 ## Pages
 

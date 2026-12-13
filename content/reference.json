@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@96e8c684",
+  "source": "github.com/yannicschuller/flowplan@5b5919e7",
   "slash": {
     "groups": {
       "recent": [
@@ -2051,6 +2051,18 @@
         "description": [
           "Ändert Eigenschaften eines Eintrags.",
           "Changes properties of a record."
+        ]
+      },
+      {
+        "type": "action.record.reply",
+        "category": "records",
+        "name": [
+          "Antwort an Anfragende",
+          "Reply to requester"
+        ],
+        "description": [
+          "Schickt der anfragenden Person eines Eintrags eine Antwort per E-Mail – wie „Antwort an Anfragende“ im Kommentarfeld, als die Person, die den Workflow aktiviert hat. Braucht eine E-Mail-Eingangsadresse mit „Antworten an Anfragende“.",
+          "Sends the requester of a record a reply by e-mail – like “Reply to requester” in the comment box, as the person who activated the workflow. Needs an inbound e-mail address with “Replies to requesters”."
         ]
       },
       {

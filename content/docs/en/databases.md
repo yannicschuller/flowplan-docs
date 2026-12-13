@@ -114,7 +114,7 @@ Tables, lists and galleries first show 100 records; the next 100 follow as you s
 
 Every view has its own settings:
 
-- **Filters** with AND/OR groups; for date fields also relative periods ("this week", "last 30 days") that update themselves every day.
+- **Filters** with AND/OR groups; for date fields also relative periods ("this week", "last 30 days") that update themselves every day. On people, the value **Me** stands for whoever views the view – so “My tickets” shows everyone their own. {since=0.14.3}
 - **Dates and time zone:** on **Created at**, **Edited at** and dates with a time, date comparisons count the day in the filter's time zone (your browser's by default, changeable in the filter). Dates without a time stay calendar days. Automation conditions work the same.
 - **Sorting** by several properties. People, **Created by**, **Edited by** and sprints sort by name, relations by the title of the linked record – the way the table shows them.
 - **Grouping** by almost any property (not files or checklists), up to five levels in tables and lists; boards show the second as rows (swimlanes).

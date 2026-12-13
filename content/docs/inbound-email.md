@@ -113,8 +113,11 @@ Als Betreiber bist du verantwortlich: Informiere Anfragende, etwa in der automat
 
 ## Service-Desk einrichten {since=0.14.3}
 
-1. Lege eine Datenbank „Anfragen“ mit Status und [Ticketnummer](/projects-and-tickets#ticketnummern) an.
-2. Unter **Einstellungen → Allgemein → E-Mail-Eingang** eine Adresse mit dieser Datenbank als Ziel anlegen, erlaubte Domains eintragen oder **Alle Absender annehmen**, und **Antworten an Anfragende** einschalten.
-3. Leite deine Support-Adresse dorthin weiter (Webhook oder IMAP).
-4. Im Eintrag interne Notizen als **Intern** schreiben, der Person mit **Antwort an Anfragende** antworten.
-5. Unter `⋯` → **Adressen von Anfragenden löschen** die Aufbewahrung wählen.
+Am schnellsten geht es mit der [Vorlage](/templates#vorlagen-aus-mehreren-datenbanken) **Service-Desk**: Sie legt *Tickets* mit [Ticketnummer](/projects-and-tickets#ticketnummern) (SD-1, SD-2 …), Status (Neu, In Arbeit, Wartet auf Rückmeldung, Gelöst, Geschlossen – die letzten beiden zählen als erledigt), Priorität, Kategorie, Bearbeitung und der E-Mail-Eigenschaft **Anfragende Person** an. Kommentare sind [fest](/collaboration#kommentare-nach-dem-absenden-nicht-mehr-aenderbar), Adressen werden 180 Tage nach „Erledigt“ gelöscht. Die Ansichten **Offen**, **Meine Tickets** und **Neu und unzugewiesen** ordnen die Arbeit, das **Anfrage-Formular** fragt Betreff, Beschreibung, E-Mail-Adresse, Kategorie und Priorität ab.
+
+1. Unter **Einstellungen → Allgemein → E-Mail-Eingang** eine Adresse mit *Tickets* als Ziel anlegen, erlaubte Domains eintragen oder **Alle Absender annehmen**, und **Antworten an Anfragende** einschalten. Leite deine Support-Adresse dorthin weiter (Webhook oder IMAP).
+2. Das Formular ist nur für Mitglieder aktiviert. Wer es öffentlich teilen will, schaltet in der Ansicht **Anfrage-Formular** **Nur für Mitglieder** aus.
+3. Den Workflow **Bei Gelöst: Antwort an Anfragende** unter der Startseite öffnen, den Text anpassen und **Aktivieren**. Er antwortet als die Person, die ihn aktiviert – vorher geht keine E-Mail hinaus.
+4. Antworten darf nur, wer Tickets bearbeiten darf: Lege das in den [Berechtigungen](/workspaces-and-permissions#wie-rechte-zusammenwirken) von *Tickets* fest. Interne Notizen schreibst du als **Intern**.
+
+Ohne Vorlage: eine Datenbank mit Status, Ticketnummer und Erledigt-Regel anlegen, Schritt 1 ausführen und unter `⋯` → **Adressen von Anfragenden löschen** die Aufbewahrung wählen.

@@ -113,8 +113,11 @@ As the operator you are responsible: tell requesters – for example in an autom
 
 ## Set up a service desk {since=0.14.3}
 
-1. Create a database “Requests” with a status and a [ticket number](/projects-and-tickets#ticket-numbers).
-2. Under **Settings → General → Inbound e-mail**, create an address with this database as its target, enter allowed domains or **Accept every sender**, and switch on **Replies to requesters**.
-3. Forward your support address there (webhook or IMAP).
-4. In the record, write internal notes as **Internal** and answer the person with **Reply to requester**.
-5. Under `⋯` → **Delete requester addresses**, choose the retention.
+The quickest way is the [template](/templates#templates-of-several-databases) **Service desk**: it creates *Tickets* with a [ticket number](/projects-and-tickets#ticket-numbers) (SD-1, SD-2 …), status (New, In progress, Waiting for reply, Resolved, Closed – the last two count as done), priority, category, assignee and the e-mail property **Requester**. Comments are [locked](/collaboration#comments-can-39-t-be-changed-after-sending), addresses are deleted 180 days after “done”. The views **Open**, **My tickets** and **New and unassigned** organise the work; the **Request form** asks for subject, description, e-mail address, category and priority.
+
+1. Under **Settings → General → Inbound e-mail**, create an address with *Tickets* as its target, enter allowed domains or **Accept every sender**, and switch on **Replies to requesters**. Forward your support address there (webhook or IMAP).
+2. The form is enabled for members only. To share it publicly, switch off **Members only** in the view **Request form**.
+3. Open the workflow **When resolved: reply to requester** below the start page, adjust the text and **Activate** it. It replies as the person who activates it – no e-mail goes out before.
+4. Only people who may edit tickets can reply: set that in the [permissions](/workspaces-and-permissions#how-permissions-work-together) of *Tickets*. Write internal notes as **Internal**.
+
+Without the template: create a database with a status, a ticket number and a done rule, do step 1, and choose the retention under `⋯` → **Delete requester addresses**.
