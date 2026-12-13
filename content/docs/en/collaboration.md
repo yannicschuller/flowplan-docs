@@ -55,7 +55,18 @@ On the home screen, **Recently viewed** lists the pages you opened last; the [qu
 
 The speech bubble icon in the header opens the page's comments (on a phone it shows there only when there are open comments, with their count, otherwise **Comments** is in the `⋯` menu); comments on database records sit below the record. ++⌘ Enter++ sends. You write page and record comments like text comments: formatted (lists, links, quotes, code), with `@` for people and pages, with [attachments and link previews](#attachments-pages-and-links-in-comments). Clicking into the field opens the toolbar. The API still accepts plain text; there, `@` followed by a member's full name or e-mail address – say `@Anna Berg` – mentions the person. A mentioned person gets a notification, provided they may see the page and the record.
 
-You can edit or delete your own page and record comments afterwards {since=0.11.4}: the pencil next to the reactions opens the comment in the editor, where you change its text, mentions and attachments; **Save change** applies it, and the comment then shows “edited”. If the comment was changed in the meantime (say, by you in another tab), your draft is kept. People you newly mention in an edit get a notification, nobody else does. The bin deletes the comment with its reactions after asking. Removed attachments, and those of a deleted comment, move to the file trash unless they are used elsewhere. Nobody can edit or delete other people's or guests' comments, not even editors or admins.
+You can edit or delete your own page and record comments afterwards {since=0.11.4}: the pencil next to the reactions opens the comment in the editor, where you change its text, mentions and attachments; **Save change** applies it, and the comment then shows “edited”. If the comment was changed in the meantime (say, by you in another tab), your draft is kept. People you newly mention in an edit get a notification, nobody else does. The bin deletes the comment with its reactions after asking. Removed attachments, and those of a deleted comment, move to the file trash unless they are used elsewhere. Nobody can edit or delete other people's or guests' comments, not even editors or admins – with one exception in databases with locked comments (see below).
+
+### Comments can't be changed after sending {since=0.14.3}
+
+For tickets, approvals or minutes, a database can be set so that comments on its records stay as they were sent: in the database's `⋯` menu, **Comments can't be changed after sending** switches this on or off. Everyone who may change the database's settings can do so; it is off by default.
+
+- Nobody edits or deletes these comments, not even their authors. A lock takes the place of the pencil and bin; its hint explains that a correction is a new comment. New comments, reactions and **Mark as resolved** still work.
+- The API, the app and a change started offline that only arrives after the switch is on are refused with the same message.
+- Owners of the workspace can still remove such a comment, for example for legal reasons: the prohibition sign next to the reactions asks first, then text, attachments and reactions go. “Comment removed by <name>” takes its place, and the instance's audit log records who removed which comment of whom – without its text.
+- Switching it on locks the records' existing comments too; earlier edits stay as they are – what already showed “edited” stays so.
+- Locked stays locked: switching it off doesn't release these comments, and they stay locked when the record moves to another database, becomes a page or comes back from the trash. Only comments written afterwards can be changed again.
+- Comments on the database itself and [text comments](#text-comments) in a record's content are not affected – they belong to text that can still change.
 
 ## Text comments
 
