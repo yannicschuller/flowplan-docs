@@ -77,7 +77,7 @@ inbox+<token>@mail.example.com
 
 With an owner's **write token**: `GET /api/inbound-mail?workspace=<id>` lists the addresses; `POST /api/command` with `inbound.save` (create or change: `pageId`, `senders`, optionally `label`, `secret`, `id`), `inbound.rotate` and `inbound.delete` manages them.
 
-Since 0.14.3 `inbound.save` also takes `replies` and `requesterField` (replies to requesters), and `senders` may contain `*` (every sender); `inbound.review` with `id`, `review` and `decision` (`approve` or `reject`) decides on a held-back e-mail. The listing adds `everyone`, `replies`, the property and the review list (`review`). {since=0.14.3}
+Since 0.14.3 `inbound.save` also takes `replies`, `requesterField` and `repliesUnknown` (replies to requesters), and `senders` may contain `*` (every sender); `inbound.review` with `id`, `review` and `decision` (`approve` or `reject`) decides on a held-back e-mail. The listing adds `everyone`, `replies`, `repliesUnknown`, the property and the review list (`review`). {since=0.14.3}
 
 ## Accept every sender {since=0.14.3}
 
@@ -95,9 +95,15 @@ In the comment box of such a record you then choose between **Internal** (the de
 
 - from the instance's address (`SMTP_FROM`, with the workspace as name), with the subject `[SD-42] Title of the record` – the [ticket number](/projects-and-tickets#ticket-numbers), otherwise a short reference to the record;
 - with the reply address `inbox+<token>-sd-42@<INBOUND_MAIL_DOMAIN>`; the token belongs to this record only;
-- only to the address(es) in the property, one e-mail per person. Only this text goes out (as text and simple HTML) with attachments up to 10 MB – never internal notes, properties or the names of other requesters. Replies can't mention people or pages.
+- only to the known address(es) in the property (see below), one e-mail per person. Only this text goes out (as text and simple HTML) with attachments up to 10 MB – never internal notes, properties or the names of other requesters. Replies can't mention people or pages.
 
 Sent replies are marked “Sent to requester by e-mail” and, like [locked comments](/collaboration#comments-can-39-t-be-changed-after-sending), can't be changed; owners can remove them. At most 10 replies per record and 30 per person per hour.
+
+### Only to known addresses
+
+Replies only go to addresses that already wrote to this address (the e-mail a record came from, or an answer to one – on this record or another), came in through a form of the database, or already got a reply. An address typed in by hand gets nothing: **Reply to requester** is greyed out, with the reason. If a record holds several addresses, replies only go to the known ones.
+
+As an owner, **Replies also to newly entered addresses** (when editing the address, off by default) allows such addresses too. The first reply to each of them is noted in the audit log, without address or text. A workflow with **Reply to requester** skips a record without a known address, with a warning in the run log.
 
 ### Answers come back
 
@@ -107,7 +113,7 @@ If the answer comes from another address than the record's, or the sender check 
 
 ### Privacy and retention
 
-The requester's address is an ordinary property: visible, exportable, deletable. In the database's `⋯` menu, **Delete requester addresses** sets how long after “done” (the database's [done rule](/projects-and-tickets#when-is-a-record-done)) Flowplan deletes the address, the reply address's token and the senders of received answers. E-mails already sent stay sent.
+The requester's address is an ordinary property: visible, exportable, deletable. In the database's `⋯` menu, **Delete requester addresses** sets how long after “done” (the database's [done rule](/projects-and-tickets#when-is-a-record-done)) Flowplan deletes the address, the reply address's token, the known addresses (stored only as a hash) and the senders of received answers. E-mails already sent stay sent.
 
 As the operator you are responsible: tell requesters – for example in an automatic reply or on your website – that their address and messages are stored, why and for how long (Art. 13 GDPR), and choose a retention that fits your purpose.
 

@@ -77,7 +77,7 @@ inbox+<token>@mail.example.com
 
 Mit einem **Schreib-Token** eines Eigentümers: `GET /api/inbound-mail?workspace=<id>` listet die Adressen, `POST /api/command` mit `inbound.save` (anlegen oder ändern: `pageId`, `senders`, optional `label`, `secret`, `id`), `inbound.rotate` und `inbound.delete` verwaltet sie.
 
-Seit 0.14.3 nimmt `inbound.save` außerdem `replies` und `requesterField` (Antworten an Anfragende), `senders` auch `*` (alle Absender); `inbound.review` mit `id`, `review` und `decision` (`approve` oder `reject`) entscheidet über eine zurückgehaltene E-Mail. Die Liste nennt dazu `everyone`, `replies`, die Eigenschaft und die Prüfliste (`review`). {since=0.14.3}
+Seit 0.14.3 nimmt `inbound.save` außerdem `replies`, `requesterField` und `repliesUnknown` (Antworten an Anfragende), `senders` auch `*` (alle Absender); `inbound.review` mit `id`, `review` und `decision` (`approve` oder `reject`) entscheidet über eine zurückgehaltene E-Mail. Die Liste nennt dazu `everyone`, `replies`, `repliesUnknown`, die Eigenschaft und die Prüfliste (`review`). {since=0.14.3}
 
 ## Alle Absender annehmen {since=0.14.3}
 
@@ -95,9 +95,15 @@ Im Kommentarfeld eines solchen Eintrags wählst du dann zwischen **Intern** (Sta
 
 - von der Adresse der Instanz (`SMTP_FROM`, als Name der Arbeitsbereich), mit dem Betreff `[SD-42] Titel des Eintrags` – die [Ticketnummer](/projects-and-tickets#ticketnummern), sonst ein kurzer Verweis auf den Eintrag;
 - mit der Antwortadresse `inbox+<token>-sd-42@<INBOUND_MAIL_DOMAIN>`; das Token gehört nur zu diesem Eintrag;
-- nur an die Adresse(n) in der Eigenschaft, je Person eine eigene E-Mail. Mit geht nur dieser Text (als Text und einfaches HTML) samt Anhängen bis 10 MB – nie interne Notizen, Eigenschaften oder Namen anderer Anfragender. Erwähnungen von Personen oder Seiten sind in Antworten nicht möglich.
+- nur an die bekannten Adresse(n) in der Eigenschaft (siehe unten), je Person eine eigene E-Mail. Mit geht nur dieser Text (als Text und einfaches HTML) samt Anhängen bis 10 MB – nie interne Notizen, Eigenschaften oder Namen anderer Anfragender. Erwähnungen von Personen oder Seiten sind in Antworten nicht möglich.
 
 Gesendete Antworten sind als „Per E-Mail an Anfragende“ markiert und lassen sich wie [feste Kommentare](/collaboration#kommentare-nach-dem-absenden-nicht-mehr-aenderbar) nicht mehr ändern; Eigentümer können sie entfernen. Höchstens 10 Antworten pro Eintrag und 30 pro Person in der Stunde.
+
+### Nur an bekannte Adressen
+
+Antworten gehen nur an Adressen, die schon an diese Adresse geschrieben haben (die E-Mail, aus der ein Eintrag wurde, oder eine Antwort darauf – bei diesem oder einem anderen Eintrag), die mit einem Formular der Datenbank kamen oder die schon eine Antwort bekommen haben. Eine von Hand eingetragene Adresse bekommt nichts: **Antwort an Anfragende** ist dann ausgegraut, mit dem Grund. Stehen mehrere Adressen im Eintrag, gehen Antworten nur an die bekannten.
+
+Als Eigentümer erlaubst du mit **Antworten auch an neu eingetragene Adressen** (beim Bearbeiten der Adresse, standardmäßig aus) auch solche Adressen. Die erste Antwort an jede davon steht im Audit-Log, ohne Adresse und Text. Ein Workflow mit **Antwort an Anfragende** überspringt einen Eintrag ohne bekannte Adresse mit einer Warnung im Protokoll.
 
 ### Antworten kommen zurück
 
@@ -107,7 +113,7 @@ Kommt die Antwort von einer anderen Adresse als der des Eintrags oder ist die Ab
 
 ### Datenschutz und Aufbewahrung
 
-Die Adresse der anfragenden Person ist eine normale Eigenschaft: sichtbar, exportierbar, löschbar. Im Menü `⋯` der Datenbank legt **Adressen von Anfragenden löschen** fest, wie lange nach „Erledigt“ (die [Erledigt-Regel](/projects-and-tickets#wann-ist-ein-eintrag-erledigt) der Datenbank) Flowplan die Adresse, das Token der Antwortadresse und die Absender empfangener Antworten löscht. Gesendete E-Mails bleiben gesendet.
+Die Adresse der anfragenden Person ist eine normale Eigenschaft: sichtbar, exportierbar, löschbar. Im Menü `⋯` der Datenbank legt **Adressen von Anfragenden löschen** fest, wie lange nach „Erledigt“ (die [Erledigt-Regel](/projects-and-tickets#wann-ist-ein-eintrag-erledigt) der Datenbank) Flowplan die Adresse, das Token der Antwortadresse, die bekannten Adressen (nur als Hash gespeichert) und die Absender empfangener Antworten löscht. Gesendete E-Mails bleiben gesendet.
 
 Als Betreiber bist du verantwortlich: Informiere Anfragende, etwa in der automatischen Antwort oder auf deiner Website, dass ihre Adresse und ihre Nachrichten gespeichert werden, wozu und wie lange (Art. 13 DSGVO), und wähle eine Aufbewahrung, die zu deinem Zweck passt.
 
