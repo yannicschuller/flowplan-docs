@@ -56,6 +56,8 @@ The **storage budget** under **Settings → Offline & devices** sets how much ro
 - The device's free space limits the budget as well: Flowplan always leaves some room free.
 - A smaller budget frees what is over it with the next update – first what you do not keep offline.
 
+In the desktop app 1.5.0 and newer, as long as you choose nothing here, its room under **Settings → Offline** applies (500 MB unless you change it there); **500 MB** is now one of the choices here too. {since=0.14.3}
+
 ### Storage per space {since=0.11.1}
 
 Below the budget, a table shows for every space how much room its **pages**, **records** and **files** take on the device, and how much is left in the storage budget. The numbers come from the last update.
@@ -74,6 +76,8 @@ When you turn offline use on and at every start, Flowplan asks the browser to ke
 - **Turning it off:** with the next update, the records and files that were on the device only because of it go – opened ones too; they come back the next time you open them. Changes you made offline and have not sent yet always stay.
 - The selection applies to this device and this profile only – it is about its storage. Signing out or **Remove offline copies** deletes it with the copy.
 - **Encrypted spaces** stay online-only: there **Keep offline** is greyed out with the note “Encrypted spaces stay online-only.”
+
+In the desktop app 1.5.0 and newer, **File → Available Offline** switches **Keep offline** for the page in front; while offline use is still off, Flowplan first offers to switch it on. The app also keeps the pages you used last with their records and files – after your own and before everything else; pages it no longer needs go with the next update. {since=0.14.3}
 
 New records and files of a kept space are loaded by the open app when it updates; the update in the background ([in the background](/offline-and-apps#the-copy-stays-current)) only refreshes what is already on the device.
 

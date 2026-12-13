@@ -129,7 +129,7 @@ Eine Mitteilung lange drücken (oder herunterziehen) zeigt ihre Knöpfe. Sie erl
 
 | Mitteilung | Knöpfe |
 | --- | --- |
-| **Eine Aufgabe ist fällig** (eine dir gegebene Aufgabe ist heute fällig, eine [Datums-Erinnerung](/databases#datums-erinnerungen) eines Eintrags) | **Erledigt** hakt sie ab; **Morgen** setzt ihr Datum auf morgen – die Uhrzeit bleibt, ein späteres Datum rückt einen Tag weiter |
+| **Eine Aufgabe ist fällig oder dir gegeben** (heute fällig, eine [Datums-Erinnerung](/databases#datums-erinnerungen) eines Eintrags) {since=0.14.3} | **Erledigt** hakt sie ab; **Morgen** setzt ihr Datum auf morgen – die Uhrzeit bleibt, ein späteres Datum rückt einen Tag weiter |
 | **Kommentar, Antwort, Erwähnung in einem Kommentar** | **Antworten** – die Antwort direkt in der Mitteilung tippen; sie landet in deinem Namen im Thread (bzw. als Kommentar an der Seite). **Als gelesen markieren** |
 | **Alles andere** | **Als gelesen markieren** |
 

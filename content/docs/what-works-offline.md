@@ -56,6 +56,8 @@ Das **Speicherbudget** unter **Einstellungen → Offline & Geräte** legt fest, 
 - Der freie Platz des Geräts begrenzt das Budget zusätzlich: Flowplan lässt immer etwas Platz frei.
 - Ein kleineres Budget gibt beim nächsten Abgleich frei, was darüber liegt – zuerst, was du nicht offline behältst.
 
+In der Desktop-App ab 1.5.0 gilt, solange du hier nichts wählst, ihr Platz unter **Einstellungen → Offline** (500 MB, wenn du dort nichts änderst); **500 MB** steht jetzt auch hier zur Wahl. {since=0.14.3}
+
 ### Platz je Bereich {since=0.11.1}
 
 Unter dem Budget zeigt eine Tabelle für jeden Bereich, wie viel Platz seine **Seiten**, **Einträge** und **Dateien** auf dem Gerät belegen, und wie viel im Speicherbudget noch frei ist. Die Zahlen kommen aus dem letzten Abgleich.
@@ -74,6 +76,8 @@ Beim Einschalten und bei jedem Start fragt Flowplan den Browser, die Kopie dauer
 - **Ausschalten:** Beim nächsten Abgleich gehen die Einträge und Dateien, die nur deshalb auf dem Gerät lagen – auch geöffnete; sie kommen beim nächsten Öffnen wieder. Was du offline geändert und noch nicht gesendet hast, bleibt immer.
 - Die Auswahl gilt nur für dieses Gerät und dieses Profil – es geht um seinen Speicher. Abmelden oder **Offline-Kopien entfernen** löscht sie mit der Kopie.
 - **Verschlüsselte Bereiche** bleiben nur online: Dort ist **Offline behalten** ausgegraut, mit dem Hinweis „Verschlüsselte Bereiche bleiben nur online.“
+
+In der Desktop-App ab 1.5.0 schaltet **Datei → Offline verfügbar** **Offline behalten** für die Seite vorn um; ist die Offline-Nutzung noch aus, bietet Flowplan zuerst an, sie einzuschalten. Außerdem behält die App die zuletzt genutzten Seiten mit ihren Einträgen und Dateien – nach deinen eigenen und vor allem anderen; Seiten, die sie nicht mehr braucht, gehen beim nächsten Abgleich. {since=0.14.3}
 
 Neue Einträge und Dateien eines behaltenen Bereichs lädt die geöffnete App beim Abgleich; der Abgleich im Hintergrund ([im Hintergrund](/offline-and-apps#die-kopie-bleibt-aktuell)) aktualisiert nur, was schon auf dem Gerät liegt.
 

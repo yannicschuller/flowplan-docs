@@ -129,7 +129,7 @@ Long-press a notification (or pull it down) for its buttons. They do their work 
 
 | Notification | Buttons |
 | --- | --- |
-| **A task is due** (a task assigned to you is due today, a [date reminder](/databases#date-reminders) of a record) | **Done** ticks it off; **Tomorrow** moves its date to tomorrow – the time of day stays, a date further ahead moves one day on |
+| **A task is due or given to you** (due today, a record's [date reminder](/databases#date-reminders)) {since=0.14.3} | **Done** ticks it off; **Tomorrow** moves its date to tomorrow – the time of day stays, a date further ahead moves one day on |
 | **Comment, reply, mention in a comment** | **Reply** – type the answer right in the notification; it goes into the thread (or comments on the page) under your name. **Mark as read** |
 | **Everything else** | **Mark as read** |
 
