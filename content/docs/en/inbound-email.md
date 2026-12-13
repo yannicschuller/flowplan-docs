@@ -1,5 +1,5 @@
 ---
-keywords: e-mail, mail to flowplan, mailgun, postmark, imap, inbound
+keywords: e-mail, mail to flowplan, mailgun, postmark, imap, inbound, service desk, requester, reply by e-mail
 ---
 
 # Inbound e-mail
@@ -76,3 +76,45 @@ inbox+<token>@mail.example.com
 ## Via the API
 
 With an owner's **write token**: `GET /api/inbound-mail?workspace=<id>` lists the addresses; `POST /api/command` with `inbound.save` (create or change: `pageId`, `senders`, optionally `label`, `secret`, `id`), `inbound.rotate` and `inbound.delete` manages them.
+
+Since 0.14.3 `inbound.save` also takes `replies` and `requesterField` (replies to requesters), and `senders` may contain `*` (every sender); `inbound.review` with `id`, `review` and `decision` (`approve` or `reject`) decides on a held-back e-mail. The listing adds `everyone`, `replies`, the property and the review list (`review`). {since=0.14.3}
+
+## Accept every sender {since=0.14.3}
+
+For a public support address, switch on **Accept every sender** when you create or **edit** the address (pencil in the list). Enter whole domains as `@company.com`; senders on the list still get in without review. For everyone else:
+
+- Each sender has its own limits: at most 5 e-mails per hour and 20 per day to this address. Beyond that the e-mail is dropped. Only a hash of the address is counted, never the address itself, and deleted after a day.
+- Flowplan checks the mail server's verdict (SPF, DKIM, DMARC from `Authentication-Results`; with SendGrid and Mailgun from their fields). Only a pass that matches the sender's domain counts – and only when it comes from your own IMAP mailbox with `INBOUND_MAIL_AUTHSERV_ID` or the webhook delivery is signed.
+- E-mails without a passed check wait in the **review list** below the address: sender, subject, time and reason. **Approve** files the e-mail as if it had passed; **Reject** drops it. After 14 days it disappears on its own. Flowplan keeps nothing more about rejected senders.
+
+## Replies to requesters {since=0.14.3}
+
+For an address that leads into a database, **Replies to requesters** switches on answering by e-mail. The sender's address then goes into the chosen e-mail property; without a choice Flowplan uses one called “Requester” and creates it if it is missing. The instance needs outgoing mail (SMTP) and `INBOUND_MAIL_DOMAIN` for this ([configuration](/configuration-integrations#inbound-e-mail-imap)).
+
+In the comment box of such a record you then choose between **Internal** (the default) and **Reply to requester** – provided the record has an address and you may edit it. **Send by e-mail** sends the comment:
+
+- from the instance's address (`SMTP_FROM`, with the workspace as name), with the subject `[SD-42] Title of the record` – the [ticket number](/projects-and-tickets#ticket-numbers), otherwise a short reference to the record;
+- with the reply address `inbox+<token>-sd-42@<INBOUND_MAIL_DOMAIN>`; the token belongs to this record only;
+- only to the address(es) in the property, one e-mail per person. Only this text goes out (as text and simple HTML) with attachments up to 10 MB – never internal notes, properties or the names of other requesters. Replies can't mention people or pages.
+
+Sent replies are marked “Sent to requester by e-mail” and, like [locked comments](/collaboration#comments-can-39-t-be-changed-after-sending), can't be changed; owners can remove them. At most 10 replies per record and 30 per person per hour.
+
+### Answers come back
+
+When the person answers, Flowplan finds the record by the reply address, otherwise by `In-Reply-To` and `References`. The e-mail becomes a comment “External · by e-mail” with the sender's address: quoted history (“On … wrote:”, “-----Original Message-----”, `>` lines, signature) is cut off, **Show full e-mail** shows the whole text. HTML only shows as text. Attachments become files of the comment, with the limits above. Whoever follows the record, is assigned to it or commented on it is notified; the [activity](/databases) shows “answered by e-mail”.
+
+If the answer comes from another address than the record's, or the sender check failed, it waits in the address's review list.
+
+### Privacy and retention
+
+The requester's address is an ordinary property: visible, exportable, deletable. In the database's `⋯` menu, **Delete requester addresses** sets how long after “done” (the database's [done rule](/projects-and-tickets#when-is-a-record-done)) Flowplan deletes the address, the reply address's token and the senders of received answers. E-mails already sent stay sent.
+
+As the operator you are responsible: tell requesters – for example in an automatic reply or on your website – that their address and messages are stored, why and for how long (Art. 13 GDPR), and choose a retention that fits your purpose.
+
+## Set up a service desk {since=0.14.3}
+
+1. Create a database “Requests” with a status and a [ticket number](/projects-and-tickets#ticket-numbers).
+2. Under **Settings → General → Inbound e-mail**, create an address with this database as its target, enter allowed domains or **Accept every sender**, and switch on **Replies to requesters**.
+3. Forward your support address there (webhook or IMAP).
+4. In the record, write internal notes as **Internal** and answer the person with **Reply to requester**.
+5. Under `⋯` → **Delete requester addresses**, choose the retention.

@@ -1,5 +1,5 @@
 ---
-keywords: E-Mail, Mail an Flowplan, Mailgun, Postmark, IMAP, Posteingang
+keywords: E-Mail, Mail an Flowplan, Mailgun, Postmark, IMAP, Posteingang, Service-Desk, Anfragende, Antwort per E-Mail
 ---
 
 # E-Mail-Eingang
@@ -76,3 +76,45 @@ inbox+<token>@mail.example.com
 ## Per API
 
 Mit einem **Schreib-Token** eines Eigentümers: `GET /api/inbound-mail?workspace=<id>` listet die Adressen, `POST /api/command` mit `inbound.save` (anlegen oder ändern: `pageId`, `senders`, optional `label`, `secret`, `id`), `inbound.rotate` und `inbound.delete` verwaltet sie.
+
+Seit 0.14.3 nimmt `inbound.save` außerdem `replies` und `requesterField` (Antworten an Anfragende), `senders` auch `*` (alle Absender); `inbound.review` mit `id`, `review` und `decision` (`approve` oder `reject`) entscheidet über eine zurückgehaltene E-Mail. Die Liste nennt dazu `everyone`, `replies`, die Eigenschaft und die Prüfliste (`review`). {since=0.14.3}
+
+## Alle Absender annehmen {since=0.14.3}
+
+Für eine öffentliche Support-Adresse schaltest du beim Anlegen oder **Bearbeiten** (Stift in der Liste) **Alle Absender annehmen** ein. Ganze Domains trägst du als `@firma.de` ein; Absender aus der Liste kommen weiter ohne Prüfung durch. Für alle anderen gilt:
+
+- Jeder Absender hat eigene Grenzen: höchstens 5 E-Mails pro Stunde und 20 pro Tag an diese Adresse. Darüber wird die E-Mail verworfen. Gezählt wird nur ein Hash der Adresse, kein Klartext, und nach einem Tag gelöscht.
+- Flowplan prüft das Ergebnis des Mailservers (SPF, DKIM, DMARC aus `Authentication-Results`, bei SendGrid und Mailgun aus deren Feldern). Nur ein bestandenes Ergebnis, das zur Absenderdomain passt, zählt – und nur, wenn es vom eigenen IMAP-Postfach mit `INBOUND_MAIL_AUTHSERV_ID` kommt oder die Zustellung per Webhook signiert ist.
+- E-Mails ohne bestandene Prüfung landen in der **Prüfliste** unter der Adresse: Absender, Betreff, Zeitpunkt und Grund. **Annehmen** legt die E-Mail ab, als wäre sie durchgekommen; **Ablehnen** verwirft sie. Nach 14 Tagen verschwindet sie von selbst. Von abgelehnten Absendern speichert Flowplan nichts darüber hinaus.
+
+## Antworten an Anfragende {since=0.14.3}
+
+Bei einer Adresse, die in eine Datenbank führt, schaltet **Antworten an Anfragende** die Antwort per E-Mail ein. Die Absenderadresse kommt dann in die gewählte E-Mail-Eigenschaft; ohne Auswahl nimmt Flowplan eine namens „Anfragende Person“ und legt sie an, falls sie fehlt. Dafür braucht die Instanz den E-Mail-Versand (SMTP) und `INBOUND_MAIL_DOMAIN` ([Konfiguration](/configuration-integrations#e-mail-eingang-imap)).
+
+Im Kommentarfeld eines solchen Eintrags wählst du dann zwischen **Intern** (Standard) und **Antwort an Anfragende** – sofern der Eintrag eine Adresse hat und du ihn bearbeiten darfst. **Per E-Mail senden** schickt den Kommentar:
+
+- von der Adresse der Instanz (`SMTP_FROM`, als Name der Arbeitsbereich), mit dem Betreff `[SD-42] Titel des Eintrags` – die [Ticketnummer](/projects-and-tickets#ticketnummern), sonst ein kurzer Verweis auf den Eintrag;
+- mit der Antwortadresse `inbox+<token>-sd-42@<INBOUND_MAIL_DOMAIN>`; das Token gehört nur zu diesem Eintrag;
+- nur an die Adresse(n) in der Eigenschaft, je Person eine eigene E-Mail. Mit geht nur dieser Text (als Text und einfaches HTML) samt Anhängen bis 10 MB – nie interne Notizen, Eigenschaften oder Namen anderer Anfragender. Erwähnungen von Personen oder Seiten sind in Antworten nicht möglich.
+
+Gesendete Antworten sind als „Per E-Mail an Anfragende“ markiert und lassen sich wie [feste Kommentare](/collaboration#kommentare-nach-dem-absenden-nicht-mehr-aenderbar) nicht mehr ändern; Eigentümer können sie entfernen. Höchstens 10 Antworten pro Eintrag und 30 pro Person in der Stunde.
+
+### Antworten kommen zurück
+
+Antwortet die Person, findet Flowplan den Eintrag über die Antwortadresse, sonst über `In-Reply-To` und `References`. Die E-Mail wird ein Kommentar „Extern · per E-Mail“ mit der Absenderadresse: zitierter Verlauf („Am … schrieb …“, „-----Original Message-----“, `>`-Zeilen, Signatur) wird abgeschnitten, **Ganze E-Mail anzeigen** zeigt den vollen Text. HTML erscheint nur als Text. Anhänge werden Dateien des Kommentars, mit denselben Grenzen wie oben. Wer dem Eintrag folgt, ihn zugewiesen hat oder kommentiert hat, wird benachrichtigt; die [Aktivität](/databases) zeigt „hat per E-Mail geantwortet“.
+
+Kommt die Antwort von einer anderen Adresse als der des Eintrags oder ist die Absenderprüfung fehlgeschlagen, wartet sie in der Prüfliste der Adresse.
+
+### Datenschutz und Aufbewahrung
+
+Die Adresse der anfragenden Person ist eine normale Eigenschaft: sichtbar, exportierbar, löschbar. Im Menü `⋯` der Datenbank legt **Adressen von Anfragenden löschen** fest, wie lange nach „Erledigt“ (die [Erledigt-Regel](/projects-and-tickets#wann-ist-ein-eintrag-erledigt) der Datenbank) Flowplan die Adresse, das Token der Antwortadresse und die Absender empfangener Antworten löscht. Gesendete E-Mails bleiben gesendet.
+
+Als Betreiber bist du verantwortlich: Informiere Anfragende, etwa in der automatischen Antwort oder auf deiner Website, dass ihre Adresse und ihre Nachrichten gespeichert werden, wozu und wie lange (Art. 13 DSGVO), und wähle eine Aufbewahrung, die zu deinem Zweck passt.
+
+## Service-Desk einrichten {since=0.14.3}
+
+1. Lege eine Datenbank „Anfragen“ mit Status und [Ticketnummer](/projects-and-tickets#ticketnummern) an.
+2. Unter **Einstellungen → Allgemein → E-Mail-Eingang** eine Adresse mit dieser Datenbank als Ziel anlegen, erlaubte Domains eintragen oder **Alle Absender annehmen**, und **Antworten an Anfragende** einschalten.
+3. Leite deine Support-Adresse dorthin weiter (Webhook oder IMAP).
+4. Im Eintrag interne Notizen als **Intern** schreiben, der Person mit **Antwort an Anfragende** antworten.
+5. Unter `⋯` → **Adressen von Anfragenden löschen** die Aufbewahrung wählen.

@@ -68,6 +68,10 @@ For tickets, approvals or minutes, a database can be set so that comments on its
 - Locked stays locked: switching it off doesn't release these comments, and they stay locked when the record moves to another database, becomes a page or comes back from the trash. Only comments written afterwards can be changed again.
 - Comments on the database itself and [text comments](#text-comments) in a record's content are not affected – they belong to text that can still change.
 
+### Internal or reply to requester {since=0.14.3}
+
+If a record came in through an [inbound address with replies to requesters](/inbound-email#replies-to-requesters), choose **Internal** (the default, stays in the team) or **Reply to requester** above the comment box: then only this comment goes to the requester by e-mail. Their answer shows as a comment “External · by e-mail”. Neither can be changed.
+
 ## Text comments
 
 Below a document and in a database record's content, **Text comments (n)** opens the comment panel with all threads and the **Show** filter. Select text or a block and click **New** at the top of the panel to write a comment; if nothing is selected, Flowplan reminds you to select something first. The speech-bubble icon in the toolbar, in the text menu, or ++⌘/Ctrl ⌥/Alt M++ takes you straight to a new comment. The X or clicking **Text comments** again closes the panel. {since=0.9.8}

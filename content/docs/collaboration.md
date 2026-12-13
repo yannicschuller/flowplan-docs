@@ -68,6 +68,10 @@ Für Tickets, Freigaben oder Protokolle lässt sich eine Datenbank so einstellen
 - Fest bleibt fest: Ausschalten gibt diese Kommentare nicht wieder frei, und sie bleiben es auch, wenn der Eintrag in eine andere Datenbank wandert, zur Seite wird oder aus dem Papierkorb zurückkommt. Nur danach geschriebene Kommentare lassen sich wieder ändern.
 - Kommentare zur Datenbank selbst und [Textkommentare](#textkommentare) im Inhalt eines Eintrags sind nicht betroffen – sie hängen an Text, der sich weiter ändern lässt.
 
+### Intern oder Antwort an Anfragende {since=0.14.3}
+
+Kam ein Eintrag per [E-Mail-Eingang mit Antworten an Anfragende](/inbound-email#antworten-an-anfragende), wählst du über dem Kommentarfeld **Intern** (Standard, bleibt im Team) oder **Antwort an Anfragende**: Dann geht nur dieser Kommentar per E-Mail an die anfragende Person. Ihre Antwort erscheint als Kommentar „Extern · per E-Mail“. Beide lassen sich nicht mehr ändern.
+
 ## Textkommentare
 
 Unter einem Dokument und im Inhalt eines Datenbankeintrags öffnet **Textkommentare (n)** das Kommentarfeld mit allen Threads und dem Filter **Anzeigen**. Markiere Text oder einen Block und klicke im Feld oben auf **Neu**, um einen Kommentar zu schreiben; ohne Markierung erinnert dich Flowplan daran. Direkt zum neuen Kommentar kommst du über das Sprechblasen-Symbol in der Werkzeugleiste, im Textmenü oder mit ++⌘/Strg ⌥/Alt M++. Das X oder ein erneuter Klick auf **Textkommentare** schließt das Feld. {since=0.9.8}
