@@ -73,7 +73,7 @@ A record can hold pages of its own – call notes, a specification and flowchart
 
 ### Drop files onto a database {since=0.13.2}
 
-Drag files from your computer onto the empty area of a database view – or choose **Import → Files (one record each)**, also on phones {since=0.13.3}. Each file becomes a record titled with its name, with the file in the Files property and the default template; with several Files properties or none, Flowplan asks first. {since=0.13.4} Pictures, PDFs and videos also show in the record's document. **Undo** removes the new records. Folders are refused, packages (Pages documents) are zipped. It needs the right to create records.
+Drag files from your computer onto the empty area of a database view – or choose **Import → Files (one record each)**, also on phones {since=0.13.3}. Each file becomes a record titled with its name, with the file in the Files property and the default template; with several Files properties or none, Flowplan asks first. {since=0.13.4} Pictures, PDFs and videos also show in the record's document. **Undo** removes the new records. It needs the right to create records.
 
 ### Turn a record into a page
 
@@ -106,7 +106,7 @@ Dragging is quicker: **drag records by their handle (with the mouse also by the 
 
 ## Large databases
 
-Tables, lists and galleries first show 100 records; the next 100 follow as you scroll, and groups and board columns have **Show more**. Search, filters, sorting and column calculations still apply to all records; above 10,000, see [large databases](/sizing#large-databases).
+Tables, lists and galleries first show 100 records; the next 100 follow as you scroll, and groups and board columns have **Show more**. Search, filters, sorting and column calculations still apply to all records; above 10,000, see [large databases](/sizing#large-databases). Long tables keep the count, calculations and scrollbar in view at the bottom. {since=0.14.3}
 
 **Compact header** {since=0.14.2}: **Page actions → Appearance → Compact header** puts the title, small, beside the views, the toolbar next to them if there is room. Cover, icon and properties are only hidden. For everyone, also when published; embedded databases stay unchanged.
 
@@ -129,7 +129,7 @@ Date fields can repeat daily, weekly, monthly or yearly. Calendar and timeline s
 
 ### Repeating tasks
 
-For tasks ticked off one by one (“monthly closing”, “server updates”), set a rhythm in the record under **Repeating task**: daily, weekly (optionally on certain weekdays), monthly or yearly, every N days, weeks, months or years, shown as one sentence such as “Weekly · every 1 weeks · Mo · counted from Due”. With several date properties, **Counted from** sets which date the next record counts from; a hint says when it follows. {since=0.9.8}
+For tasks ticked off one by one (“monthly closing”, “server updates”), set a rhythm in the record under **Repeating task**: daily, weekly (optionally on certain weekdays), monthly or yearly, every N days, weeks, months or years. With several date properties, **Counted from** sets which date the next record counts from; a hint says when it follows. {since=0.9.8}
 
 As soon as the record is done (status or checkbox, see [When is a record done?](/projects-and-tickets#when-is-a-record-done)), Flowplan creates the next record: a copy with the status it had before, the chosen date on the next occurrence and every other date field moved by as many days. The rhythm moves to the new record; reopening and completing the old one again creates nothing more.
 
