@@ -1,5 +1,5 @@
 ---
-keywords: MCP, Markdown, Direktiven, Erwähnung, Status, Linkkarte, Spalten, Einbettung, Inhaltsverzeichnis, synchronisierter Block, Abfrage-Block, verknüpfte Datenbank, Whiteboard, Mermaid, JSON Canvas, Obsidian-Canvas
+keywords: MCP, Markdown, Direktiven, Textfarbe, Markierung, Hervorhebung, Erwähnung, Status, Linkkarte, Spalten, Einbettung, Inhaltsverzeichnis, synchronisierter Block, Abfrage-Block, verknüpfte Datenbank, Whiteboard, Mermaid, JSON Canvas, Obsidian-Canvas
 ---
 
 # MCP: Blöcke und Whiteboards
@@ -59,6 +59,20 @@ Attribute stehen als `name=wert`; Werte mit Leerzeichen in doppelten Anführungs
 - Danach läuft alles durch dieselbe Bereinigung wie im Editor und wird wie eine Bearbeitung gespeichert: Versionen, Erwähnungen, Benachrichtigungen und Webhooks funktionieren wie gewohnt.
 
 Der **Markdown-Download** behält seine lesbare Form (`@Name`, **\[Fertig\]**, `![[Seite#Abschnitt]]`); nur MCP nutzt die Direktiven.
+
+## Textfarbe und Markierung {since=0.14.3}
+
+`read_page` schreibt farbigen Text und farbige [Markierungen](/formatting) als Span in eckigen Klammern (wie Pandoc), und jedes Werkzeug, das Markdown nimmt, liest ihn zurück – so behält ein Lesen → Schreiben jede Farbe, auch auf Seiten [aus Notion importiert](/migrate#ueber-die-notion-api):
+
+| Markdown | Formatierung |
+| --- | --- |
+| `[Text]{.color-red}` | Textfarbe der Palette: `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red` |
+| `[Text]{.highlight-gray}` | Markierungsfarbe der Palette (dieselben neun Namen) |
+| `[Text]{color=#1a2b3c}`, `[Text]{highlight=#e2e1dd}` | Jede andere Farbe, als `#rrggbb` |
+| `[Text]{.color-red .highlight-gray}` | Beides zugleich; Markdown darin geht (`[**fett** und [Link](…)]{.highlight-green}`) |
+| `<mark>Text</mark>` | Markierung ohne Farbe (gelb) |
+
+Nur diese Namen und `#rrggbb` ergeben eine Farbe: Alles andere in den geschweiften Klammern fällt weg, der Text bleibt ohne Farbe – kein CSS kommt durch. `<u>`, `<sup>` und `<sub>` behalten Unterstreichung, Hoch- und Tiefstellung; anderes HTML bleibt Text. Formatierung, die Markdown nicht tragen kann (etwa [Änderungsvorschläge](/collaboration#aenderungen-vorschlagen)), nennt `update_page` in `warning`, wenn ein Update sie entfernt. Der Markdown-Download schreibt keine Spans.
 
 ## Synchronisierte Blöcke, Abfrage-Blöcke und verknüpfte Datenbanken {since=0.14.3}
 

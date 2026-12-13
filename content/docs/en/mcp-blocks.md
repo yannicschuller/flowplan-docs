@@ -1,5 +1,5 @@
 ---
-keywords: mcp, markdown, directives, mention, status badge, link card, columns, embed, table of contents, synced block, query block, linked database, whiteboard, mermaid, json canvas, obsidian canvas
+keywords: mcp, markdown, directives, text colour, highlight colour, mention, status badge, link card, columns, embed, table of contents, synced block, query block, linked database, whiteboard, mermaid, json canvas, obsidian canvas
 ---
 
 # MCP: blocks and whiteboards
@@ -59,6 +59,20 @@ Attributes are `name=value`; values with spaces go in double quotes. A label in 
 - Everything then goes through the same cleaning as the editor and is saved like an edit: versions, mentions, notifications and webhooks work as usual.
 
 The **Markdown download** keeps its readable form (`@Name`, **\[Done\]**, `![[Page#Section]]`); only MCP uses the directives.
+
+## Text colour and highlight {since=0.14.3}
+
+`read_page` writes coloured text and coloured [highlights](/formatting) as a bracketed span (as in Pandoc), and every tool that takes Markdown reads it back – so a read → write round trip keeps every colour, also on pages [imported from Notion](/migrate#through-the-notion-api):
+
+| Markdown | Formatting |
+| --- | --- |
+| `[text]{.color-red}` | Text colour of the palette: `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red` |
+| `[text]{.highlight-gray}` | Highlight colour of the palette (the same nine names) |
+| `[text]{color=#1a2b3c}`, `[text]{highlight=#e2e1dd}` | Any other colour, as `#rrggbb` |
+| `[text]{.color-red .highlight-gray}` | Both at once; Markdown inside works (`[**bold** and [link](…)]{.highlight-green}`) |
+| `<mark>text</mark>` | Highlight without colour (yellow) |
+
+Only these names and `#rrggbb` give a colour: anything else in the braces is dropped and the text stays without colour – no CSS gets through. `<u>`, `<sup>` and `<sub>` keep underline, superscript and subscript; other HTML stays text. Formatting Markdown can't carry (such as [suggested changes](/collaboration#suggest-changes)) is named in `update_page`'s `warning` when an update removes it. The Markdown download writes no spans.
 
 ## Synced blocks, query blocks and linked databases {since=0.14.3}
 
