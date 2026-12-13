@@ -67,13 +67,14 @@ Was ein Chip übernimmt, verschwindet aus dem Titel. Ein **×** am Chip lässt d
 | Ende, Dauer | `15:00-15:30`, `15.00 - 15.30`, `von 15 bis 16 Uhr`, `für 2 Std.` · `3-4pm`, `for 30m`, `for 1h30` · `de 15h à 16h`, `pendant 1h` | Ende zur Uhrzeit (über Mitternacht: am Tag danach) – ins Enddatum der Kalender- oder Timeline-Ansicht dieses Datums, sonst in die einzige Datumseigenschaft wie „Ende“; ohne Uhrzeit oder Enddatum bleibt der Text {since=0.13.0} |
 | Schlagwort | `#kunde` | Option einer Mehrfachauswahl (zuerst „Tags“), wenn es sie gibt |
 | Person | `@anna` | Personen-Eigenschaft (zuerst „Zuständig“) – Vorname, Name ohne Leerzeichen oder E-Mail-Name, wenn genau eine Person passt |
+| Erinnerung | `!`, `!30m`, `!1h`, `!1d` | Erinnerung zur Fälligkeit einer Aufgabe oder so lange vorher {since=0.14.3} |
 | Priorität | `!hoch`, `!dringend`, `!niedrig` · `!high`, `!urgent`, `!low` · `!haute`, `!basse` · `!1`–`!4`, `!!!`, `!!` | Option einer Auswahl „Priorität“ (oder mit Prioritäts-Optionen) |
 | Verknüpfter Eintrag | `>094 - Højkant`, `>Højkant`, `>Projekt: 094 - Højkant` | ein Eintrag einer Relation, den du lesen darfst {since=0.13.0} |
 
 - Fällig wird die erste Datums-Eigenschaft (zuerst eine namens „Fällig“, „Due“, „Échéance“ …). Eine Uhrzeit gilt in der Zeitzone deines Computers, auch wenn der Eintrag erst später aus der Warteschlange gesendet wird.
 - `#27` ist eine Nummer, kein Schlagwort; `name@example.org` bleibt eine E-Mail-Adresse; ein Ausrufezeichen am Satzende bleibt eines.
 - Ohne Verbindung zeigt das Fenster keine Chips; die Kürzel werden beim Senden ausgewertet – mit dem Tag und der Zeitzone des Erfassens.
-- Die Kürzel liest der Server (eine Stelle für alle Apps). Ältere Server ohne diese Funktion nehmen nur Text in den Eingang – das Fenster sagt das.
+- Die Kürzel liest der Server (eine Stelle für alle Apps).
 
 Ein Tag ohne Uhrzeit (`morgen`) füllt auch das Enddatum der Kalender- oder Timeline-Ansicht mit demselben Tag – ein ganztägiger Eintrag, auch in der Kalender-Synchronisierung. Ist das Fälligkeitsdatum das Ende, bekommt der Beginn den Tag. Genauso in „Aufgabe hinzufügen“ von Meine Aufgaben. {since=0.14.1}
 
@@ -163,4 +164,4 @@ Wer die App schon vorher hatte und noch nie erfasst hat, sieht einmal unten link
 
 ## Voraussetzungen
 
-Die Desktop-App nach 1.2.0 und ein Flowplan-Server neuer als 0.7.0. Mit einem älteren Server nimmt das Fenster Text (und **Als Aufgabe**, fällig heute) in den Eingang und sagt, dass Ziele, Kürzel, Links und Anhänge ein Update des Servers brauchen. Sprachnotizen als Text brauchen eine Transkription auf dem Server, der KI-Vorschlag eingeschaltete KI-Aktionen oder Apple Intelligence auf dem Mac. **>** für verknüpfte Einträge braucht Flowplan 0.13.0, **+ Eigenschaft** dazu die Desktop-App 1.4.0.
+Die Desktop-App nach 1.2.0 und ein Flowplan-Server neuer als 0.7.0. Mit einem älteren Server nimmt das Fenster nur Text (und **Als Aufgabe**) in den Eingang und sagt, was ein Update des Servers braucht. Sprachnotizen als Text brauchen eine Transkription auf dem Server, der KI-Vorschlag eingeschaltete KI-Aktionen oder Apple Intelligence auf dem Mac. **>** für verknüpfte Einträge braucht Flowplan 0.13.0, **+ Eigenschaft** dazu die Desktop-App 1.4.0.

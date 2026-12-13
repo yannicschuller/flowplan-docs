@@ -67,6 +67,7 @@ What a chip takes over disappears from the title. The **×** on a chip keeps the
 | End, duration | `15:00-15:30`, `von 15 bis 16 Uhr`, `für 2 Std.` · `3-4pm`, `for 30m`, `for 1h30` · `de 15h à 16h`, `pendant 1h` | the end – into the end date of the calendar view on that date, else the one property like “End”; otherwise text {since=0.13.0} |
 | Tag | `#client` | an option of a multi-select (“Tags” first), if it exists |
 | Person | `@anna` | a person property (“Assignee” first) – first name, full name without spaces or e-mail name, when exactly one person matches |
+| Reminder | `!`, `!30m`, `!1h`, `!1d` | reminder at a task's due time or that long before {since=0.14.3} |
 | Priority | `!hoch`, `!niedrig` · `!high`, `!urgent`, `!low` · `!haute`, `!basse` · `!1`–`!4`, `!!!`, `!!` | an option of a “Priority” select (or one with priority options) |
 | Linked record | `>094 - Højkant`, `>Højkant`, `>Project: 094 - Højkant` | a record of a relation that you may read {since=0.13.0} |
 
@@ -75,7 +76,7 @@ A day without a time (`tomorrow`) also fills the end date of the calendar or tim
 - The due date goes into the first date property (first one named “Due”, “Fällig”, “Échéance” …). A time counts in your computer's time zone, also when the record is only sent later from the queue.
 - `#27` is a number, not a tag; `name@example.org` stays an e-mail address; an exclamation mark at the end of a sentence stays one.
 - Offline the window shows no chips; the shorthand is read when the capture is sent – with the day and time zone of capturing.
-- The server reads the shorthand (one place for all apps). Older servers without this feature take only text into the inbox – the window says so.
+- The server reads the shorthand (one place for all apps).
 
 ### Linking records with >
 
@@ -163,4 +164,4 @@ People who had the app before and never captured see “New: quick capture with 
 
 ## Requirements
 
-The desktop app after 1.2.0 and a Flowplan server newer than 0.7.0. With an older server the window takes text (and **As a task**, due today) into the inbox and says that targets, shorthand, links and attachments need a server update. Voice notes as text need transcription on the server; the AI suggestion needs AI actions switched on, or Apple Intelligence on the Mac. **>** for linked records needs Flowplan 0.13.0, **+ Property** also the desktop app 1.4.0.
+The desktop app after 1.2.0 and a Flowplan server newer than 0.7.0. With an older server only text (and **As a task**) goes into the inbox; the window says what needs a server update. Voice notes as text need transcription on the server; the AI suggestion needs AI actions switched on, or Apple Intelligence on the Mac. **>** for linked records needs Flowplan 0.13.0, **+ Property** also the desktop app 1.4.0.
