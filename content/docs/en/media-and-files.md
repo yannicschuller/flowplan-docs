@@ -1,5 +1,5 @@
 ---
-keywords: image, file, attachment, upload, pdf, embed, youtube, media, voice note, transcription, 3d, cad, stl, step, obj, gltf, 3mf, iges, dxf, dwg, drawing, layer, measure
+keywords: image, file, attachment, upload, pdf, embed, youtube, google drive, google docs, media, voice note, transcription, 3d, cad, stl, step, obj, gltf, 3mf, iges, dxf, dwg, drawing, layer, measure
 ---
 
 # Images, files and voice notes
@@ -13,7 +13,7 @@ Images, files, PDFs and embeds in documents – upload, annotate, delete again �
 - **Photos are scaled down before uploading**: at most 2560 px on the longer side, stored as WebP. The camera rotation is kept, metadata such as the location is removed. GIFs, SVGs and files that would hardly get smaller stay unchanged. Attachments in file properties and forms are stored as they are.
 - **While a file uploads**, a placeholder shows where it will land, with its name, the progress (percent and MB) and **×** to cancel – one line per file. You can keep writing meanwhile; the file still lands in its place. {since=0.12.0}
 - **PDFs** span the document's full width: name and size, then the current page with **3 of 12** to page through. {since=0.14.0} **Compact** in the block menu brings back the small card; PDFs added earlier stay cards. A click on the page opens the PDF viewer with all pages, zoom and **Download**. Two fingers zoom smoothly around the spot between them and move the pages – as in [notebooks](/notebooks), also while just reading; on a trackpad use the pinch gesture or Ctrl + scroll. The buttons and <kbd>⌘</kbd> <kbd>+</kbd>/<kbd>−</kbd> change the zoom in steps of 25 %. <kbd>Esc</kbd> closes the viewer. The same applies to PDFs in the media library, in files properties of databases and on published pages. In editable text, <kbd>⌘</kbd>-click a link to a PDF to open the viewer. In the viewer you can write on the PDF – see [Annotate PDFs](#annotate-pdfs).
-- **Mark up images**: double-click an image (or the pen in the toolbar while the image is selected, or **… → Mark up image** in the image toolbar) to open it for editing – with **pen**, **highlighter**, **arrow**, **rectangle**, **circle** and **text**, seven colours and three line widths, undo with ++⌘ Z++. **Save** creates a new image with the markings; the original and the markings stay with the image, so you can change or remove them later. **Mark up** in the image bar opens it too; two fingers zoom and pan (up to 8×), on a computer ⌘/Ctrl + wheel; **Fit** shows the whole image again. {since=0.11.0}
+- **Mark up images**: double-click an image (or the pen in the toolbar while the image is selected, or **… → Mark up image** in the image toolbar) to open it for editing – with **pen**, **highlighter**, **arrow**, **rectangle**, **circle** and **text**, seven colours and three line widths, undo with ++⌘ Z++. **Save** creates a new image; the original and the markings stay with it, so you can change or remove them later. Two fingers zoom and pan (up to 8×), on a computer ⌘/Ctrl + wheel; **Fit** shows the whole image again. {since=0.11.0}
 - **Change markings**: with **Select** (or **Text** on a text), click or tap a marking – also after saving. Drag it or its left handle to move it; the corner handle resizes text and shapes, ✕ deletes. ++Tab++ goes from marking to marking, arrow keys move (++⇧++: bigger steps), ++Delete++ removes, ++Esc++ deselects. Double-click or double-tap a text to edit it; its colour and size stay. Each move or resize is one step for ++⌘ Z++. With **Draw with the pen only**, a tap selects and the handles follow a finger too. {since=0.13.2}
 - **Crop and rotate images**: **Crop** in the image bar shows the whole picture with a frame. Drag the frame or its handles (bigger on a phone), or focus a handle and move it with the arrow keys (++⇧++ for bigger steps) – the new size is announced. Choose **Free**, **1:1**, **4:3**, **16:9** or **Original**; ++Enter++ or **Done** applies, ++Esc++ cancels. **Rotate** turns the picture 90° left or right or flips it horizontally or vertically. The file stays unchanged: the crop is a setting of the image, so undo and editing together include it, and **Reset** brings back the whole picture. Exports (PDF, Word, EPUB, Markdown), print and published pages show the cropped picture. Photos from phones always appear upright. A page's cover is cropped and turned the same way under **Change cover**. {since=0.13.0}
 - **Media** in the sidebar collects all uploads of the workspace for reuse.
@@ -23,7 +23,7 @@ Use files from **Media** in other places without copying them, and merge duplica
 
 ### Upload files as pages of their own {since=0.12.1}
 
-When a file should not go into an existing page but into a space on its own, upload it straight there. Every file becomes a page of its own: a normal document titled with the file name (without its extension) that holds the file with its usual preview – picture, PDF, video, spreadsheet, presentation or text document. You can keep writing below it. The page shows up in the page tree, the search, links and shares like any other and has the same permissions.
+Upload a file straight into a space instead of a page, and it becomes a document of its own, titled with the file name and holding the file with its usual preview. You can keep writing below it; the page behaves like any other.
 
 - **Drag and drop:** drag files from your computer onto a space in the sidebar – they land at its top level – or onto a page, and they become its sub-pages. A dashed outline shows where they will go. Moving pages in the page tree works as before.
 - **Upload file…** is in the **New page** window (through **+** on a space or a page) and in the **…** menu of a space. You can choose several files at once.
@@ -31,7 +31,7 @@ When a file should not go into an existing page but into a space on its own, upl
 - **In Media**, **Upload…** asks for the space and, if you like, the page the new pages should go below.
 - **Several files** upload one after the other. A small window at the bottom left shows every file with its progress and **×** to cancel; once a page exists, the arrow icon next to it opens it. If the server refuses a file (too large, storage full), the reason shows there and the others carry on.
 
-The same limits apply as for any upload: the maximum file size, the storage and your permissions – whoever may edit in the space can create pages there. Uploading as pages needs a connection to the server. It is not available in [encrypted spaces](/encrypted-spaces); drop files into a page there. From the apps for iPhone, iPad and Android it works through sharing, see [Share from other apps](/mobile-capture#share-from-other-apps).
+The usual upload limits and permissions apply, and a connection to the server is needed. In [encrypted spaces](/encrypted-spaces), drop files into a page instead. From the apps for iPhone, iPad and Android: [Share from other apps](/mobile-capture#share-from-other-apps).
 
 ### Deleting media
 
@@ -42,9 +42,15 @@ In **Media**, select files with their checkbox and put them in the trash with **
 - Old cover images of a page that are no longer used can also be removed right in **Change cover**, see [Page actions](/pages-and-spaces#page-actions). {since=0.11.0}
 - While a file is in the trash it can't be opened anywhere, including through shares and publications. Pages that still show it have a **File missing** placeholder in its place. Restoring brings it back unchanged.
 - It is deleted for good – including in the `uploads` folder and in [object storage](/storage-and-backups) such as S3 – only when the trash is emptied, with **Delete permanently**, or when the retention period ends, see [Trash](/pages-and-spaces#trash). Until then it counts towards storage.
-- **Embed** (`/embed`) takes an address: YouTube, Vimeo, Loom, Spotify, Figma and CodePen appear as players with an adjustable width, other sites as a link card with title and preview image.
+- **Embed** (`/embed`) takes an address: YouTube, Vimeo, Loom, Spotify, Figma and CodePen appear as players with an adjustable width, Google Drive and Docs as a [card to load](#google-embeds), other sites as a link card with title and preview image.
 - Links to pages and mentions of people show a preview on hover.
 - The administrators set the maximum file size (10 MB by default).
+
+### Google embeds {since=0.14.3}
+
+Files from **Google Drive** and **Google Docs, Sheets, Slides and Forms** first show a card with **Load from Google** and **Open in Google**. Only the click loads the preview, which sends data to Google. **Always load Google embeds** (on the card or under **Settings → Appearance & language**) skips the card on all your devices; published pages, exports and print never load on their own.
+
+The file must be shared with **Anyone with the link**, or the reader is signed in to Google with access. Administrators switch off **Allow Google embeds** under **Settings → Instance → Extensions & domains**; existing ones then show as links.
 
 ### Annotate PDFs
 

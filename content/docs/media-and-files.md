@@ -1,5 +1,5 @@
 ---
-keywords: Bild, Datei, Anhang, Upload, PDF, Einbettung, YouTube, Medien, Sprachnotiz, Transkription, 3D, CAD, STL, STEP, OBJ, glTF, 3MF, IGES, DXF, DWG, Zeichnung, Layer, Messen
+keywords: Bild, Datei, Anhang, Upload, PDF, Einbettung, YouTube, Google Drive, Google Docs, Medien, Sprachnotiz, Transkription, 3D, CAD, STL, STEP, OBJ, glTF, 3MF, IGES, DXF, DWG, Zeichnung, Layer, Messen
 ---
 
 # Bilder, Dateien und Sprachnotizen
@@ -13,7 +13,7 @@ Bilder, Dateien, PDFs und Einbettungen in Dokumenten – hochladen, anmerken, wi
 - **Fotos werden vor dem Hochladen verkleinert**: höchstens 2560 px an der längeren Seite, gespeichert als WebP. Die Kameradrehung bleibt erhalten, Metadaten wie der Aufnahmeort werden entfernt. GIFs, SVGs und Dateien, die kaum kleiner würden, bleiben unverändert. Anhänge in Dateien-Eigenschaften und Formularen werden im Original gespeichert.
 - **Während des Hochladens** steht an der Stelle, an der die Datei landet, ein Platzhalter mit Name, Fortschritt (Prozent und MB) und **×** zum Abbrechen – eine Zeile je Datei. Du kannst währenddessen weiterschreiben; die Datei kommt trotzdem an ihre Stelle. {since=0.12.0}
 - **PDFs** stehen über die ganze Breite im Dokument: Name und Größe, darunter die aktuelle Seite mit **3 von 12** zum Blättern. {since=0.14.0} **Kompakt** im Blockmenü macht daraus wieder die kleine Karte; früher eingefügte PDFs bleiben Karten. Ein Klick auf die Seite öffnet den PDF-Viewer mit allen Seiten, Zoom und **Herunterladen**. Mit zwei Fingern zoomst du stufenlos an der Stelle zwischen den Fingern und verschiebst die Seiten – wie in [Notizbüchern](/notebooks), auch beim bloßen Lesen; auf dem Trackpad mit der Pinch-Geste oder Strg + Scrollen. Die Knöpfe und <kbd>⌘</kbd> <kbd>+</kbd>/<kbd>−</kbd> ändern den Zoom in Schritten von 25 %. <kbd>Esc</kbd> schließt den Viewer. Dasselbe gilt für PDFs in den Medien, in Dateien-Eigenschaften von Datenbanken und auf veröffentlichten Seiten. In bearbeitbarem Text öffnet ein Link auf ein PDF den Viewer mit <kbd>⌘</kbd>-Klick. Im Viewer lässt sich auf dem PDF schreiben – siehe [PDFs anmerken](#pdfs-anmerken).
-- **Bilder markieren**: Doppelklick auf ein Bild (oder den Stift in der Werkzeugleiste, solange das Bild ausgewählt ist, oder **… → Bild markieren** in der Bildleiste) öffnet es zum Bearbeiten – mit **Stift**, **Textmarker**, **Pfeil**, **Rechteck**, **Kreis** und **Text**, sieben Farben und drei Strichstärken, Rückgängig mit ++⌘ Z++. **Speichern** legt ein neues Bild mit den Markierungen an; das Original und die Markierungen bleiben am Bild, sodass sie sich später ändern oder ganz entfernen lassen. **Markieren** in der Bildleiste öffnet es ebenfalls; zwei Finger zoomen und verschieben (bis 8×), am Computer ⌘/Strg + Mausrad; **Einpassen** zeigt wieder das ganze Bild. {since=0.11.0}
+- **Bilder markieren**: Doppelklick auf ein Bild (oder den Stift in der Werkzeugleiste, solange das Bild ausgewählt ist, oder **… → Bild markieren** in der Bildleiste) öffnet es zum Bearbeiten – mit **Stift**, **Textmarker**, **Pfeil**, **Rechteck**, **Kreis** und **Text**, sieben Farben und drei Strichstärken, Rückgängig mit ++⌘ Z++. **Speichern** legt ein neues Bild an; Original und Markierungen bleiben daran, sodass sie sich später ändern oder entfernen lassen. Zwei Finger zoomen und verschieben (bis 8×), am Computer ⌘/Strg + Mausrad; **Einpassen** zeigt wieder das ganze Bild. {since=0.11.0}
 - **Markierungen ändern**: Mit **Auswählen** (oder **Text** auf einem Text) klickst oder tippst du eine Markierung an – auch nach dem Speichern. Ziehen oder der Griff links verschiebt sie, der Eckgriff ändert die Größe von Text und Formen, ✕ löscht. ++Tab++ springt von Markierung zu Markierung, Pfeiltasten verschieben (++⇧++: größere Schritte), ++Entf++ löscht, ++Esc++ hebt die Auswahl auf. Doppelklick oder Doppeltippen bearbeitet einen Text; Farbe und Größe bleiben. Jedes Verschieben und Vergrößern ist ein Schritt für ++⌘ Z++. Mit **Nur mit dem Stift zeichnen** wählt Antippen aus, und die Griffe folgen auch dem Finger. {since=0.13.2}
 - **Bilder zuschneiden und drehen**: **Zuschneiden** in der Bildleiste zeigt das ganze Bild mit einem Rahmen. Zieh den Rahmen oder seine Griffe (auf dem Handy größer), oder setz den Fokus auf einen Griff und bewege ihn mit den Pfeiltasten (++⇧++ für größere Schritte) – die neue Größe wird angesagt. Wähle **Frei**, **1:1**, **4:3**, **16:9** oder **Original**; ++Enter++ oder **Fertig** übernimmt, ++Esc++ bricht ab. **Drehen** dreht das Bild um 90° nach links oder rechts oder spiegelt es horizontal oder vertikal. Die Datei bleibt unverändert: Der Ausschnitt ist eine Einstellung des Bildes, Rückgängig und gemeinsames Bearbeiten schließen ihn ein, und **Zurücksetzen** holt das ganze Bild zurück. Exporte (PDF, Word, EPUB, Markdown), Drucken und veröffentlichte Seiten zeigen den Ausschnitt. Fotos vom Handy erscheinen immer aufrecht. Das Cover einer Seite schneidest und drehst du genauso unter **Cover ändern**. {since=0.13.0}
 - Die **Medien** in der Seitenleiste sammeln alle Uploads des Arbeitsbereichs zum Wiederverwenden.
@@ -23,7 +23,7 @@ Dateien aus den **Medien** an anderen Stellen verwenden, ohne sie zu kopieren, u
 
 ### Dateien als eigene Seiten hochladen {since=0.12.1}
 
-Soll eine Datei nicht in eine bestehende Seite, sondern für sich in einen Bereich, lädst du sie direkt dorthin hoch. Jede Datei wird eine eigene Seite: ein ganz normales Dokument mit dem Dateinamen (ohne Endung) als Titel und der Datei mit ihrer üblichen Vorschau – Bild, PDF, Video, Tabelle, Präsentation oder Textdokument. Darunter kannst du weiterschreiben. Die Seite steht im Seitenbaum, in der Suche, in Links und Freigaben wie jede andere und hat dieselben Rechte.
+Lädst du eine Datei direkt in einen Bereich statt in eine Seite, wird sie ein eigenes Dokument mit dem Dateinamen als Titel und der Datei mit ihrer üblichen Vorschau. Darunter kannst du weiterschreiben; die Seite verhält sich wie jede andere.
 
 - **Hineinziehen:** Zieh Dateien vom Computer auf einen Bereich in der Seitenleiste – sie landen auf seiner obersten Ebene – oder auf eine Seite, dann werden sie ihre Unterseiten. Eine gestrichelte Umrandung zeigt, wohin sie gehen. Seiten im Seitenbaum verschiebst du weiter wie gewohnt.
 - **Datei hochladen …** findest du im Fenster **Neue Seite** (über **+** an einem Bereich oder einer Seite) und im Menü **…** eines Bereichs. Du kannst mehrere Dateien auf einmal wählen.
@@ -31,7 +31,7 @@ Soll eine Datei nicht in eine bestehende Seite, sondern für sich in einen Berei
 - **In den Medien** fragt **Hochladen …** nach dem Bereich und, wenn du willst, nach der Seite, unter der die neuen Seiten liegen sollen.
 - **Mehrere Dateien** laden nacheinander hoch. Unten links zeigt ein kleines Fenster jede Datei mit Fortschritt und **×** zum Abbrechen; ist eine Seite angelegt, öffnet das Pfeil-Symbol daneben sie. Lehnt der Server eine Datei ab (zu groß, Speicherplatz voll), steht der Grund dort, und die übrigen laden weiter.
 
-Es gelten dieselben Grenzen wie bei jedem Hochladen: die maximale Dateigröße, der Speicherplatz und deine Rechte – Seiten anlegen kann, wer im Bereich bearbeiten darf. Das Hochladen als Seiten braucht eine Verbindung zum Server. In [verschlüsselten Bereichen](/encrypted-spaces) gibt es das nicht; dort ziehst du Dateien in eine Seite. Aus den Apps für iPhone, iPad und Android geht es über das Teilen, siehe [Teilen aus anderen Apps](/mobile-capture#teilen-aus-anderen-apps).
+Es gelten die üblichen Grenzen und Rechte des Hochladens, und es braucht eine Verbindung zum Server. In [verschlüsselten Bereichen](/encrypted-spaces) ziehst du Dateien stattdessen in eine Seite. Aus den Apps für iPhone, iPad und Android: [Teilen aus anderen Apps](/mobile-capture#teilen-aus-anderen-apps).
 
 ### Medien löschen
 
@@ -42,9 +42,15 @@ In den **Medien** wählst du Dateien über ihr Kästchen aus und legst sie mit *
 - Alte, nicht mehr verwendete Coverbilder einer Seite entfernst du auch direkt unter **Cover ändern**, siehe [Seitenaktionen](/pages-and-spaces#seitenaktionen). {since=0.11.0}
 - Solange eine Datei im Papierkorb liegt, ist sie nirgends mehr abrufbar, auch nicht über Freigaben und Veröffentlichungen. Seiten, die sie noch zeigen, haben an ihrer Stelle einen Platzhalter **Datei fehlt**. Beim Wiederherstellen kommt sie unverändert zurück.
 - Endgültig gelöscht wird sie – auch im Ordner `uploads` und in [Objektspeicher](/storage-and-backups) wie S3 – erst beim Leeren des Papierkorbs, mit **Endgültig löschen** oder nach Ablauf der Frist, siehe [Papierkorb](/pages-and-spaces#papierkorb). Bis dahin zählt sie zum Speicherplatz.
-- **Einbetten** (`/embed`) nimmt eine Adresse entgegen: YouTube, Vimeo, Loom, Spotify, Figma und CodePen erscheinen als Player mit wählbarer Breite, andere Seiten als Linkkarte mit Titel und Vorschaubild.
+- **Einbetten** (`/embed`) nimmt eine Adresse entgegen: YouTube, Vimeo, Loom, Spotify, Figma und CodePen erscheinen als Player mit wählbarer Breite, Google Drive und Docs als [Karte zum Laden](#google-einbettungen), andere Seiten als Linkkarte mit Titel und Vorschaubild.
 - Links auf Seiten und Erwähnungen von Personen zeigen beim Überfahren eine Vorschau.
 - Die maximale Dateigröße legt die Administration fest (Standard 10 MB).
+
+### Google-Einbettungen {since=0.14.3}
+
+Dateien aus **Google Drive** und **Google Docs, Tabellen, Präsentationen und Formulare** zeigen zuerst eine Karte mit **Mit Google laden** und **In Google öffnen**. Erst der Klick lädt die Vorschau; dabei gehen Daten an Google. **Google-Einbettungen immer laden** (auf der Karte oder unter **Einstellungen → Darstellung & Sprache**) überspringt die Karte auf allen Geräten; veröffentlichte Seiten, Exporte und Druck laden nie von selbst.
+
+Die Datei muss für **Jeder mit dem Link** freigegeben sein, oder wer liest, ist bei Google angemeldet und hat Zugriff. Unter **Einstellungen → Instanz → Erweiterungen & Domains** schaltet die Administration **Google-Einbettungen erlauben** aus; vorhandene erscheinen dann als Link.
 
 ### PDFs anmerken
 
