@@ -1,5 +1,5 @@
 ---
-keywords: mcp, markdown, directives, mention, status badge, link card, columns, embed, table of contents, whiteboard, mermaid, json canvas, obsidian canvas
+keywords: mcp, markdown, directives, mention, status badge, link card, columns, embed, table of contents, synced block, query block, linked database, whiteboard, mermaid, json canvas, obsidian canvas
 ---
 
 # MCP: blocks and whiteboards
@@ -50,10 +50,6 @@ Text and lists as usual.
 
 Attributes are `name=value`; values with spaces go in double quotes. A label in square brackets is Markdown text (`\]` for a bracket). Only the names above are directives – other text like `10:30` or `:smile:` stays as it is, and `\::toc` writes `::toc` as text.
 
-### Placeholders
-
-Synced blocks, query blocks and linked databases can't be written in Markdown yet. `read_page` gives a placeholder for each, such as `::query{keep=3aa461d6a1e6}` or `::database[Tasks]{keep=…}`. Written back unchanged into the same page, it keeps its block exactly as it was; moved within the page is fine too. A placeholder that doesn't match a block of the page is refused – new blocks of these kinds are created in Flowplan.
-
 ### Rights and safety
 
 - **Mentions** only of active members of the workspace who may open the page – guests mention nobody but themselves, as in the editor. The label is the person's name; a label read with the page stays as it was.
@@ -63,6 +59,61 @@ Synced blocks, query blocks and linked databases can't be written in Markdown ye
 - Everything then goes through the same cleaning as the editor and is saved like an edit: versions, mentions, notifications and webhooks work as usual.
 
 The **Markdown download** keeps its readable form (`@Name`, **\[Done\]**, `![[Page#Section]]`); only MCP uses the directives.
+
+## Synced blocks, query blocks and linked databases {since=0.14.3}
+
+An assistant can create these three blocks as well, not only keep them. `read_page` writes each in exactly the form that can be written back, so a read → edit → write round trip leaves them as they were.
+
+### Synced blocks
+
+A new [synced block](/documents#synced-blocks) is a container: its content as Markdown between `:::synced` and `:::`. Flowplan creates it as in the editor – a synced page below the page that first shows it – and the page then shows it as `::synced{id=<ID>}`:
+
+```markdown
+:::synced
+**Support hours:** Mon–Fri, 9–17. Urgent: :mention[Ana]{user=<person ID>}
+:::
+```
+
+`::synced{id=<ID>}` shows an existing synced block on another page. Its content is a page of its own: read and change it with `read_page` and `update_page` on that ID, and the change shows everywhere. A new synced block can't hold another new one.
+
+### Query blocks
+
+A [query block](/query-block) takes its definition as attributes, the title as label. `mode=items` shows pages and records of a search (`query="…"`, the [search language](/search-and-notifications#filter-by-tags-and-properties)) or a saved collection (`collection=<ID>`); `mode=tasks` a [task query](/query-block#task-query):
+
+```markdown
+::query[Open offers]{mode=items query="type:record #offer" display=table columns="updated,prop:Status" sort=updated dir=desc group=tag limit=25}
+
+::query[My week]{mode=tasks due=week assignee=me scope=space space=<space ID> group=page}
+```
+
+| Attribute | Values |
+| --- | --- |
+| `display` | `list`, `table`, `cards` |
+| `columns` | comma-separated: `type`, `space`, `tags`, `updated`, `created`, `creator`, `prop:<Name>`; `none` for none |
+| `sort`, `dir` | items: `updated`, `created`, `title`, `prop:<Name>`; tasks: `due`, `page` – `asc` or `desc` |
+| `group` | items: `none`, `tag`, `space`, `type`, `updated`, `created`, `prop:<Name>`; tasks: `none`, `due`, `page`, `space`, `assignee` |
+| `limit` | `10`, `25`, `50` per page |
+| `status` | tasks: `open`, `done`, `all` |
+| `due` | tasks: `any`, `overdue`, `today`, `week`, `dated`, `undated`, `range` with `from=`/`to=` (YYYY-MM-DD) |
+| `assignee` | tasks: `me`, `any`, `none` or a person ID |
+| `scope` | tasks: `workspace`, `this` (this page and its sub-pages), `space` with `space=<ID>`, `page` with `page=<ID>` |
+| `priority`, `sources`, `tag` | tasks: `any`/`high`/`medium`/`low`; `all`/`documents`/`databases`; a tag name |
+
+The values are checked against what the block's settings offer, with the same rules as the editor: a wrong one is refused with the allowed values (`display=grid` → "allowed: list, table, cards"), as is a query with a syntax error. A bare `::query` is a block not set up yet. Unchanged settings are left out when reading.
+
+### Linked databases
+
+`::database{source=<database ID>}` embeds a [linked database](/views#linked-databases) with a copy of the database's first view; `view=<view ID>` takes another one (`read_page` of the database lists its views). `compact=true` and `width=full` are the [block options](/blocks#linked-databases-compact-and-full-width).
+
+`read_page` writes the block with its own ID, such as `::database[Tasks]{id=<block ID> source=<database ID> compact=true}`. Keep the `id` and the block keeps its views, filters and sorts; changing `compact` or `width` changes only those. Each `id` may appear once per page.
+
+### Rights
+
+- **Synced blocks** shown by ID must be ones you may read (not behind a journal PIN); a new one needs edit rights on the page, like every write.
+- **Query blocks**: the collection, space or page must be one you can see, the person a member of the workspace; guests only ask for their own tasks. The results are always worked out for each reader with their own rights.
+- **Linked databases** only of databases you may read, in the same workspace. Each reader sees the records their rights allow.
+- A block the page already holds stays as stored when written back unchanged, even if you can't read its source. The older placeholders `::synced{keep=…}`, `::query{keep=…}` and `::database{keep=…}` still keep their block.
+- Read tokens, guests without edit rights and viewers are refused like any other change.
 
 ## Whiteboards {since=0.13.3}
 

@@ -1,5 +1,5 @@
 ---
-keywords: MCP, Markdown, Direktiven, Erwähnung, Status, Linkkarte, Spalten, Einbettung, Inhaltsverzeichnis, Whiteboard, Mermaid, JSON Canvas, Obsidian-Canvas
+keywords: MCP, Markdown, Direktiven, Erwähnung, Status, Linkkarte, Spalten, Einbettung, Inhaltsverzeichnis, synchronisierter Block, Abfrage-Block, verknüpfte Datenbank, Whiteboard, Mermaid, JSON Canvas, Obsidian-Canvas
 ---
 
 # MCP: Blöcke und Whiteboards
@@ -50,10 +50,6 @@ Text und Listen wie gewohnt.
 
 Attribute stehen als `name=wert`; Werte mit Leerzeichen in doppelten Anführungszeichen. Ein Label in eckigen Klammern ist Markdown-Text (`\]` für eine Klammer). Nur die Namen oben sind Direktiven – anderer Text wie `10:30` oder `:smile:` bleibt, wie er ist, und `\::toc` schreibt `::toc` als Text.
 
-### Platzhalter
-
-Synchronisierte Blöcke, Abfrageblöcke und verknüpfte Datenbanken lassen sich noch nicht in Markdown schreiben. `read_page` gibt für jeden einen Platzhalter aus, etwa `::query{keep=3aa461d6a1e6}` oder `::database[Aufgaben]{keep=…}`. Unverändert in dieselbe Seite zurückgeschrieben, behält er seinen Block genau wie er war; verschieben innerhalb der Seite geht auch. Ein Platzhalter, der zu keinem Block der Seite passt, wird abgelehnt – neue Blöcke dieser Art legst du in Flowplan an.
-
 ### Rechte und Sicherheit
 
 - **Erwähnungen** nur von aktiven Mitgliedern des Arbeitsbereichs, die die Seite öffnen dürfen – Gäste erwähnen niemanden außer sich selbst, wie im Editor. Das Label ist der Name der Person; ein mit der Seite gelesenes Label bleibt, wie es war.
@@ -63,6 +59,61 @@ Synchronisierte Blöcke, Abfrageblöcke und verknüpfte Datenbanken lassen sich 
 - Danach läuft alles durch dieselbe Bereinigung wie im Editor und wird wie eine Bearbeitung gespeichert: Versionen, Erwähnungen, Benachrichtigungen und Webhooks funktionieren wie gewohnt.
 
 Der **Markdown-Download** behält seine lesbare Form (`@Name`, **\[Fertig\]**, `![[Seite#Abschnitt]]`); nur MCP nutzt die Direktiven.
+
+## Synchronisierte Blöcke, Abfrage-Blöcke und verknüpfte Datenbanken {since=0.14.3}
+
+Ein Assistent kann diese drei Blöcke auch anlegen, nicht nur behalten. `read_page` schreibt jeden genau in der Form, die sich wieder schreiben lässt – lesen, ändern, zurückschreiben lässt sie, wie sie waren.
+
+### Synchronisierte Blöcke
+
+Ein neuer [synchronisierter Block](/documents#synchronisierte-bloecke) ist ein Behälter: sein Inhalt als Markdown zwischen `:::synced` und `:::`. Flowplan legt ihn wie im Editor an – als synchronisierte Seite unter der Seite, die ihn zuerst zeigt –, danach zeigt die Seite ihn als `::synced{id=<ID>}`:
+
+```markdown
+:::synced
+**Supportzeiten:** Mo–Fr, 9–17 Uhr. Dringend: :mention[Ana]{user=<Personen-ID>}
+:::
+```
+
+`::synced{id=<ID>}` zeigt einen bestehenden synchronisierten Block auf einer anderen Seite. Sein Inhalt ist eine eigene Seite: Lies und ändere ihn mit `read_page` und `update_page` über diese ID, die Änderung erscheint überall. Ein neuer synchronisierter Block kann keinen weiteren neuen enthalten.
+
+### Abfrage-Blöcke
+
+Ein [Abfrage-Block](/query-block) bekommt seine Einstellungen als Attribute, den Titel als Label. `mode=items` zeigt Seiten und Einträge einer Suche (`query="…"`, die [Suchsprache](/search-and-notifications#nach-tags-und-eigenschaften-filtern)) oder einer gespeicherten Sammlung (`collection=<ID>`), `mode=tasks` eine [Aufgaben-Abfrage](/query-block#aufgaben-abfrage):
+
+```markdown
+::query[Offene Angebote]{mode=items query="type:record #angebot" display=table columns="updated,prop:Status" sort=updated dir=desc group=tag limit=25}
+
+::query[Meine Woche]{mode=tasks due=week assignee=me scope=space space=<Bereichs-ID> group=page}
+```
+
+| Attribut | Werte |
+| --- | --- |
+| `display` | `list`, `table`, `cards` |
+| `columns` | durch Komma getrennt: `type`, `space`, `tags`, `updated`, `created`, `creator`, `prop:<Name>`; `none` für keine |
+| `sort`, `dir` | Einträge: `updated`, `created`, `title`, `prop:<Name>`; Aufgaben: `due`, `page` – `asc` oder `desc` |
+| `group` | Einträge: `none`, `tag`, `space`, `type`, `updated`, `created`, `prop:<Name>`; Aufgaben: `none`, `due`, `page`, `space`, `assignee` |
+| `limit` | `10`, `25`, `50` je Seite |
+| `status` | Aufgaben: `open`, `done`, `all` |
+| `due` | Aufgaben: `any`, `overdue`, `today`, `week`, `dated`, `undated`, `range` mit `from=`/`to=` (JJJJ-MM-TT) |
+| `assignee` | Aufgaben: `me`, `any`, `none` oder eine Personen-ID |
+| `scope` | Aufgaben: `workspace`, `this` (diese Seite und ihre Unterseiten), `space` mit `space=<ID>`, `page` mit `page=<ID>` |
+| `priority`, `sources`, `tag` | Aufgaben: `any`/`high`/`medium`/`low`; `all`/`documents`/`databases`; ein Tag-Name |
+
+Die Werte werden mit denselben Regeln wie im Editor gegen das geprüft, was die Einstellungen des Blocks anbieten: Ein falscher wird mit den erlaubten Werten abgelehnt (`display=grid` → „erlaubt: list, table, cards“), ebenso eine Abfrage mit Syntaxfehler. Ein bloßes `::query` ist ein noch nicht eingerichteter Block. Unveränderte Einstellungen lässt das Lesen weg.
+
+### Verknüpfte Datenbanken
+
+`::database{source=<Datenbank-ID>}` bettet eine [verknüpfte Datenbank](/views#verknuepfte-datenbanken) mit einer Kopie der ersten Ansicht der Datenbank ein; `view=<Ansichts-ID>` nimmt eine andere (`read_page` der Datenbank nennt ihre Ansichten). `compact=true` und `width=full` sind die [Block-Optionen](/blocks#verknuepfte-datenbanken-kompakt-und-volle-breite).
+
+`read_page` schreibt den Block mit seiner eigenen ID, etwa `::database[Aufgaben]{id=<Block-ID> source=<Datenbank-ID> compact=true}`. Behalte die `id`, und der Block behält seine Ansichten, Filter und Sortierungen; `compact` oder `width` zu ändern ändert nur diese. Jede `id` darf je Seite einmal vorkommen.
+
+### Rechte
+
+- **Synchronisierte Blöcke** über ihre ID nur, wenn du sie lesen darfst (nicht hinter einer Journal-PIN); ein neuer braucht Bearbeitungsrechte auf der Seite, wie jedes Schreiben.
+- **Abfrage-Blöcke**: Sammlung, Bereich oder Seite müssen für dich sichtbar sein, die Person ein Mitglied des Arbeitsbereichs; Gäste fragen nur nach ihren eigenen Aufgaben. Die Ergebnisse werden immer für jeden Leser mit seinen eigenen Rechten berechnet.
+- **Verknüpfte Datenbanken** nur von Datenbanken, die du lesen darfst, im selben Arbeitsbereich. Jeder Leser sieht die Einträge, die seine Rechte erlauben.
+- Ein Block, den die Seite schon enthält, bleibt beim unveränderten Zurückschreiben wie gespeichert, auch wenn du seine Quelle nicht lesen kannst. Die älteren Platzhalter `::synced{keep=…}`, `::query{keep=…}` und `::database{keep=…}` behalten ihren Block weiterhin.
+- Lese-Tokens, Gäste ohne Bearbeitungsrechte und Betrachter werden wie bei jeder anderen Änderung abgelehnt.
 
 ## Whiteboards {since=0.13.3}
 
