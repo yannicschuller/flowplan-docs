@@ -66,6 +66,7 @@ What a chip takes over disappears from the title. The **×** on a chip keeps the
 | Times | `15 Uhr`, `um 15:30` · `3pm`, `at 3:30 pm` · `15h`, `à 9h30` | time of the date (alone: today) |
 | End, duration | `15:00-15:30`, `von 15 bis 16 Uhr`, `für 2 Std.` · `3-4pm`, `for 30m`, `for 1h30` · `de 15h à 16h`, `pendant 1h` | the end – into the end date of the calendar view on that date, else the one property like “End”; otherwise text {since=0.13.0} |
 | Tag | `#client` | an option of a multi-select (“Tags” first), if it exists |
+| Heading | `#routines`, `#morning-routines` | into a page or journal: the end of that heading's section (**Under: Routines**), case and accents aside, spaces as `-`; otherwise text {since=0.14.3} |
 | Person | `@anna` | a person property (“Assignee” first) – first name, full name without spaces or e-mail name, when exactly one person matches |
 | Reminder | `!`, `!30m`, `!1h`, `!1d` | reminder at a task's due time or that long before {since=0.14.3} |
 | Priority | `!hoch`, `!niedrig` · `!high`, `!urgent`, `!low` · `!haute`, `!basse` · `!1`–`!4`, `!!!`, `!!` | an option of a “Priority” select (or one with priority options) |
@@ -112,10 +113,10 @@ Flowplan never uses the camera, and the capture window may only use the micropho
 
 ## Offline: the queue
 
-If the instance cannot be reached, the capture goes into a **queue** – with text, target, shorthand, link and attachments. The window says “No connection to … – queued, sent automatically”, the top shows “1 queued”, and the tray icon and the settings show the number too.
+If the instance cannot be reached, the capture goes into a **queue** – with text, target, shorthand, link and attachments. The window says “No connection to … – queued, sent automatically”; window, tray icon and settings show the count.
 
 - **Sent by itself:** as soon as the connection is back, the computer wakes up or is unlocked, otherwise with growing pauses (5 s, 15 s, 30 s … at most every 15 minutes). **Send now** (window, tray icon, settings) tries right away.
-- **Nothing twice:** every capture has its own key (`Idempotency-Key`) from the first moment, and every attempt sends exactly the same request. If an answer gets lost after the instance has already saved it, the next attempt receives the stored answer instead of a second record.
+- **Nothing twice:** every capture has its own key (`Idempotency-Key`); if an answer gets lost after saving, the next attempt receives the stored answer instead of a second record.
 - **Nothing lost:** if the instance refuses something for good (target deleted, file too large), it stays in the queue and the window shows it with **Copy** (back into the field) and **Discard**. While signed out, the capture waits until you are signed in again.
 - **Stored encrypted:** the queue and “Recently captured” are kept per profile in the app's data folder (`capture/`), encrypted with the system's key store (macOS Keychain, Windows DPAPI, Secret Service/KWallet on Linux). Without a key store on Linux they are stored unencrypted, readable only by your user account – the settings say which applies. Removing a profile deletes them.
 
@@ -123,7 +124,7 @@ If the instance cannot be reached, the capture goes into a **queue** – with te
 
 After saving, the window shows “✓ Saved to …” with **Open** (the record or page in the Flowplan window) and **Undo** – for ten seconds. Then the window goes away unless you started something new.
 
-- **Undo** moves a captured record to the database's trash (restorable from there) and removes appended content from a page or the journal again – as long as it is still unchanged at the end. If someone has written on since, it stays, and the window says so. A capture still in the queue is simply not sent.
+- **Undo** moves a captured record to the database's trash (restorable from there) and removes appended content from a page or the journal again – as long as it is still unchanged where it was put. If someone has written on since, it stays, and the window says so. A capture still in the queue is simply not sent.
 - **Recently captured:** <kbd>↓</kbd> in the empty field shows the profile's last 20 captures with target and time; <kbd>Enter</kbd> or **Open** opens one. The same list (the last 8) is in the menu bar or tray icon under **Recently Captured**; waiting ones are marked with ⏳.
 
 ## Quick actions
@@ -138,7 +139,7 @@ Under **Settings → Quick actions** you add more shortcuts that open the window
 | **Meeting note** | with a chosen database and one of its templates (default, or e.g. “Meeting”), the text starting with “Meeting: ” |
 | **Note** | with a fixed target, optionally as a task |
 
-Each has a name, a target, a shortcut (**Change**, **Off**), **Try it** and **Remove**. None is active without a shortcut – after the update only the main shortcut is on. If another app already holds a shortcut, the action says so; a shortcut always belongs to one action only and never also to the main shortcut. At most eight quick actions.
+Each has a name, a target, a shortcut (**Change**, **Off**), **Try it** and **Remove**. None is active without a shortcut. A shortcut another app holds is shown at the action; each shortcut belongs to one action only. At most eight quick actions.
 
 ## AI suggestion (optional)
 

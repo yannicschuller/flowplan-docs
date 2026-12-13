@@ -66,6 +66,7 @@ Was ein Chip übernimmt, verschwindet aus dem Titel. Ein **×** am Chip lässt d
 | Uhrzeit | `15 Uhr`, `um 15:30` · `3pm`, `at 3:30 pm` · `15h`, `à 9h30` | Uhrzeit zum Datum (allein: heute) |
 | Ende, Dauer | `15:00-15:30`, `15.00 - 15.30`, `von 15 bis 16 Uhr`, `für 2 Std.` · `3-4pm`, `for 30m`, `for 1h30` · `de 15h à 16h`, `pendant 1h` | Ende zur Uhrzeit (über Mitternacht: am Tag danach) – ins Enddatum der Kalender- oder Timeline-Ansicht dieses Datums, sonst in die einzige Datumseigenschaft wie „Ende“; ohne Uhrzeit oder Enddatum bleibt der Text {since=0.13.0} |
 | Schlagwort | `#kunde` | Option einer Mehrfachauswahl (zuerst „Tags“), wenn es sie gibt |
+| Überschrift | `#routinen`, `#morgen-routine` | in eine Seite oder ein Journal: ans Ende des Abschnitts dieser Überschrift (**Unter: Routinen**), Groß-/Kleinschreibung und Akzente egal, Leerzeichen als `-`; sonst Text {since=0.14.3} |
 | Person | `@anna` | Personen-Eigenschaft (zuerst „Zuständig“) – Vorname, Name ohne Leerzeichen oder E-Mail-Name, wenn genau eine Person passt |
 | Erinnerung | `!`, `!30m`, `!1h`, `!1d` | Erinnerung zur Fälligkeit einer Aufgabe oder so lange vorher {since=0.14.3} |
 | Priorität | `!hoch`, `!dringend`, `!niedrig` · `!high`, `!urgent`, `!low` · `!haute`, `!basse` · `!1`–`!4`, `!!!`, `!!` | Option einer Auswahl „Priorität“ (oder mit Prioritäts-Optionen) |
@@ -86,7 +87,7 @@ Passen mehrere, bietet der Chip sie an: Ein Klick nimmt den getippten Text herau
 
 ## Jede Eigenschaft setzen
 
-Neben den Chips listet **+ Eigenschaft** die Eigenschaften der Ziel-Datenbank, die du setzen darfst – Relation, Auswahl, Mehrfachauswahl, Person, Datum, Zahl, Kontrollkästchen, Text, Link, E-Mail, Telefon –, jede mit einer kleinen Auswahl: Optionen und Personen tippen und filtern, die Einträge einer Relation nach Titel suchen oder ein Feld ausfüllen und **Übernehmen**. Der Wert wird ein Chip; **×** entfernt ihn. Wechselst du das Ziel, fallen die Werte weg. ++Esc++ geht zurück, dann schließt es.
+Neben den Chips listet **+ Eigenschaft** die Eigenschaften der Ziel-Datenbank, die du setzen darfst – Relation, Auswahl, Person, Datum, Zahl, Kontrollkästchen, Text und mehr –, jede mit einer kleinen Auswahl. Der Wert wird ein Chip; **×** entfernt ihn. Wechselst du das Ziel, fallen die Werte weg. ++Esc++ geht zurück, dann schließt es.
 
 Angeboten werden nur Eigenschaften, die du sehen und ändern darfst – nie der Titel, berechnete oder KI-Eigenschaften und Dateien –, und nur Einträge, die du lesen darfst. Der Server prüft jeden Wert beim Speichern noch einmal mit deinen Rechten; was er nicht übernimmt, nennt die Meldung nach dem Speichern, gespeichert wird die Erfassung trotzdem. {since=0.13.0}
 
@@ -96,8 +97,8 @@ Angeboten werden nur Eigenschaften, die du sehen und ändern darfst – nie der 
 
 ## Dateien, Bildschirmausschnitt und Sprachnotiz
 
-- **Dateien:** Bilder (PNG, JPEG, GIF, WebP, AVIF, HEIC), PDFs, Markdown- und Textdateien ins Fenster ziehen oder mit **Anhängen …** wählen. Geprüft wird wie beim [Hineinziehen ins Hauptfenster](/desktop-app#mehr-aus-der-desktop-app): Endung **und** Inhalt, Bilder und PDFs bis 50 MB, Text bis 5 MB (die Instanz kann weniger erlauben), höchstens 10 Anhänge. Die Liste unter dem Text zeigt sie, **×** entfernt einen. Bilder und PDFs landen in der Datei-Eigenschaft der Datenbank und im Text; Markdown und Text werden zu Text.
-- **Bildschirmausschnitt:** **Ausschnitt** – das Fenster tritt zur Seite, du ziehst einen Bereich auf; er wird als PNG angehängt. Auf dem Mac nimmt das die Bildschirmaufnahme des Systems auf (Leertaste wählt ein Fenster, <kbd>Esc</kbd> bricht ab); unter Windows und Linux zeigt Flowplan den Bildschirm unter dem Mauszeiger, du ziehst den Bereich, <kbd>Enter</kbd> nimmt den ganzen Bildschirm, <kbd>Esc</kbd> bricht ab. Zwischendateien liegen nur kurz im Datenordner der App und werden sofort gelöscht.
+- **Dateien:** Bilder, PDFs, Markdown- und Textdateien ins Fenster ziehen oder mit **Anhängen …** wählen. Geprüft wird wie beim [Hineinziehen ins Hauptfenster](/desktop-app#mehr-aus-der-desktop-app), höchstens 10 Anhänge. Die Liste unter dem Text zeigt sie, **×** entfernt einen. Bilder und PDFs landen in der Datei-Eigenschaft der Datenbank und im Text; Markdown und Text werden zu Text.
+- **Bildschirmausschnitt:** **Ausschnitt** – das Fenster tritt zur Seite, du ziehst einen Bereich auf; er wird als PNG angehängt. Auf dem Mac nimmt das die Bildschirmaufnahme des Systems auf (Leertaste wählt ein Fenster, <kbd>Esc</kbd> bricht ab); unter Windows und Linux zeigt Flowplan den Bildschirm unter dem Mauszeiger, du ziehst den Bereich, <kbd>Enter</kbd> nimmt den ganzen Bildschirm, <kbd>Esc</kbd> bricht ab. Zwischendateien werden sofort gelöscht.
 - **Sprachnotiz:** **Halten zum Sprechen** gedrückt halten (oder ++⌘/Strg Umschalt R++), loslassen beendet. Hat deine Instanz eine Transkription (Whisper, siehe [Konfiguration](/configuration)), wird die Aufnahme dort zu Text und erscheint im Feld – zum Prüfen vor dem Speichern; die Aufnahme bleibt als Anhang dabei (in den Einstellungen unter **Aufnahme behalten** abschaltbar, ab Desktop-App 1.4.3). Ohne Transkription, ohne Verbindung oder wenn sie scheitert, wird die Aufnahme angehängt; die Instanz versucht es beim Speichern noch einmal.
 
 ### Berechtigungen je System
@@ -123,7 +124,7 @@ Ist die Instanz nicht erreichbar, landet die Erfassung in einer **Warteschlange*
 
 Nach dem Speichern zeigt das Fenster „✓ Gespeichert in …“ mit **Öffnen** (der Eintrag oder die Seite im Flowplan-Fenster) und **Rückgängig** – zehn Sekunden lang. Danach geht das Fenster, wenn du nichts Neues begonnen hast.
 
-- **Rückgängig** legt einen erfassten Eintrag in den Papierkorb der Datenbank (von dort wiederherstellbar) und entfernt Angehängtes von einer Seite oder aus dem Journal wieder – solange es unverändert am Ende steht. Hat jemand inzwischen weitergeschrieben, bleibt es, und das Fenster sagt das. Eine Erfassung aus der Warteschlange wird einfach nicht gesendet.
+- **Rückgängig** legt einen erfassten Eintrag in den Papierkorb der Datenbank (von dort wiederherstellbar) und entfernt Angehängtes von einer Seite oder aus dem Journal wieder – solange es unverändert an seiner Stelle steht. Hat jemand inzwischen weitergeschrieben, bleibt es, und das Fenster sagt das. Eine Erfassung aus der Warteschlange wird einfach nicht gesendet.
 - **Zuletzt erfasst:** <kbd>↓</kbd> im leeren Feld zeigt die letzten 20 Erfassungen des Profils mit Ziel und Uhrzeit, <kbd>Enter</kbd> oder **Öffnen** öffnet sie. Dieselbe Liste (die letzten 8) steht im Symbol in Menüleiste oder Infobereich unter **Zuletzt erfasst**; wartende sind mit ⏳ markiert.
 
 ## Schnellaktionen
