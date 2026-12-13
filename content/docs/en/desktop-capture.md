@@ -34,7 +34,7 @@ The top right shows where the capture goes. You can choose:
 | **Inbox** (default) | a record in your capture database – the default chosen under **Capture** (see [Capture into a database](/offline-and-apps#capture-into-a-database)) |
 | a **database** | a new record; its default template applies, shorthand fills its properties |
 | a **journal** | appended to **today's entry** – if the day does not exist yet, Flowplan creates it |
-| a **page** | appended at the end of the page, as a new paragraph (or as a task) |
+| a **page** | appended at the end of the page, as a new paragraph or a task – into the task list it ends with {since=0.14.3} |
 
 The list only shows where you may write. Recently used targets come first; the app remembers them per profile and starts with the last target next time.
 
@@ -45,7 +45,7 @@ The list only shows where you may write. Recently used targets come first; the a
 
 It gets **no due date of its own** – only a date in the text (`today`, `tomorrow 3pm`) makes it due, shown as a **📅 Due** chip. Targets ticked before keep making tasks, no longer due today. {since=0.14.2}
 
-The app remembers **As a task** per target, shown by *(remembered)*: tick it once for the journal and every capture there is a task until you untick it. Without it, a journal capture stays a note.
+The app remembers **As a task** per target, shown by *(remembered)*: tick it once for the journal and every capture there is a task until you untick it.
 
 Everything you capture into your own page **Tasks** of My tasks is a task, with the box ticked or not. There the box is ticked and greyed out, with *(always here)*. {since=0.12.5}
 

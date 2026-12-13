@@ -34,7 +34,7 @@ Oben rechts steht, wohin gespeichert wird. Zur Wahl stehen:
 | **Eingang** (Standard) | ein Eintrag in deiner Datenbank zum Erfassen – die unter **Erfassen** als Standard festgelegte (siehe [Erfassen in eine Datenbank](/offline-and-apps#erfassen-in-eine-datenbank)) |
 | eine **Datenbank** | ein neuer Eintrag; ihre Standardvorlage gilt, Kürzel füllen ihre Eigenschaften |
 | ein **Journal** | angehängt an den **heutigen Eintrag** – fehlt der Tag noch, legt Flowplan ihn an |
-| eine **Seite** | unten an die Seite angehängt, als neuer Absatz (oder als Aufgabe) |
+| eine **Seite** | unten an die Seite angehängt, als neuer Absatz oder als Aufgabe – in die Aufgabenliste, mit der sie endet {since=0.14.3} |
 
 Die Liste zeigt nur, wo du schreiben darfst. Zuletzt benutzte Ziele stehen oben; die App merkt sich das je Profil und startet beim nächsten Mal mit dem zuletzt gewählten Ziel.
 
@@ -45,7 +45,7 @@ Die Liste zeigt nur, wo du schreiben darfst. Zuletzt benutzte Ziele stehen oben;
 
 Sie bekommt **kein Datum von selbst** – fällig wird sie nur durch ein Datum im Text (`heute`, `morgen 15 Uhr`), angezeigt als Chip **📅 Fällig**. Wo du es angehakt hattest, entstehen weiter Aufgaben, nur nicht mehr fällig heute. {since=0.14.2}
 
-Die App merkt sich **Als Aufgabe** je Ziel, zu sehen an *(gemerkt)*: Hakst du es einmal fürs Journal an, wird dort jede Erfassung eine Aufgabe, bis du es abwählst. Ohne bleibt eine Erfassung ins Journal eine Notiz.
+Die App merkt sich **Als Aufgabe** je Ziel, zu sehen an *(gemerkt)*: Hakst du es einmal fürs Journal an, wird dort jede Erfassung eine Aufgabe, bis du es abwählst.
 
 Was du in deine eigene Seite **Aufgaben** von Meine Aufgaben erfasst, wird immer eine Aufgabe – angehakt oder nicht. Dort ist das Kästchen angehakt und ausgegraut, mit *(hier immer)*. {since=0.12.5}
 
