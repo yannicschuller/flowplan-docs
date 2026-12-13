@@ -10,7 +10,7 @@ Kanäle in Bereichen, Direktnachrichten und Threads – mit den Rechten des Bere
 
 ## Chat einschalten {since=0.14.0}
 
-Der Chat ist ein optionaler Baustein und in jedem Arbeitsbereich zunächst aus. Eigentümer schalten ihn unter **Einstellungen → Arbeitsbereich → Funktionen** ein. Danach erscheint in der Seitenleiste der Abschnitt **Chat**.
+Der Chat ist ein optionaler Baustein und in jedem Arbeitsbereich zunächst aus. Eigentümer schalten ihn unter **Einstellungen → Arbeitsbereich → Funktionen** ein. Danach erscheint in der Seitenleiste **Chat** – mit [Tabs](/pages-and-spaces#tabs-in-der-seitenleiste) als Tab mit Filter und **Ungelesene zuerst** {since=0.14.3}.
 
 - Den Chat sehen nur Mitglieder des Arbeitsbereichs. Gäste, Personen mit einem Freigabelink und Seitengäste haben keinen Chat.
 - Administratoren legen unter **Einstellungen → Instanz → Funktionen** fest, ob neue Arbeitsbereiche den Chat gleich eingeschaltet haben, und schalten ihn mit **Jetzt einschalten** in allen bestehenden Arbeitsbereichen ein. Eigentümer können ihn danach wieder ausschalten.
@@ -64,7 +64,7 @@ Der Entwurf einer Unterhaltung bleibt im Tab erhalten, wenn du zwischendurch woa
 
 Ältere Nachrichten laden beim Hochscrollen nach. Beim Öffnen steht eine Linie **Neu** über der ersten ungelesenen Nachricht; gelesen ist, was du bis zum Ende gesehen hast. Neue Nachrichten, Änderungen und Reaktionen erscheinen sofort, ohne neu zu laden.
 
-Die Seitenleiste zeigt pro Unterhaltung, was auf dich wartet: eine Zahl für Erwähnungen (in Direktnachrichten und Kanälen auf **Alle Nachrichten** für jede neue Nachricht), einen Punkt für neue Nachrichten ohne Erwähnung. Ist der Abschnitt **Chat** eingeklappt, steht die Summe an seinem Titel.
+Die Seitenleiste zeigt pro Unterhaltung, was auf dich wartet: eine Zahl für Erwähnungen (in Direktnachrichten und Kanälen auf **Alle Nachrichten** für jede neue Nachricht), einen Punkt für neue Nachrichten ohne Erwähnung. Ist der Abschnitt **Chat** eingeklappt, steht die Summe an seinem Titel, bei Tabs am Tab **Chat** {since=0.14.3}.
 
 Während jemand schreibt, steht unter der Unterhaltung (und im Thread) „Olga schreibt …“ – nur die Namen, nie Text; wer das nicht möchte, schaltet im Zahnrad einer Unterhaltung **Anzeigen, wenn ich schreibe** aus. {since=0.14.0}
 

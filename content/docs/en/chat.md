@@ -10,7 +10,7 @@ Channels in spaces, direct messages and threads – with the space's permissions
 
 ## Switching chat on {since=0.14.0}
 
-Chat is an optional building block and starts switched off in every workspace. Owners switch it on under **Settings → Workspace → Features**. The sidebar then shows a **Chat** section.
+Chat is an optional building block and starts switched off in every workspace. Owners switch it on under **Settings → Workspace → Features**. The sidebar then shows **Chat** – with [sidebar tabs](/pages-and-spaces#tabs-in-the-sidebar) as a tab with a filter and **Unread first** {since=0.14.3}.
 
 - Only members of the workspace see the chat. Guests, people with a share link and page guests have no chat.
 - Administrators choose under **Settings → Instance → Features** whether new workspaces start with chat on, and switch it on in all existing workspaces with **Switch on now**. Owners can switch it off again afterwards.
@@ -64,7 +64,7 @@ A conversation's draft stays in the tab while you look elsewhere.
 
 Older messages load as you scroll up. On opening, a **New** line sits above the first unread message; what you saw down to the end counts as read. New messages, edits and reactions appear at once, without reloading.
 
-The sidebar shows what waits for you per conversation: a number for mentions (in direct messages and channels set to **All messages** for every new message), a dot for new messages without a mention. With the **Chat** section folded, the total shows at its title.
+The sidebar shows what waits for you per conversation: a number for mentions (in direct messages and channels set to **All messages** for every new message), a dot for new messages without a mention. With the **Chat** section folded, the total shows at its title, with tabs on the **Chat** tab {since=0.14.3}.
 
 While someone is writing, "Olga is typing …" shows under the conversation (and in the thread) – only names, never text; if you'd rather not show it, switch off **Show when I'm typing** in a conversation's gear. {since=0.14.0}
 
@@ -160,7 +160,7 @@ In [end-to-end encrypted spaces](/encrypted-spaces) your browser encrypts messag
 
 ## Retention {since=0.14.0}
 
-Owners set under **Settings → Workspace → Features** with **Keep chat messages** how long the workspace keeps chat messages: unlimited (the default), 30 or 90 days, half a year, one, two or five years – through the API any other number of days too (command `chat.retention`). The other members see the setting. Channel admins set a single channel shorter under **History**, never longer than the workspace. Older messages are deleted automatically, with the files uploaded into them; a thread only once its last reply is that old too. The workspace's archive export contains the readable channels with their uploaded files, not the direct messages and nothing of encrypted spaces.
+Under **Settings → Workspace → Features**, owners set with **Keep chat messages** how long the workspace keeps them: unlimited (the default), 30 or 90 days, half a year, one, two or five years – via the API any number of days (`chat.retention`). Members see the setting. Channel admins can shorten it per channel under **History**. Older messages are deleted automatically, with the files uploaded into them; a thread only once its last reply is that old too. The workspace's archive export contains the readable channels with their uploaded files, not the direct messages and nothing of encrypted spaces.
 
 **History → Export** downloads a conversation's history – as Markdown for reading (replies quoted under their message) or as JSON with people, times, threads, file names and reactions. Everyone who may read the conversation may do so; mentions and page links appear as they may see them. Conversations of encrypted spaces can't be exported, since the server can't read their messages.
 
