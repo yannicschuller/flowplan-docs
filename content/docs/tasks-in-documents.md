@@ -49,7 +49,7 @@ Eine Aufgabe (`/todo` oder `[]` + Leerzeichen) gibst du jemandem, indem du in ih
 
 Flowplan merkt sich die Filter auf diesem Gerät. Datenbank-Auswahl, Suche und **Als Ansicht speichern** stehen dort unter **Nur Datenbanken:** und gelten nur für Einträge; gespeicherte Ansichten stehen als Chips über der Liste. {since=0.9.8} **Seite „Aufgaben“ öffnen** (unter **Filter**) springt zur Seite.
 
-**Neue Aufgaben:** Gibt dir jemand eine Aufgabe, zeigen eine blaue Zahl neben „Meine Aufgaben“ und ein **Neu** an der Aufgabe sie an, bis du „Meine Aufgaben“ öffnest. Die helle Zahl zählt, was heute fällig oder überfällig ist.
+**Neue Aufgaben:** Gibt dir jemand eine Aufgabe, zeigen eine blaue Zahl neben „Meine Aufgaben“ und ein **Neu** an der Aufgabe sie an, bis du „Meine Aufgaben“ öffnest. {since=0.14.3} Die helle Zahl zählt, was an deinem Tag (Zeitzone deines Geräts) fällig oder überfällig ist; ist etwas überfällig, wird sie rot, und ihr Tooltip nennt beides, etwa „1 heute fällig · 2 überfällig“.
 
 **Abhaken mit Klang:** {since=0.14.0} Hakst du unter **Meine Aufgaben** oder im Aufgaben-Widget der Startseite eine Aufgabe ab, hüpft das Kästchen und ein leiser Klang ertönt (nicht beim Zurücknehmen). Abschalten unter **Einstellungen → Benachrichtigungen → Ton**.
 

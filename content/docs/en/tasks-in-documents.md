@@ -47,15 +47,15 @@ To give a task (`/todo` or `[]` + space) to someone, type `@` in its line – pe
 - **Due:** Any date, Overdue, Today, Next 7 days, With a date or No date. "Today" and "Next 7 days" also include everything overdue.
 - **Show completed.**
 
-Flowplan remembers the filters on this device. The database picker, search and **Save as view** sit there under **Databases only:** and apply only to records; saved views show as chips above the list. {since=0.9.8} **Open the page "Tasks"** (under **Filters**) takes you there.
+Filters are kept per device. The database picker, search and **Save as view** sit there under **Databases only:** and apply only to records; saved views show as chips above the list. {since=0.9.8} **Open the page "Tasks"** (under **Filters**) takes you there.
 
-**New tasks:** Tasks given to you show a blue number next to "My tasks" and a **New** badge until you open My tasks. The light number counts what is due today or overdue.
+**New tasks:** Tasks given to you show a blue number next to "My tasks" and a **New** badge until you open it. {since=0.14.3} The light number counts what's due today (device time) or overdue; red when overdue, split in its tooltip.
 
 **A chime when ticking off:** {since=0.14.0} Ticking off a task in **My tasks** or the start page's widget bounces the box and plays a quiet chime (not when unticking). Turn it off under **Settings → Notifications → Sound**.
 
-**Fold groups:** {since=0.14.0} Click a group's heading to fold or unfold it; its count stays visible, on all your devices.
+**Fold groups:** {since=0.14.0} Click a group's heading to fold or unfold it; the count stays, on all devices.
 
-**Edit titles:** {since=0.14.0} Double-click a title to edit it – `Enter` saves, `Esc` cancels; on phones, **Edit title** in the task's menu. A task changes its line in the document, a record its title – only where you may edit.
+**Edit titles:** {since=0.14.0} Double-click a title to edit it: `Enter` saves, `Esc` cancels; on phones, **Edit title** in the task's menu. A task changes its line in the document, a record its title, only where you may edit.
 
 **Move to another page:** {since=0.14.0} A click or right click on a task's page – or **Move to page …** in its menu – moves it with status, date, person and subtasks to another document or task database; records become a task in a document. **Undo** brings it back.
 
