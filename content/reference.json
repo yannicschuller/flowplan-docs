@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@8acaad90",
+  "source": "github.com/yannicschuller/flowplan@2a711f53",
   "slash": {
     "groups": {
       "recent": [
@@ -2284,6 +2284,7 @@
     ]
   },
   "env": [
+    "APP_ALIASES",
     "APP_LINKS_ANDROID_PACKAGE",
     "APP_LINKS_ANDROID_SHA256",
     "APP_LINKS_IOS_APP_ID",

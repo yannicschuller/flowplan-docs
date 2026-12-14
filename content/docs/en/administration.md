@@ -126,7 +126,7 @@ Health, usage and events of the instance – live: five key figures at the top (
 
 ## Instance
 
-The **Instance** section sits in the **Operations** group (`/#settings/instance/general`). It has five tabs: **Instance** (name to settings level), **Features** (features of this instance and for new accounts), **New accounts** (default formatting toolbar and starter content), **Calls** ([recordings and transcripts](/media-server)) and **Settings file** ([export / import](/move-instance)). {since=0.14.1}
+The **Instance** section is in **Operations** (`/#settings/instance/general`). It has six tabs: **Instance** (name to settings level), [**Branding**](/workspace-appearance#instance-branding) {since=0.14.4}, **Features** (for the instance and new accounts), **New accounts** (formatting toolbar, starter content), **Calls** ([recordings, transcripts](/media-server)) and **Settings file** ([export, import](/move-instance)). {since=0.14.1}
 
 | Setting | Effect |
 | --- | --- |
