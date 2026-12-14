@@ -131,7 +131,11 @@ Flowplan merkt sich, was du auf- und zugeklappt hast – in deinem Konto, je Arb
 
 ### Tabs in der Seitenleiste {since=0.14.3}
 
-Mit [Chat](/chat), Kalender oder [Meetings](/scheduled-meetings) wechseln Tabs unter der Navigation die Seitenleiste – jeder mit ihrer ganzen Höhe: **Seiten** (Favoriten, Sammlungen, Seitenbaum), **Chat** (Kanäle und Direktnachrichten, mit Filter und **Ungelesene zuerst**) und **Kalender** (Monat, heutige Termine, nächste Meetings mit **Jetzt beitreten**). Ungelesenes zeigt eine Zahl am Tab **Chat**; öffnest du eine Unterhaltung (etwa aus einer Benachrichtigung), wechselt die Seitenleiste dorthin. Der Tab bleibt auf dem Gerät gewählt. <kbd>Alt</kbd>+<kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> (Mac: <kbd>⌥</kbd>) wählen, die Pfeiltasten wechseln. Abschalten: **Einstellungen → Darstellung & Sprache → Seitenleiste & Öffnen → Seitenleiste mit Tabs**.
+Mit [Chat](/chat), Kalender oder [Meetings](/scheduled-meetings) wechseln Tabs die Seitenleiste: **Seiten**, **Chat** (mit **Ungelesene zuerst**) und **Kalender** (Monat, Termine, Meetings). Punkte zeigen @-Erwähnungen und laufende oder nahe Meetings. <kbd>Alt</kbd>+<kbd>1</kbd>/<kbd>2</kbd>/… (Mac: <kbd>⌥</kbd>) wählen, Handy: wischen.
+
+Rechtsklick (oder lange drücken) auf Tabs blendet sie ein und aus, auch **Aufgaben** und **Favoriten**, oder wählt **Alles untereinander anzeigen** (zurück per Rechtsklick auf Überschriften). Ziehen oder <kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd> ordnet. {since=0.14.3}
+
+Auf dem Handy: **Meetings** und **Meine Aufgaben** als Chips, Filter hinter der Lupe, Griff ⠿ und **+** nach langem Drücken. {since=0.14.3}
 
 ### Einen Zweig in der Seitenleiste fokussieren {since=0.9.8}
 

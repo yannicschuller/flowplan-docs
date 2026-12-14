@@ -129,7 +129,11 @@ Flowplan remembers what you expanded and collapsed – in your account, per work
 
 ### Tabs in the sidebar {since=0.14.3}
 
-With [chat](/chat), calendar or [meetings](/scheduled-meetings) on, tabs below the navigation switch the sidebar, each at full height: **Pages** (favourites, collections, page tree), **Chat** (channels and direct messages, with a filter and **Unread first**) and **Calendar** (a month, today's events, the next meetings with **Join now**). Unread messages show as a number on the **Chat** tab; opening a conversation (say, from a notification) switches there. Each device remembers the tab. <kbd>Alt</kbd>+<kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> (Mac: <kbd>⌥</kbd>) choose, the arrow keys move. To switch off: **Settings → Appearance & language → Sidebar & opening → Sidebar with tabs**.
+With [chat](/chat), calendar or [meetings](/scheduled-meetings) on, tabs switch the sidebar: **Pages**, **Chat** (with **Unread first**) and **Calendar** (month, events, meetings). Dots mark @mentions and meetings on now or soon. <kbd>Alt</kbd>+<kbd>1</kbd>/<kbd>2</kbd>/… (Mac: <kbd>⌥</kbd>) choose; phones: swipe.
+
+Right-click (or long-press) tabs to show or hide them, also **Tasks** and **Favourites**, or choose **Show everything stacked** (back: right-click a heading). Drag or <kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd> reorders. {since=0.14.3}
+
+On phones: **Meetings** and **My tasks** as chips, the filter behind the magnifier, handle ⠿ and **+** after a long press. {since=0.14.3}
 
 ### Focus a branch in the sidebar {since=0.9.8}
 
