@@ -1,5 +1,5 @@
 {
-  "source": "github.com/yannicschuller/flowplan@5b5919e7",
+  "source": "github.com/yannicschuller/flowplan@8acaad90",
   "slash": {
     "groups": {
       "recent": [
@@ -2511,6 +2511,8 @@
     "OIDC_PROMPT_CREATE",
     "OIDC_SCOPES",
     "OLLAMA_URL",
+    "OPENVERSE_CLIENT_ID",
+    "OPENVERSE_CLIENT_SECRET",
     "OTEL_EXPORTER_OTLP_ENDPOINT",
     "OTEL_EXPORTER_OTLP_HEADERS",
     "OTEL_EXPORTER_OTLP_LOGS_ENDPOINT",
@@ -2520,6 +2522,7 @@
     "PGCONNECT_TIMEOUT",
     "PGID",
     "PG_CLIENT_MAJOR",
+    "PIXABAY_API_KEY",
     "PLUGIN_ALLOWED_ORIGINS",
     "PRIVACY_URL",
     "PUBLIC_PAGES_URL",
