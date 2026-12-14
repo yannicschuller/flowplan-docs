@@ -15,6 +15,12 @@ name: Docker image
 # without Next.js's error page (the smoke test below). A red CI or a broken
 # image never reaches the registry's :latest or Coolify, so the running site
 # stays as it is.
+#
+# The content comes from flowplan's docs/ (scripts/fetch-content.mjs). The
+# image is built with the flowplan commit CI checked (its artifact
+# "content-source"), so a change of the docs in flowplan – CI started by the
+# repository_dispatch "flowplan-docs-content" – is rolled out the same way as
+# a push here.
 on:
   workflow_run:
     workflows: [CI]
@@ -35,7 +41,7 @@ concurrency:
 jobs:
   # Which commit, and whether it may become an image at all.
   gate:
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'repository_dispatch'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -44,6 +50,7 @@ jobs:
     outputs:
       sha: ${{ steps.sha.outputs.sha }}
       short: ${{ steps.sha.outputs.short }}
+      flowplan: ${{ steps.content.outputs.flowplan }}
     steps:
       - id: sha
         env:
@@ -66,6 +73,24 @@ jobs:
           esac
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "short=${sha::7}" >> "$GITHUB_OUTPUT"
+      # The flowplan commit whose docs CI checked; by hand and for pull
+      # requests flowplan's main.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: github.event_name == 'workflow_run'
+        with:
+          name: content-source
+          path: ${{ runner.temp }}/content-source
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - id: content
+        run: |
+          flowplan=main
+          if [ -f "$RUNNER_TEMP/content-source/.source.json" ]; then
+            flowplan=$(jq -r '.sha // empty' "$RUNNER_TEMP/content-source/.source.json")
+            case "$flowplan" in *[!0-9a-f]*|"") echo "::error::No flowplan commit in CI's content-source"; exit 1 ;; esac
+          fi
+          echo "Content: flowplan $flowplan"
+          echo "flowplan=$flowplan" >> "$GITHUB_OUTPUT"
 
   # One native build per platform – no QEMU emulation. Each pushes its image
   # by digest only; "image" below tags them together.
@@ -93,11 +118,22 @@ jobs:
         with:
           # The commit CI checked (workflow_run runs on main's newest commit).
           ref: ${{ needs.gate.outputs.sha }}
-          # The whole history: the build writes each page's last commit date
-          # (scripts/last-modified.mjs) for the sitemap and the pages. No
-          # token left in .git, which the image build copies.
-          fetch-depth: 0
+          # No token left in .git, which the image build copies.
           persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      # The content from flowplan's docs/ at the commit CI checked, with its
+      # history for the pages' commit dates (content/last-modified.json);
+      # the image build keeps it (FLOWPLAN_CONTENT=keep).
+      - name: Fetch the content from flowplan
+        env:
+          FLOWPLAN_REF: ${{ needs.gate.outputs.flowplan }}
+        run: |
+          git clone -q --filter=blob:none --no-checkout https://github.com/yannicschuller/flowplan.git "$RUNNER_TEMP/flowplan"
+          git -C "$RUNNER_TEMP/flowplan" sparse-checkout set docs
+          git -C "$RUNNER_TEMP/flowplan" -c advice.detachedHead=false checkout -q "$FLOWPLAN_REF"
+          FLOWPLAN_DIR="$RUNNER_TEMP/flowplan" node scripts/fetch-content.mjs
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         if: github.event_name != 'pull_request'
@@ -114,6 +150,7 @@ jobs:
           outputs: ${{ github.event_name == 'pull_request' && 'type=cacheonly' || format('type=image,name=ghcr.io/{0},push-by-digest=true,name-canonical=true,push=true', github.repository) }}
           build-args: |
             FLOWPLAN_SKIP_TYPECHECK=1
+            FLOWPLAN_CONTENT=keep
           # GitHub's Actions cache, one scope per platform, kept between runs.
           cache-from: type=gha,scope=image-${{ steps.platform.outputs.pair }}
           cache-to: type=gha,scope=image-${{ steps.platform.outputs.pair }},mode=max

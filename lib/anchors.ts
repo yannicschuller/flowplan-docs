@@ -1,5 +1,5 @@
 // Old addresses with an anchor, from before the long pages were split
-// (content/anchor-map.json, written by scripts/split/split-docs.ts): per old
+// (content/anchor-map.json, kept with the content in flowplan's docs/): per old
 // page the headings that moved to another page or got another id –
 // [German id, English id, new page, new German id, new English id]. An
 // empty new id means the heading became the new page's title.

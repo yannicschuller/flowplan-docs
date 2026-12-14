@@ -5,15 +5,17 @@
   "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/fetch-content.mjs",
     "dev": "next dev --hostname 127.0.0.1",
-    "prebuild": "node scripts/last-modified.mjs && node scripts/app-files.mjs",
+    "prebuild": "node scripts/fetch-content.mjs && node scripts/app-files.mjs",
     "build": "next build",
     "start": "next start --hostname 0.0.0.0",
+    "pretypecheck": "node scripts/fetch-content.mjs --if-missing",
     "typecheck": "tsc --noEmit",
+    "pretest": "node scripts/fetch-content.mjs --if-missing",
     "test": "node --import tsx --test tests/*.test.ts",
     "app-files": "node scripts/app-files.mjs",
-    "reference": "node scripts/reference-data.mjs",
-    "screenshots": "node scripts/screenshots.mjs",
+    "content": "node scripts/fetch-content.mjs",
     "quality": "node scripts/quality-check.mjs"
   },
   "engines": {

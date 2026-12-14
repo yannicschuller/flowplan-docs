@@ -7,7 +7,7 @@
 // and the latest release's tag (GitHub API, scripts/latest-release.mjs) into
 // content/release.json, for the version markers {since=X.Y.Z} of the pages.
 //
-// Like scripts/last-modified.mjs it never fails the build: without network,
+// Unlike scripts/fetch-content.mjs it never fails the build: without network,
 // or when a file looks wrong, the committed copy stays. FLOWPLAN_APP_RAW
 // points to another base address (a branch, or file:///path/to/flowplan/).
 import { readFileSync, writeFileSync } from "node:fs";

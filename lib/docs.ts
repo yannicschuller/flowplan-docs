@@ -249,8 +249,9 @@ export type Doc = {
   // and every page with a {{reference:…}} table).
   filter: boolean;
 };
-// Where a page's Markdown can be edited.
-export const editUrl = (source: string) => `https://github.com/yannicschuller/flowplan-docs/edit/main/${source}`;
+// Where a page's Markdown can be edited: the content lives in flowplan's
+// docs/ (content/docs/x.md here is docs/content/docs/x.md there).
+export const editUrl = (source: string) => `https://github.com/yannicschuller/flowplan/edit/main/docs/${source}`;
 // "War das hilfreich? Nein": the "Documentation" issue form of the flowplan
 // repository (lib/issue-url.ts) with the page filled in.
 export const feedbackUrl = (page: { title: string; url: string }, locale: Locale) =>
@@ -443,9 +444,10 @@ const sourceOf = (slug: string, locale: Locale) => relative(process.cwd(), fileO
 // Date of the last commit that touched a page's file, if known.
 export const docModified = (slug: string, locale: Locale) => lastModified(sourceOf(slug, locale));
 
-// Last commit dates per file, written by scripts/last-modified.mjs before
-// the build: { "content/docs/first-steps.md": "2026-10-16T21:33:33+00:00" }.
-// Without the file (development, shallow clone) no dates are shown.
+// Last commit dates per file in flowplan's history, written by
+// scripts/fetch-content.mjs from a full checkout (FLOWPLAN_DIR):
+// { "content/docs/first-steps.md": "2026-10-16T21:33:33+00:00" }.
+// Without them (the tarball from GitHub, a shallow clone) no dates are shown.
 let modifiedDates: Record<string, string> | undefined;
 export function lastModified(source: string): string | undefined {
   if (!modifiedDates) {

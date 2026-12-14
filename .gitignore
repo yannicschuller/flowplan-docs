@@ -7,5 +7,12 @@ test-results/
 *.tsbuildinfo
 next-env.d.ts
 
-# Written before every build by scripts/last-modified.mjs (commit dates per page).
-content/last-modified.json
+# The content lives in flowplan's docs/ and is fetched by
+# scripts/fetch-content.mjs (npm run content) – never committed here.
+/content/docs/
+/content/anchor-map.json
+/content/reference.json
+/content/screenshots.json
+/content/last-modified.json
+/content/.source.json
+/public/screenshots/

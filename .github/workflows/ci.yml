@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
+  # flowplan's docs changed: check and build the site with that content. Sent
+  # by a workflow of flowplan's with client_payload.ref = the flowplan commit;
+  # Docker image (workflow_run) then builds and rolls out exactly that content.
+  repository_dispatch:
+    types: [flowplan-docs-content]
 
 permissions:
   contents: read
@@ -23,6 +28,26 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
+      # The content lives in flowplan's docs/: a blobless clone with its
+      # history (for the pages' commit dates), only docs/ checked out. The
+      # ref is the dispatched flowplan commit, otherwise flowplan's main.
+      - name: Fetch the content from flowplan
+        env:
+          FLOWPLAN_REF: ${{ github.event.client_payload.ref || 'main' }}
+        run: |
+          case "$FLOWPLAN_REF" in *[!A-Za-z0-9._/-]*|-*|*..*|"") echo "::error::Not a git ref: $FLOWPLAN_REF"; exit 1 ;; esac
+          git clone -q --filter=blob:none --no-checkout https://github.com/yannicschuller/flowplan.git "$RUNNER_TEMP/flowplan"
+          git -C "$RUNNER_TEMP/flowplan" sparse-checkout set docs
+          git -C "$RUNNER_TEMP/flowplan" -c advice.detachedHead=false checkout -q "$FLOWPLAN_REF"
+          FLOWPLAN_DIR="$RUNNER_TEMP/flowplan" npm run content
+          echo "FLOWPLAN_CONTENT=keep" >> "$GITHUB_ENV"
+      # The image is built with exactly this content (docker.yml reads it).
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: content-source
+          path: content/.source.json
+          include-hidden-files: true
+          retention-days: 7
       - run: npm run typecheck
       - run: npm test
       - run: npm run build

@@ -10,6 +10,11 @@ RUN chmod -R a+rX /app
 ENV NEXT_TELEMETRY_DISABLED=1
 # The type check already runs in CI; image builds there skip it.
 ARG FLOWPLAN_SKIP_TYPECHECK=""
+# The content comes from flowplan's docs/ (scripts/fetch-content.mjs): the
+# build fetches FLOWPLAN_REF from GitHub, unless FLOWPLAN_CONTENT=keep uses
+# what the build context already holds (CI fetches it before).
+ARG FLOWPLAN_REF=main
+ARG FLOWPLAN_CONTENT=""
 # Next's build cache survives between builds as well.
 RUN --mount=type=cache,target=/app/.next/cache npm run build
 FROM node:26-bookworm-slim AS runtime

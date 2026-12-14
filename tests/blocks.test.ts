@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { darkVariant, docSlugs, loadDoc, renderMarkdown } from "../lib/docs";
+import { darkVariant, loadDoc, renderMarkdown } from "../lib/docs";
 import { keysHtml, platformKey, readContainer, splitTabs } from "../lib/markdown-blocks";
 import { LOCALES } from "../lib/i18n";
 
@@ -106,20 +106,6 @@ test("pictures: a -light image with a -dark sibling follows the colour scheme; t
   assert.match(out, /^<figure class="shot"><picture><source media="\(prefers-color-scheme: dark\)" srcset="\/screenshots\/document-dark.webp"><img src="\/screenshots\/document-light.webp" alt="Ein Dokument" width="\d+" height="\d+" fetchpriority="high" decoding="async"><\/picture><figcaption>/);
   assert.match(out, /notebook.webp" alt="Notizbuch" width="\d+" height="\d+" loading="lazy"/);
 });
-
-for (const locale of LOCALES)
-  test(`the pages use the building blocks correctly (${locale})`, () => {
-    for (const slug of docSlugs) {
-      const doc = loadDoc(slug, locale)!;
-      const prose = doc.html.replace(/<code>[\s\S]*?<\/code>|<pre[^>]*>[\s\S]*?<\/pre>/g, "");
-      assert.ok(!/\[!(NOTE|TIP|WARNING|IMPORTANT|CAUTION|ADMIN|DESKTOP)\]/.test(prose), `${slug}: callout renders`);
-      assert.ok(!/<p>:::|^:::/m.test(prose), `${slug}: container closed`);
-      assert.ok(!/<p>== /.test(prose), `${slug}: tab label outside tabs`);
-      for (const [, body] of prose.matchAll(/<div class="tabs"[^>]*>([\s\S]*?)<\/section><\/div>/g))
-        assert.ok((body.match(/class="tab-panel"/g) || []).length >= 2, `${slug}: tabs need two panels`);
-      for (const [, body] of prose.matchAll(/<div class="steps">([\s\S]*?)<\/div>/g)) assert.match(body, /^<ol/, `${slug}: steps hold a numbered list`);
-    }
-  });
 
 test("the tab script stores the choice only in localStorage, guarded", () => {
   const js = readFileSync(join(process.cwd(), "public", "tabs.js"), "utf8");

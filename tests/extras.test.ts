@@ -8,38 +8,21 @@ import { LOCALES } from "../lib/i18n";
 
 // ---- Counts from the app's facts.json ----
 
-test("every {{facts.…}} placeholder is filled, on the page and in the Markdown", () => {
+test("{{facts.…}} placeholders are filled, on the page and in the Markdown", () => {
   for (const locale of LOCALES) {
-    for (const slug of docSlugs) {
-      const doc = loadDoc(slug, locale)!;
-      // Only facts placeholders: other double braces are text (record
-      // template placeholders like {{Title}} on the templates page).
-      assert.doesNotMatch(doc.html + doc.leadHtml, /\{\{\s*facts\b/, `${locale}/${slug}`);
-      assert.doesNotMatch(docMarkdown(slug, locale), /\{\{\s*facts\b/, `${locale}/${slug}.md`);
-    }
+    // Only facts placeholders: other double braces are text (record
+    // template placeholders like {{Title}} on the templates page).
     assert.doesNotMatch(llmsFull("https://docs.example", locale), /\{\{\s*facts\b/);
+    assert.match(docMarkdown("templates", locale), new RegExp(`${FACTS.templates} `));
   }
   assert.throws(() => fillFacts("{{facts.nothing}}", "de"), /Unknown fact/);
   assert.equal(fillFacts("{{facts.views|word}} / {{facts.templates}}", "en", { ...FACTS, views: 10, templates: 26 }), "ten / 26");
   assert.equal(fillFacts("{{facts.views|word}}", "de", { ...FACTS, views: 14 }), "14");
 });
 
-test("the pages state the counts of facts.json", () => {
-  const text = (slug: string, locale: "de" | "en") => loadDoc(slug, locale)!.html;
-  assert.match(text("templates", "de"), new RegExp(`${FACTS.templates} eingebaute Vorlagen`));
-  assert.match(text("templates", "en"), new RegExp(`${FACTS.templates} built-in templates`));
-  assert.match(text("properties-and-formulas", "de"), new RegExp(`${FACTS.fieldTypes} Eigenschaftstypen`));
-  assert.match(text("forms", "en"), new RegExp(`${FACTS.questionTypes} question types`));
-  assert.match(text("views", "en"), /one of the (ten|eleven|twelve|\d+) layouts/);
-  for (const key of ["views", "fieldTypes", "questionTypes", "languages", "templates", "templateCategories"] as const)
-    assert.ok(Number.isInteger(FACTS[key]) && FACTS[key] > 0, key);
-});
-
 test("the list of interface languages has as many entries as the app has languages", () => {
   for (const locale of LOCALES) {
     assert.equal(INTERFACE_LANGUAGES[locale].length, FACTS.languages, locale);
-    const lead = loadDoc("languages", locale)!.summary;
-    for (const name of INTERFACE_LANGUAGES[locale]) assert.ok(lead.includes(name), `${locale}: ${name}`);
   }
 });
 

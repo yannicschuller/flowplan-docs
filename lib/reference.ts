@@ -1,5 +1,6 @@
 // The reference pages: tables written from content/reference.json (read
-// from the app's code by scripts/reference-data.mjs) and from the docs'
+// read from the app's code in flowplan, fetched with the content by
+// scripts/fetch-content.mjs) and from the docs'
 // own tables. In Markdown a page writes {{reference:slash}} for every entry
 // of the "/" menu or {{reference:env}} for every environment variable; the
 // placeholder becomes Markdown tables, so the page, its Markdown address,

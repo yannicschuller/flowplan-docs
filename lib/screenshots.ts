@@ -1,8 +1,8 @@
 // Screenshots of the app from its UI gallery (#914). content/screenshots.json
 // maps a page and section to a gallery scene, a variant (desktop or phone),
 // an optional crop and the alt text and caption in both languages;
-// scripts/screenshots.mjs fetches the scenes and writes
-// public/screenshots/<scene>-<variant>-{light,dark}.webp.
+// flowplan's docs tooling fetches the scenes and writes the images, which
+// scripts/fetch-content.mjs brings here as public/screenshots/<scene>-<variant>-{light,dark}.webp.
 //
 // In Markdown, a paragraph of its own: {{screenshot:tasks-desktop}}. It
 // becomes ![alt](/screenshots/tasks-desktop-light.webp "caption") in the

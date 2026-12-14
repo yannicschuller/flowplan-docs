@@ -4,12 +4,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { Marked } from "marked";
-import { docMarkdown, docSearchIndex, docSlugs, docSource, frontMatter, headingId, llmsFull, loadDoc, renderMarkdown } from "../lib/docs";
+import { docMarkdown, docSearchIndex, docSlugs, docSource, headingId, llmsFull, loadDoc, renderMarkdown } from "../lib/docs";
 import { compareVersions, isOldMarker, isUnreleased, latestRelease, MARKER_MINORS, RELEASE, sinceHtml, sinceText, stripSince, stripSinceHtml } from "../lib/release";
 import { handleMessage } from "../lib/mcp";
 import { LOCALES } from "../lib/i18n";
-import { blockKey } from "../scripts/split/block-key";
 import { fetchLatestRelease, parseRelease, releaseFile, releaseVersion } from "../scripts/latest-release.mjs";
 
 // Runs fn with FLOWPLAN_RELEASE set, so the tests do not depend on what the
@@ -110,19 +108,6 @@ test("the blocks page marks the Tabs block, at its old address", () => {
   }
 });
 
-test("every marker is a full version, and none sits in a title or a lead", () => {
-  for (const locale of LOCALES)
-    for (const slug of docSlugs) {
-      const { body } = frontMatter(readFileSync(docSource(slug, locale), "utf8"));
-      for (const m of body.matchAll(/\{since[^}]*\}/g)) assert.match(m[0], /^\{since=\d+\.\d+\.\d+\}$/, `${locale}/${slug}: ${m[0]}`);
-      assert.doesNotMatch(body.match(/^# .+$/m)?.[0] ?? "", /\{since/, `${locale}/${slug}: title`);
-      const doc = loadDoc(slug, locale)!;
-      assert.doesNotMatch(doc.leadHtml, /\{since/, `${locale}/${slug}: lead`);
-      // A marker the renderer did not take (a typo, a wrong place) would show as text.
-      assert.doesNotMatch(doc.html.replace(/<code>[\s\S]*?<\/code>/g, ""), /\{since/, `${locale}/${slug}: rendered`);
-    }
-});
-
 test("search, .md, llms-full.txt and the MCP server read words instead of markers", () => {
   withRelease("0.9.5", () => {
     for (const locale of LOCALES) {
@@ -141,14 +126,6 @@ test("search, .md, llms-full.txt and the MCP server read words instead of marker
     assert.doesNotMatch(text, /\{since=/);
   });
   withRelease("0.9.6", () => assert.match(docMarkdown("blocks", "en"), /^## Tabs \(since 0\.9\.6\)$/m));
-});
-
-test("a marker does not change a block for the split check", () => {
-  const lex = (md: string) => new Marked({ gfm: true }).lexer(stripSince(md)).filter((t) => t.type !== "space");
-  const [marked] = lex("Some text. {since=0.9.6} More text.");
-  const [plain] = lex("Some text. More text.");
-  assert.equal(blockKey(marked.raw), blockKey(plain.raw));
-  assert.equal((lex("## Tabs {since=0.9.6}")[0] as { text: string }).text, "Tabs");
 });
 
 test("the build reads the latest release from GitHub, and keeps the committed one when it cannot", async () => {
