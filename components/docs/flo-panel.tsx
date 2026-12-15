@@ -8,26 +8,39 @@
 //      vorbereitet …"); POST /api/session { challenge, nonce } →
 //      { sessionToken }, kept in sessionStorage for this tab only.
 //   2. POST /api/ask with X-Ask-Session: { question, history, locale,
-//      source: "docs", page } → { answer, sources }.
+//      source: "docs", page } → { answer, sources, answerId }.
+//   3. Under each answer with an answerId: „Hilfreich?“ 👍 👎 (flowplan#1166).
+//      POST /api/feedback without a session (the answerId is the proof):
+//      { answerId, rating, reason?, comment? }. 👎 sends at once and
+//      opens reasons and a comment to send along; failures are a quiet note.
 // No cookies (credentials: "omit"), no referrer, nothing counted. The
 // conversation stays in sessionStorage – gone when the tab closes, or with
 // „Neu anfangen“ – and only its latest turns go along with a follow-up.
 // Answers render as React elements (lib/flo-markdown.tsx), never as HTML.
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type RefObject } from "react";
 import { usePathname } from "next/navigation";
 import { Icon, X } from "../icons";
 import {
   allowedLink,
+  canRate,
   DEFAULT_MAX_QUESTION,
   describeProblem,
   docsPath,
+  feedbackBody,
+  feedbackProblem,
+  FLO_REASONS,
   historyFor,
+  MAX_FEEDBACK_COMMENT,
   MAX_KEPT,
   parseAnswer,
   parseTurns,
+  REASON_LABELS,
   retryText,
   SESSION_MS,
+  type FloFeedback,
   type FloProblem,
+  type FloRating,
+  type FloReason,
   type FloSource,
   type FloTurn,
 } from "@/lib/flo";
@@ -39,6 +52,9 @@ import s from "./flo.module.css";
 
 // Phosphor "ArrowClockwise" (regular) and "ArrowUp" (bold), see ../icons.tsx.
 const ARROW_CLOCKWISE = "M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z";
+// Phosphor "ThumbsUp" and "ThumbsDown" (regular).
+const THUMBS_UP = "M234,80.12A24,24,0,0,0,216,72H160V56a40,40,0,0,0-40-40,8,8,0,0,0-7.16,4.42L75.06,96H32a16,16,0,0,0-16,16v88a16,16,0,0,0,16,16H204a24,24,0,0,0,23.82-21l12-96A24,24,0,0,0,234,80.12ZM32,112H72v88H32ZM223.94,97l-12,96a8,8,0,0,1-7.94,7H88V105.89l36.71-73.43A24,24,0,0,1,144,56V80a8,8,0,0,0,8,8h64a8,8,0,0,1,7.94,9Z";
+const THUMBS_DOWN = "M239.82,157l-12-96A24,24,0,0,0,204,40H32A16,16,0,0,0,16,56v88a16,16,0,0,0,16,16H75.06l37.78,75.58A8,8,0,0,0,120,240a40,40,0,0,0,40-40V184h56a24,24,0,0,0,23.82-27ZM72,144H32V56H72Zm150,21.29a7.88,7.88,0,0,1-6,2.71H152a8,8,0,0,0-8,8v24a24,24,0,0,1-19.29,23.54L88,150.11V56H204a8,8,0,0,1,7.94,7l12,96A7.87,7.87,0,0,1,222,165.29Z";
 const ARROW_UP_BOLD = "M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z";
 
 type Phase = "idle" | "preparing" | "asking";
@@ -90,6 +106,25 @@ function solve(challenge: string, difficulty: number): Promise<number> {
     worker.onerror = () => done(() => reject(new Problem({ kind: "error", status: -1 })));
     worker.postMessage({ challenge, difficulty });
   });
+}
+
+// A rating: "ok", or why not – never more than a quiet note.
+type FeedbackResult = "ok" | "gone" | "limit" | "error";
+async function sendFeedback(askUrl: string, body: FloFeedback): Promise<FeedbackResult> {
+  try {
+    const response = await fetch(`${askUrl}/api/feedback`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      cache: "no-store",
+    });
+    if (response.ok) return "ok";
+    return feedbackProblem(response.status, await response.json().catch(() => null));
+  } catch {
+    return "error";
+  }
 }
 
 function storedToken(): string | null {
@@ -154,6 +189,14 @@ export default function FloPanel({
     setTurns(kept);
     writeSession(FLO_KEYS.turns, kept.length ? JSON.stringify(kept) : null);
   };
+  // The reader's rating of one answer, kept with the conversation.
+  const rated = useCallback((answerId: string, rating: FloRating) => {
+    setTurns((current) => {
+      const next = current.map((turn) => (turn.answerId === answerId ? { ...turn, rating } : turn));
+      writeSession(FLO_KEYS.turns, next.length ? JSON.stringify(next) : null);
+      return next;
+    });
+  }, []);
 
   // Opened and closed by the button; Escape and the backdrop close it.
   useEffect(() => {
@@ -218,7 +261,7 @@ export default function FloPanel({
         }
         const answer = parseAnswer(data);
         if (!answer) throw new Problem({ kind: "error", status: -2 });
-        save([...turns, { question: q, ...answer }]);
+        save([...turns, { question: q, ...answer, ...(answer.answerId ? { at: Date.now() } : {}) }]);
         setAnnounce(t("Flo hat geantwortet.", "Flo has answered."));
       } catch (error) {
         const p: FloProblem = error instanceof Problem ? error.problem : { kind: "error", status: -1 };
@@ -355,7 +398,7 @@ export default function FloPanel({
               </div>
             )}
             {turns.map((turn, i) => (
-              <Exchange key={i} turn={turn} md={md} prefix={prefix} newTab={newTab} t={t} />
+              <Exchange key={i} turn={turn} md={md} prefix={prefix} newTab={newTab} t={t} askUrl={askUrl} onRated={rated} />
             ))}
             {pending && (
               <div className={s.exchange}>
@@ -467,7 +510,23 @@ function StopNote({ stop, locale, t, onDismiss }: { stop: FloStop | null; locale
 
 type T = (de: string, en: string) => string;
 
-function Exchange({ turn, md, prefix, newTab, t }: { turn: FloTurn; md: { prefix: string; newTab: string }; prefix: string; newTab: string; t: T }) {
+function Exchange({
+  turn,
+  md,
+  prefix,
+  newTab,
+  t,
+  askUrl,
+  onRated,
+}: {
+  turn: FloTurn;
+  md: { prefix: string; newTab: string };
+  prefix: string;
+  newTab: string;
+  t: T;
+  askUrl: string;
+  onRated: (answerId: string, rating: FloRating) => void;
+}) {
   return (
     <div className={s.exchange}>
       <p className={s.question}>{turn.question}</p>
@@ -476,9 +535,202 @@ function Exchange({ turn, md, prefix, newTab, t }: { turn: FloTurn; md: { prefix
         <div className={s.answerText}>
           {renderFloMarkdown(turn.answer, md)}
           {turn.sources.length > 0 && <Sources sources={turn.sources} prefix={prefix} newTab={newTab} t={t} />}
+          {turn.answerId && canRate(turn) && <Rating answerId={turn.answerId} rating={turn.rating} askUrl={askUrl} onRated={onRated} t={t} />}
         </div>
       </div>
     </div>
+  );
+}
+
+// „Hilfreich? 👍 👎“ under an answer (flowplan#1166). 👍 sends at once; 👎
+// sends at once too (so closing the panel still counts) and opens the
+// reasons and an optional comment, sent along with „Senden“. The last rating
+// wins, so the reader can change it. Errors stay a small note.
+function Rating({
+  answerId,
+  rating,
+  askUrl,
+  onRated,
+  t,
+}: {
+  answerId: string;
+  rating?: FloRating;
+  askUrl: string;
+  onRated: (answerId: string, rating: FloRating) => void;
+  t: T;
+}) {
+  const id = useId();
+  const [details, setDetails] = useState(false);
+  const [reason, setReason] = useState<FloReason | null>(null);
+  const [comment, setComment] = useState("");
+  const [sending, setSending] = useState(false);
+  const [note, setNote] = useState<FeedbackResult | "thanks" | null>(null);
+  const [gone, setGone] = useState(false);
+  const downButton = useRef<HTMLButtonElement>(null);
+  const firstChip = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (details) firstChip.current?.focus();
+  }, [details]);
+
+  const submit = async (body: FloFeedback, thanks: boolean) => {
+    setSending(true);
+    const result = await sendFeedback(askUrl, body);
+    setSending(false);
+    if (result === "gone") setGone(true);
+    setNote(result === "ok" ? (thanks ? "thanks" : null) : result);
+    return result;
+  };
+
+  const rate = (value: FloRating) => {
+    if (sending) return;
+    if (value === "down" && rating === "down") {
+      setDetails(true);
+      return;
+    }
+    if (value === rating) return;
+    onRated(answerId, value);
+    setNote(null);
+    setDetails(value === "down");
+    void submit(feedbackBody(answerId, value), value === "up");
+  };
+
+  const finish = async (withDetails: boolean) => {
+    if (withDetails && (reason || comment.trim())) {
+      const result = await submit(feedbackBody(answerId, "down", reason, comment), true);
+      if (result !== "ok") return downButton.current?.focus();
+    } else setNote((n) => (n === null ? "thanks" : n));
+    setDetails(false);
+    setReason(null);
+    setComment("");
+    downButton.current?.focus();
+  };
+
+  const message =
+    note === "thanks"
+      ? t("Danke für dein Feedback!", "Thanks for your feedback!")
+      : note === "gone"
+        ? t("Diese Antwort lässt sich nicht mehr bewerten.", "This answer can no longer be rated.")
+        : note === "limit"
+          ? t("Gerade ist zu viel los – versuch es später noch einmal.", "Too much at once – please try again later.")
+          : note === "error"
+            ? t("Dein Feedback kam nicht an. Versuch es gleich noch einmal.", "Your feedback didn't get through. Please try again in a moment.")
+            : "";
+
+  return (
+    <div className={s.rating}>
+      {!gone && (
+        <div className={s.rateRow} role="group" aria-labelledby={`${id}-q`}>
+          <span id={`${id}-q`}>{t("Hilfreich?", "Helpful?")}</span>
+          <RateButton
+            path={THUMBS_UP}
+            label={t("Ja, hilfreich", "Yes, helpful")}
+            pressed={rating === "up"}
+            onClick={() => rate("up")}
+          />
+          <RateButton
+            ref={downButton}
+            path={THUMBS_DOWN}
+            label={t("Nein, nicht hilfreich", "No, not helpful")}
+            pressed={rating === "down"}
+            expanded={rating === "down" ? details : undefined}
+            controls={details ? `${id}-details` : undefined}
+            onClick={() => rate("down")}
+          />
+        </div>
+      )}
+      {details && !gone && (
+        <form
+          id={`${id}-details`}
+          className={s.rateDetails}
+          aria-labelledby={`${id}-why`}
+          onSubmit={(e) => {
+            e.preventDefault();
+            void finish(true);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              e.preventDefault();
+              e.stopPropagation();
+              void finish(false);
+            }
+          }}
+        >
+          <p id={`${id}-why`}>{t("Was hat nicht gepasst?", "What was wrong?")}</p>
+          <div className={s.chips} role="group" aria-labelledby={`${id}-why`}>
+            {FLO_REASONS.map((value, i) => (
+              <button
+                key={value}
+                ref={i === 0 ? firstChip : undefined}
+                type="button"
+                aria-pressed={reason === value}
+                onClick={() => setReason((r) => (r === value ? null : value))}
+              >
+                {t(REASON_LABELS[value].de, REASON_LABELS[value].en)}
+              </button>
+            ))}
+          </div>
+          <label htmlFor={`${id}-comment`}>{t("Möchtest du etwas ergänzen? (optional)", "Anything to add? (optional)")}</label>
+          <textarea
+            id={`${id}-comment`}
+            rows={2}
+            value={comment}
+            maxLength={MAX_FEEDBACK_COMMENT}
+            aria-describedby={`${id}-count`}
+            onChange={(e) => setComment(e.target.value.slice(0, MAX_FEEDBACK_COMMENT))}
+          />
+          <div className={s.rateActions}>
+            <span id={`${id}-count`} className={s.counter} data-low={MAX_FEEDBACK_COMMENT - comment.length < 50 ? "true" : undefined}>
+              <span className="sr-only">{t("Zeichen:", "Characters:")} </span>
+              {comment.length} / {MAX_FEEDBACK_COMMENT}
+            </span>
+            <button type="button" className={s.skip} onClick={() => void finish(false)} disabled={sending}>
+              {t("Überspringen", "Skip")}
+            </button>
+            <button type="submit" className={s.rateSend} disabled={sending || (!reason && !comment.trim())}>
+              {t("Senden", "Send")}
+            </button>
+          </div>
+        </form>
+      )}
+      <p className={s.rateNote} role="status" aria-live="polite" data-kind={note ?? undefined}>
+        {message}
+      </p>
+    </div>
+  );
+}
+
+function RateButton({
+  ref,
+  path,
+  label,
+  pressed,
+  expanded,
+  controls,
+  onClick,
+}: {
+  ref?: RefObject<HTMLButtonElement | null>;
+  path: string;
+  label: string;
+  pressed: boolean;
+  expanded?: boolean;
+  controls?: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      ref={ref}
+      type="button"
+      className={s.rate}
+      aria-pressed={pressed}
+      aria-expanded={expanded}
+      aria-controls={controls}
+      title={label}
+      onClick={onClick}
+    >
+      <Icon path={path} size={16} aria-hidden="true" />
+      <span className="sr-only">{label}</span>
+    </button>
   );
 }
 

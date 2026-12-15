@@ -46,13 +46,15 @@ export { STATUS_MS, statusAllowsDocs } from "./flo-status";
 
 // ------------------------------------------------------------ answers
 export type FloSource = { title: string; url: string };
-export type FloAnswer = { answer: string; sources: FloSource[] };
+export type FloAnswer = { answer: string; sources: FloSource[]; answerId?: string };
 
-// POST /api/ask → { answer, sources, usage }. Sources keep only allowed
-// links (below) with a title; at most 8, no duplicates.
+// POST /api/ask → { answer, sources, answerId, usage }. Sources keep only
+// allowed links (below) with a title; at most 8, no duplicates. answerId
+// (flowplan#1166) is what a rating names; without one (an older service)
+// the answer shows no rating.
 export function parseAnswer(data: unknown): FloAnswer | null {
   if (!data || typeof data !== "object") return null;
-  const { answer, sources } = data as { answer?: unknown; sources?: unknown };
+  const { answer, sources, answerId } = data as { answer?: unknown; sources?: unknown; answerId?: unknown };
   if (typeof answer !== "string" || !answer.trim()) return null;
   const seen = new Set<string>();
   const list: FloSource[] = [];
@@ -70,8 +72,13 @@ export function parseAnswer(data: unknown): FloAnswer | null {
   // them); an older service ended them with its own "Sources:"/"Quellen:"
   // list. The panel shows the sources as a box of its own, so such a list
   // in the text goes (#432).
-  return { answer: list.length ? withoutSourcesTail(text) : text, sources: list };
+  const id = validAnswerId(answerId);
+  return { answer: list.length ? withoutSourcesTail(text) : text, sources: list, ...(id ? { answerId: id } : {}) };
 }
+
+// The service's answer ids: 22 URL-safe characters (128 random bits).
+export const validAnswerId = (value: unknown): string | null =>
+  typeof value === "string" && /^[A-Za-z0-9_-]{22}$/.test(value) ? value : null;
 
 // The trailing "Sources:" / "Quellen:" line and the "-" list right after it.
 export function withoutSourcesTail(answer: string) {
@@ -134,7 +141,16 @@ export function retryText(at: Date, locale: Locale, now = new Date(), timeZone?:
 }
 
 // ------------------------------------------------------------ conversation
-export type FloTurn = { question: string; answer: string; sources: FloSource[] };
+export type FloTurn = {
+  question: string;
+  answer: string;
+  sources: FloSource[];
+  // Rating (flowplan#1166): the answer's id, when it was given (ms) and the
+  // reader's rating so far.
+  answerId?: string;
+  at?: number;
+  rating?: FloRating;
+};
 export type FloHistoryItem = { role: "user" | "assistant"; text: string };
 
 // The history sent with a follow-up, bounded like the service bounds it
@@ -162,11 +178,66 @@ export function parseTurns(raw: string | null): FloTurn[] {
     if (!Array.isArray(data)) return [];
     return data
       .filter((t): t is FloTurn => !!t && typeof t.question === "string" && typeof t.answer === "string")
-      .map((t) => ({ question: t.question, answer: t.answer, sources: parseAnswer({ answer: "x", sources: t.sources })?.sources ?? [] }))
+      .map((t) => {
+        const turn: FloTurn = { question: t.question, answer: t.answer, sources: parseAnswer({ answer: "x", sources: t.sources })?.sources ?? [] };
+        const id = validAnswerId(t.answerId);
+        if (id) {
+          turn.answerId = id;
+          if (typeof t.at === "number" && Number.isFinite(t.at)) turn.at = t.at;
+          if (t.rating === "up" || t.rating === "down") turn.rating = t.rating;
+        }
+        return turn;
+      })
       .slice(-MAX_KEPT);
   } catch {
     return [];
   }
+}
+
+// ------------------------------------------------------------ rating
+// POST /api/feedback (flowplan#1166), no session and no proof of work (the
+// answerId is the proof): { answerId, rating, reason?, comment? } → 200
+// { ok: true }; 400 invalid, 404 unknown_answer, 429 limit. One
+// rating per answer, the last one wins, changeable for 24 hours; reason and
+// comment only with "down".
+export type FloRating = "up" | "down";
+export const FLO_REASONS = ["wrong", "incomplete", "outdated", "unclear", "off_topic"] as const;
+export type FloReason = (typeof FLO_REASONS)[number];
+export const REASON_LABELS: Record<FloReason, { de: string; en: string }> = {
+  wrong: { de: "Falsch", en: "Wrong" },
+  incomplete: { de: "Unvollständig", en: "Incomplete" },
+  outdated: { de: "Veraltet", en: "Outdated" },
+  unclear: { de: "Unverständlich", en: "Unclear" },
+  off_topic: { de: "An der Frage vorbei", en: "Missed my question" },
+};
+export const MAX_FEEDBACK_COMMENT = 500;
+// How long the service takes a rating; afterwards the row goes.
+export const RATING_MS = 24 * 60 * 60 * 1000;
+
+export type FloFeedback = { answerId: string; rating: FloRating; reason?: FloReason; comment?: string };
+
+// The request body: reason and comment only with "down", the comment
+// trimmed and at most 500 characters, empty parts left out.
+export function feedbackBody(answerId: string, rating: FloRating, reason?: FloReason | null, comment?: string | null): FloFeedback {
+  const body: FloFeedback = { answerId, rating };
+  if (rating !== "down") return body;
+  if (reason && (FLO_REASONS as readonly string[]).includes(reason)) body.reason = reason;
+  const text = (comment ?? "").trim().slice(0, MAX_FEEDBACK_COMMENT).trim();
+  if (text) body.comment = text;
+  return body;
+}
+
+// Whether an answer can still be rated: it has an id and is younger than
+// 24 hours (an answer without a time – stored before – counts as rateable).
+export const canRate = (turn: FloTurn, now = Date.now()) => !!turn.answerId && (turn.at === undefined || now - turn.at < RATING_MS);
+
+// A failed rating is only a quiet note: "gone" (404 unknown_answer: older
+// than 24 hours), "limit" (429) or anything else.
+export function feedbackProblem(status: number, data: unknown): "gone" | "limit" | "error" {
+  const body = (data && typeof data === "object" ? data : {}) as Record<string, unknown>;
+  if (status === 404 || body.error === "unknown_answer") return "gone";
+  if (status === 429) return "limit";
+  return "error";
 }
 
 // ------------------------------------------------------------ links

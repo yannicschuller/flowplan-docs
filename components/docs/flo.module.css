@@ -355,6 +355,152 @@
   padding-left: 18px;
 }
 
+/* ---------- Rating an answer (flowplan#1166) ---------- */
+.rating {
+  margin-top: 6px;
+}
+.rateRow {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+  color: var(--secondary);
+}
+.rateRow > span {
+  margin-right: 4px;
+}
+.rate {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--secondary);
+}
+.rate:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.rate[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--blue) 45%, var(--border));
+  background: var(--blue-light);
+  color: var(--accent-strong);
+}
+.rateDetails {
+  margin-top: 6px;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 14px;
+}
+.rateDetails > p,
+.rateDetails > label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.rateDetails > label {
+  margin-top: 10px;
+  font-weight: 500;
+  color: var(--secondary);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chips button {
+  min-height: 32px;
+  padding: 4px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+.chips button:hover {
+  border-color: var(--blue);
+}
+.chips button[aria-pressed="true"] {
+  border-color: var(--blue);
+  background: var(--blue-light);
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+.rateDetails textarea {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  max-height: 140px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.45;
+  resize: none;
+  field-sizing: content;
+}
+.rateDetails textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 18%, transparent);
+}
+.rateActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+.rateActions .counter {
+  margin-right: auto;
+}
+.skip,
+.rateSend {
+  min-height: 32px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.skip {
+  color: var(--secondary);
+}
+.skip:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.rateSend {
+  background: var(--blue);
+  color: var(--on-accent);
+}
+.rateSend:disabled {
+  background: var(--hover);
+  color: var(--muted);
+  cursor: default;
+}
+.rateNote {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--secondary);
+}
+.rateNote:empty {
+  margin: 0;
+}
+.rate:focus-visible,
+.chips button:focus-visible,
+.skip:focus-visible,
+.rateSend:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
 .thinking {
   display: flex;
   align-items: center;

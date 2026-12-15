@@ -14,12 +14,18 @@ import {
   allowedLink,
   ASK_DEFAULT,
   askUrl,
+  canRate,
   describeProblem,
   docsPath,
+  feedbackBody,
+  feedbackProblem,
+  FLO_REASONS,
   historyFor,
   MAX_CONVERSATION_CHARS,
   parseAnswer,
   parseTurns,
+  RATING_MS,
+  REASON_LABELS,
   retryText,
   statusAllowsDocs,
   type FloTurn,
@@ -274,4 +280,75 @@ test("the answer's own Sources list goes when the panel shows the sources box (#
   assert.match(parseAnswer({ answer, sources: [] })?.answer ?? "", /Sources:/);
   // A "Sources" word inside the text is not touched.
   assert.equal(withoutSourcesTail("Sources: see below.\nMore text"), "Sources: see below.\nMore text");
+});
+
+// ------------------------------------------------------------ rating (flowplan#1166)
+const ID = "AbCdEfGhIjKlMnOpQr_-12";
+
+test("rating: an answer carries its answerId only when it is a valid id", () => {
+  assert.equal(parseAnswer({ answer: "Yes.", sources: [], answerId: ID })?.answerId, ID);
+  for (const bad of [undefined, null, 42, "", "short", `${ID}x`, "AbCdEfGhIjKlMnOpQr/+12", "<script>alert(1)</scr"]) {
+    const parsed = parseAnswer({ answer: "Yes.", sources: [], answerId: bad });
+    assert.ok(parsed);
+    assert.equal("answerId" in parsed, false, String(bad));
+  }
+});
+
+test("rating: the stored conversation keeps id, time and rating, and drops them without a valid id", () => {
+  const turns = parseTurns(
+    JSON.stringify([
+      { question: "a", answer: "b", sources: [], answerId: ID, at: 1000, rating: "down" },
+      { question: "c", answer: "d", sources: [], answerId: ID, at: "soon", rating: "meh" },
+      { question: "e", answer: "f", sources: [], answerId: "nope", at: 1000, rating: "up" },
+    ]),
+  );
+  assert.deepEqual(turns, [
+    { question: "a", answer: "b", sources: [], answerId: ID, at: 1000, rating: "down" },
+    { question: "c", answer: "d", sources: [], answerId: ID },
+    { question: "e", answer: "f", sources: [] },
+  ]);
+});
+
+test("rating: only answers with an id and younger than 24 hours show the row", () => {
+  const now = 10 * RATING_MS;
+  assert.equal(canRate({ question: "q", answer: "a", sources: [] }, now), false, "no answerId, no row");
+  assert.equal(canRate({ question: "q", answer: "a", sources: [], answerId: ID }, now), true);
+  assert.equal(canRate({ question: "q", answer: "a", sources: [], answerId: ID, at: now - RATING_MS + 1000 }, now), true);
+  assert.equal(canRate({ question: "q", answer: "a", sources: [], answerId: ID, at: now - RATING_MS }, now), false);
+});
+
+test("rating: the body sends reason and comment only with down, bounded and trimmed", () => {
+  assert.deepEqual(feedbackBody(ID, "up"), { answerId: ID, rating: "up" });
+  assert.deepEqual(feedbackBody(ID, "up", "wrong", "nope"), { answerId: ID, rating: "up" });
+  assert.deepEqual(feedbackBody(ID, "down"), { answerId: ID, rating: "down" });
+  assert.deepEqual(feedbackBody(ID, "down", "outdated", "  Old screenshot.  "), { answerId: ID, rating: "down", reason: "outdated", comment: "Old screenshot." });
+  assert.deepEqual(feedbackBody(ID, "down", null, "   "), { answerId: ID, rating: "down" });
+  assert.deepEqual(feedbackBody(ID, "down", "bogus" as never), { answerId: ID, rating: "down" });
+  assert.equal(feedbackBody(ID, "down", null, "x".repeat(800)).comment?.length, 500);
+});
+
+test("rating: the five reasons of the contract, each labelled in both languages", () => {
+  assert.deepEqual([...FLO_REASONS], ["wrong", "incomplete", "outdated", "unclear", "off_topic"]);
+  for (const reason of FLO_REASONS) assert.ok(REASON_LABELS[reason].de && REASON_LABELS[reason].en);
+  assert.equal(REASON_LABELS.off_topic.de, "An der Frage vorbei");
+});
+
+test("rating: failures become a quiet kind of note", () => {
+  assert.equal(feedbackProblem(404, { error: "unknown_answer" }), "gone");
+  assert.equal(feedbackProblem(429, { error: "limit" }), "limit");
+  assert.equal(feedbackProblem(400, { error: "invalid" }), "error");
+  assert.equal(feedbackProblem(502, null), "error");
+});
+
+test("rating: the panel posts to /api/feedback without cookies or referrer, never as HTML", () => {
+  const panel = readFileSync(join(process.cwd(), "components", "docs", "flo-panel.tsx"), "utf8");
+  const send = panel.slice(panel.indexOf("async function sendFeedback"), panel.indexOf("function storedToken"));
+  assert.match(send, /\/api\/feedback/);
+  assert.match(send, /credentials: "omit"/);
+  assert.match(send, /referrerPolicy: "no-referrer"/);
+  assert.doesNotMatch(send, /X-Ask-Session|storedToken/, "the answerId is the proof, no session");
+  assert.doesNotMatch(panel, /dangerouslySetInnerHTML/);
+  // Accessible: toggle buttons with text for screen readers, not emoji alone.
+  assert.match(panel, /aria-pressed=\{pressed\}/);
+  assert.match(panel, /<span className="sr-only">\{label\}<\/span>/);
 });
