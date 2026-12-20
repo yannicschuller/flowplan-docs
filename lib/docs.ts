@@ -83,8 +83,8 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
       },
       {
         title: ["Datenbanken", "Databases"],
-        intro: ["Tabellen, Eigenschaften, Ansichten mit Kalender und Timeline, Formeln und Datenbanken auf dem Handy.", "Tables, properties, views with the calendar and timeline, formulas and databases on phones."],
-        pages: ["databases", "database-properties", "views", "databases-on-phones", "timeline", "properties-and-formulas"],
+        intro: ["Tabellen, Eigenschaften, Ansichten mit Kalender und Timeline, Formeln, Datenbanken auf dem Handy und die Kalender deiner Geräte.", "Tables, properties, views with the calendar and timeline, formulas, databases on phones and your devices' calendars."],
+        pages: ["databases", "database-properties", "views", "databases-on-phones", "timeline", "properties-and-formulas", "device-calendars"],
       },
       {
         title: ["Meetings, Formulare und Kontakte", "Meetings, forms and contacts"],
@@ -107,9 +107,9 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
         pages: ["collaboration", "sharing", "publishing", "search-and-notifications", "query-block", "notifications"],
       },
       {
-        title: ["Chat und Anrufe", "Chat and calls"],
-        intro: ["Kanäle und Direktnachrichten, Anrufe mit Video und Bildschirm, Effekte und Datenschutz im Anruf, Untertitel, Umfragen und Freigaben.", "Channels and direct messages, calls with video and screen, effects and privacy in a call, captions, polls and sharing."],
-        pages: ["chat", "calls", "call-effects-and-privacy", "call-features"],
+        title: ["Chat, Anrufe und Mail", "Chat, calls and mail"],
+        intro: ["Kanäle und Direktnachrichten, Anrufe mit Video und Bildschirm, Effekte und Datenschutz im Anruf, Untertitel, Umfragen, Freigaben und dein Postfach im Mail-Client.", "Channels and direct messages, calls with video and screen, effects and privacy in a call, captions, polls, sharing and your mailbox in the mail client."],
+        pages: ["chat", "calls", "call-effects-and-privacy", "call-features", "mail-client"],
       },
       {
         title: ["Apps und Geräte", "Apps and devices"],
@@ -137,7 +137,7 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
       {
         title: ["API und Integrationen", "API and integrations"],
         intro: ["API, Webhooks, SDKs, E-Mail-Eingang, Chat, Block-Erweiterungen und Browser-Erweiterung.", "API, webhooks, SDKs, inbound e-mail, chat, block extensions and the browser extension."],
-        pages: ["api-and-webhooks", "openapi", "inbound-email", "chat-notifications", "plugins", "browser-extension"],
+        pages: ["api-and-webhooks", "openapi", "inbound-email", "chat-notifications", "plugins", "flowlets", "browser-extension"],
       },
       {
         title: ["KI-Assistenten", "AI assistants"],
