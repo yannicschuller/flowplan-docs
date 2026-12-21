@@ -114,7 +114,12 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
       {
         title: ["Apps und Geräte", "Apps and devices"],
         intro: ["Offline, Desktop-App, Apps für iPhone, iPad und Android, Links in der App öffnen.", "Offline, desktop app, apps for iPhone, iPad and Android, opening links in the app."],
-        pages: ["offline-and-apps", "what-works-offline", "desktop-app", "mobile-apps", "mobile-widgets", "mobile-capture", "desktop-capture", "open-in-app"],
+        pages: ["offline-and-apps", "what-works-offline", "desktop-app", "mobile-apps", "open-in-app"],
+      },
+      {
+        title: ["Widgets, Erfassen und Uhr", "Widgets, capture and watch"],
+        intro: ["Widgets auf dem Home-Bildschirm, schnelles Erfassen am Handy und am Computer, die Apple Watch.", "Home screen widgets, quick capture on the phone and the computer, the Apple Watch."],
+        pages: ["mobile-widgets", "mobile-capture", "desktop-capture", "watches"],
       },
       {
         title: ["Nachschlagen", "Reference"],
