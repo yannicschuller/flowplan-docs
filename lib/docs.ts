@@ -87,9 +87,9 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
         pages: ["databases", "database-properties", "views", "databases-on-phones", "timeline", "properties-and-formulas", "device-calendars"],
       },
       {
-        title: ["Meetings, Formulare und Kontakte", "Meetings, forms and contacts"],
-        intro: ["Meetings planen, Einträge über Formulare sammeln und Kontakte pflegen.", "Schedule meetings, collect records through forms and keep contacts."],
-        pages: ["scheduled-meetings", "forms", "contacts"],
+        title: ["Meetings, Formulare, Kontakte und CRM", "Meetings, forms, contacts and CRM"],
+        intro: ["Meetings planen, Einträge über Formulare sammeln, Kontakte pflegen und Flowplan als CRM nutzen.", "Schedule meetings, collect records through forms, keep contacts and use Flowplan as a CRM."],
+        pages: ["scheduled-meetings", "forms", "contacts", "crm"],
       },
       {
         title: ["Lernkarten", "Flashcards"],
