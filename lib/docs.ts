@@ -108,8 +108,8 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
       },
       {
         title: ["Chat, Anrufe und Mail", "Chat, calls and mail"],
-        intro: ["Kanäle und Direktnachrichten, Anrufe mit Video und Bildschirm, Effekte und Datenschutz im Anruf, Untertitel, Umfragen, Freigaben und dein Postfach im Mail-Client.", "Channels and direct messages, calls with video and screen, effects and privacy in a call, captions, polls, sharing and your mailbox in the mail client."],
-        pages: ["chat", "calls", "call-effects-and-privacy", "call-features", "mail-client"],
+        intro: ["Kanäle und Direktnachrichten, Anrufe mit Video und Bildschirm, Effekte und Datenschutz im Anruf, Untertitel, Umfragen, Freigaben, dein Postfach im Mail-Client und was der Server davon sieht.", "Channels and direct messages, calls with video and screen, effects and privacy in a call, captions, polls, sharing, your mailbox in the mail client and what the server sees of it."],
+        pages: ["chat", "calls", "call-effects-and-privacy", "call-features", "mail-client", "mail-privacy"],
       },
       {
         title: ["Apps und Geräte", "Apps and devices"],
