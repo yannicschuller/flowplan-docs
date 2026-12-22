@@ -141,8 +141,13 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
     groups: [
       {
         title: ["API und Integrationen", "API and integrations"],
-        intro: ["API, Webhooks, SDKs, E-Mail-Eingang, Chat, Block-Erweiterungen und Browser-Erweiterung.", "API, webhooks, SDKs, inbound e-mail, chat, block extensions and the browser extension."],
-        pages: ["api-and-webhooks", "openapi", "inbound-email", "chat-notifications", "plugins", "flowlets", "browser-extension"],
+        intro: ["API, Webhooks, SDKs, E-Mail-Eingang, Chat und Browser-Erweiterung.", "API, webhooks, SDKs, inbound e-mail, chat and the browser extension."],
+        pages: ["api-and-webhooks", "openapi", "inbound-email", "chat-notifications", "browser-extension"],
+      },
+      {
+        title: ["Eigene Blöcke", "Your own blocks"],
+        intro: ["Flowlets und Block-Erweiterungen: einsetzen, im Editor bauen, Standbilder und Entwicklung.", "Flowlets and block extensions: using them, building them in the editor, still pictures and development."],
+        pages: ["flowlets", "flowlet-editor", "flowlet-still-pictures", "flowlet-development", "plugins"],
       },
       {
         title: ["KI-Assistenten", "AI assistants"],
