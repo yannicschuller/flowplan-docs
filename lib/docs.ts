@@ -88,8 +88,8 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
       },
       {
         title: ["Meetings, Formulare, Kontakte und CRM", "Meetings, forms, contacts and CRM"],
-        intro: ["Meetings planen, Einträge über Formulare sammeln, Kontakte pflegen und Flowplan als CRM nutzen.", "Schedule meetings, collect records through forms, keep contacts and use Flowplan as a CRM."],
-        pages: ["scheduled-meetings", "forms", "contacts", "crm"],
+        intro: ["Meetings planen, Räume buchen, Einträge über Formulare sammeln, Kontakte pflegen und Flowplan als CRM nutzen.", "Schedule meetings, book rooms, collect records through forms, keep contacts and use Flowplan as a CRM."],
+        pages: ["scheduled-meetings", "rooms", "forms", "contacts", "crm"],
       },
       {
         title: ["Lernkarten", "Flashcards"],
@@ -164,8 +164,8 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
       },
       {
         title: ["Administration und Benutzer", "Administration and users"],
-        intro: ["Die Administration der Instanz, der Startinhalt neuer Konten, Benutzer, neue Konten und ihre Grenzen.", "Administering the instance, the starter content of new accounts, users, new accounts and their limits."],
-        pages: ["administration", "content-reports", "starter-content", "user-management", "new-accounts", "account-limits"],
+        intro: ["Die Administration der Instanz, der Startinhalt neuer Konten, Benutzer, neue Konten und ihre Grenzen, Displays im Büro.", "Administering the instance, the starter content of new accounts, users, new accounts and their limits, displays in the office."],
+        pages: ["administration", "content-reports", "starter-content", "user-management", "new-accounts", "account-limits", "displays"],
       },
       {
         title: ["Anmeldung", "Sign-in"],
