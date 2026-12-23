@@ -58,13 +58,18 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
       },
       {
         title: ["Ordnen und anpassen", "Organising and customising"],
-        intro: ["Unterbereiche, Tags und Aliasse, Archiv und Inhaltspflege, die Mediathek, Tabs und geteilte Ansicht, das Aussehen des Arbeitsbereichs, die Auswahl der Funktionen und die Sprache der Oberfläche.", "Sub-spaces, tags and aliases, archive and content upkeep, the media library, tabs and split view, the workspace's look, choosing features and the interface language."],
-        pages: ["subspaces", "page-tags", "archive-and-upkeep", "media-library", "tabs-and-split-view", "workspace-appearance", "feature-assistant", "languages"],
+        intro: ["Unterbereiche, Tags und Aliasse, Archiv und Inhaltspflege, Tabs und geteilte Ansicht, das Aussehen des Arbeitsbereichs, die Auswahl der Funktionen und die Sprache der Oberfläche.", "Sub-spaces, tags and aliases, archive and content upkeep, tabs and split view, the workspace's look, choosing features and the interface language."],
+        pages: ["subspaces", "page-tags", "archive-and-upkeep", "tabs-and-split-view", "workspace-appearance", "feature-assistant", "languages"],
       },
       {
         title: ["Dokumente", "Documents"],
-        intro: ["Der Editor: Blöcke, Markdown, Formatierung, Aufgaben, Medien und Links.", "The editor: blocks, Markdown, formatting, tasks, media and links."],
-        pages: ["documents", "blocks", "markdown-editor", "formatting", "tasks-in-documents", "media-and-files", "file-previews", "links-and-mentions"],
+        intro: ["Der Editor: Blöcke, Markdown, Formatierung, Aufgaben und Links.", "The editor: blocks, Markdown, formatting, tasks and links."],
+        pages: ["documents", "blocks", "markdown-editor", "formatting", "tasks-in-documents", "links-and-mentions"],
+      },
+      {
+        title: ["Dateien und Medien", "Files and media"],
+        intro: ["Dateien in Ordnern ablegen, Bilder und Dateien in Seiten einfügen, sie ansehen und in der Mediathek wiederfinden.", "Keep files in folders, add pictures and files to pages, view them and find them again in the media library."],
+        pages: ["folders", "media-and-files", "file-previews", "media-library"],
       },
       {
         title: ["Formeln, Zitate und Präsentieren", "Formulas, citations and presenting"],
