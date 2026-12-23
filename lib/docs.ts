@@ -89,7 +89,7 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
       {
         title: ["Meetings, Formulare, Kontakte und CRM", "Meetings, forms, contacts and CRM"],
         intro: ["Meetings planen, Räume buchen, Einträge über Formulare sammeln, Kontakte pflegen und Flowplan als CRM nutzen.", "Schedule meetings, book rooms, collect records through forms, keep contacts and use Flowplan as a CRM."],
-        pages: ["scheduled-meetings", "rooms", "forms", "contacts", "crm"],
+        pages: ["scheduled-meetings", "appointments", "rooms", "forms", "contacts", "crm"],
       },
       {
         title: ["Lernkarten", "Flashcards"],
