@@ -75,6 +75,10 @@ The docs wear the website's look ([flowplan-website](https://github.com/yannicsc
 - **Surfaces**: the sidebar is a soft sticky card with the current page as a raised pill and the Using/Extending/Running pill switch; callouts are white cards with a soft ring, a coloured tag pill and a faint wash of their colour; steps a card with gradient number circles; tabs the website's pill switch above a card; code blocks the website's dark card in both themes with a glass "Copy" pill; tables and screenshots rounded cards; version markers tag pills (accent while `:beta`, neutral once released); keys small raised pills; the page buttons ("Ask Claude" …) secondary pills; "On this page" a mono label with a gradient marker; related pages, previous/next and the start page's tasks cards that lift on hover, their icon in a brand-coloured rounded square.
 - Light and dark follow the system (`prefers-color-scheme`); `npm run quality` checks the contrast in the light scheme, so check dark by hand after changing colours.
 
+### Preview images
+
+Every page has a preview image of its own for messengers and social networks: `/share-image/<de|en>/<page>.png` (`lib/docs-share-image.ts`, `lib/share-image.tsx`) draws the title, the first sentence, the group and the first screenshot on request, with the fonts in `assets/share`.
+
 ## Development
 
 ```bash
