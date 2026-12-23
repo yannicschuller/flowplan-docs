@@ -70,10 +70,10 @@ test("links to other sites open in a new tab and say so; Flowplan's own sites do
 });
 
 test("llms.txt names every interface language from one list", () => {
-  assert.equal(languageList("de"), "Deutsch, Englisch, Französisch, Polnisch, europäisches Portugiesisch, vereinfachtes Chinesisch, Russisch und traditionelles Chinesisch");
-  assert.equal(languageList("en"), "German, English, French, Polish, European Portuguese, Simplified Chinese, Russian and Traditional Chinese");
-  assert.match(llmsIndex("https://docs.example", "de"), /Oberfläche auf Deutsch, Englisch, Französisch, Polnisch, europäisches Portugiesisch, vereinfachtes Chinesisch, Russisch und traditionelles Chinesisch\./);
-  assert.match(llmsIndex("https://docs.example", "en"), /Interface in German, English, French, Polish, European Portuguese, Simplified Chinese, Russian and Traditional Chinese\./);
+  assert.equal(languageList("de"), "Deutsch, Englisch, Französisch, Spanisch, Polnisch, europäisches Portugiesisch, vereinfachtes Chinesisch, Russisch, traditionelles Chinesisch und Hindi");
+  assert.equal(languageList("en"), "German, English, French, Spanish, Polish, European Portuguese, Simplified Chinese, Russian, Traditional Chinese and Hindi");
+  assert.match(llmsIndex("https://docs.example", "de"), /Oberfläche auf Deutsch, Englisch, Französisch, Spanisch, Polnisch, europäisches Portugiesisch, vereinfachtes Chinesisch, Russisch, traditionelles Chinesisch und Hindi\./);
+  assert.match(llmsIndex("https://docs.example", "en"), /Interface in German, English, French, Spanish, Polish, European Portuguese, Simplified Chinese, Russian, Traditional Chinese and Hindi\./);
 });
 
 test("pages know their source file and whether they are translated", () => {
