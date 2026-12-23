@@ -242,7 +242,7 @@ export function feedbackProblem(status: number, data: unknown): "gone" | "limit"
 
 // ------------------------------------------------------------ links
 // An answer may link only to these docs, the website, the status page of
-// the hosted services, Flowplan's GitHub repositories and the Discord
+// the hosted services, entries of the marketplace, Flowplan's GitHub repositories and the Discord
 // invite (flowplan-ask's allow-list); everything else stays plain text.
 // Relative links (/installation) mean these docs.
 const DOCS_HOST = "docs.flowplan.org";
@@ -265,6 +265,8 @@ export function allowedLink(href: string): string | null {
     host === "flowplan.org" ||
     host === "www.flowplan.org" ||
     host === "status.flowplan.org" ||
+    // The marketplace: its start page and an entry's page (flowplan#1549).
+    (host === "marketplace.flowplan.org" && /^\/(t\/[a-z0-9-]{1,60})?$/.test(url.pathname) && !url.search && !url.hash) ||
     (host === "github.com" && /^\/yannicschuller\/flowplan[a-z0-9-]*(\/|$)/i.test(url.pathname)) ||
     url.href.replace(/\/$/, "") === DISCORD_URL;
   return ok ? url.href : null;

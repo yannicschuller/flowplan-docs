@@ -153,6 +153,8 @@ test("answers link only to Flowplan's places", () => {
     "https://status.flowplan.org/",
   ])
     assert.ok(allowedLink(ok), ok);
+  assert.equal(allowedLink("https://marketplace.flowplan.org/t/trip-planner"), "https://marketplace.flowplan.org/t/trip-planner");
+  assert.equal(allowedLink("https://marketplace.flowplan.org"), "https://marketplace.flowplan.org/");
   assert.equal(allowedLink("/installation"), "https://docs.flowplan.org/installation");
   for (const bad of [
     "javascript:alert(1)",
@@ -168,6 +170,10 @@ test("answers link only to Flowplan's places", () => {
     "https://github.com/yannicschuller/other",
     "https://discord.gg/other",
     "http://status.flowplan.org",
+    "https://marketplace.flowplan.org/submit",
+    "https://marketplace.flowplan.org/t/../connect",
+    "https://marketplace.flowplan.org/t/trip-planner?next=x",
+    "https://marketplace.flowplan.org.evil.example/t/trip-planner",
     "https://status.flowplan.org.evil.example/",
     "https://status.flowplan.org:444/",
     "//evil.example/x",
