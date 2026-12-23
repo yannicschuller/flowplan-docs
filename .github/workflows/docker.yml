@@ -60,7 +60,17 @@ jobs:
           PR_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           case "$EVENT" in
-            workflow_run) sha="$RUN_SHA" ;;
+            workflow_run)
+              sha="$RUN_SHA"
+              # Two CI runs side by side (a push here and new content from
+              # flowplan): the older commit may finish last and would replace
+              # the newer one's image. So main's head, once its CI has passed.
+              head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+              if [ "$head" != "$RUN_SHA" ]; then
+                passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$head&event=push&status=success" --jq '.total_count')
+                if [ "${passed:-0}" -ge 1 ]; then sha="$head"; fi
+              fi
+              ;;
             pull_request) sha="$PR_SHA" ;;
             *)
               sha="$GITHUB_SHA"
