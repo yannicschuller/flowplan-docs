@@ -48,7 +48,7 @@ test("the search index has sections with their level-2 heading, and page keyword
   // Lazy and still reasonable in size.
   for (const locale of LOCALES) {
     const kb = Buffer.byteLength(JSON.stringify(index[locale])) / 1024;
-    assert.ok(kb < 2600, `${locale}: ${Math.round(kb)} KB`);
+    assert.ok(kb < 3200, `${locale}: ${Math.round(kb)} KB`);
   }
 });
 

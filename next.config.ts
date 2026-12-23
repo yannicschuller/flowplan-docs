@@ -34,7 +34,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   // The pages are read from Markdown files at runtime, their commit dates
   // from content/last-modified.json (written before the build).
-  outputFileTracingIncludes: { "/**": ["./content/docs/**/*.md", "./content/*.json"] },
+  outputFileTracingIncludes: { "/**": ["./content/docs/**/*.md", "./content/*.json", "./assets/share/*"] },
   // Referrer-Policy, nosniff, Permissions-Policy and X-Frame-Options on
   // every response; the Content Security Policy needs a nonce per response
   // and the addresses read at runtime, so proxy.ts sets it (lib/csp.ts).

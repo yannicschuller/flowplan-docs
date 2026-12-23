@@ -16,7 +16,12 @@ export function pageAlternates(path: string, locale: Locale): Metadata["alternat
   };
 }
 
+// The preview image of a page (app/share-image); "" is the start page. A
+// changed design needs a new number: messengers keep an image by its address.
+export const shareImagePath = (path: string, locale: Locale) => `/share-image/${locale}${path || "/index"}.png?v=1`;
+
 export function socialMetadata(input: { title: string; description: string; path: string; locale: Locale; type?: "website" | "article" }): Metadata {
+  const image = shareImagePath(input.path, input.locale);
   return {
     openGraph: {
       type: input.type || "website",
@@ -26,9 +31,9 @@ export function socialMetadata(input: { title: string; description: string; path
       url: `/${input.locale}${input.path}`,
       locale: ogLocale(input.locale),
       alternateLocale: [ogLocale(input.locale === "de" ? "en" : "de")],
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Flowplan" }],
+      images: [{ url: image, width: 1200, height: 630, alt: input.title }],
     },
-    twitter: { card: "summary_large_image", title: input.title, description: input.description, images: ["/opengraph-image"] },
+    twitter: { card: "summary_large_image", title: input.title, description: input.description, images: [image] },
   };
 }
 
