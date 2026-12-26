@@ -69,7 +69,7 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
       {
         title: ["Dateien und Medien", "Files and media"],
         intro: ["Dateien in Ordnern ablegen, Bilder und Dateien in Seiten einfügen, sie ansehen und in der Mediathek wiederfinden.", "Keep files in folders, add pictures and files to pages, view them and find them again in the media library."],
-        pages: ["folders", "media-and-files", "file-previews", "office-editing", "network-drive", "media-library"],
+        pages: ["folders", "media-and-files", "file-previews", "office-editing", "office-server", "network-drive", "media-library"],
       },
       {
         title: ["Formeln, Zitate und Präsentieren", "Formulas, citations and presenting"],
