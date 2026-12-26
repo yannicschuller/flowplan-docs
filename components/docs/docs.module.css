@@ -30,6 +30,7 @@
   --brand-ink: #4338e0;
   --neutral-bg: #eeeef0;
   --neutral-ink: #4b4d68;
+  --ok: #1f7a46;
   background: var(--bg);
   color: var(--text);
   min-height: 100dvh;
@@ -65,6 +66,7 @@
     --brand-ink: #c9bdff;
     --neutral-bg: #2a2a34;
     --neutral-ink: #c4c5da;
+    --ok: #5cc58b;
     color-scheme: dark;
   }
   :global(html):has(.root),
@@ -972,9 +974,13 @@
   color: #9a9cb4;
 }
 .prose :global(.code):has(> :global(.copy))[data-lang]:not([data-lang=""])::before {
-  right: 84px;
+  right: 106px;
 }
 .prose :global(.code) > :global(.copy) {
+  /* Dark ground in both themes (copy-button.module.css). */
+  --copy-ok: #5cc58b;
+  --copy-ground: #14141f;
+  --copy-ink: #f4f4f8;
   position: absolute;
   top: 8px;
   right: 10px;

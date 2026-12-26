@@ -1,0 +1,97 @@
+/* Copying confirmed (flowplan#1844): a green fill runs through the button from
+   the left, a check mark is drawn and the label changes. Both labels lie on
+   top of each other, so the button keeps its width. A place on a ground of
+   its own sets --copy-ok, --copy-ground and --copy-ink. */
+.button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: color-mix(in srgb, var(--copy-ok, var(--ok)) 26%, var(--copy-ground, var(--bg)));
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition:
+    transform 0.32s cubic-bezier(0.2, 0.8, 0.3, 1),
+    opacity 0.2s;
+}
+.button[data-copied]::before {
+  opacity: 1;
+  transform: none;
+}
+.button[data-copied] {
+  border-color: var(--copy-ok, var(--ok));
+}
+/* The green edge, also where the button has no border of its own; a
+   keyboard focus ring stays as it is. */
+.button[data-copied]:not(:focus-visible) {
+  outline: 1px solid var(--copy-ok, var(--ok));
+  outline-offset: -1px;
+  box-shadow: none;
+}
+.button .faces {
+  display: grid;
+  flex: none;
+  justify-items: center;
+  margin: 0;
+  overflow: visible;
+  font: inherit;
+  color: inherit;
+}
+.button :is(.rest, .done) {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  overflow: visible;
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+  transition:
+    opacity 0.16s,
+    transform 0.2s;
+}
+.button .done,
+.button[data-copied] .rest {
+  opacity: 0;
+}
+.button .done {
+  color: var(--copy-ink, var(--text));
+  transform: translateY(7px);
+}
+.button[data-copied] .rest {
+  transform: translateY(-7px);
+}
+.button[data-copied] .done {
+  opacity: 1;
+  transform: none;
+}
+.button .done svg {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: var(--copy-ok, var(--ok));
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+}
+.button[data-copied] .done svg {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.24s 0.06s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .button::before,
+  .button :is(.rest, .done),
+  .button .done svg {
+    transition: none !important;
+  }
+}
