@@ -64,7 +64,7 @@ const areas: { id: AreaId; title: Pair; short: Pair; intro: Pair; groups: { titl
       {
         title: ["Dokumente", "Documents"],
         intro: ["Der Editor: Blöcke, Markdown, Formatierung, Aufgaben und Links.", "The editor: blocks, Markdown, formatting, tasks and links."],
-        pages: ["documents", "blocks", "markdown-editor", "formatting", "tasks-in-documents", "links-and-mentions"],
+        pages: ["documents", "blocks", "markdown-editor", "formatting", "tasks-in-documents", "links-and-mentions", "vocabulary"],
       },
       {
         title: ["Dateien und Medien", "Files and media"],
