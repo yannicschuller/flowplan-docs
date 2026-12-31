@@ -7,7 +7,7 @@ import { LOCALE_COOKIE, translate, type Locale } from "@/lib/i18n";
 import { track } from "@/lib/track";
 
 const LocaleContext = createContext<Locale>("de");
-// "/de" or "/en" when the address fixes the language, otherwise "".
+// "/de", "/en", "/fr" or "/zh" when the address fixes the language, otherwise "".
 const PrefixContext = createContext("");
 
 export function LocaleProvider({ locale, prefix = "", children }: { locale: Locale; prefix?: string; children: React.ReactNode }) {
@@ -35,11 +35,12 @@ export function setLocale(locale: Locale) {
   if (fixed) location.assign(`/${locale}${fixed[2] || ""}${location.hash}`);
   else location.reload();
 }
-// "DE · EN": the other language is a button.
-export function LanguageSwitch({ className }: { className?: string }) {
+// "DE · EN": the other language is a button. current: null under /fr and
+// /zh, where both lead somewhere.
+export function LanguageSwitch({ className, current }: { className?: string; current: Locale | null }) {
   const locale = useLocale();
   // Counted before the page reloads in the other language (lib/track.ts).
-  const choose = useCallback((l: Locale) => l !== locale && track("language", { to: l }).then(() => setLocale(l)), [locale]);
+  const choose = useCallback((l: Locale) => l !== current && track("language", { to: l }).then(() => setLocale(l)), [current]);
   return (
     <span className={className} role="group" aria-label={locale === "de" ? "Sprache" : "Language"}>
       {(["de", "en"] as const).map((l) => (
@@ -47,7 +48,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
           key={l}
           type="button"
           lang={l}
-          aria-pressed={l === locale}
+          aria-pressed={l === current}
           title={l === "de" ? "Deutsch" : "English"}
           onClick={() => choose(l)}
         >

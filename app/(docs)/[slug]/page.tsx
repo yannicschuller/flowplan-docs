@@ -135,13 +135,10 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
         </h1>
         {partial && (
           <aside className={s.untranslated} role="note" lang={PAGE_LOCALE_TAGS[partial]}>
-            {translation ? (
-              <>
-                {PAGE_LOCALE_NOTES[partial].only} <a href={`/en/${slug}`} lang="en" hrefLang="en">{PAGE_LOCALE_NOTES[partial].english}</a>
-              </>
-            ) : (
-              PAGE_LOCALE_NOTES[partial].missing
-            )}
+            {PAGE_LOCALE_NOTES[partial][translation ? "only" : "missing"]}{" "}
+            <a href={`/en/${slug}`} hrefLang="en">
+              {PAGE_LOCALE_NOTES[partial].english}
+            </a>
           </aside>
         )}
         {!doc.translated && (

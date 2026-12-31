@@ -13,7 +13,7 @@ import type { ReactNode } from "react";
 import { BrandMark } from "@/components/brand-mark";
 import { LanguageSwitch } from "@/components/i18n";
 import { whatsNewTitle } from "@/lib/docs";
-import { translate, type Locale } from "@/lib/i18n";
+import { isPageLocale, translate, type Locale } from "@/lib/i18n";
 import { appUrl, DISCORD_URL, GITHUB_URL, SPONSOR_URL, TRANSLATE_URL, websiteUrl } from "@/lib/links";
 import type { StatusState } from "@/lib/status";
 import { trackAttrs } from "@/lib/track";
@@ -120,7 +120,7 @@ export function SiteHeader({ locale, prefix, marketplace, search }: { locale: Lo
         </nav>
         <div className={s.actions}>
           {search}
-          <LanguageSwitch className={s.lang} />
+          <LanguageSwitch className={s.lang} current={isPageLocale(prefix.slice(1)) ? null : locale} />
           <a href={`${app}/login`} className={s.login} {...trackAttrs("outbound", { target: "app" })}>
             {t("Anmelden", "Sign in")}
           </a>
