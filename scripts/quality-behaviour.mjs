@@ -69,6 +69,29 @@ const LONG = Array.from({ length: 16 }, (_, i) => `Step ${i + 1}: open the setti
 const answered = () => [200, { answer: LONG, sources: [], answerId: String(++answers).padStart(22, "a") }];
 
 const CHECKS = [
+  ["search: what is typed while the dialog still loads arrives in it", DESKTOP, async (page, base) => {
+    await open(page, `${base}/en`);
+    // From here on every script takes a moment, the dialog's among them.
+    await page.route(/\/_next\/static\/.*\.js/, async (route) => {
+      await new Promise((r) => setTimeout(r, 600));
+      await route.continue();
+    });
+    await page.keyboard.type("/jourmn", { delay: 20 });
+    await page.keyboard.press("Backspace");
+    await page.keyboard.press("Backspace");
+    await page.keyboard.type("nal", { delay: 20 });
+    assert.equal(await page.locator("dialog[open]").count(), 0, "the dialog was there before the typing ended: the check says nothing");
+    const field = page.getByRole("combobox");
+    await field.waitFor();
+    await page.keyboard.type(" day", { delay: 20 });
+    assert.equal(await field.inputValue(), "journal day");
+    // Opened again, the earlier query is selected and the next letter replaces
+    // it. Not closed with Escape: that empties a search field first.
+    await page.mouse.click(5, 400);
+    await page.locator("dialog[open]").waitFor({ state: "detached" });
+    await page.keyboard.type("/kanban", { delay: 20 });
+    assert.equal(await field.inputValue(), "kanban");
+  }],
   ["search: the arrow keys keep the selected result in view", DESKTOP, async (page, base) => {
     await open(page, `${base}/en`);
     await page.keyboard.press("Control+k");

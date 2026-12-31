@@ -29,7 +29,7 @@ const optionId = (i: number) => `docs-search-option-${i}`;
 // be cached). Nothing leaves the browser except the anonymous counters of
 // lib/track.ts and, when the site counts them (misses), the normalised term
 // of a search without results (lib/search-misses.ts) – without cookies.
-export default function SearchDialog({ version, popular, opens, misses = false }: { version: string; popular: { slug: string; title: string }[]; opens: number; misses?: boolean }) {
+export default function SearchDialog({ version, popular, opens, takeEarly, misses = false }: { version: string; popular: { slug: string; title: string }[]; opens: number; takeEarly: () => string; misses?: boolean }) {
   const t = useT();
   const locale = useLocale();
   const prefix = usePrefix();
@@ -74,14 +74,18 @@ export default function SearchDialog({ version, popular, opens, misses = false }
       });
   }, [locale, version]);
 
-  // Every request to open (the field, ⌘K, "/") counts up "opens".
+  // Every request to open (the field, ⌘K, "/") counts up "opens". An earlier
+  // query is selected at once: a frame later it would take the first letters
+  // typed into the open dialog with it.
   useEffect(() => {
     load();
     const d = dialog.current;
     if (!d) return;
     if (!d.open) d.showModal();
-    requestAnimationFrame(() => input.current?.select());
-  }, [opens, load]);
+    const early = takeEarly();
+    if (early) setQuery(early);
+    else input.current?.select();
+  }, [opens, load, takeEarly]);
 
   const { results, terms } = useMemo(() => (index ? searchDocs(index, query, prefix) : { results: [] as SearchHit[], terms: [] as string[] }), [index, query, prefix]);
   const suggestions = useMemo(() => (index && query.trim() && !results.length ? suggest(index, query) : []), [index, query, results.length]);

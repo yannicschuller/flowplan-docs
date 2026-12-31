@@ -1,5 +1,5 @@
 "use client";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useT } from "../i18n";
 import { Icon, MAGNIFYING_GLASS } from "../icons";
 
@@ -28,6 +28,21 @@ export function DocsSearch({
   const t = useT();
   const [opens, setOpens] = useState(0);
   const [mac, setMac] = useState(true);
+  // What is typed between the first opening and the dialog, which still has
+  // to load: null while nothing is on its way. The dialog takes it over.
+  const early = useRef<string | null>(null);
+  const loaded = useRef(false);
+  const open = useCallback(() => {
+    if (!loaded.current) early.current ??= "";
+    loadDialog().catch(() => { early.current = null; });
+    setOpens((n) => n + 1);
+  }, []);
+  const takeEarly = useCallback(() => {
+    const text = early.current ?? "";
+    loaded.current = true;
+    early.current = null;
+    return text;
+  }, []);
   useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)), []);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -35,18 +50,23 @@ export function DocsSearch({
       const typing = target.closest("input, textarea, select, [contenteditable]");
       if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setOpens((n) => n + 1);
-      } else if (event.key === "/" && !typing && !event.metaKey && !event.ctrlKey) {
+        open();
+      } else if (event.metaKey || event.ctrlKey) {
+        return;
+      } else if (early.current !== null && !typing && (event.key.length === 1 || event.key === "Backspace")) {
         event.preventDefault();
-        setOpens((n) => n + 1);
+        early.current = event.key === "Backspace" ? early.current.slice(0, -1) : early.current + event.key;
+      } else if (event.key === "/" && !typing) {
+        event.preventDefault();
+        open();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [open]);
   return (
     <>
-      <button type="button" className={className} onClick={() => setOpens((n) => n + 1)}
+      <button type="button" className={className} onClick={open}
         // Fetched ahead when the pointer or focus comes near.
         onPointerEnter={() => void loadDialog()}
         onFocus={() => void loadDialog()}
@@ -57,7 +77,7 @@ export function DocsSearch({
       </button>
       {opens > 0 && (
         <Suspense fallback={null}>
-          <SearchDialog version={version} popular={popular} opens={opens} misses={misses} />
+          <SearchDialog version={version} popular={popular} opens={opens} takeEarly={takeEarly} misses={misses} />
         </Suspense>
       )}
     </>
