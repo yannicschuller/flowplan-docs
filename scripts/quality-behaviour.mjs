@@ -1,0 +1,260 @@
+// What a browser has to show about the interface, next to the budgets of
+// quality-check.mjs (which runs these on the same server): where a jump
+// lands, what the arrow keys and Escape do, where the focus goes, what can
+// be hit with a thumb and what is left in forced colours. Flo's service is
+// answered here, nothing leaves the machine.
+import assert from "node:assert/strict";
+
+const DESKTOP = { viewport: { width: 1280, height: 640 } };
+const TABLET = { viewport: { width: 820, height: 460 } };
+const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
+
+const settle = (page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+const open = async (page, url) => {
+  await page.goto(url, { waitUntil: "load" });
+  await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+};
+// Whether an element lies fully inside a scrolling box.
+const inside = (element, box) =>
+  element.evaluate((el, b) => {
+    const a = el.getBoundingClientRect();
+    const c = el.closest(b).getBoundingClientRect();
+    return a.height > 0 && a.top >= c.top - 1 && a.bottom <= c.bottom + 1;
+  }, box);
+
+// The visible controls among `selector` that are smaller than 44 × 44 px for
+// a finger. Asks the page what a tap beside their centre hits, so an enlarged
+// area around a small button counts.
+async function smallTargets(page, selector) {
+  return page.locator(selector).evaluateAll((elements) => {
+    const out = [];
+    for (const el of elements) {
+      if (!el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+      el.scrollIntoView({ block: "center", inline: "center" });
+      const r = el.getBoundingClientRect();
+      const x = r.left + r.width / 2,
+        y = r.top + r.height / 2;
+      const hit = (dx, dy) => {
+        const at = document.elementFromPoint(x + dx, y + dy);
+        return !!at && el.contains(at);
+      };
+      if (!hit(0, 0)) continue; // Covered or clipped: not a target here.
+      // The width as a whole: the area may reach further on one side than on
+      // the other, where a neighbour begins.
+      const wide = [-1, 1].reduce((sum, side) => {
+        let d = 0;
+        while (d < 44 && hit(side * (d + 1), 0)) d++;
+        return sum + d;
+      }, 1);
+      if (wide < 43 || !hit(0, -21) || !hit(0, 21)) out.push(`${el.tagName.toLowerCase()} "${(el.getAttribute("aria-label") || el.textContent).trim().slice(0, 30)}" ${Math.round(r.width)}×${Math.round(r.height)}`);
+    }
+    return out;
+  });
+}
+
+// Flo's service: `answer()` gives the status and body of the next answer.
+async function flo(page, answer) {
+  const json = (status, body) => ({ status, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*" }, body: JSON.stringify(body) });
+  await page.route(/\/api\/(status|ask|feedback)$/, (route) => {
+    const { pathname } = new URL(route.request().url());
+    if (route.request().method() === "OPTIONS") return route.fulfill(json(200, {}));
+    if (pathname === "/api/status") return route.fulfill(json(200, { docs: true }));
+    if (pathname === "/api/feedback") return route.fulfill(json(200, { ok: true }));
+    return route.fulfill(json(...answer()));
+  });
+  await page.addInitScript(() => sessionStorage.setItem("flo:session", JSON.stringify({ token: "t", at: Date.now() })));
+}
+let answers = 0;
+const LONG = Array.from({ length: 16 }, (_, i) => `Step ${i + 1}: open the settings and check that the backup runs every night.`).join("\n\n");
+const answered = () => [200, { answer: LONG, sources: [], answerId: String(++answers).padStart(22, "a") }];
+
+const CHECKS = [
+  ["search: the arrow keys keep the selected result in view", DESKTOP, async (page, base) => {
+    await open(page, `${base}/en`);
+    await page.keyboard.press("Control+k");
+    const dialog = page.locator("dialog[open]");
+    await dialog.getByRole("combobox").fill("backup");
+    const options = dialog.getByRole("option");
+    await options.nth(8).waitFor();
+    const selected = dialog.locator('[role="option"][aria-selected="true"]');
+    for (const key of [...Array(9).fill("ArrowDown"), "Control+Home", "ArrowUp"]) {
+      await page.keyboard.press(key);
+      await settle(page);
+      assert.ok(await inside(selected, "[role=listbox]"), `out of view after ${key}`);
+    }
+    // The pointer selects, and leaves the list where it is.
+    await page.keyboard.press("Control+Home");
+    const top = () => dialog.getByRole("listbox").evaluate((el) => el.scrollTop);
+    const list = await dialog.getByRole("listbox").boundingBox();
+    await page.mouse.move(list.x + 60, list.y + list.height - 6);
+    await page.mouse.move(list.x + 70, list.y + list.height - 5);
+    await settle(page);
+    assert.notEqual(await selected.getAttribute("id"), await options.first().getAttribute("id"), "the pointer selects");
+    assert.equal(await top(), 0, "the list moved under the pointer");
+  }],
+
+  ...[["1280 px", DESKTOP], ["820 px", TABLET], ["390 px", PHONE]].flatMap(([name, device]) =>
+    // The first has a title too long for the phone menu's button.
+    ["/en/sign-in", "/en/whats-new"].map((path) => [`on this page: a click lands under the bars and marks its entry (${path}, ${name})`, device, async (page, base) => {
+      await open(page, base + path);
+      const inline = page.locator("details:has([data-toc=inline])");
+      if (await inline.isVisible()) await inline.locator("summary").click();
+      const link = page.locator("[data-toc] a:visible").nth(3);
+      const id = (await link.getAttribute("href")).slice(1);
+      await link.click();
+      await page.waitForTimeout(300);
+      const { top, bar } = await page.evaluate((heading) => {
+        // The lowest edge of what sticks above the text.
+        const sticky = [document.querySelector("header > div"), document.querySelector("nav[data-open] > button")];
+        return {
+          top: document.getElementById(heading).getBoundingClientRect().top,
+          bar: Math.max(...sticky.filter((el) => el?.checkVisibility()).map((el) => el.getBoundingClientRect().bottom)),
+        };
+      }, id);
+      assert.ok(top >= bar && top <= bar + 48, `the heading is at ${Math.round(top)} px, the bars end at ${Math.round(bar)} px`);
+      const marked = await page.locator('[data-toc] a[aria-current="location"]').first().getAttribute("href");
+      assert.equal(marked, `#${id}`, "the entry clicked is the one marked");
+    }]),
+  ),
+
+  ["/fr: German and English can both be chosen, a page without a translation links to the English one", DESKTOP, async (page, base) => {
+    await open(page, `${base}/fr/configuration`);
+    assert.equal(await page.getByRole("note").getByRole("link").getAttribute("href"), "/en/configuration");
+    const english = page.getByRole("group", { name: "Language" }).getByRole("button", { name: "EN" });
+    assert.equal(await english.getAttribute("aria-pressed"), "false");
+    await english.click();
+    await page.waitForURL(`${base}/en/configuration`);
+    assert.equal(await english.getAttribute("aria-pressed"), "true");
+  }],
+
+  ["footer: links of the same name lead to the same place", DESKTOP, async (page, base) => {
+    for (const lang of ["de", "en"]) {
+      await open(page, `${base}/${lang}`);
+      const links = await page.locator("footer a").evaluateAll((all) => all.map((a) => [a.textContent.trim(), a.href]));
+      const names = [...new Map(links.map(([name, href]) => [`${name} ${href}`, name])).values()];
+      assert.deepEqual(names.filter((name, i) => names.indexOf(name) !== i), [], lang);
+    }
+  }],
+
+  ["phone menu: named, opens at the current page, Escape closes it", PHONE, async (page, base) => {
+    await open(page, `${base}/en/sign-in`);
+    const button = page.getByRole("button", { name: /^Menu: / });
+    await button.click();
+    const current = page.locator('nav[data-open] a[aria-current="page"]');
+    assert.ok(await inside(current, "nav"), "the current page is not in view");
+    assert.ok(await inside(button, "nav"), "the button to close it is not in view");
+    await current.focus();
+    await page.keyboard.press("Escape");
+    assert.equal(await button.getAttribute("aria-expanded"), "false");
+    assert.ok(await button.evaluate((el) => el === document.activeElement), "the focus is not back on the button");
+  }],
+
+  ["phones: targets of at least 44 px", PHONE, async (page, base) => {
+    await flo(page, answered);
+    await open(page, `${base}/en/installation`);
+    const small = [];
+    const measure = async (selector) => small.push(...(await smallTargets(page, selector)));
+    await measure('header :is(a, button), main :is(button, summary), main [role="group"] a');
+    await page.locator("details:has([data-toc=inline]) summary").click();
+    await measure("[data-toc] a");
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.getByRole("button", { name: /^Menu: / }).click();
+    await measure("nav[data-open] :is(a, button)");
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Search docs" }).click();
+    await measure("dialog[open] :is(a, button)");
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Ask Flo" }).click();
+    await measure("dialog[open] :is(button, textarea)");
+    await page.getByRole("button", { name: "How do I back up my instance?" }).click();
+    await page.getByRole("button", { name: "No, not helpful" }).click();
+    await measure("dialog[open] :is(button, textarea)");
+    assert.deepEqual(small, []);
+  }],
+
+  ["forced colours: the selected result, area and language stand out", { ...DESKTOP, forcedColors: "active" }, async (page, base) => {
+    await open(page, `${base}/en/configuration`);
+    const ground = (locator) => locator.evaluate((el) => getComputedStyle(el).backgroundColor);
+    for (const group of ["nav[data-open] [role=group]", "header [role=group]"]) {
+      const on = page.locator(`${group} button[aria-pressed=true]`),
+        off = page.locator(`${group} button[aria-pressed=false]`).first();
+      assert.notEqual(await ground(on), await ground(off), group);
+    }
+    await page.keyboard.press("Control+k");
+    await page.getByRole("combobox").fill("backup");
+    const outline = (selected) => page.locator(`dialog [role=option][aria-selected=${selected}]`).first().evaluate((el) => getComputedStyle(el).outlineStyle);
+    await page.locator("dialog [role=option]").first().waitFor();
+    await settle(page);
+    assert.deepEqual([await outline(true), await outline(false)], ["solid", "none"]);
+  }],
+
+  ["Flo: an answer shows from its start, a rating leaves the conversation where it is", DESKTOP, async (page, base) => {
+    await flo(page, answered);
+    await open(page, `${base}/en/configuration`);
+    await page.getByRole("button", { name: "Ask Flo" }).click();
+    const dialog = page.locator("dialog[open]");
+    const log = dialog.getByRole("region", { name: "Conversation with Flo" });
+    const focusIn = () => dialog.evaluate((el) => el.contains(document.activeElement) && document.activeElement !== el);
+    await dialog.getByRole("button", { name: "How do I back up my instance?" }).click();
+    await dialog.getByText("Step 1:").waitFor();
+    assert.ok(await focusIn(), "an example question drops the focus");
+    await dialog.getByRole("textbox").fill("And then?");
+    await dialog.getByRole("button", { name: "Send question" }).click();
+    await dialog.getByText("Step 1:").nth(1).waitFor();
+    await settle(page);
+    assert.ok(await focusIn(), "the send button drops the focus");
+    assert.ok(await inside(dialog.getByText("And then?"), "[role=region]"), "the answer does not show from its start");
+    await dialog.getByRole("button", { name: "No, not helpful" }).first().click();
+    await settle(page);
+    const reason = dialog.getByRole("button", { name: "Wrong" });
+    assert.ok(await reason.evaluate((el) => el === document.activeElement), "the reasons do not take the focus");
+    assert.ok(await inside(reason, "[role=region]"), "the reasons are out of view");
+    assert.ok(await log.evaluate((el) => el.scrollTop < el.scrollHeight - el.clientHeight - 50), "the conversation jumped to its end");
+  }],
+
+  ["Flo: “Try again” keeps the focus, a stop keeps the question", DESKTOP, async (page, base) => {
+    let status = 500;
+    await page.clock.install();
+    await flo(page, () => [status, { error: status === 503 ? "off" : "error" }]);
+    await open(page, `${base}/en/configuration`);
+    await page.getByRole("button", { name: "Ask Flo" }).click();
+    const dialog = page.locator("dialog[open]");
+    await dialog.getByRole("textbox").fill("Does it run on a Raspberry Pi?");
+    await page.keyboard.press("Enter");
+    const again = dialog.getByRole("button", { name: "Try again" });
+    await again.waitFor();
+    status = 503;
+    await again.focus();
+    await again.press("Enter");
+    const close = page.getByRole("button", { name: "Close notice" });
+    await close.waitFor();
+    assert.equal(await dialog.count(), 0);
+    assert.ok(await close.evaluate((el) => el === document.activeElement), "the focus is not on the note");
+    assert.ok(await page.getByRole("status").getByText("Does it run on a Raspberry Pi?").isVisible(), "the question is lost");
+    // It waits for the reader (it used to leave after 12 seconds).
+    await page.clock.fastForward(60000);
+    assert.ok(await close.isVisible(), "the note left by itself");
+    await close.click();
+    assert.equal(await close.count(), 0);
+  }],
+];
+
+// Runs them all; returns what is wrong, one line each.
+export async function checkBehaviour(browser, base, only = "") {
+  const failures = [];
+  for (const [name, device, run] of CHECKS.filter(([n]) => n.includes(only))) {
+    const context = await browser.newContext({ ...device, locale: "en-GB", reducedMotion: "reduce" });
+    const page = await context.newPage();
+    try {
+      await run(page, base);
+      console.log(`  ok    ${name}`);
+    } catch (error) {
+      const why = String(error?.message || error).split("\n").slice(0, 12).join("\n      ");
+      console.log(`  FAIL  ${name}`);
+      failures.push(`${name}: ${why}`);
+    } finally {
+      await context.close();
+    }
+  }
+  return failures;
+}

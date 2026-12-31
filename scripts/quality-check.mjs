@@ -1,7 +1,8 @@
 // Quality budgets for the production build: accessibility (axe-core), focus
 // inside aria-hidden, horizontal overflow, JavaScript sent per page and the
 // largest contentful paint. Every key page is opened at 1280 and 390 px wide
-// in Chromium; the script fails when one of them breaks a rule or a budget.
+// in Chromium; the script fails when one of them breaks a rule or a budget,
+// or when the interface does not behave (quality-behaviour.mjs).
 //
 //   npm run build && npm run quality
 //
@@ -14,11 +15,12 @@ import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { createServer } from "node:net";
 import { chromium } from "@playwright/test";
+import { checkBehaviour } from "./quality-behaviour.mjs";
 
 // ---------------------------------------------------------------- settings
 const PAGES = ["/de", "/en/configuration", "/de/journal", "/en/whats-new", "/de/formatting", "/de/environment-variables", "/en/slash-commands", "/en/mobile-apps", "/de/installation"];
 const HEALTH = "/api/health";
-// Measured 2026-11-20 (gzip): 136.3 KB on the overview and "What's new",
+// Measured 2026-11-20 (gzip): 136.3 KB on the overview and the releases,
 // 138.2 KB on a docs page, 139.7–139.8 KB at most (the reference pages with
 // the table filter, /en/mobile-apps with tabs.js); before 145.7–149.4 KB.
 // About 132.8 KB of it is React and Next.js's runtime; the docs' own code
@@ -213,6 +215,7 @@ async function main() {
   const browser = await launch();
   const server = await startServer();
   const rows = [];
+  let behaviour = [];
   try {
     for (const path of PAGES)
       for (const vp of VIEWPORTS) {
@@ -221,11 +224,14 @@ async function main() {
         if (vp === VIEWPORTS[0]) await checkPage(browser, server.base, path, vp).catch(() => {});
         rows.push({ path, vp, r: await checkPage(browser, server.base, path, vp) });
       }
+    console.log("\nbehaviour");
+    behaviour = await checkBehaviour(browser, server.base);
   } finally {
     await browser.close();
     server.stop();
   }
-  process.exit(report(rows, BUDGET) ? 0 : 1);
+  if (behaviour.length) console.error(`\nbehaviour: ${behaviour.length} problem(s)\n  - ${behaviour.join("\n  - ")}`);
+  process.exit(report(rows, BUDGET) && !behaviour.length ? 0 : 1);
 }
 
 await main();
