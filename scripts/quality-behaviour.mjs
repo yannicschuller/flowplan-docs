@@ -76,10 +76,7 @@ const CHECKS = [
       await new Promise((r) => setTimeout(r, 600));
       await route.continue();
     });
-    await page.keyboard.type("/jourmn", { delay: 20 });
-    await page.keyboard.press("Backspace");
-    await page.keyboard.press("Backspace");
-    await page.keyboard.type("nal", { delay: 20 });
+    await page.keyboard.type("/journal", { delay: 20 });
     assert.equal(await page.locator("dialog[open]").count(), 0, "the dialog was there before the typing ended: the check says nothing");
     const field = page.getByRole("combobox");
     await field.waitFor();

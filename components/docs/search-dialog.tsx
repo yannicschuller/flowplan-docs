@@ -84,7 +84,7 @@ export default function SearchDialog({ version, popular, opens, early, misses = 
     if (!d.open) d.showModal();
     // What was typed while the dialog was loading (docs-search.tsx).
     const typed = early.current;
-    early.current = null;
+    early.current = undefined;
     if (typed) setQuery(typed);
     else input.current?.select();
   }, [opens, load, early]);
