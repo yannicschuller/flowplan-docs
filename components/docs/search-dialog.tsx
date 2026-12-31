@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Icon, MAGNIFYING_GLASS } from "../icons";
 import type { DocSearchEntry } from "@/lib/docs";
 import { docsIssueUrl } from "@/lib/issue-url";
@@ -29,7 +29,7 @@ const optionId = (i: number) => `docs-search-option-${i}`;
 // be cached). Nothing leaves the browser except the anonymous counters of
 // lib/track.ts and, when the site counts them (misses), the normalised term
 // of a search without results (lib/search-misses.ts) – without cookies.
-export default function SearchDialog({ version, popular, opens, takeEarly, misses = false }: { version: string; popular: { slug: string; title: string }[]; opens: number; takeEarly: () => string; misses?: boolean }) {
+export default function SearchDialog({ version, popular, opens, early, misses = false }: { version: string; popular: { slug: string; title: string }[]; opens: number; early: RefObject<string | null | undefined>; misses?: boolean }) {
   const t = useT();
   const locale = useLocale();
   const prefix = usePrefix();
@@ -82,10 +82,12 @@ export default function SearchDialog({ version, popular, opens, takeEarly, misse
     const d = dialog.current;
     if (!d) return;
     if (!d.open) d.showModal();
-    const early = takeEarly();
-    if (early) setQuery(early);
+    // What was typed while the dialog was loading (docs-search.tsx).
+    const typed = early.current;
+    early.current = null;
+    if (typed) setQuery(typed);
     else input.current?.select();
-  }, [opens, load, takeEarly]);
+  }, [opens, load, early]);
 
   const { results, terms } = useMemo(() => (index ? searchDocs(index, query, prefix) : { results: [] as SearchHit[], terms: [] as string[] }), [index, query, prefix]);
   const suggestions = useMemo(() => (index && query.trim() && !results.length ? suggest(index, query) : []), [index, query, results.length]);

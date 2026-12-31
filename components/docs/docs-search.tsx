@@ -1,5 +1,5 @@
 "use client";
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useT } from "../i18n";
 import { Icon, MAGNIFYING_GLASS } from "../icons";
 
@@ -29,41 +29,29 @@ export function DocsSearch({
   const [opens, setOpens] = useState(0);
   const [mac, setMac] = useState(true);
   // What is typed between the first opening and the dialog, which still has
-  // to load: null while nothing is on its way. The dialog takes it over.
-  const early = useRef<string | null>(null);
-  const loaded = useRef(false);
-  const open = useCallback(() => {
-    if (!loaded.current) early.current ??= "";
-    loadDialog().catch(() => { early.current = null; });
+  // to load. The dialog takes it over and leaves null.
+  const early = useRef<string | null | undefined>(undefined);
+  const open = () => {
+    if (early.current === undefined) early.current = "";
     setOpens((n) => n + 1);
-  }, []);
-  const takeEarly = useCallback(() => {
-    const text = early.current ?? "";
-    loaded.current = true;
-    early.current = null;
-    return text;
-  }, []);
+  };
   useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)), []);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement;
-      const typing = target.closest("input, textarea, select, [contenteditable]");
-      if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === "k") {
-        event.preventDefault();
+      const { key } = event;
+      const typed = early.current;
+      if (event.metaKey || event.ctrlKey) {
+        if (event.altKey || key.toLowerCase() !== "k") return;
         open();
-      } else if (event.metaKey || event.ctrlKey) {
-        return;
-      } else if (early.current !== null && !typing && (event.key.length === 1 || event.key === "Backspace")) {
-        event.preventDefault();
-        early.current = event.key === "Backspace" ? early.current.slice(0, -1) : early.current + event.key;
-      } else if (event.key === "/" && !typing) {
-        event.preventDefault();
-        open();
-      }
+      } else if ((event.target as HTMLElement).closest("input, textarea, select, [contenteditable]")) return;
+      else if (typed != null && (key.length === 1 || key === "Backspace")) early.current = key.length === 1 ? typed + key : typed.slice(0, -1);
+      else if (key === "/") open();
+      else return;
+      event.preventDefault();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, []);
   return (
     <>
       <button type="button" className={className} onClick={open}
@@ -77,7 +65,7 @@ export function DocsSearch({
       </button>
       {opens > 0 && (
         <Suspense fallback={null}>
-          <SearchDialog version={version} popular={popular} opens={opens} takeEarly={takeEarly} misses={misses} />
+          <SearchDialog version={version} popular={popular} opens={opens} early={early} misses={misses} />
         </Suspense>
       )}
     </>
