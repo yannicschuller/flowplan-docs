@@ -748,7 +748,7 @@
   color: var(--text);
 }
 /* The current page: a raised pill. */
-.navList a[aria-current="page"] {
+.navList a[aria-current] {
   background: var(--card);
   color: var(--text);
   font-weight: 600;
@@ -838,6 +838,10 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--blue);
+}
+.eyebrow a {
+  color: inherit;
+  text-underline-offset: 4px;
 }
 .title {
   margin: 0;
@@ -1945,6 +1949,21 @@
   .pageAi button {
     min-height: 44px;
   }
+  .popular a {
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+  .releaseLinks a {
+    min-width: 44px;
+  }
+  .releaseLinks a,
+  .eyebrow a,
+  .meta a,
+  .more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 @media (max-width: 639px) {
   .header {
@@ -2137,6 +2156,23 @@
     grid-template-columns: 1fr;
     gap: 28px;
   }
+  /* Targets of 44 px; the rows touch, so the lists stay short. */
+  .footerCols > div {
+    gap: 0;
+  }
+  .footer .brand,
+  .footerCols a,
+  .footerBottom a,
+  .footer .footerMeta a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .footerMeta,
+  .footerBottom {
+    row-gap: 0;
+  }
 }
 @media (max-width: 440px) {
   .footerCols {
@@ -2212,6 +2248,21 @@
 .prose .releaseMeta a {
   color: var(--blue);
 }
+/* The older releases: a month as heading, its versions side by side. */
+.prose .releaseLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.prose .releaseLinks li {
+  margin: 0;
+}
+.prose .releaseLinks li::before {
+  content: none;
+}
 
 
 /* Wide tables and code blocks scroll and take keyboard focus for it. */
@@ -2229,7 +2280,7 @@
 /* Dark: the raised pills (current page, current language) lighten the
    card a little, so they still stand out from the sidebar's ground. */
 @media (prefers-color-scheme: dark) {
-  .navList a[aria-current="page"],
+  .navList a[aria-current],
   .lang button[aria-pressed="true"] {
     background: rgb(255 255 255 / 0.1);
     box-shadow:
@@ -2240,7 +2291,7 @@
 /* Forced colours drop grounds and shadows, which are all that marks the
    current page, area and language. */
 @media (forced-colors: active) {
-  .navList a[aria-current="page"],
+  .navList a[aria-current],
   .areaTabs button[aria-pressed="true"],
   .lang button[aria-pressed="true"] {
     forced-color-adjust: none;

@@ -2,8 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { docMarkdown, docSearchIndex, docSlugs, INTERFACE_LANGUAGES, keywordsIndex, llmsFull, llmsIndex, loadDoc } from "../lib/docs";
 import { FACTS, fillFacts } from "../lib/facts";
-import { parseChangelog, releases } from "../lib/changelog";
-import { excerpt, expandWord, highlight, synonymKeywords } from "../lib/search";
+import { parseChangelog, releaseMonths, releases } from "../lib/changelog";
+import { excerpt, expandWord, highlight, searchDocs, synonymKeywords } from "../lib/search";
 import { LOCALES } from "../lib/i18n";
 
 // ---- Counts from the app's facts.json ----
@@ -116,5 +116,16 @@ test("the committed changelog has releases, and they are searchable", () => {
     const entry = docSearchIndex(locale).find((p) => p.slug === "whats-new")!;
     assert.ok(entry, locale);
     assert.equal(entry.sections.length, all.length);
+    // A hit opens the page of its month, not the overview.
+    for (const section of entry.sections) assert.equal(section.path, `whats-new/${all.find((r) => r.id === section.id)!.date.slice(0, 7)}`);
+    const hit = searchDocs(docSearchIndex(locale), all.at(-1)!.version, `/${locale}`).results[0];
+    assert.equal(hit.href, `/${locale}/whats-new/${all.at(-1)!.date.slice(0, 7)}#${all.at(-1)!.id}`);
   }
+});
+
+test("releases by month: every one once, newest first", () => {
+  const months = releaseMonths();
+  assert.deepEqual(months.flatMap((m) => m.releases), releases());
+  assert.deepEqual(months.map((m) => m.id), [...new Set(months.map((m) => m.id))].sort().reverse());
+  for (const month of months) assert.match(month.id, /^\d{4}-\d{2}$/);
 });

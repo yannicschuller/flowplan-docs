@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
-import { CHANGELOG_URL, releases } from "@/lib/changelog";
+import { CHANGELOG_URL, NEWEST, releaseMonths, releases } from "@/lib/changelog";
 import { WHATS_NEW, whatsNewTitle } from "@/lib/docs";
-import { requestLocale } from "@/lib/i18n-server";
+import { localePrefix, requestLocale } from "@/lib/i18n-server";
 import { translate, type Locale } from "@/lib/i18n";
 import { absolute, jsonLd, pageAlternates, socialMetadata } from "@/lib/seo";
 import s from "@/components/docs/docs.module.css";
 import { TocSpy } from "@/components/docs/page-tools";
+import { EnglishNote, monthTitle, ReleaseList, ReleaseToc } from "@/components/docs/release-list";
+import { ReleaseRedirect } from "@/components/docs/release-redirect";
 
-// "Alle Versionen" / "All releases": every release from the app's CHANGELOG.md,
-// read at build time (scripts/app-files.mjs). The entries are in English.
+// "Alle Versionen" / "All releases": the newest releases from the app's
+// CHANGELOG.md, read at build time (scripts/app-files.mjs), and links to the
+// others on their month's page ([month]/page.tsx).
 const path = `/${WHATS_NEW.slug}`;
 const description = (locale: Locale) =>
   translate(locale)(
@@ -28,11 +31,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function WhatsNewPage() {
-  const locale = await requestLocale();
+  const [locale, prefix] = await Promise.all([requestLocale(), localePrefix()]);
   const t = translate(locale);
   const all = releases();
-  const date = (iso: string) =>
-    new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale === "de" ? "de-DE" : "en-GB", { dateStyle: "long", timeZone: "UTC" });
+  const newest = all.slice(0, NEWEST);
+  const months = releaseMonths(all.slice(NEWEST));
   const structured = {
     "@type": "WebPage",
     name: whatsNewTitle(locale),
@@ -41,15 +44,8 @@ export default async function WhatsNewPage() {
     url: absolute(`/${locale}${path}`),
     ...(all[0] ? { dateModified: all[0].date } : {}),
   };
-  const tocList = (where: "side" | "inline") => (
-    <ol data-toc={where}>
-      {all.map((release) => (
-        <li key={release.id} data-depth={2}>
-          <a href={`#${release.id}`}>{release.version}</a>
-        </li>
-      ))}
-    </ol>
-  );
+  const older = t("Ältere Versionen", "Older releases");
+  const toc = [...newest.map((r) => ({ id: r.id, text: r.version })), ...(months.length ? [{ id: "older", text: older }] : [])];
   return (
     <main className={s.main} id="inhalt">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structured)} />
@@ -57,69 +53,47 @@ export default async function WhatsNewPage() {
         <p className={s.eyebrow}>{t("Dokumentation", "Documentation")}</p>
         <h1 className={s.title}>{whatsNewTitle(locale)}</h1>
         <p className={s.lead}>{description(locale)}</p>
-        {locale === "de" && (
-          <aside className={s.untranslated} role="note">
-            Die Einträge stammen aus den Commits und sind deshalb auf Englisch.
-          </aside>
-        )}
-        {all.length > 2 && (
-          <details className={s.tocInline}>
-            <summary>{t("Auf dieser Seite", "On this page")}</summary>
-            {tocList("inline")}
-          </details>
-        )}
+        <EnglishNote locale={locale} />
+        <ReleaseToc entries={toc} where="inline" locale={locale} />
         <div className={s.prose}>
           {all.length === 0 && <p>{t("Noch keine Versionen.", "No releases yet.")}</p>}
-          {all.map((release) => (
-            <section key={release.id} aria-labelledby={release.id}>
-              <h2 id={release.id}>
-                <a className="anchor" href={`#${release.id}`} aria-hidden="true" tabIndex={-1}>
+          <ReleaseList releases={newest} locale={locale} />
+          {months.length > 0 && (
+            <section aria-labelledby="older">
+              <h2 id="older">
+                <a className="anchor" href="#older" aria-hidden="true" tabIndex={-1}>
                   #
                 </a>
-                {release.version} <span className={s.releaseDate}>{date(release.date)}</span>
+                {older}
               </h2>
-              <ul lang="en">
-                {release.entries.map((entry, i) => (
-                  <li key={entry.commit?.hash ?? i}>
-                    <span dangerouslySetInnerHTML={{ __html: entry.html }} />
-                    {entry.commit && (
-                      <>
-                        {" "}
-                        <a className={s.commit} href={entry.commit.url} rel="noopener">
-                          <span className="sr-only">{t("Commit ", "Commit ")}</span>
-                          {entry.commit.hash.slice(0, 7)}
+              {months.map((month) => (
+                <section key={month.id} aria-labelledby={`month-${month.id}`}>
+                  <h3 id={`month-${month.id}`}>
+                    <a href={`${prefix}${path}/${month.id}`}>{monthTitle(month.id, locale)}</a>
+                  </h3>
+                  <ul className={s.releaseLinks}>
+                    {month.releases.map((release) => (
+                      <li key={release.id}>
+                        <a id={release.id} href={`${prefix}${path}/${month.id}#${release.id}`} data-release="">
+                          {release.version}
                         </a>
-                      </>
-                    )}
-                  </li>
-                ))}
-              </ul>
-              <p className={s.releaseMeta}>
-                {release.hidden > 0 &&
-                  t(
-                    `Dazu ${release.hidden} interne Änderungen (Tests, CI, README). `,
-                    `Plus ${release.hidden} internal change${release.hidden === 1 ? "" : "s"} (tests, CI, README). `,
-                  )}
-                <a href={release.url} rel="noopener">
-                  {t(`${release.version} auf GitHub`, `${release.version} on GitHub`)}
-                </a>
-              </p>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
             </section>
-          ))}
+          )}
         </div>
         <TocSpy slug={WHATS_NEW.slug} />
+        <ReleaseRedirect />
         <p className={s.meta}>
           <a href={CHANGELOG_URL} rel="noopener">
             {t("Vollständiger Changelog auf GitHub", "Full changelog on GitHub")}
           </a>
         </p>
       </article>
-      {all.length > 2 && (
-        <aside className={s.toc} aria-label={t("Auf dieser Seite", "On this page")}>
-          <p>{t("Auf dieser Seite", "On this page")}</p>
-          {tocList("side")}
-        </aside>
-      )}
+      <ReleaseToc entries={toc} where="side" locale={locale} />
     </main>
   );
 }

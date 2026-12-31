@@ -20,8 +20,8 @@ export function pageAlternates(path: string, locale: Locale): Metadata["alternat
 // changed design needs a new number: messengers keep an image by its address.
 export const shareImagePath = (path: string, locale: Locale) => `/share-image/${locale}${path || "/index"}.png?v=1`;
 
-export function socialMetadata(input: { title: string; description: string; path: string; locale: Locale; type?: "website" | "article" }): Metadata {
-  const image = shareImagePath(input.path, input.locale);
+export function socialMetadata(input: { title: string; description: string; path: string; image?: string; locale: Locale; type?: "website" | "article" }): Metadata {
+  const image = shareImagePath(input.image ?? input.path, input.locale);
   return {
     openGraph: {
       type: input.type || "website",

@@ -148,7 +148,7 @@ export function opening(text: string, max = 160): string | undefined {
 
 // The shape of the search index (lib/docs.ts docSearchIndex) as far as the
 // search needs it.
-export type SearchSection = { id: string; text: string; parent?: string; body: string; keywords: string };
+export type SearchSection = { id: string; path?: string; text: string; parent?: string; body: string; keywords: string };
 export type SearchPage = { slug: string; title: string; group: string; summary: string; text: string; tags?: string[]; keywords: string; sections: SearchSection[] };
 export type SearchHit = {
   href: string;
@@ -189,7 +189,7 @@ export function searchDocs(index: SearchPage[], query: string, prefix = "", limi
     for (const section of page.sections) {
       const heading = fold(`${section.text} ${section.parent ?? ""} ${page.title}`);
       const text = fold(`${section.text} ${section.body}`);
-      const at = { ...base, href: `${prefix}/${page.slug}#${section.id}`, section: section.text, parent: section.parent };
+      const at = { ...base, href: `${prefix}/${section.path ?? page.slug}#${section.id}`, section: section.text, parent: section.parent };
       if (all(heading) || named(fold(section.text)))
         hits.push({ ...at, snippet: sentence(section.body, terms) ?? opening(section.body), score: all(fold(section.text)) ? 1 : all(heading) ? 3 : 3.5 });
       else if (all(text) || loose(text, section.keywords)) hits.push({ ...at, snippet: sentence(section.body, terms), score: all(text) ? 5 : 7 });

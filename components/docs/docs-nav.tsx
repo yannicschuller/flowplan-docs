@@ -15,7 +15,7 @@ export async function DocsNav({ areas }: { areas: DocArea[] }) {
   const pageArea = areas.find((a) => a.groups.some((g) => g.pages.some((p) => path === `/${p.slug}`)))?.id;
   const whatsNew = whatsNewTitle(locale);
   const current =
-    areas.flatMap((a) => a.groups.flatMap((g) => g.pages)).find((p) => path === `/${p.slug}`) ?? (path === "/whats-new" ? { title: whatsNew } : undefined);
+    areas.flatMap((a) => a.groups.flatMap((g) => g.pages)).find((p) => path === `/${p.slug}`) ?? (path.startsWith("/whats-new") ? { title: whatsNew } : undefined);
   const panels = Object.fromEntries(
     areas.map((area) => [
       area.id,
@@ -44,7 +44,7 @@ export async function DocsNav({ areas }: { areas: DocArea[] }) {
           <a href={prefix || "/"} aria-current={path === "/" ? "page" : undefined}>
             {t("Übersicht", "Overview")}
           </a>
-          <a href={`${prefix}/whats-new`} aria-current={path === "/whats-new" ? "page" : undefined}>
+          <a href={`${prefix}/whats-new`} aria-current={path === "/whats-new" ? "page" : path.startsWith("/whats-new/") ? "true" : undefined}>
             {whatsNew}
           </a>
         </>

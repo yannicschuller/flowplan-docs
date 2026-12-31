@@ -57,6 +57,21 @@ export function parseChangelog(markdown: string): Release[] {
   return releases;
 }
 
+// "All releases" shows the newest ones and links to a page per month for
+// all others (/whats-new/2026-12): everything on one page was 3.9 MB.
+export const NEWEST = 3;
+export type ReleaseMonth = { id: string; releases: Release[] };
+export function releaseMonths(all = releases()): ReleaseMonth[] {
+  const months: ReleaseMonth[] = [];
+  for (const release of all) {
+    const id = release.date.slice(0, 7);
+    const month = months.find((m) => m.id === id);
+    if (month) month.releases.push(release);
+    else months.push({ id, releases: [release] });
+  }
+  return months;
+}
+
 let cached: Release[] | undefined;
 export function releases(): Release[] {
   if (!cached) {
