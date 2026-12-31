@@ -1857,6 +1857,16 @@
   }
 }
 @media (max-width: 639px) {
+  .navToggle > svg {
+    flex: none;
+  }
+  /* One line: scroll-padding-top counts on the card's height. */
+  .navToggle > span {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
   .header {
     padding: 8px 10px 0;
   }
@@ -1864,6 +1874,18 @@
     gap: 8px;
     min-height: 52px;
     padding: 6px 6px 6px 12px;
+  /* Stays in reach while the open list scrolls. */
+  .nav[data-open="true"] .navToggle {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    border-radius: 16px 16px 0 0;
+    background: var(--surface);
+    /* The card's ring, which the ground covers. */
+    box-shadow:
+      inset 1px 1px 0 var(--ring),
+      inset -1px 0 0 var(--ring);
+  }
     border-radius: 16px;
   }
   .brand {

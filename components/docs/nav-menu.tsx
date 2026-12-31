@@ -11,6 +11,7 @@ import { Icon, LIST, X } from "../icons";
 export type NavClasses = { nav: string; toggle: string; list: string; tabs: string };
 export function NavMenu({
   label,
+  menu,
   current,
   tabsLabel,
   areas,
@@ -20,7 +21,8 @@ export function NavMenu({
   classes,
 }: {
   label: string;
-  // The current page's title on the menu button.
+  // The menu button: "Menu: " for screen readers, the current page's title.
+  menu: string;
   current: string;
   tabsLabel: string;
   areas: { id: string; short: string; title: string }[];
@@ -33,7 +35,9 @@ export function NavMenu({
 }) {
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(initial);
-  // The current page's link in view in the sidebar, without moving the page.
+  const toggle = useRef<HTMLButtonElement>(null);
+  // The current page's link in view in the sidebar, without moving the page;
+  // on small screens once the menu opens.
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const box = list.current?.closest("nav");
@@ -41,12 +45,24 @@ export function NavMenu({
     if (!box || !link || box.scrollHeight <= box.clientHeight) return;
     const top = link.getBoundingClientRect().top - box.getBoundingClientRect().top;
     if (top > box.clientHeight - 60) box.scrollTop += top - box.clientHeight / 3;
-  }, []);
+  }, [open]);
   return (
-    <nav className={classes.nav} aria-label={label} data-open={open}>
-      <button type="button" className={classes.toggle} aria-expanded={open} onClick={() => setOpen(!open)}>
+    <nav
+      className={classes.nav}
+      aria-label={label}
+      data-open={open}
+      onKeyDown={(e) => {
+        if (e.key !== "Escape" || !open) return;
+        toggle.current?.focus();
+        setOpen(false);
+      }}
+    >
+      <button ref={toggle} type="button" className={classes.toggle} aria-expanded={open} onClick={() => setOpen(!open)}>
         <Icon path={open ? X : LIST} size={18} aria-hidden="true" />
-        <span>{current}</span>
+        <span>
+          <span className="sr-only">{menu}</span>
+          {current}
+        </span>
       </button>
       <div className={classes.list} ref={list}>
         {top}

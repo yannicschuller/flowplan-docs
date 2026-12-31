@@ -34,6 +34,7 @@ export async function DocsNav({ areas }: { areas: DocArea[] }) {
   return (
     <NavMenu
       label={t("Dokumentation", "Documentation")}
+      menu={t("Menü: ", "Menu: ")}
       current={current?.title || t("Übersicht", "Overview")}
       tabsLabel={t("Bereich der Dokumentation", "Part of the documentation")}
       areas={areas.map(({ id, short, title }) => ({ id, short, title }))}
