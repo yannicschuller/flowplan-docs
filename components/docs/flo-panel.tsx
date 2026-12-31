@@ -59,7 +59,7 @@ const ARROW_UP_BOLD = "M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24
 
 type Phase = "idle" | "preparing" | "asking";
 // Why Flo stopped answering on the docs (off, budget, global limit).
-type FloStop = { kind: "off" | "budget" | "global"; retryAt?: Date | null };
+type FloStop = { kind: "off" | "budget" | "global"; question: string; retryAt?: Date | null };
 class Problem extends Error {
   constructor(readonly problem: FloProblem) {
     super(problem.kind);
@@ -171,18 +171,16 @@ export default function FloPanel({
   });
   const [announce, setAnnounce] = useState("");
   const [stop, setStop] = useState<FloStop | null>(null);
+  const stopClose = useRef<HTMLButtonElement>(null);
+  const focusStop = useRef(false);
   const stopWith = useCallback(
     (reason: FloStop) => {
+      focusStop.current = !!dialog.current?.open;
       setStop(reason);
       onStop();
     },
     [onStop],
   );
-  useEffect(() => {
-    if (!stop) return;
-    const timer = setTimeout(() => setStop(null), 12000);
-    return () => clearTimeout(timer);
-  }, [stop]);
 
   const save = (next: FloTurn[]) => {
     const kept = next.slice(-MAX_KEPT);
@@ -207,12 +205,19 @@ export default function FloPanel({
       field.current?.focus();
     } else if (!open && d.open) d.close();
   }, [open]);
+  // Flo stopped and took the panel and the button along: the focus goes to
+  // the note, unless the reader had already closed the panel.
+  useEffect(() => {
+    if (stop && focusStop.current) stopClose.current?.focus();
+  }, [stop]);
 
-  // The latest message in view.
+  // What came last – question, answer or problem – in view from its start.
+  // Not after a rating, which changes an earlier turn.
   useEffect(() => {
     const box = log.current;
-    if (box) box.scrollTop = box.scrollHeight;
-  }, [turns, pending, problem, phase]);
+    const last = box?.lastElementChild as HTMLElement | null | undefined;
+    if (box && last) box.scrollTop = last.offsetTop - box.offsetTop - 16;
+  }, [turns.length, pending, problem]);
 
   const token = useCallback(async (): Promise<string> => {
     const kept = storedToken();
@@ -236,6 +241,10 @@ export default function FloPanel({
         setProblem({ problem: { kind: "too-long", max }, question: q });
         return;
       }
+      // The example, "Try again" or send button pressed goes away or is
+      // disabled now: the focus stays in the panel. With touch not in the
+      // field, whose keyboard would cover the answer.
+      if (document.activeElement instanceof HTMLButtonElement) (matchMedia("(pointer: fine)").matches ? field : log).current?.focus();
       setProblem(null);
       setPending(q);
       setQuestion("");
@@ -265,8 +274,8 @@ export default function FloPanel({
         setAnnounce(t("Flo hat geantwortet.", "Flo has answered."));
       } catch (error) {
         const p: FloProblem = error instanceof Problem ? error.problem : { kind: "error", status: -1 };
-        if (p.kind === "off" || p.kind === "budget") stopWith({ kind: p.kind });
-        else if (p.kind === "limit" && p.scope === "global") stopWith({ kind: "global", retryAt: p.retryAt });
+        if (p.kind === "off" || p.kind === "budget") stopWith({ kind: p.kind, question: q });
+        else if (p.kind === "limit" && p.scope === "global") stopWith({ kind: "global", question: q, retryAt: p.retryAt });
         else {
           if (p.kind === "too-long" && p.max) {
             setMax(p.max);
@@ -473,13 +482,14 @@ export default function FloPanel({
           </span>
         </div>
       </dialog>
-      <StopNote stop={stop} locale={locale} t={t} onDismiss={() => setStop(null)} />
+      <StopNote ref={stopClose} stop={stop} locale={locale} t={t} onDismiss={() => setStop(null)} />
     </>
   );
 }
 
-// Shown bottom right once the panel has closed because Flo stopped.
-function StopNote({ stop, locale, t, onDismiss }: { stop: FloStop | null; locale: "de" | "en"; t: T; onDismiss: () => void }) {
+// Shown bottom right once the panel has closed because Flo stopped, with the
+// question that got no answer, until the reader closes it.
+function StopNote({ ref, stop, locale, t, onDismiss }: { ref: RefObject<HTMLButtonElement | null>; stop: FloStop | null; locale: "de" | "en"; t: T; onDismiss: () => void }) {
   const text = !stop
     ? ""
     : stop.kind === "budget"
@@ -498,8 +508,13 @@ function StopNote({ stop, locale, t, onDismiss }: { stop: FloStop | null; locale
       {stop && (
         <>
           <FloOtter size={28} small />
-          <p>{text}</p>
-          <button type="button" onClick={onDismiss} aria-label={t("Hinweis schließen", "Close notice")}>
+          <div>
+            <p>{text}</p>
+            <p className={s.stopQuestion}>
+              {t("Deine Frage:", "Your question:")} {stop.question}
+            </p>
+          </div>
+          <button ref={ref} type="button" onClick={onDismiss} aria-label={t("Hinweis schließen", "Close notice")}>
             <Icon path={X} size={16} aria-hidden="true" />
           </button>
         </>

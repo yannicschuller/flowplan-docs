@@ -105,6 +105,8 @@
   align-items: flex-start;
   gap: 10px;
   max-width: min(380px, calc(100vw - 40px));
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
   padding: 12px 10px 12px 14px;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -115,7 +117,12 @@
 }
 .stopNote p {
   margin: 2px 0 0;
-  flex: 1;
+}
+.stopNote .stopQuestion {
+  margin-top: 8px;
+  color: var(--secondary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .stopNote button {
   color: var(--muted);
@@ -124,6 +131,10 @@
 /* ---------- The panel ---------- */
 .panel {
   position: fixed;
+.stopNote button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
   inset: auto max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) auto;
   width: min(420px, calc(100vw - 40px));
   height: min(640px, calc(100dvh - 100px));
