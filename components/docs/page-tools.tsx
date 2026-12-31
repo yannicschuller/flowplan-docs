@@ -18,8 +18,9 @@ export function TocSpy({ slug }: { slug: string }) {
     const update = () => {
       frame = 0;
       // A heading counts once it is in the upper part of the window – where
-      // a click in the list puts it (scroll-padding-top in docs.module.css).
-      const line = Math.max(140, window.innerHeight * 0.3);
+      // a click in the list puts it (scroll-padding-top in docs.module.css,
+      // at most 140 px).
+      const line = Math.max(148, window.innerHeight * 0.3);
       let active: HTMLElement | undefined;
       for (const h of headings) {
         if (!h.offsetParent) continue;

@@ -7,9 +7,6 @@
 
 .root {
   --gutter: clamp(16px, 3vw, 32px);
-  /* The bottom edge of the floating header bar: what sticks below it
-     (sidebar, "On this page", headings jumped to) starts from here. */
-  --header: 76px;
   --measure: 68ch;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   /* Cards (components/ui of the website): a white panel with a soft ring
@@ -75,7 +72,12 @@
   }
 }
 :global(html):has(.root) {
-  scroll-padding-top: calc(var(--header, 76px) + 24px);
+  /* The bottom edge of the floating header bar: what sticks below it
+     (sidebar, "On this page") starts from here. */
+  --header: 76px;
+  /* Where headings jumped to and focused links come to stand: clear of the
+     header. Only here, a scroll-margin on the headings would add to it. */
+  scroll-padding-top: calc(var(--header) + 24px);
 }
 
 /* ---------- Skip link: first thing the keyboard reaches ---------- */
@@ -864,7 +866,6 @@
 .prose h3,
 .prose h4 {
   position: relative;
-  scroll-margin-top: calc(var(--header) + 24px);
   font-family: var(--font-display);
   line-height: 1.25;
   text-wrap: balance;
@@ -1788,7 +1789,7 @@
   }
 }
 @media (max-width: 899px) {
-  .root {
+  :global(html):has(.root) {
     --header: 68px;
   }
   .login {
@@ -1815,6 +1816,8 @@
   .navToggle {
     display: flex;
     align-items: center;
+    /* Clear of the menu card (.nav) as well. */
+    scroll-padding-top: calc(var(--header) + 72px);
     justify-content: flex-start;
     gap: 10px;
     width: 100%;
@@ -1838,11 +1841,6 @@
   }
   .main {
     padding-top: 28px;
-  }
-  .prose h2,
-  .prose h3,
-  .prose h4 {
-    scroll-margin-top: calc(var(--header) + 72px);
   }
   .search {
     width: auto;
@@ -1880,7 +1878,7 @@
     flex: 1;
     gap: 6px;
   }
-  .root {
+  :global(html):has(.root) {
     --header: 60px;
   }
 }
