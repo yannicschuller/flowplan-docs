@@ -43,23 +43,23 @@ export default function TableFilter({ slug, classes }: { slug: string; classes: 
       shown += visible;
     }
     // Sections (from one heading to the next) with tables but no row left.
+    const isHeading = (el?: HTMLElement) => !!el?.matches("h2, h3");
     let section: HTMLElement[] = [];
     const close = () => {
-      const tables = section.filter((el) => el.classList.contains("table"));
-      // While filtering, a section shows only for its matching rows; text
-      // before the first heading stays.
-      const heading = section.length > 0 && /^H[23]$/.test(section[0].tagName);
-      const hide = words.length > 0 && heading && tables.every((el) => el.dataset.empty === "true");
+      const [first] = section;
+      // While filtering, a section shows only for its matching rows (only the
+      // tables say whether they are empty); text before the first heading
+      // stays.
+      const hide = words.length > 0 && isHeading(first) && section.every((el) => el.dataset.empty !== "false");
       for (const el of section) el.hidden = hide;
       // The section's entry in "On this page" goes with it.
-      const id = section[0]?.id;
-      if (id && /^H[23]$/.test(section[0].tagName))
-        for (const link of document.querySelectorAll<HTMLAnchorElement>(`[data-toc] a[href="#${CSS.escape(id)}"]`)) link.parentElement!.hidden = hide;
+      if (isHeading(first) && first.id)
+        for (const link of document.querySelectorAll<HTMLAnchorElement>(`[data-toc] a[href="#${CSS.escape(first.id)}"]`)) link.parentElement!.hidden = hide;
       section = [];
     };
     for (const el of [...prose.children] as HTMLElement[]) {
       if (el.id === "table-filter") continue;
-      if (/^H[23]$/.test(el.tagName)) close();
+      if (isHeading(el)) close();
       section.push(el);
     }
     close();

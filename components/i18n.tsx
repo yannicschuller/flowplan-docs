@@ -2,7 +2,7 @@
 // The language in the browser: provided by the root layout, switchable.
 // The choice is a cookie for a year – on flowplan.org shared by the website,
 // the docs and the app – and the page reloads in the new language.
-import { createContext, useCallback, useContext } from "react";
+import { createContext, useContext } from "react";
 import { LOCALE_COOKIE, translate, type Locale } from "@/lib/i18n";
 import { track } from "@/lib/track";
 
@@ -30,9 +30,11 @@ export function setLocale(locale: Locale) {
   const domain = /(^|\.)flowplan\.org$/.test(location.hostname) ? "; domain=flowplan.org" : "";
   document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax${domain}`;
   // On an address with a fixed language, go to the same page in the other
-  // one – also from a translated page under /fr or /zh (lib/i18n.ts).
-  const fixed = location.pathname.match(/^\/(de|en|fr|zh)(\/.*)?$/);
-  if (fixed) location.assign(`/${locale}${fixed[2] || ""}${location.hash}`);
+  // one – also from a translated page under /fr or /zh (lib/i18n.ts). Setting
+  // the path keeps the query (table-filter.tsx) and the heading.
+  const { pathname } = location;
+  const other = pathname.replace(/^\/(de|en|fr|zh)(?=\/|$)/, `/${locale}`);
+  if (other !== pathname) location.pathname = other;
   else location.reload();
 }
 // "DE · EN": the other language is a button. current: null under /fr and
@@ -40,7 +42,7 @@ export function setLocale(locale: Locale) {
 export function LanguageSwitch({ className, current }: { className?: string; current: Locale | null }) {
   const locale = useLocale();
   // Counted before the page reloads in the other language (lib/track.ts).
-  const choose = useCallback((l: Locale) => l !== current && track("language", { to: l }).then(() => setLocale(l)), [current]);
+  const choose = (l: Locale) => l !== current && track("language", { to: l }).then(() => setLocale(l));
   return (
     <span className={className} role="group" aria-label={locale === "de" ? "Sprache" : "Language"}>
       {(["de", "en"] as const).map((l) => (

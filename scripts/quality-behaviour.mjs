@@ -154,6 +154,21 @@ const CHECKS = [
     assert.equal(await english.getAttribute("aria-pressed"), "true");
   }],
 
+  ["another language keeps the filter of a table and the heading", DESKTOP, async (page, base) => {
+    await open(page, `${base}/en/environment-variables`);
+    await page.getByRole("searchbox", { name: "Filter the table" }).fill("smtp port");
+    const rows = page.locator("[data-prose] > .table tbody tr:visible");
+    await page.waitForFunction(() => location.search !== "");
+    const shown = await rows.count();
+    await page.evaluate(() => history.replaceState(history.state, "", "#verwandte-seiten"));
+    await page.getByRole("group", { name: "Language" }).getByRole("button", { name: "DE" }).click();
+    await page.waitForURL(`${base}/de/environment-variables?filter=smtp+port#verwandte-seiten`);
+    await page.waitForLoadState("networkidle");
+    assert.equal(await page.getByRole("searchbox", { name: "Tabelle filtern" }).inputValue(), "smtp port");
+    assert.ok(shown > 0);
+    assert.equal(await rows.count(), shown);
+  }],
+
   ["footer: links of the same name lead to the same place", DESKTOP, async (page, base) => {
     for (const lang of ["de", "en"]) {
       await open(page, `${base}/${lang}`);
