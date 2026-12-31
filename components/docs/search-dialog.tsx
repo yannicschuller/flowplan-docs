@@ -303,7 +303,8 @@ export default function SearchDialog({ version, popular, opens, early, misses = 
                   {/* Stays while it loads again, and the focus with it. */}
                   {failed !== null && (
                     <p className={s.noResultsLinks}>
-                      <button type="button" onClick={load}>
+                      {/* Safari gives a clicked button no focus. */}
+                      <button type="button" onClick={(e) => (e.currentTarget.focus(), load())}>
                         {t("Erneut versuchen", "Try again")}
                       </button>
                       {allPages}

@@ -142,6 +142,13 @@ const CHECKS = [
     await failed.waitFor();
     assert.ok(calls > before, "nothing was loaded again");
     assert.ok(await again.evaluate((el) => el === document.activeElement), "the focus left the button");
+    // The same with the pointer where a click gives a button no focus (Safari).
+    await field.focus();
+    await page.evaluate(() => addEventListener("mousedown", (e) => e.preventDefault(), { once: true }));
+    await again.click();
+    await dialog.getByText("Loading …").waitFor();
+    assert.ok(await again.evaluate((el) => el === document.activeElement), "a click leaves the focus elsewhere");
+    await failed.waitFor();
     // Back again: the results, and the focus in the field above them.
     reachable = true;
     await again.press("Enter");
