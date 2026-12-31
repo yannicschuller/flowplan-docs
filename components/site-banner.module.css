@@ -1,33 +1,34 @@
 /* The announcement bar (site-banner.tsx): slim, full width, above the
    header. Its colours are its own (light and dark), so it looks the same on
-   the website and in the docs; flowplan-admin's preview copies them. */
+   the website and in the docs; flowplan-admin's preview copies them (the
+   redesign's ultramarine → violet, since flowplan-website's beta). */
 .banner {
-  --sb-bg: #ecebfc;
-  --sb-text: #1d1c22;
-  --sb-link: #2c2fb5;
-  --sb-link-bg: color-mix(in srgb, #3b3fd8 12%, transparent);
+  --sb-bg: #ecebff;
+  --sb-text: #17172b;
+  --sb-link: #2f33b8;
+  --sb-link-bg: color-mix(in srgb, #4146e6 12%, transparent);
   position: relative;
   z-index: 70;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
-  padding: 7px 52px;
+  min-height: 36px;
+  padding: 5px 52px;
   background: var(--sb-bg);
   color: var(--sb-text);
   font-family: var(--font-ui);
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.4;
   border-bottom: 1px solid color-mix(in srgb, var(--sb-text) 8%, transparent);
 }
 .banner[data-tone="accent"] {
-  --sb-bg: #3b3fd8;
+  --sb-bg: #4146e6;
   --sb-text: #ffffff;
   --sb-link: #ffffff;
   --sb-link-bg: rgb(255 255 255 / 0.18);
 }
 .banner[data-tone="gradient"] {
-  --sb-bg: linear-gradient(90deg, #3b3fd8 0%, #7a3cc8 55%, #c2410c 100%);
+  --sb-bg: linear-gradient(120deg, #4146e6, #6a3fe0);
   --sb-text: #ffffff;
   --sb-link: #ffffff;
   --sb-link-bg: rgb(255 255 255 / 0.2);
@@ -46,8 +47,8 @@
 }
 @media (prefers-color-scheme: dark) {
   .banner {
-    --sb-bg: #23234a;
-    --sb-text: #ecebf1;
+    --sb-bg: #1f1e3f;
+    --sb-text: #ececf6;
     --sb-link: #c3c6ff;
     --sb-link-bg: rgb(149 155 255 / 0.16);
   }
@@ -58,7 +59,7 @@
     --sb-link-bg: rgb(255 255 255 / 0.16);
   }
   .banner[data-tone="gradient"] {
-    --sb-bg: linear-gradient(90deg, #3438c2 0%, #6a32b0 55%, #a8380b 100%);
+    --sb-bg: linear-gradient(120deg, #3438c2, #5a32c0);
   }
   .banner[data-tone="success"] {
     --sb-bg: #15301e;
@@ -138,13 +139,14 @@
 .close {
   position: absolute;
   top: 50%;
-  right: 8px;
+  right: 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  margin-top: -18px;
+  /* A 44 px target in a 36 px bar: the button reaches a little past it. */
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
   padding: 0;
   border: 0;
   border-radius: 999px;

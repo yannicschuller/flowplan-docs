@@ -65,6 +65,17 @@ test("countdown words as on the website", () => {
   assert.equal(countdownText("2026-11-29T12:00:00Z", "en", Date.parse("2026-11-29T07:00:00Z")), "5 hours left");
 });
 
+test("the bar's brand tones are the site's own colours", () => {
+  // The stylesheet is the website's, copied: a redesign has to reach it too.
+  const css = readFileSync(new URL("../components/site-banner.module.css", import.meta.url), "utf8");
+  const tokens = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+  const token = (name: string) => tokens.match(new RegExp(`--${name}: ([^;]+);`))![1];
+  const ground = (tone: string) => css.match(new RegExp(`\\.banner\\[data-tone="${tone}"\\] \\{\\s*--sb-bg: ([^;]+);`))![1];
+  assert.equal(ground("accent"), token("blue"));
+  assert.equal(ground("gradient"), token("gradient"));
+  assert.ok(css.includes(`--sb-bg: ${token("blue-light")};`), "the quiet tone");
+});
+
 test("the bar renders text only, no inline styles or HTML", () => {
   const source = readFileSync(new URL("../components/site-banner.tsx", import.meta.url), "utf8");
   assert.ok(!/dangerouslySetInnerHTML|style=\{/.test(source));
