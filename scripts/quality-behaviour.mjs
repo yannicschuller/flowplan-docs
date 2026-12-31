@@ -76,10 +76,7 @@ const CHECKS = [
       await new Promise((r) => setTimeout(r, 600));
       await route.continue();
     });
-    await page.keyboard.type("/jourmn", { delay: 20 });
-    await page.keyboard.press("Backspace");
-    await page.keyboard.press("Backspace");
-    await page.keyboard.type("nal", { delay: 20 });
+    await page.keyboard.type("/journal", { delay: 20 });
     assert.equal(await page.locator("dialog[open]").count(), 0, "the dialog was there before the typing ended: the check says nothing");
     const field = page.getByRole("combobox");
     await field.waitFor();
@@ -160,7 +157,7 @@ const CHECKS = [
 
   ...[["1280 px", DESKTOP], ["820 px", TABLET], ["390 px", PHONE]].flatMap(([name, device]) =>
     // The first has a title too long for the phone menu's button.
-    ["/en/sign-in", "/en/whats-new"].map((path) => [`on this page: a click lands under the bars and marks its entry (${path}, ${name})`, device, async (page, base) => {
+    ["/en/sign-in", "/en/whats-new/2026-11"].map((path) => [`on this page: a click lands under the bars and marks its entry (${path}, ${name})`, device, async (page, base) => {
       await open(page, base + path);
       const inline = page.locator("details:has([data-toc=inline])");
       if (await inline.isVisible()) await inline.locator("summary").click();
@@ -181,6 +178,21 @@ const CHECKS = [
       assert.equal(marked, `#${id}`, "the entry clicked is the one marked");
     }]),
   ),
+
+  ["all releases: an old link leads to the release on its month's page, in the address's language", DESKTOP, async (page, base) => {
+    await page.goto(`${base}/de/whats-new#v0-9-0`);
+    await page.waitForURL(`${base}/de/whats-new/2026-11#v0-9-0`);
+    await page.getByRole("heading", { name: /^#?\s*v0\.9\.0/ }).waitFor();
+    // Back does not end in a circle.
+    await open(page, `${base}/en/whats-new`);
+    const link = page.locator("a[data-release]").first();
+    const name = await link.textContent();
+    await link.click();
+    await page.waitForURL(/\/en\/whats-new\/\d{4}-\d{2}#v/);
+    assert.ok(await page.getByRole("heading", { name }).isVisible());
+    await page.goBack();
+    await page.waitForURL(`${base}/en/whats-new`);
+  }],
 
   ["/fr: German and English can both be chosen, a page without a translation links to the English one", DESKTOP, async (page, base) => {
     await open(page, `${base}/fr/configuration`);
@@ -245,7 +257,7 @@ const CHECKS = [
       await page.locator(selector).filter({ visible: true }).first().waitFor();
       small.push(...(await smallTargets(page, selector)));
     };
-    await measure('header :is(a, button), main :is(button, summary), main [role="group"] a');
+    await measure('header :is(a, button), main :is(button, summary), main [role="group"] a, footer a');
     await page.locator("details:has([data-toc=inline]) summary").click();
     await measure("[data-toc] a");
     await page.evaluate(() => scrollTo(0, 0));
@@ -260,6 +272,10 @@ const CHECKS = [
     await page.getByRole("button", { name: "How do I back up my instance?" }).click();
     await page.getByRole("button", { name: "No, not helpful" }).click();
     await measure("dialog[open] :is(button, textarea)");
+    await open(page, `${base}/en`);
+    await measure("section[aria-labelledby=beliebt] a");
+    await open(page, `${base}/en/whats-new`);
+    await measure("a[data-release]");
     assert.deepEqual(small, []);
   }],
 

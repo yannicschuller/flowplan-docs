@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 // Addresses come from DOCS_URL at runtime.
 export const dynamic = "force-dynamic";
+import { releaseMonths } from "@/lib/changelog";
 import { docModified, docSlugs, lastModified, pageTranslations, translationSource } from "@/lib/docs";
 import { PAGE_LOCALE_TAGS } from "@/lib/i18n";
 import { absolute } from "@/lib/seo";
@@ -11,7 +12,7 @@ import { absolute } from "@/lib/seo";
 // before the build); without them lastModified is left out.
 // Pages translated further (/fr/first-steps, lib/i18n.ts) are listed too.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", ...docSlugs.map((slug) => `/${slug}`), "/whats-new"].flatMap((path) => {
+  return ["", ...docSlugs.map((slug) => `/${slug}`), "/whats-new", ...releaseMonths().map((m) => `/whats-new/${m.id}`)].flatMap((path) => {
     const slug = path.slice(1);
     const more = slug && docSlugs.includes(slug) ? pageTranslations(slug) : [];
     const languages = {
@@ -28,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages },
     });
     return [
-      ...(["de", "en"] as const).map((locale) => entry(`/${locale}${path}`, path ? docModified(slug, locale) : undefined)),
+      ...(["de", "en"] as const).map((locale) => entry(`/${locale}${path}`, path && !path.startsWith("/whats-new") ? docModified(slug, locale) : undefined)),
       ...more.map((lang) => entry(`/${lang}${path}`, lastModified(translationSource(slug, lang)))),
     ];
   });

@@ -685,7 +685,8 @@ export const whatsNewTitle = (locale: Locale) => pick(locale, WHATS_NEW.title);
 // so "login" finds a section about the Anmeldung and "S3" one about
 // Speicher. A level-3 section names its level-2 section as "parent", for the
 // breadcrumb "Page › Section › Subsection".
-export type DocSearchSection = { id: string; text: string; parent?: string; body: string; keywords: string };
+// "path": the page the section is on, when it is not the page's own address.
+export type DocSearchSection = { id: string; path?: string; text: string; parent?: string; body: string; keywords: string };
 export type DocSearchPage = { slug: string; title: string; group: string; summary: string; text: string; tags: string[]; keywords: string; sections: DocSearchSection[] };
 export function docSearchIndex(locale: Locale = "de"): DocSearchPage[] {
   const pages: DocSearchPage[] = docSlugs.map((slug) => {
@@ -727,7 +728,7 @@ export function docSearchIndex(locale: Locale = "de"): DocSearchPage[] {
     keywords: synonymKeywords(`${title} ${summary}`),
     sections: releases().map((r) => {
       const body = r.entries.map((e) => e.text).join(" ");
-      return { id: r.id, text: `${r.version} – ${r.date}`, body, keywords: synonymKeywords(body) };
+      return { id: r.id, path: `${WHATS_NEW.slug}/${r.date.slice(0, 7)}`, text: `${r.version} – ${r.date}`, body, keywords: synonymKeywords(body) };
     }),
   });
   return pages;

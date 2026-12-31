@@ -29,22 +29,21 @@ export function DocsSearch({
   const [opens, setOpens] = useState(0);
   const [mac, setMac] = useState(true);
   // What is typed between the first opening and the dialog, which still has
-  // to load. The dialog takes it over and leaves null.
-  const early = useRef<string | null | undefined>(undefined);
+  // to load: null before, undefined once the dialog has taken it over.
+  const early = useRef<string | null | undefined>(null);
   const open = () => {
-    if (early.current === undefined) early.current = "";
+    if (early.current === null) early.current = "";
     setOpens((n) => n + 1);
   };
   useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)), []);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const { key } = event;
-      const typed = early.current;
       if (event.metaKey || event.ctrlKey) {
         if (event.altKey || key.toLowerCase() !== "k") return;
         open();
-      } else if ((event.target as HTMLElement).closest("input, textarea, select, [contenteditable]")) return;
-      else if (typed != null && (key.length === 1 || key === "Backspace")) early.current = key.length === 1 ? typed + key : typed.slice(0, -1);
+      } else if (key[1] || (event.target as HTMLElement).closest("input, textarea, select, [contenteditable]")) return;
+      else if (early.current != null) early.current += key;
       else if (key === "/") open();
       else return;
       event.preventDefault();
@@ -56,8 +55,8 @@ export function DocsSearch({
     <>
       <button type="button" className={className} onClick={open}
         // Fetched ahead when the pointer or focus comes near.
-        onPointerEnter={() => void loadDialog()}
-        onFocus={() => void loadDialog()}
+        onPointerEnter={loadDialog}
+        onFocus={loadDialog}
         aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K /">
         <Icon path={MAGNIFYING_GLASS} size={16} aria-hidden="true" />
         <span>{t("Doku durchsuchen", "Search docs")}</span>
