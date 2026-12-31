@@ -41,7 +41,10 @@ export default function SearchDialog({ version, popular, opens, early, misses = 
   // Why the index could not be loaded (HTTP status or error), shown as the
   // message's tooltip and in the console for diagnosis.
   const [failed, setFailed] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const loading = useRef(false);
+  // What is said instead of results.
+  const notice = useRef<HTMLDivElement>(null);
   // Search terms already counted on this page view (lib/track.ts).
   const reported = useRef(new Set<string>());
   // „Flo fragen: …“ as the last option while Flo answers (flo.tsx).
@@ -50,6 +53,7 @@ export default function SearchDialog({ version, popular, opens, early, misses = 
   const load = useCallback(() => {
     if (loading.current) return;
     loading.current = true;
+    setBusy(true);
     const url = `/api/search-index/${locale}?v=${encodeURIComponent(version)}`;
     const get = () =>
       fetch(url).then((r) =>
@@ -62,16 +66,20 @@ export default function SearchDialog({ version, popular, opens, early, misses = 
     get()
       .catch(() => new Promise((resolve) => setTimeout(resolve, 1000)).then(get))
       .then((data) => {
+        // "Try again" and the link beside it go away: on in the field, where
+        // the results show.
+        if (notice.current?.contains(document.activeElement)) input.current?.focus();
         setIndex(data);
         setFailed(null);
       })
       .catch((error: unknown) => {
-        // Try again on the next opening.
+        // Loads again with "Try again" and with the next opening.
         loading.current = false;
         const reason = error instanceof Error ? error.message : String(error);
         console.warn(`Search index ${url}: ${reason}`);
         setFailed(reason);
-      });
+      })
+      .finally(() => setBusy(false));
   }, [locale, version]);
 
   // Every request to open (the field, ⌘K, "/") counts up "opens". An earlier
@@ -156,6 +164,12 @@ export default function SearchDialog({ version, popular, opens, early, misses = 
     page: t("Suche in der Dokumentation", "Search in the documentation"),
     kind: "Something is missing",
   });
+
+  const allPages = (
+    <a href={`${prefix || ""}/#alle-seiten`} onClick={close}>
+      {t("Alle Seiten ansehen", "Browse all pages")} <Icon path={ARROW_RIGHT} size={14} aria-hidden="true" />
+    </a>
+  );
 
   return (
       <dialog
@@ -282,11 +296,20 @@ export default function SearchDialog({ version, popular, opens, early, misses = 
             </ul>
           )}
           {typed && !results.length && (
-            <div className={s.noResults} role="status">
-              {failed !== null ? (
-                <p title={failed}>{t("Die Suche ist gerade nicht erreichbar.", "Search is not available right now.")}</p>
-              ) : !index ? (
-                <p>{t("Lädt …", "Loading …")}</p>
+            <div className={s.noResults} role="status" ref={notice}>
+              {!index ? (
+                <>
+                  {busy || failed === null ? <p>{t("Lädt …", "Loading …")}</p> : <p title={failed}>{t("Die Suche ist gerade nicht erreichbar.", "Search is not available right now.")}</p>}
+                  {/* Stays while it loads again, and the focus with it. */}
+                  {failed !== null && (
+                    <p className={s.noResultsLinks}>
+                      <button type="button" onClick={load}>
+                        {t("Erneut versuchen", "Try again")}
+                      </button>
+                      {allPages}
+                    </p>
+                  )}
+                </>
               ) : (
                 <>
                   <p>
@@ -307,9 +330,7 @@ export default function SearchDialog({ version, popular, opens, early, misses = 
                     </p>
                   )}
                   <p className={s.noResultsLinks}>
-                    <a href={`${prefix || ""}/#alle-seiten`} onClick={close}>
-                      {t("Alle Seiten ansehen", "Browse all pages")} <Icon path={ARROW_RIGHT} size={14} aria-hidden="true" />
-                    </a>
+                    {allPages}
                     <a href={issue} target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-target="github">
                       {t("Fehlt etwas? Issue auf GitHub öffnen", "Something missing? Open an issue on GitHub")}
                       <span className="sr-only"> ({t("öffnet in neuem Tab", "opens in a new tab")})</span>

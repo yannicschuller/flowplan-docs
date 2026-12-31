@@ -120,6 +120,37 @@ const CHECKS = [
     assert.equal(await top(), 0, "the list moved under the pointer");
   }],
 
+  ["search: without its index it says so, “Try again” loads it and keeps the focus", PHONE, async (page, base) => {
+    let calls = 0,
+      reachable = false;
+    await page.route(/\/api\/search-index\//, (route) => (calls++, reachable ? route.continue() : route.abort()));
+    await open(page, `${base}/en/configuration`);
+    await page.getByRole("button", { name: "Search docs" }).click();
+    const dialog = page.locator("dialog[open]");
+    const field = dialog.getByRole("combobox");
+    await field.fill("backup");
+    const failed = dialog.getByText("Search is not available right now.");
+    await failed.waitFor();
+    assert.equal(await dialog.getByRole("link", { name: "Browse all pages" }).getAttribute("href"), "/en/#alle-seiten");
+    assert.deepEqual(await smallTargets(page, "dialog[open] :is(a, button)"), []);
+    const again = dialog.getByRole("button", { name: "Try again" });
+    // Still without a connection: the button waits with the focus on it.
+    const before = calls;
+    await again.focus();
+    await again.press("Enter");
+    await dialog.getByText("Loading …").waitFor();
+    await failed.waitFor();
+    assert.ok(calls > before, "nothing was loaded again");
+    assert.ok(await again.evaluate((el) => el === document.activeElement), "the focus left the button");
+    // Back again: the results, and the focus in the field above them.
+    reachable = true;
+    await again.press("Enter");
+    await dialog.getByRole("option").first().waitFor();
+    assert.equal(await again.count(), 0);
+    assert.ok(await field.evaluate((el) => el === document.activeElement), "the focus is not in the field");
+    assert.equal(await field.inputValue(), "backup");
+  }],
+
   ...[["1280 px", DESKTOP], ["820 px", TABLET], ["390 px", PHONE]].flatMap(([name, device]) =>
     // The first has a title too long for the phone menu's button.
     ["/en/sign-in", "/en/whats-new"].map((path) => [`on this page: a click lands under the bars and marks its entry (${path}, ${name})`, device, async (page, base) => {

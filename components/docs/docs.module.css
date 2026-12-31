@@ -610,15 +610,20 @@
   gap: 8px 22px;
   margin-top: 16px;
 }
-.noResultsLinks a {
+.noResultsLinks :is(a, button) {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--blue);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
   font-weight: 600;
+  color: var(--blue);
   text-decoration: none;
+  cursor: pointer;
 }
-.noResultsLinks a:hover {
+.noResultsLinks :is(a, button):hover {
   text-decoration: underline;
 }
 .searchStart p {
@@ -691,7 +696,7 @@
     margin-block: -6px;
   }
   .searchStart a,
-  .noResultsLinks a {
+  .noResultsLinks :is(a, button) {
     display: flex;
     align-items: center;
     min-height: 44px;
