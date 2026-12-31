@@ -309,6 +309,11 @@
   outline: 2px solid var(--blue);
   outline-offset: 1px;
 }
+@media (max-width: 899px) {
+  .content :global(.tab-list) button {
+    min-height: 44px;
+  }
+}
 /* Forced colours drop the ground that marks the open tab. */
 @media (forced-colors: active) {
   .content :global(.tab-list) button[aria-selected="true"] {

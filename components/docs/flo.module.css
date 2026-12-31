@@ -115,6 +115,10 @@
   font-size: 14px;
   box-shadow: var(--shadow);
 }
+.stopNote > div {
+  flex: 1;
+  min-width: 0;
+}
 .stopNote p {
   margin: 2px 0 0;
 }
@@ -127,14 +131,14 @@
 .stopNote button {
   color: var(--muted);
 }
-
-/* ---------- The panel ---------- */
-.panel {
-  position: fixed;
 .stopNote button:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
+
+/* ---------- The panel ---------- */
+.panel {
+  position: fixed;
   inset: auto max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) auto;
   width: min(420px, calc(100vw - 40px));
   height: min(640px, calc(100dvh - 100px));
@@ -681,8 +685,31 @@
     background: var(--border);
   }
   .launcher {
+    min-height: 44px;
     padding: 5px 14px 5px 6px;
     font-size: 14px;
+  }
+  /* Touch targets of 44 px. */
+  .restart,
+  .close,
+  .rate,
+  .stopNote button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .stopNote button {
+    margin: -8px -6px -8px 0;
+  }
+  .send {
+    width: 44px;
+    height: 44px;
+  }
+  .examples button,
+  .chips button,
+  .skip,
+  .rateSend,
+  .problem button {
+    min-height: 44px;
   }
   @media (prefers-reduced-motion: no-preference) {
     .panel[open] .sheet {

@@ -30,9 +30,11 @@ export function CodeCopy({ slug }: { slug: string }) {
       if (block.querySelector(":scope > button.copy")) continue;
       const button = document.createElement("button");
       button.type = "button";
-      button.className = `copy ${s.button}`;
-      // What is seen (both labels, one on top of the other) and what is read out.
-      const faces = span(button, s.faces);
+      button.className = "copy";
+      // What is seen (a pill with both labels, one on top of the other) and
+      // what is read out.
+      const pill = span(button, s.button);
+      const faces = span(pill, s.faces);
       faces.setAttribute("aria-hidden", "true");
       const rest = span(faces, s.rest, label);
       span(faces, s.done, done).insertAdjacentHTML("afterbegin", CHECK);
@@ -47,12 +49,12 @@ export function CodeCopy({ slug }: { slug: string }) {
           ok = true;
         } catch {}
         if (ok) track("copy", { page: slug, lang: codeLanguage(block.dataset.lang) });
-        button.toggleAttribute("data-copied", ok);
+        pill.toggleAttribute("data-copied", ok);
         rest.textContent = ok ? label : failed;
         spoken.textContent = ok ? done : failed;
         clearTimeout(reset);
         reset = setTimeout(() => {
-          button.removeAttribute("data-copied");
+          pill.removeAttribute("data-copied");
           rest.textContent = spoken.textContent = label;
         }, 2000);
       });

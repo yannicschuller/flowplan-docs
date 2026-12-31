@@ -515,9 +515,9 @@
   margin: 0;
   padding: 8px;
   overflow: auto;
+  scroll-padding: 8px;
   list-style: none;
 }
-  scroll-padding: 8px;
 .hits a {
   display: grid;
   gap: 3px;
@@ -526,14 +526,14 @@
   color: var(--text);
   text-decoration: none;
 }
-.hits a[aria-selected="true"] {
-  background: var(--blue-light);
 /* What Enter opens: the tint alone is barely visible, and gone in forced
    colours. */
-}
-.hits a[aria-selected="true"] .crumb,
+.hits a[aria-selected="true"] {
+  background: var(--blue-light);
   outline: 2px solid var(--blue);
   outline-offset: -2px;
+}
+.hits a[aria-selected="true"] .crumb,
 .hits a[aria-selected="true"] .crumb > :not(:last-child)::after {
   color: var(--secondary);
 }
@@ -683,6 +683,21 @@
     font-size: 15px;
     font-weight: 600;
     color: var(--blue);
+  }
+  /* Touch targets of 44 px in a field row of the same height. */
+  .searchField input,
+  .searchClose {
+    height: 44px;
+    margin-block: -6px;
+  }
+  .searchStart a,
+  .noResultsLinks a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .noResults .noResultsLinks {
+    row-gap: 0;
   }
   .searchStart ul {
     grid-template-columns: minmax(0, 1fr);
@@ -990,9 +1005,21 @@
   position: absolute;
   top: 8px;
   right: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  color: #f4f4f8;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+/* The pill inside the button, which reaches past it on phones. */
+.prose :global(.code) > :global(.copy) > :first-child {
+  display: inline-flex;
+  align-items: center;
   min-height: 26px;
   padding: 0 12px;
-  border: 0;
   border-radius: 999px;
   background: rgb(255 255 255 / 0.08);
   box-shadow:
@@ -1000,17 +1027,15 @@
     0 0 0 1px rgb(255 255 255 / 0.14);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  color: #f4f4f8;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
   transition: background-color 0.15s ease;
 }
-.prose :global(.code) > :global(.copy):hover {
+.prose :global(.code) > :global(.copy):hover > :first-child {
   background: rgb(255 255 255 / 0.16);
 }
 .prose :global(.code) > :global(.copy):focus-visible {
+  outline: none;
+}
+.prose :global(.code) > :global(.copy):focus-visible > :first-child {
   outline: 2px solid #a9abff;
   outline-offset: 2px;
 }
@@ -1791,6 +1816,8 @@
 @media (max-width: 899px) {
   :global(html):has(.root) {
     --header: 68px;
+    /* Clear of the menu card (.nav) as well. */
+    scroll-padding-top: calc(var(--header) + 72px);
   }
   .login {
     display: none;
@@ -1816,8 +1843,6 @@
   .navToggle {
     display: flex;
     align-items: center;
-    /* Clear of the menu card (.nav) as well. */
-    scroll-padding-top: calc(var(--header) + 72px);
     justify-content: flex-start;
     gap: 10px;
     width: 100%;
@@ -1832,12 +1857,34 @@
     color: var(--text);
     cursor: pointer;
   }
+  .navToggle > svg {
+    flex: none;
+  }
+  /* One line: scroll-padding-top counts on the card's height. */
+  .navToggle > span {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
   .navList {
     display: none;
     padding: 0 10px 20px;
   }
   .nav[data-open="true"] .navList {
     display: block;
+  }
+  /* Stays in reach while the open list scrolls. */
+  .nav[data-open="true"] .navToggle {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    border-radius: 16px 16px 0 0;
+    background: var(--surface);
+    /* The card's ring, which the ground covers. */
+    box-shadow:
+      inset 1px 1px 0 var(--ring),
+      inset -1px 0 0 var(--ring);
   }
   .main {
     padding-top: 28px;
@@ -1855,18 +1902,49 @@
   .prose :global(.anchor) {
     display: none;
   }
+  /* Touch targets of 44 px: in the header and on code blocks only the area
+     that takes the tap grows, not what is seen. */
+  .bar > .brand,
+  .lang button {
+    position: relative;
+  }
+  .bar > .brand::after,
+  .search::after,
+  .lang button::after {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
+  }
+  .search::after {
+    inset: -2px 0;
+  }
+  .lang button:first-child::after {
+    inset: -6px -1px -6px -9px;
+  }
+  .lang button:last-child::after {
+    inset: -6px -9px -6px -1px;
+  }
+  .prose :global(.code) > :global(.copy) {
+    top: 0;
+    right: 0;
+    padding: 9px 10px;
+  }
+  .navList > a,
+  .navGroup a,
+  .tocInline a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .areaTabs button,
+  .feedback summary,
+  .feedback > a,
+  .pageAi a,
+  .pageAi button {
+    min-height: 44px;
+  }
 }
 @media (max-width: 639px) {
-  .navToggle > svg {
-    flex: none;
-  }
-  /* One line: scroll-padding-top counts on the card's height. */
-  .navToggle > span {
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
   .header {
     padding: 8px 10px 0;
   }
@@ -1874,18 +1952,6 @@
     gap: 8px;
     min-height: 52px;
     padding: 6px 6px 6px 12px;
-  /* Stays in reach while the open list scrolls. */
-  .nav[data-open="true"] .navToggle {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    border-radius: 16px 16px 0 0;
-    background: var(--surface);
-    /* The card's ring, which the ground covers. */
-    box-shadow:
-      inset 1px 1px 0 var(--ring),
-      inset -1px 0 0 var(--ring);
-  }
     border-radius: 16px;
   }
   .brand {
