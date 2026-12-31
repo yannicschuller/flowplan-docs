@@ -247,7 +247,8 @@ export default function FloPanel({
       if (document.activeElement instanceof HTMLButtonElement) (matchMedia("(pointer: fine)").matches ? field : log).current?.focus();
       setProblem(null);
       setPending(q);
-      setQuestion("");
+      // What is being typed next stays (Try again sends the earlier question).
+      setQuestion((typed) => (typed.trim() === q ? "" : typed));
       setAnnounce("");
       const slug = path.replace(/^\/(de|en|fr|zh)(?=\/|$)/, "").match(/^\/([a-z0-9-]+)$/)?.[1];
       const body = { question: q, history: historyFor(turns), locale, source: "docs", ...(slug ? { page: slug } : {}) };
@@ -282,7 +283,7 @@ export default function FloPanel({
             writeSession(FLO_KEYS.max, String(p.max));
           }
           setProblem({ problem: p, question: q });
-          setQuestion(q);
+          setQuestion((typed) => typed || q);
         }
       } finally {
         setPending(null);

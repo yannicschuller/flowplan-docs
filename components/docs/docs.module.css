@@ -1833,6 +1833,8 @@
     z-index: 30;
     height: auto;
     max-height: calc(100dvh - var(--header) - 16px);
+    /* Focused links clear of .navToggle, which sticks while the list is open. */
+    scroll-padding-top: 56px;
     margin: 8px var(--gutter) 0;
     padding: 0;
     border-radius: 16px;

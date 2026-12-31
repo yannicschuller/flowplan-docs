@@ -107,8 +107,9 @@ export default function SearchDialog({ version, popular, opens, misses = false }
     return () => clearTimeout(timer);
   }, [report]);
 
-  // The arrow keys bring the selected result into view (the focus stays in
-  // the field, so the browser does not); the pointer never moves the list.
+  // The arrow keys and a changed query bring the selected result into view
+  // (the focus stays in the field, so the browser does not); the pointer
+  // never moves the list.
   const move = (i: number) => {
     setActive(i);
     document.getElementById(optionId(i))?.scrollIntoView({ block: "nearest" });
@@ -179,7 +180,7 @@ export default function SearchDialog({ version, popular, opens, misses = false }
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
-                setActive(0);
+                move(0);
               }}
               onKeyDown={(e) => {
                 if (e.key === "ArrowDown" || e.key === "ArrowUp") {

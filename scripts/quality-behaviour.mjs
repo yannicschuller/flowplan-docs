@@ -55,12 +55,12 @@ async function smallTargets(page, selector) {
 // Flo's service: `answer()` gives the status and body of the next answer.
 async function flo(page, answer) {
   const json = (status, body) => ({ status, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*" }, body: JSON.stringify(body) });
-  await page.route(/\/api\/(status|ask|feedback)$/, (route) => {
+  await page.route(/\/api\/(status|ask|feedback)$/, async (route) => {
     const { pathname } = new URL(route.request().url());
     if (route.request().method() === "OPTIONS") return route.fulfill(json(200, {}));
     if (pathname === "/api/status") return route.fulfill(json(200, { docs: true }));
     if (pathname === "/api/feedback") return route.fulfill(json(200, { ok: true }));
-    return route.fulfill(json(...answer()));
+    return route.fulfill(json(...(await answer())));
   });
   await page.addInitScript(() => sessionStorage.setItem("flo:session", JSON.stringify({ token: "t", at: Date.now() })));
 }
@@ -73,7 +73,7 @@ const CHECKS = [
     await open(page, `${base}/en`);
     await page.keyboard.press("Control+k");
     const dialog = page.locator("dialog[open]");
-    await dialog.getByRole("combobox").fill("backup");
+    await dialog.getByRole("combobox").fill("back");
     const options = dialog.getByRole("option");
     await options.nth(8).waitFor();
     const selected = dialog.locator('[role="option"][aria-selected="true"]');
@@ -82,8 +82,12 @@ const CHECKS = [
       await settle(page);
       assert.ok(await inside(selected, "[role=listbox]"), `out of view after ${key}`);
     }
+    // Another query starts at its first result.
+    await page.keyboard.type("up");
+    await settle(page);
+    assert.equal(await selected.getAttribute("id"), await options.first().getAttribute("id"));
+    assert.ok(await inside(selected, "[role=listbox]"), "out of view after typing");
     // The pointer selects, and leaves the list where it is.
-    await page.keyboard.press("Control+Home");
     const top = () => dialog.getByRole("listbox").evaluate((el) => el.scrollTop);
     const list = await dialog.getByRole("listbox").boundingBox();
     await page.mouse.move(list.x + 60, list.y + list.height - 6);
@@ -144,6 +148,13 @@ const CHECKS = [
     assert.ok(await inside(current, "nav"), "the current page is not in view");
     assert.ok(await inside(button, "nav"), "the button to close it is not in view");
     await current.focus();
+    // Backwards through the links, none behind the button.
+    for (let i = 0; i < 12; i++) {
+      await page.keyboard.press("Shift+Tab");
+      await settle(page);
+      const [link, bar] = await button.evaluate((el) => [document.activeElement.getBoundingClientRect().top, el.getBoundingClientRect().bottom]);
+      assert.ok(link >= bar - 1, `the focused link is at ${Math.round(link)} px, the button ends at ${Math.round(bar)} px`);
+    }
     await page.keyboard.press("Escape");
     assert.equal(await button.getAttribute("aria-expanded"), "false");
     assert.ok(await button.evaluate((el) => el === document.activeElement), "the focus is not back on the button");
@@ -153,7 +164,11 @@ const CHECKS = [
     await flo(page, answered);
     await open(page, `${base}/en/installation`);
     const small = [];
-    const measure = async (selector) => small.push(...(await smallTargets(page, selector)));
+    const measure = async (selector) => {
+      // The search and Flo's panel load with the first click.
+      await page.locator(selector).filter({ visible: true }).first().waitFor();
+      small.push(...(await smallTargets(page, selector)));
+    };
     await measure('header :is(a, button), main :is(button, summary), main [role="group"] a');
     await page.locator("details:has([data-toc=inline]) summary").click();
     await measure("[data-toc] a");
@@ -212,10 +227,14 @@ const CHECKS = [
     assert.ok(await log.evaluate((el) => el.scrollTop < el.scrollHeight - el.clientHeight - 50), "the conversation jumped to its end");
   }],
 
-  ["Flo: “Try again” keeps the focus, a stop keeps the question", DESKTOP, async (page, base) => {
+  ["Flo: “Try again” keeps the focus and what is typed, a stop keeps the question", DESKTOP, async (page, base) => {
     let status = 500;
     await page.clock.install();
-    await flo(page, () => [status, { error: status === 503 ? "off" : "error" }]);
+    await flo(page, async () => {
+      // The next question, typed while Flo is still looking.
+      if (status === 500) await page.keyboard.type("And on a NAS?");
+      return [status, { error: status === 503 ? "off" : "error" }];
+    });
     await open(page, `${base}/en/configuration`);
     await page.getByRole("button", { name: "Ask Flo" }).click();
     const dialog = page.locator("dialog[open]");
@@ -223,6 +242,7 @@ const CHECKS = [
     await page.keyboard.press("Enter");
     const again = dialog.getByRole("button", { name: "Try again" });
     await again.waitFor();
+    assert.equal(await dialog.getByRole("textbox").inputValue(), "And on a NAS?");
     status = 503;
     await again.focus();
     await again.press("Enter");
