@@ -309,6 +309,15 @@
   outline: 2px solid var(--blue);
   outline-offset: 1px;
 }
+/* Forced colours drop the ground that marks the open tab. */
+@media (forced-colors: active) {
+  .content :global(.tab-list) button[aria-selected="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    outline-color: CanvasText;
+  }
+}
 
 /* ---------- Tables: in their card, scrolling on phones ---------- */
 /* Shadows at the edges show that a wide table scrolls (they move with the

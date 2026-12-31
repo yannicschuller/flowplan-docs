@@ -684,3 +684,13 @@
     transform: translateY(100%);
   }
 }
+/* Forced colours drop the ground that marks a chosen rating or reason. */
+@media (forced-colors: active) {
+  .rate[aria-pressed="true"],
+  .chips button[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    outline-color: CanvasText;
+  }
+}

@@ -107,6 +107,12 @@ export default function SearchDialog({ version, popular, opens, misses = false }
     return () => clearTimeout(timer);
   }, [report]);
 
+  // The arrow keys bring the selected result into view (the focus stays in
+  // the field, so the browser does not); the pointer never moves the list.
+  const move = (i: number) => {
+    setActive(i);
+    document.getElementById(optionId(i))?.scrollIntoView({ block: "nearest" });
+  };
   const close = () => dialog.current?.close();
   const go = (hit: { href: string; slug: string }) => {
     report();
@@ -179,14 +185,13 @@ export default function SearchDialog({ version, popular, opens, misses = false }
                 if (e.key === "ArrowDown" || e.key === "ArrowUp") {
                   if (!count) return;
                   e.preventDefault();
-                  const step = e.key === "ArrowDown" ? 1 : -1;
-                  setActive((i) => (i + step + count) % count);
+                  move((active + (e.key === "ArrowDown" ? 1 : -1) + count) % count);
                 } else if (e.key === "Home" && count && e.ctrlKey) {
                   e.preventDefault();
-                  setActive(0);
+                  move(0);
                 } else if (e.key === "End" && count && e.ctrlKey) {
                   e.preventDefault();
-                  setActive(count - 1);
+                  move(count - 1);
                 } else if (e.key === "Enter" && results[active]) {
                   e.preventDefault();
                   go(results[active]);
