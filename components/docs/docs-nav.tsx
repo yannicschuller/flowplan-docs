@@ -1,4 +1,4 @@
-import type { DocArea } from "@/lib/docs";
+import { whatsNewTitle, type DocArea } from "@/lib/docs";
 import { localePrefix, requestLocale, requestPath } from "@/lib/i18n-server";
 import { translate } from "@/lib/i18n";
 import { NavMenu } from "./nav-menu";
@@ -13,7 +13,7 @@ export async function DocsNav({ areas }: { areas: DocArea[] }) {
   const [locale, prefix, path] = await Promise.all([requestLocale(), localePrefix(), requestPath()]);
   const t = translate(locale);
   const pageArea = areas.find((a) => a.groups.some((g) => g.pages.some((p) => path === `/${p.slug}`)))?.id;
-  const whatsNew = t("Was ist neu", "What's new");
+  const whatsNew = whatsNewTitle(locale);
   const current =
     areas.flatMap((a) => a.groups.flatMap((g) => g.pages)).find((p) => path === `/${p.slug}`) ?? (path === "/whats-new" ? { title: whatsNew } : undefined);
   const panels = Object.fromEntries(

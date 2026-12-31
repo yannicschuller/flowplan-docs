@@ -1,4 +1,4 @@
-// "What's new": the releases from the app's CHANGELOG.md (copied into
+// "All releases": the releases from the app's CHANGELOG.md (copied into
 // content/changelog.md before every build by scripts/app-files.mjs, with the
 // committed copy as fallback). The changelog is written in English and
 // generated from the commits; entries that only concern the project itself

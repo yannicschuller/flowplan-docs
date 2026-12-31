@@ -673,8 +673,9 @@ const blockText = (html: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
-// The "What's new" page (app/(docs)/whats-new): its address and title.
-export const WHATS_NEW = { slug: "whats-new", title: ["Was ist neu", "What's new"] as [string, string] };
+// The page with every release (app/(docs)/whats-new): its address and title.
+// Not "What's new": that is the website's page, linked next to it.
+export const WHATS_NEW = { slug: "whats-new", title: ["Alle Versionen", "All releases"] as [string, string] };
 export const whatsNewTitle = (locale: Locale) => pick(locale, WHATS_NEW.title);
 
 // Search index: every page with its sections and their plain text, so the
@@ -722,7 +723,7 @@ export function docSearchIndex(locale: Locale = "de"): DocSearchPage[] {
     group: title,
     summary,
     text: "",
-    tags: locale === "en" ? ["changelog", "release notes", "new"] : ["Changelog", "Versionshinweise", "neu"],
+    tags: locale === "en" ? ["changelog", "release notes", "what's new"] : ["Changelog", "Versionshinweise", "Was ist neu", "Neuigkeiten"],
     keywords: synonymKeywords(`${title} ${summary}`),
     sections: releases().map((r) => {
       const body = r.entries.map((e) => e.text).join(" ");

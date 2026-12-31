@@ -5,8 +5,9 @@ import { requestLocale } from "@/lib/i18n-server";
 import { translate, type Locale } from "@/lib/i18n";
 import { absolute, jsonLd, pageAlternates, socialMetadata } from "@/lib/seo";
 import s from "@/components/docs/docs.module.css";
+import { TocSpy } from "@/components/docs/page-tools";
 
-// "Was ist neu" / "What's new": every release from the app's CHANGELOG.md,
+// "Alle Versionen" / "All releases": every release from the app's CHANGELOG.md,
 // read at build time (scripts/app-files.mjs). The entries are in English.
 const path = `/${WHATS_NEW.slug}`;
 const description = (locale: Locale) =>
@@ -40,17 +41,32 @@ export default async function WhatsNewPage() {
     url: absolute(`/${locale}${path}`),
     ...(all[0] ? { dateModified: all[0].date } : {}),
   };
+  const tocList = (where: "side" | "inline") => (
+    <ol data-toc={where}>
+      {all.map((release) => (
+        <li key={release.id} data-depth={2}>
+          <a href={`#${release.id}`}>{release.version}</a>
+        </li>
+      ))}
+    </ol>
+  );
   return (
     <main className={s.main} id="inhalt">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structured)} />
       <article className={s.article}>
-        <p className={s.eyebrow}>{t("Versionen", "Releases")}</p>
+        <p className={s.eyebrow}>{t("Dokumentation", "Documentation")}</p>
         <h1 className={s.title}>{whatsNewTitle(locale)}</h1>
         <p className={s.lead}>{description(locale)}</p>
         {locale === "de" && (
           <aside className={s.untranslated} role="note">
             Die Einträge stammen aus den Commits und sind deshalb auf Englisch.
           </aside>
+        )}
+        {all.length > 2 && (
+          <details className={s.tocInline}>
+            <summary>{t("Auf dieser Seite", "On this page")}</summary>
+            {tocList("inline")}
+          </details>
         )}
         <div className={s.prose}>
           {all.length === 0 && <p>{t("Noch keine Versionen.", "No releases yet.")}</p>}
@@ -91,6 +107,7 @@ export default async function WhatsNewPage() {
             </section>
           ))}
         </div>
+        <TocSpy slug={WHATS_NEW.slug} />
         <p className={s.meta}>
           <a href={CHANGELOG_URL} rel="noopener">
             {t("Vollständiger Changelog auf GitHub", "Full changelog on GitHub")}
@@ -100,13 +117,7 @@ export default async function WhatsNewPage() {
       {all.length > 2 && (
         <aside className={s.toc} aria-label={t("Auf dieser Seite", "On this page")}>
           <p>{t("Auf dieser Seite", "On this page")}</p>
-          <ol>
-            {all.map((release) => (
-              <li key={release.id} data-depth={2}>
-                <a href={`#${release.id}`}>{release.version}</a>
-              </li>
-            ))}
-          </ol>
+          {tocList("side")}
         </aside>
       )}
     </main>

@@ -77,7 +77,7 @@ test("query words expand to their synonyms, and matches are marked in place", ()
   assert.match(excerpt("a ".repeat(100) + "S3-Speicher", ["speicher"])!, /^… .*S3-Speicher$/);
 });
 
-// ---- What's new ----
+// ---- All releases ----
 
 test("the changelog becomes releases without internal entries", () => {
   const parsed = parseChangelog(

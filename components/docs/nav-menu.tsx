@@ -25,7 +25,7 @@ export function NavMenu({
   tabsLabel: string;
   areas: { id: string; short: string; title: string }[];
   initial: string;
-  // "Overview" and "What's new" above the tabs.
+  // "Overview" and "All releases" above the tabs.
   top: ReactNode;
   // The groups of each area, by area id.
   panels: Record<string, ReactNode>;

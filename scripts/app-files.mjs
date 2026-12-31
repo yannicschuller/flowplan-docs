@@ -1,7 +1,7 @@
 // Copies two files from the app's repository (github.com/yannicschuller/flowplan)
 // before the build (npm run build → prebuild):
 //
-//   CHANGELOG.md → content/changelog.md   the "What's new" page
+//   CHANGELOG.md → content/changelog.md   the "All releases" page
 //   facts.json   → content/facts.json     counts the pages state ({{facts.…}})
 //
 // and the latest release's tag (GitHub API, scripts/latest-release.mjs) into

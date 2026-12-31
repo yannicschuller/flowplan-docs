@@ -12,6 +12,7 @@ import type { Icon } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { BrandMark } from "@/components/brand-mark";
 import { LanguageSwitch } from "@/components/i18n";
+import { whatsNewTitle } from "@/lib/docs";
 import { translate, type Locale } from "@/lib/i18n";
 import { appUrl, DISCORD_URL, GITHUB_URL, SPONSOR_URL, TRANSLATE_URL, websiteUrl } from "@/lib/links";
 import type { StatusState } from "@/lib/status";
@@ -203,7 +204,7 @@ export function SiteFooter({
           <div>
             <p className={s.footerHead}>{t("Doku", "Docs")}</p>
             <a href={prefix || "/"}>{t("Übersicht", "Overview")}</a>
-            <a href={`${prefix}/whats-new`}>{t("Was ist neu", "What's new")}</a>
+            <a href={`${prefix}/whats-new`}>{whatsNewTitle(locale)}</a>
             <a href={`${prefix}/first-steps`}>{t("Erste Schritte", "First steps")}</a>
             <a href={`${prefix}/installation`}>{t("Installation", "Installation")}</a>
             <a href={`${prefix}/docs-in-your-ai`}>{t("Doku in deiner KI", "Docs in your AI")}</a>

@@ -52,6 +52,11 @@ test("the search index has sections with their level-2 heading, and page keyword
   }
 });
 
+test("the releases are found under the name of the website's news as well", () => {
+  for (const [locale, words] of [["en", ["what's new", "all releases", "changelog"]], ["de", ["was ist neu", "neuigkeiten", "alle versionen"]]] as [Locale, string[]][])
+    for (const word of words) assert.ok(searchDocs(index[locale], word).results.slice(0, 3).some((r) => r.slug === "whats-new" && !r.section), `${locale}: ${word}`);
+});
+
 test("search finds sections with page and section, and keywords lead to pages", () => {
   const { results } = searchDocs(index.en, "kanban");
   assert.equal(results[0].slug, "views", "Kanban → views");
